@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Poker Club – Classifica</title>
+<meta name="claude:search" content="App per un gruppo di amici che giocano a poker: classifica delle vittorie, registro delle partite con vincitore e casa ospitante, foto di ogni giocatore e calendario delle prossime serate. Sfondo verde stile tavolo da poker con dettagli oro. Simile a una lega o a un tabellone di punteggi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --felt:#0d4a36; --felt-d:#062a1f; --gold:#e0b84a; --gold-d:#a8832a; --cream:#f6eed8; --red:#c0343c; --ink:#0b1a14;
+  --panel:rgba(4,28,20,.62); --line:rgba(224,184,74,.35);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:Inter,system-ui,sans-serif;color:var(--cream);min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 20%, #17704f 0%, var(--felt) 45%, var(--felt-d) 100%) fixed;
+  padding-bottom:calc(84px + env(safe-area-inset-bottom));
+}
+/* felt texture + floating suits */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><text x='10' y='40' font-size='34' fill='white' fill-opacity='.05'>♠</text><text x='70' y='60' font-size='30' fill='white' fill-opacity='.05'>♦</text><text x='20' y='105' font-size='30' fill='white' fill-opacity='.05'>♥</text><text x='75' y='112' font-size='34' fill='white' fill-opacity='.05'>♣</text></svg>");
+}
+header{
+  text-align:center;padding:calc(22px + env(safe-area-inset-top)) 16px 10px;position:relative;
+}
+header .suits{letter-spacing:.5em;color:var(--gold);font-size:14px}
+header h1{font-family:'Playfair Display',serif;font-weight:800;font-size:clamp(30px,8vw,46px);color:var(--gold);
+  text-shadow:0 2px 0 #000a,0 0 24px rgba(224,184,74,.3);line-height:1.1;margin-top:4px}
+header p{opacity:.8;font-size:14px;margin-top:4px}
+main{max-width:760px;margin:0 auto;padding:8px 14px 20px}
+section{display:none}
+section.on{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);margin:14px 0 10px;display:flex;align-items:center;gap:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;backdrop-filter:blur(3px);box-shadow:0 6px 18px #0006}
+.stack{display:flex;flex-direction:column;gap:10px}
+.btn{
+  font:600 15px Inter,sans-serif;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+  background:linear-gradient(180deg,#f3d37a,var(--gold-d));color:#241a02;box-shadow:0 3px 0 #6b5116,0 6px 12px #0005;
+}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #6b5116}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--line);box-shadow:none}
+.btn.danger{background:linear-gradient(180deg,#e0646b,var(--red));color:#fff;box-shadow:0 3px 0 #6d1a20}
+.btn.small{padding:7px 14px;font-size:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* avatar */
+.av{border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);background:#0a3326;display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-weight:800;color:var(--gold);box-shadow:0 2px 8px #0008}
+.av.c1{background:#7a1f27;color:#fff}.av.c2{background:#1d4e89;color:#fff}.av.c3{background:#5b3a8a;color:#fff}.av.c4{background:#8a5a1d;color:#fff}.av.c5{background:#1d7a6b;color:#fff}
+
+/* champion */
+.champ{text-align:center;padding:18px 14px;position:relative;background:linear-gradient(180deg,rgba(224,184,74,.2),var(--panel))}
+.champ .crown{font-size:34px;line-height:1;margin-bottom:-14px;position:relative;z-index:1;filter:drop-shadow(0 2px 3px #000a)}
+.champ .av{margin:auto;border-width:4px}
+.champ h3{font-family:'Playfair Display',serif;font-size:26px;margin-top:8px}
+.champ small{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+
+/* leaderboard rows */
+.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid rgba(224,184,74,.18);cursor:pointer;text-align:left;color:inherit;font:inherit;width:100%}
+.row:hover{border-color:var(--gold)}
+.rank{width:30px;text-align:center;font-family:'Playfair Display',serif;font-weight:800;font-size:20px;color:var(--gold);flex:none}
+.grow{flex:1;min-width:0}
+.name{font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12px;opacity:.7;margin-top:2px}
+.meter{height:6px;border-radius:9px;background:#0007;margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-d),#f3d37a);border-radius:9px}
+.score{font-family:'Playfair Display',serif;font-weight:800;font-size:26px;color:var(--gold);text-align:right;line-height:1}
+.score small{display:block;font:500 10px Inter;opacity:.7;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+
+/* players grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.pcard{text-align:center;padding:16px 8px;cursor:pointer;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:inherit;font:inherit}
+.pcard .av{margin:0 auto 8px}
+.pcard:hover{border-color:var(--gold)}
+
+/* games */
+.game{display:flex;gap:12px;align-items:center}
+.date{flex:none;width:54px;text-align:center;border-radius:10px;background:#0006;border:1px solid var(--line);padding:6px 0}
+.date b{display:block;font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);line-height:1}
+.date span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.8}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;background:rgba(224,184,74,.18);color:var(--gold);margin-right:4px}
+.badge.red{background:rgba(192,52,60,.3);color:#ffc4c8}
+.empty{text-align:center;padding:26px 14px;opacity:.8}
+.empty big{display:block;font-size:40px;margin-bottom:6px}
+
+/* tabs */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:linear-gradient(180deg,#041f16f2,#02130d);border-top:1px solid var(--line);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;border:0;color:var(--cream);opacity:.65;font:500 11px Inter;padding:6px 2px;cursor:pointer;border-radius:12px}
+nav button span{display:block;font-size:22px;line-height:1.1}
+nav button.on{opacity:1;color:var(--gold);background:rgba(224,184,74,.1)}
+
+/* modal */
+#modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:0}
+#modal.on{display:flex}
+#sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0f4a37,#06291f);border:1px solid var(--gold-d);border-radius:20px 20px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));animation:up .22s ease}
+@media(min-width:600px){#modal{align-items:center}#sheet{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#sheet h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:22px;margin-bottom:12px}
+label{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin:12px 0 5px}
+input,select,textarea{width:100%;font:16px Inter,sans-serif;color:var(--cream);background:#021a12;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+select option{background:#021a12}
+.actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.photo-pick{display:flex;align-items:center;gap:14px}
+#toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#000d;border:1px solid var(--gold);color:var(--cream);padding:10px 18px;border-radius:99px;z-index:60;display:none;font-size:14px;max-width:90vw;text-align:center}
+.bigav{display:block;margin:0 auto 10px}
+.center{text-align:center}
+.stats{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.stats div{flex:1;background:#0006;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stats b{display:block;font-family:'Playfair Display',serif;font-size:24px;color:var(--gold)}
+.stats span{font-size:11px;opacity:.75}
+</style>
+</head>
+<body>
+<header>
+  <div class="suits">♠ ♥ ♦ ♣</div>
+  <h1>Poker Club</h1>
+  <p id="tagline">Il tavolo degli amici</p>
+</header>
+
+<main>
+  <div id="status" class="card empty" style="display:none"></div>
+
+  <section id="s-rank" class="on">
+    <div id="champ"></div>
+    <h2>♠ Classifica</h2>
+    <div class="stack" id="ranklist"></div>
+  </section>
+
+  <section id="s-players">
+    <div class="bar"><h2>♥ Giocatori</h2><button class="btn small" id="addPlayer">+ Giocatore</button></div>
+    <div class="grid" id="playergrid"></div>
+  </section>
+
+  <section id="s-games">
+    <div class="bar"><h2>♦ Partite giocate</h2><button class="btn small" id="addGame">+ Registra</button></div>
+    <div class="stack" id="gamelist"></div>
+  </section>
+
+  <section id="s-next">
+    <div class="bar"><h2>♣ Prossime serate</h2><button class="btn small" id="addNext">+ Programma</button></div>
+    <div class="stack" id="nextlist"></div>
+  </section>
+</main>
+
+<nav>
+  <button data-t="rank" class="on"><span>♠</span>Classifica</button>
+  <button data-t="players"><span>♥</span>Giocatori</button>
+  <button data-t="games"><span>♦</span>Partite</button>
+  <button data-t="next"><span>♣</span>Prossime</button>
+</nav>
+
+<div id="modal"><div id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const k in (attrs||{})){
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v);
+  }
+  kids.flat(9).forEach(c => { if (c != null && c !== false) e.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return e;
+}
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const todayStr = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const parseD = s => new Date((s||todayStr()) + 'T12:00:00');
+const fmtLong = s => parseD(s).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+let db = null;
+let players = [], games = [], upcoming = [];
+const loaded = {players:false, games:false, upcoming:false};
+
+/* ---------- helpers ---------- */
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toast._t); toast._t = setTimeout(()=> t.style.display='none', 2800);
+}
+function pById(id){ return players.find(p => p.id === id); }
+function avatar(p, size){
+  const st = `width:${size}px;height:${size}px;font-size:${Math.round(size*.42)}px`;
+  if (p && p.photo) { const i = h('img',{class:'av',alt:'',style:st}); i.src = p.photo; return i; }
+  const nm = (p && p.name) || '?';
+  let n = 0; for (const ch of nm) n += ch.charCodeAt(0);
+  return h('div',{class:'av c'+(n%6), style:st}, nm.trim().slice(0,1).toUpperCase());
+}
+async function save(path, obj){
+  try { await db.doc(path).set(obj); return true; }
+  catch(e){ toast('Salvataggio non riuscito. Hai i permessi di modifica?'); return false; }
+}
+async function remove(path){
+  try { await db.doc(path).delete(); return true; }
+  catch(e){ toast('Eliminazione non riuscita.'); return false; }
+}
+function resizePhoto(file, max=260){
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(img.width, img.height);
+      const c = document.createElement('canvas'); c.width = c.height = max;
+      c.getContext('2d').drawImage(img, (img.width-s)/2, (img.height-s)/2, s, s, 0, 0, max, max);
+      URL.revokeObjectURL(url);
+      res(c.toDataURL('image/jpeg', .82));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('img')); };
+    img.src = url;
+  });
+}
+
+/* ---------- modal ---------- */
+function openModal(...content){ const s = $('#sheet'); s.replaceChildren(...content); $('#modal').classList.add('on'); }
+function closeModal(){ $('#modal').classList.remove('on'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+function confirmBox(text, onYes){
+  openModal(h('h3',{},'Sei sicuro?'), h('p',{},text),
+    h('div',{class:'actions'},
+      h('button',{class:'btn ghost',onclick:closeModal},'Annulla'),
+      h('button',{class:'btn danger',onclick:async()=>{ await onYes(); closeModal(); }},'Elimina')));
+}
+
+/* ---------- stats ---------- */
+function stats(){
+  const m = {};
+  players.forEach(p => m[p.id] = {p, wins:0, hosted:0, last:''});
+  games.forEach(g => {
+    if (m[g.winner]) { m[g.winner].wins++; if (g.date > m[g.winner].last) m[g.winner].last = g.date; }
+    if (m[g.host]) m[g.host].hosted++;
+  });
+  return Object.values(m).sort((a,b) => b.wins - a.wins || (b.last > a.last ? 1 : b.last < a.last ? -1 : 0) || a.p.name.localeCompare(b.p.name));
+}
+
+/* ---------- views ---------- */
+function renderRank(){
+  const list = stats(), box = $('#ranklist'), champ = $('#champ');
+  box.replaceChildren(); champ.replaceChildren();
+  if (!players.length){
+    box.append(h('div',{class:'card empty'}, h('big',{},'🃏'), 'Nessun giocatore ancora. Vai su ♥ Giocatori e aggiungi gli amici del tavolo!'));
+    return;
+  }
+  const max = Math.max(1, ...list.map(x => x.wins));
+  if (list[0].wins > 0){
+    const c = list[0];
+    champ.append(h('div',{class:'card champ'},
+      h('div',{class:'crown'},'👑'), avatar(c.p, 110),
+      h('h3',{}, c.p.name), h('small',{}, `In testa · ${c.wins} ${c.wins===1?'vittoria':'vittorie'}`)));
+    champ.firstChild.style.cursor = 'pointer';
+    champ.firstChild.onclick = () => showPlayer(c.p.id);
+  }
+  let rank = 0, prev = null;
+  list.forEach((x, i) => {
+    if (x.wins !== prev) { rank = i + 1; prev = x.wins; }
+    const medal = x.wins > 0 && rank <= 3 ? ['🥇','🥈','🥉'][rank-1] : rank;
+    box.append(h('button',{class:'row',onclick:()=>showPlayer(x.p.id)},
+      h('div',{class:'rank'}, medal),
+      avatar(x.p, rank <= 3 && x.wins>0 ? 52 : 44),
+      h('div',{class:'grow'},
+        h('div',{class:'name'}, x.p.name),
+        h('div',{class:'sub'}, `🏠 ha ospitato ${x.hosted} ${x.hosted===1?'volta':'volte'}` + (x.last ? ` · ultima vittoria ${parseD(x.last).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}` : '')),
+        h('div',{class:'meter'}, h('i',{style:`width:${Math.round(x.wins/max*100)}%`}))),
+      h('div',{class:'score'}, x.wins, h('small',{}, x.wins===1?'vittoria':'vittorie'))));
+  });
+}
+
+function renderPlayers(){
+  const g = $('#playergrid'); g.replaceChildren();
+  if (!players.length){ g.append(h('div',{class:'card empty',style:'grid-column:1/-1'}, h('big',{},'👥'), 'Aggiungi i giocatori con nome e foto.')); return; }
+  [...players].sort((a,b)=>a.name.localeCompare(b.name)).forEach(p =>
+    g.append(h('button',{class:'pcard',onclick:()=>showPlayer(p.id)}, avatar(p, 88), h('div',{class:'name'}, p.name))));
+}
+
+function gameCard(g){
+  const w = pById(g.winner), ho = pById(g.host), d = parseD(g.date);
+  return h('div',{class:'card game'},
+    h('div',{class:'date'}, h('b',{}, d.getDate()), h('span',{}, d.toLocaleDateString('it-IT',{month:'short'}))),
+    w ? avatar(w, 44) : null,
+    h('div',{class:'grow'},
+      h('div',{class:'name'}, '🏆 ' + (w ? w.name : 'Giocatore rimosso')),
+      h('div',{class:'sub'}, '🏠 Casa di ' + (ho ? ho.name : (g.hostName||'—')) + ' · ' + d.getFullYear()),
+      g.notes ? h('div',{class:'sub'}, '“' + g.notes + '”') : null),
+    h('button',{class:'btn ghost small',onclick:()=>gameForm(g)},'✎'));
+}
+function renderGames(){
+  const l = $('#gamelist'); l.replaceChildren();
+  if (!games.length){ l.append(h('div',{class:'card empty'}, h('big',{},'♦'), 'Nessuna partita registrata. Premi “+ Registra” dopo la prossima serata.')); return; }
+  [...games].sort((a,b)=> b.date.localeCompare(a.date) || (b.created||0)-(a.created||0)).forEach(g => l.append(gameCard(g)));
+}
+
+function renderNext(){
+  const l = $('#nextlist'); l.replaceChildren();
+  const t = todayStr();
+  const sorted = [...upcoming].sort((a,b)=> (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+  const future = sorted.filter(u => u.date >= t), past = sorted.filter(u => u.date < t);
+  if (!future.length) l.append(h('div',{class:'card empty'}, h('big',{},'🗓️'), 'Nessuna serata in programma. Premi “+ Programma”!'));
+  const item = (u, isPast) => {
+    const ho = pById(u.host), d = parseD(u.date);
+    return h('div',{class:'card game'},
+      h('div',{class:'date'}, h('b',{}, d.getDate()), h('span',{}, d.toLocaleDateString('it-IT',{month:'short'}))),
+      ho ? avatar(ho, 44) : null,
+      h('div',{class:'grow'},
+        h('div',{class:'name'}, fmtLong(u.date)),
+        h('div',{class:'sub'}, '🏠 Casa di ' + (ho ? ho.name : '—') + (u.time ? ' · 🕗 ' + u.time : '')),
+        u.notes ? h('div',{class:'sub'}, u.notes) : null,
+        isPast ? h('div',{style:'margin-top:8px'}, h('button',{class:'btn small',onclick:()=>gameForm(null,u)},'Registra il vincitore')) : null),
+      h('button',{class:'btn ghost small',onclick:()=>nextForm(u)},'✎'));
+  };
+  future.forEach(u => l.append(item(u,false)));
+  if (past.length){
+    l.append(h('h2',{style:'font-size:17px'},'Da registrare'));
+    past.reverse().forEach(u => l.append(item(u,true)));
+  }
+}
+
+function render(){
+  const bad = !db ? 'Accedi a Claude per vedere la classifica.' : null;
+  const st = $('#status');
+  const ready = loaded.players && loaded.games && loaded.upcoming;
+  if (bad || !ready){ st.style.display='block'; st.textContent = bad || 'Carico il tavolo…'; }
+  else st.style.display='none';
+  renderRank(); renderPlayers(); renderGames(); renderNext();
+  const n = players.length;
+  $('#tagline').textContent = n ? `${n} giocatori · ${games.length} partite giocate` : 'Il tavolo degli amici';
+}
+
+/* ---------- forms ---------- */
+function showPlayer(id){
+  const p = pById(id); if (!p) return;
+  const s = stats().find(x => x.p.id === id) || {wins:0,hosted:0};
+  const played = games.filter(g => g.winner === id).sort((a,b)=>b.date.localeCompare(a.date));
+  const pos = stats().findIndex(x => x.p.id === id) + 1;
+  openModal(
+    h('div',{class:'center'}, h('div',{class:'bigav'}, avatar(p, 180)), h('h3',{}, p.name)),
+    h('div',{class:'stats'},
+      h('div',{}, h('b',{}, '#'+pos), h('span',{},'posizione')),
+      h('div',{}, h('b',{}, s.wins), h('span',{},'vittorie')),
+      h('div',{}, h('b',{}, s.hosted), h('span',{},'serate in casa'))),
+    played.length ? h('div',{class:'sub',style:'opacity:.85;font-size:13px;line-height:1.7'}, 'Vittorie: ', played.map(g => h('span',{class:'badge'}, parseD(g.date).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'2-digit'})))) : h('div',{class:'sub'},'Ancora nessuna vittoria.'),
+    h('div',{class:'actions'},
+      h('button',{class:'btn ghost',onclick:closeModal},'Chiudi'),
+      h('button',{class:'btn',onclick:()=>playerForm(p)},'Modifica')));
+}
+
+function playerForm(p){
+  let photo = p ? p.photo || '' : '';
+  const prev = h('div',{}, avatar({name:(p&&p.name)||'?', photo}, 84));
+  const name = h('input',{type:'text',maxlength:30,placeholder:'Es. Marco',value:p?p.name:''});
+  const file = h('input',{type:'file',accept:'image/*',style:'display:none',onchange: async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { photo = await resizePhoto(f); prev.replaceChildren(avatar({name:name.value||'?',photo},84)); }
+    catch(_){ toast('Non riesco a leggere questa foto.'); }
+  }});
+  openModal(h('h3',{}, p ? 'Modifica giocatore' : 'Nuovo giocatore'),
+    h('label',{},'Foto'),
+    h('div',{class:'photo-pick'}, prev, h('button',{class:'btn ghost small',type:'button',onclick:()=>file.click()},'Scegli o scatta foto'), file),
+    h('label',{},'Nome'), name,
+    h('div',{class:'actions'},
+      p ? h('button',{class:'btn danger small',onclick:()=>confirmBox(`Eliminare ${p.name}? Le sue vittorie non conteranno più in classifica.`, async()=>{ if (await remove('players/'+p.id)) toast('Giocatore eliminato'); })},'Elimina') : null,
+      h('button',{class:'btn ghost',onclick:closeModal},'Annulla'),
+      h('button',{class:'btn',onclick:async()=>{
+        const n = name.value.trim(); if (!n){ toast('Scrivi un nome'); return; }
+        const id = p ? p.id : uid();
+        if (await save('players/'+id, {id, name:n, photo, created: p?p.created||Date.now():Date.now()})) { closeModal(); toast('Salvato ✔'); }
+      }},'Salva')));
+}
+
+function playerSelect(sel, empty){
+  const s = h('select',{}, h('option',{value:''}, empty));
+  [...players].sort((a,b)=>a.name.localeCompare(b.name)).forEach(p => s.append(h('option',{value:p.id}, p.name)));
+  s.value = sel || '';
+  return s;
+}
+
+function gameForm(g, fromNext){
+  if (players.length < 2){ toast('Aggiungi prima almeno 2 giocatori'); return; }
+  const date = h('input',{type:'date',value: g ? g.date : (fromNext ? fromNext.date : todayStr())});
+  const win = playerSelect(g && g.winner, 'Scegli il vincitore…');
+  const host = playerSelect(g ? g.host : (fromNext && fromNext.host), 'Casa di…');
+  const notes = h('input',{type:'text',maxlength:80,placeholder:'Opzionale: es. vinto con un colore al river',value:g?g.notes||'':''});
+  openModal(h('h3',{}, g ? 'Modifica partita' : 'Registra partita'),
+    h('label',{},'Data'), date,
+    h('label',{},'🏆 Vincitore'), win,
+    h('label',{},'🏠 In casa di'), host,
+    h('label',{},'Nota'), notes,
+    h('div',{class:'actions'},
+      g ? h('button',{class:'btn danger small',onclick:()=>confirmBox('Eliminare questa partita dalla classifica?', async()=>{ if (await remove('games/'+g.id)) toast('Partita eliminata'); })},'Elimina') : null,
+      h('button',{class:'btn ghost',onclick:closeModal},'Annulla'),
+      h('button',{class:'btn',onclick:async()=>{
+        if (!date.value || !win.value || !host.value){ toast('Compila data, vincitore e casa'); return; }
+        const id = g ? g.id : uid();
+        const ok = await save('games/'+id, {id, date:date.value, winner:win.value, host:host.value, notes:notes.value.trim(), created: g?g.created||Date.now():Date.now()});
+        if (ok){
+          if (fromNext) await remove('upcoming/'+fromNext.id);
+          closeModal(); toast('Partita registrata 🏆');
+        }
+      }},'Salva')));
+}
+
+function nextForm(u){
+  if (!players.length){ toast('Aggiungi prima i giocatori'); return; }
+  const date = h('input',{type:'date',value:u?u.date:todayStr(),min:u?null:todayStr()});
+  const time = h('input',{type:'time',value:u?u.time||'':'21:00'});
+  const host = playerSelect(u && u.host, 'Casa di…');
+  const notes = h('input',{type:'text',maxlength:80,placeholder:'Opzionale: es. porta le birre',value:u?u.notes||'':''});
+  openModal(h('h3',{}, u ? 'Modifica serata' : 'Programma una serata'),
+    h('label',{},'Data'), date, h('label',{},'Ora'), time,
+    h('label',{},'🏠 In casa di'), host,
+    h('label',{},'Note'), notes,
+    h('div',{class:'actions'},
+      u ? h('button',{class:'btn danger small',onclick:()=>confirmBox('Eliminare questa serata dal calendario?', async()=>{ if (await remove('upcoming/'+u.id)) toast('Serata eliminata'); })},'Elimina') : null,
+      h('button',{class:'btn ghost',onclick:closeModal},'Annulla'),
+      h('button',{class:'btn',onclick:async()=>{
+        if (!date.value || !host.value){ toast('Scegli data e casa'); return; }
+        const id = u ? u.id : uid();
+        if (await save('upcoming/'+id, {id, date:date.value, time:time.value, host:host.value, notes:notes.value.trim(), created: u?u.created||Date.now():Date.now()})) { closeModal(); toast('Serata in calendario 🗓️'); }
+      }},'Salva')));
+}
+
+$('#addPlayer').onclick = () => playerForm(null);
+$('#addGame').onclick = () => gameForm(null);
+$('#addNext').onclick = () => nextForm(null);
+
+/* ---------- tabs (hash) ---------- */
+function showTab(t){
+  if (!['rank','players','games','next'].includes(t)) t = 'rank';
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 's-'+t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { location.hash = b.dataset.t; });
+window.addEventListener('hashchange', () => showTab(location.hash.slice(1)));
+showTab(location.hash.slice(1));
+
+/* ---------- data ---------- */
+function rowsOf(snap){
+  const out = [];
+  const each = snap && typeof snap.forEach === 'function' ? snap : (snap && snap.docs) || [];
+  each.forEach(d => {
+    const data = typeof d.data === 'function' ? d.data() : (d.data || d);
+    if (data) out.push(Object.assign({id: d.id}, data));
+  });
+  return out;
+}
+function subscribe(name, assign){
+  db.collection(name).onSnapshot(snap => {
+    assign(rowsOf(snap).filter(r => r.id));
+    loaded[name] = true; render();
+  }, () => { loaded[name] = true; toast('Non riesco a leggere i dati.'); render(); });
+}
+(async () => {
+  render();
+  try { db = await claude.use('db'); } catch(_) { db = null; }
+  if (!db){ render(); return; }
+  subscribe('players',  r => players  = r.filter(p => p.name));
+  subscribe('games',    r => games    = r.filter(g => g.date));
+  subscribe('upcoming', r => upcoming = r.filter(u => u.date));
+  setTimeout(() => { if (!(loaded.players && loaded.games && loaded.upcoming)) { $('#status').style.display='block'; $('#status').textContent='Il caricamento è lento… controlla la connessione.'; } }, 10000);
+})();
+</script>
+</body>
+</html>
