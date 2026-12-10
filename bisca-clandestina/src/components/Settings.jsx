@@ -1,0 +1,131 @@
+import { useRef, useState } from 'react';
+import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Copy, Check } from 'lucide-react';
+import Modal from './Modal.jsx';
+import { Avatar } from './ui.jsx';
+import { useStore } from '../lib/store.jsx';
+
+const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
+
+export default function Settings({ onClose }) {
+  const s = useStore();
+  const { players, me, setMe, addPlayer, updatePlayer, removePlayer, cfg, setCfg, sync, syncEnabled, invite } = s;
+  const [name, setName] = useState('');
+  const [emoji, setEmoji] = useState(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
+  const [msg, setMsg] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [draft, setDraft] = useState({ url: cfg.url || '', key: cfg.key || '', room: cfg.room || '' });
+  const file = useRef();
+
+  const add = (e) => {
+    e.preventDefault();
+    if (!name.trim()) return;
+    const id = addPlayer(name, emoji);
+    if (!me) setMe(id);
+    setName('');
+    setEmoji(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
+  };
+
+  const download = () => {
+    const blob = new Blob([s.exportJson()], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `bisca-clandestina-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  const upload = async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      s.importJson(await f.text(), { replace: confirm('OK = SOSTITUISCI tutti i dati attuali.\nAnnulla = UNISCI ai dati esistenti.') });
+      setMsg('✅ Import completato');
+    } catch (err) {
+      setMsg('❌ ' + err.message);
+    }
+    e.target.value = '';
+  };
+  const copyInvite = async () => {
+    try {
+      await navigator.clipboard.writeText(invite);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1500);
+    } catch {
+      prompt('Copia il link:', invite);
+    }
+  };
+  const newRoom = () => Math.random().toString(36).slice(2, 8) + Math.random().toString(36).slice(2, 8);
+
+  return (
+    <Modal title="⚙️ Impostazioni" onClose={onClose} wide>
+      <div className="space-y-6">
+        <section>
+          <h3 className="h-title mb-2">Giocatori</h3>
+          <ul className="space-y-2">
+            {players.map((p) => (
+              <li key={p.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-ink-800 p-2">
+                <Avatar p={p} />
+                <input className="input !py-1.5" defaultValue={p.name} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && updatePlayer(p.id, { name: e.target.value.trim() })} />
+                <button className={`btn-sm ${me === p.id ? 'btn-gold' : 'btn-ghost'}`} onClick={() => setMe(p.id)}>{me === p.id ? 'Sei tu' : 'Sono io'}</button>
+                <button className="p-1.5 text-stone-500 hover:text-blood-400" onClick={() => confirm(`Rimuovere ${p.name}? (lo storico resta nei conti)`) && removePlayer(p.id)}><Trash2 size={16} /></button>
+              </li>
+            ))}
+          </ul>
+          <form onSubmit={add} className="mt-3 space-y-2">
+            <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
+              {EMOJIS.map((e) => (
+                <button type="button" key={e} onClick={() => setEmoji(e)} className={`h-9 w-9 shrink-0 rounded-full text-lg ${emoji === e ? 'bg-gold-500/30 ring-2 ring-gold-500' : 'bg-white/5'}`}>{e}</button>
+              ))}
+            </div>
+            <div className="flex gap-2">
+              <input className="input" placeholder="Nome / soprannome" value={name} onChange={(e) => setName(e.target.value)} maxLength={20} />
+              <button className="btn-gold"><UserPlus size={16} /> Aggiungi</button>
+            </div>
+          </form>
+        </section>
+
+        <section>
+          <h3 className="h-title mb-1 flex items-center gap-2"><Cloud size={18} /> Sincronizzazione (Supabase)</h3>
+          <p className="mb-2 text-xs text-stone-400">
+            Senza sync i dati stanno solo su questo telefono. Con Supabase (gratis) tutti vedono gli stessi dati in tempo reale: vedi README, serve 5 minuti.
+          </p>
+          {syncEnabled && (
+            <div className="mb-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm">
+              <div className="font-bold text-emerald-400">
+                {sync.status === 'error' ? '⚠️ Errore di sync' : sync.status === 'syncing' ? '🔄 Sincronizzo…' : '🟢 Sincronizzato'}
+              </div>
+              {sync.error && <div className="mt-1 break-words text-xs text-blood-400">{sync.error}</div>}
+              <button className="btn-gold mt-2 w-full" onClick={copyInvite}>{copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? 'Link copiato!' : 'Copia link invito (per WhatsApp)'}</button>
+              <p className="mt-1 text-[11px] text-stone-400">Chi apre il link entra direttamente nella vostra stanza. Non pubblicarlo fuori dal gruppo.</p>
+            </div>
+          )}
+          <div className="space-y-2">
+            <input className="input" placeholder="Project URL (https://xxxx.supabase.co)" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value.trim() })} />
+            <input className="input" placeholder="anon public key" value={draft.key} onChange={(e) => setDraft({ ...draft, key: e.target.value.trim() })} />
+            <div className="flex gap-2">
+              <input className="input" placeholder="Codice stanza (es. venerdi-poker-42)" value={draft.room} onChange={(e) => setDraft({ ...draft, room: e.target.value.trim() })} />
+              <button className="btn-ghost" type="button" onClick={() => setDraft({ ...draft, room: newRoom() })}>Genera</button>
+            </div>
+            <div className="flex gap-2">
+              <button className="btn-green flex-1" onClick={() => { setCfg(draft); setMsg('Sync configurata'); }}>Salva e collega</button>
+              {syncEnabled && <button className="btn-ghost" onClick={() => { setCfg({ url: '', key: '', room: '' }); setDraft({ url: '', key: '', room: '' }); }}>Scollega</button>}
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3 className="h-title mb-2">Backup dati (JSON)</h3>
+          <div className="grid grid-cols-2 gap-2">
+            <button className="btn-ghost" onClick={download}><Download size={16} /> Esporta</button>
+            <button className="btn-ghost" onClick={() => file.current.click()}><Upload size={16} /> Importa</button>
+            <input ref={file} type="file" accept="application/json,.json" className="hidden" onChange={upload} />
+          </div>
+          <div className="mt-2 grid grid-cols-2 gap-2">
+            <button className="btn-ghost btn-sm" onClick={() => { s.loadDemo(); setMsg('✅ Dati demo caricati'); }}>Carica dati demo</button>
+            <button className="btn-ghost btn-sm !text-blood-400" onClick={() => confirm('Cancello TUTTO (giocatori, serate, classifica) da questo dispositivo. Sicuro?') && (s.resetAll(), setMsg('Tutto azzerato'))}>Azzera tutto</button>
+          </div>
+        </section>
+        {msg && <p className="text-center text-sm text-gold-300">{msg}</p>}
+      </div>
+    </Modal>
+  );
+}

@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(20, 96, 68, 0.35), transparent 60%),
+    radial-gradient(800px 500px at 100% 100%, rgba(155, 16, 37, 0.12), transparent 60%),
+    #070707;
+  background-attachment: fixed;
+  color: #ece7d8;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { touch-action: manipulation; }
+input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iOS */
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/10 bg-ink-800/90 p-4 shadow-lg shadow-black/40 backdrop-blur;
+  }
+  .card-felt {
+    @apply rounded-2xl border border-gold-500/40 p-4 shadow-xl shadow-black/50;
+    background: radial-gradient(120% 100% at 50% 0%, #146044 0%, #0a3326 55%, #072319 100%);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition active:scale-95 disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-gold { @apply btn bg-gradient-to-b from-gold-400 to-gold-600 text-ink-950 shadow shadow-gold-600/30 hover:brightness-110; }
+  .btn-red { @apply btn bg-gradient-to-b from-blood-400 to-blood-600 text-white hover:brightness-110; }
+  .btn-green { @apply btn bg-gradient-to-b from-felt-500 to-felt-700 text-white hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/15 bg-white/5 text-stone-200 hover:bg-white/10; }
+  .btn-sm { @apply px-3 py-1.5 text-xs; }
+  .input {
+    @apply w-full rounded-xl border border-white/15 bg-ink-900 px-3 py-2.5 text-stone-100 placeholder:text-stone-500 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500;
+  }
+  .label { @apply mb-1 block text-[11px] font-bold uppercase tracking-widest text-gold-400/80; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold; }
+  .h-title { @apply font-display text-lg font-bold tracking-wide text-gold-400; }
+}
+
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+.no-scrollbar::-webkit-scrollbar { display: none; }

@@ -1,0 +1,62 @@
+# ♠ Bisca Clandestina
+
+PWA mobile-first per le serate di poker tra amici (React + Vite + Tailwind + Lucide).
+Funziona **subito offline con localStorage** (+ export/import JSON) e, se vuoi, si **sincronizza in tempo reale con Supabase** così tutti vedono gli stessi dati.
+
+## Avvio
+
+```bash
+npm install
+npm run dev        # http://localhost:5173 (anche dal telefono in rete locale)
+npm run build      # produce dist/ (statico, deployabile ovunque)
+npm test           # test di logica: saldi, bonifici, merge
+```
+
+Prova rapida: ⚙️ → **Carica dati demo**.
+
+## Funzioni
+
+- **Serata**: data/ora, host + bottone Google Maps, buy-in, rebuy, posti, **Ci sono / Pacco** live, lista confermati/paccari/silenziosi, checklist "chi porta cosa", invito WhatsApp.
+- **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile.
+- **Ignorante**: Bacheca della Vergogna (Bancomat, Paccaro Seriale, Re del Rebuy, Cucchiaio di Legno, Il Boss) automatica; premi assegnabili a fine serata (Piangina, All-in al buio…); **Gufa** con trash talk + pioggia di emoji + WhatsApp; soundboard.
+- **Timer**: bui configurabili, suono a cambio livello (cash, gallo, drammatico…), tasto **ALL-IN**, schermo sempre acceso, continua anche se la scheda va in background.
+- **Conti**: "chi deve a chi" con il minimo di bonifici, arrotondamento a 1€ / 0,50€ / centesimo, da ultima serata, stagione intera, serata specifica o manuale; copia o invia su WhatsApp.
+- **Risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
+
+## Sincronizzazione con Supabase (5 minuti, gratis)
+
+1. Crea un progetto su [supabase.com](https://supabase.com).
+2. **SQL Editor** → incolla ed esegui `supabase/schema.sql`.
+3. **Project Settings → API**: copia *Project URL* e *anon public key*.
+4. Nell'app: ⚙️ → *Sincronizzazione* → incolla URL e key, premi **Genera** per il codice stanza → **Salva e collega**.
+5. Premi **Copia link invito** e mandalo nel gruppo WhatsApp: chi lo apre è già collegato (il link contiene URL, anon key e codice stanza).
+
+In alternativa pre-configura tutto con `.env` (vedi `.env.example`).
+
+**Come gestisce i conflitti**: il documento è unico per stanza, ma l'app fa un merge per elemento (ultima modifica vince) a ogni sync (ogni 8s e a ogni modifica), quindi due persone che confermano la presenza insieme non si sovrascrivono. Le cancellazioni sono "soft".
+
+**Sicurezza**: non c'è login; chi ha il link/codice stanza può leggere e scrivere. Va benissimo per un gruppo di amici, ma non pubblicare il link.
+
+## Deploy e installazione
+
+`dist/` è statico (base relativa): caricalo su Netlify, Vercel, Cloudflare Pages o GitHub Pages. Apri il link dal telefono → *Aggiungi a schermata Home* e diventa un'app (offline grazie al service worker).
+
+## Struttura dati
+
+```jsonc
+{
+  "players":  [{ "id", "name", "emoji", "t", "del"? }],
+  "nextNight": { "id", "date", "hostId", "address", "buyIn", "rebuyAllowed", "rebuyCost", "maxSeats",
+                 "rsvp": { "<playerId>": { "v": "in|out", "t" } },
+                 "bring": [{ "id", "label", "by", "t", "del"? }], "closed" },
+  "nights":   [{ "id", "date", "host", "buyIn", "rebuyCost",
+                 "entries": [{ "playerId", "rebuys", "payout", "position" }],
+                 "pacchi": ["playerId"], "awards": [{ "playerId", "badge" }], "t", "del"? }]
+}
+```
+Saldo di una serata = `payout − buyIn − rebuys × rebuyCost`. `t` è il timestamp dell'ultima modifica usato dal merge.
+
+## Note
+
+- I suoni sono sintetizzati con WebAudio (nessun file): su iOS partono dopo il primo tocco.
+- Rigenera le icone con `npm run icons` (richiede Playwright).
