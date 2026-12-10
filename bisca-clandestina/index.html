@@ -15,6 +15,17 @@
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Bisca Clandestina</title>
+    <meta name="claude:search" content="Bisca Clandestina è un'app per gestire le serate di poker tra amici, in tema casinò scuro con verde tavolo e dettagli oro. Mostra la prossima serata con conferma presenze, la classifica con saldo in euro, badge goliardici, un timer dei bui con suoni e un calcolatore di chi deve a chi." />
+    <script>
+      // Se il browser blocca localStorage (es. pagine in frame), usa la memoria: l'app funziona comunque.
+      (function () {
+        try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) {
+          var m = {};
+          var fake = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; } };
+          try { Object.defineProperty(window, 'localStorage', { value: fake }); } catch (e2) {}
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
