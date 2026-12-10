@@ -1,4 +1,4 @@
--- Bisca Clandestina: una sola tabella, un documento JSON per "stanza" (il gruppo di amici).
+-- I Ludopatici: una sola tabella, un documento JSON per "stanza" (il gruppo di amici).
 create table if not exists public.rooms (
   id         text primary key,            -- codice stanza segreto, es. "venerdi-poker-x7k2"
   data       jsonb not null default '{}', -- { players:[], nights:[], nextNight:{} }

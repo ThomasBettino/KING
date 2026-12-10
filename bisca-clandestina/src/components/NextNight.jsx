@@ -47,7 +47,7 @@ export default function NextNight({ onResults, onNeedMe }) {
   };
 
   const shareText = () =>
-    `♠️ BISCA CLANDESTINA ♠️\n📅 ${dateLong(next.date)} ore ${timeShort(next.date)}\n🏠 ${host ? host.name : 'da definire'}${next.address ? ` (${next.address})` : ''}\n💶 Buy-in ${eur(next.buyIn)}${next.rebuyAllowed ? ` · rebuy ${eur(next.rebuyCost)}` : ' · niente rebuy'}\n🪑 ${going.length}/${next.maxSeats} confermati\n\nConferma qui (Ci sono / Pacco): ${invite || location.origin + location.pathname}`;
+    `♠️ I LUDOPATICI ♠️\n📅 ${dateLong(next.date)} ore ${timeShort(next.date)}\n🏠 ${host ? host.name : 'da definire'}${next.address ? ` (${next.address})` : ''}\n💶 Buy-in ${eur(next.buyIn)}${next.rebuyAllowed ? ` · rebuy ${eur(next.rebuyCost)}` : ' · niente rebuy'}\n🪑 ${going.length}/${next.maxSeats} confermati\n\nConferma qui (Ci sono / Pacco): ${invite || location.origin + location.pathname}`;
 
   const submitItem = (label) => {
     const l = (label ?? newItem).trim();

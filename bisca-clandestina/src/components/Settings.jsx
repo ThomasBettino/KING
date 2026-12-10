@@ -31,7 +31,7 @@ export default function Settings({ onClose }) {
     const blob = new Blob([s.exportJson()], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `bisca-clandestina-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `i-ludopatici-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
   };

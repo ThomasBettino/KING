@@ -111,16 +111,6 @@ export const SOUNDS = {
       noise(c, { t: 1.2, d: 1.5, v: 0.25, lp: 400 });
     },
   },
-  allin: {
-    label: 'ALL-IN!',
-    emoji: '🔥',
-    play: (c) => {
-      tone(c, { f: 180, f2: 1400, d: 0.9, type: 'sawtooth', v: 0.18 });
-      noise(c, { d: 0.9, v: 0.12, hp: 1500 });
-      [261, 329, 392, 523].forEach((f) => tone(c, { f, t: 0.95, d: 0.9, type: 'square', v: 0.1 }));
-      noise(c, { t: 0.95, d: 0.5, v: 0.3, lp: 900 });
-    },
-  },
   trombone: {
     label: 'Wah wah waaah',
     emoji: '📉',

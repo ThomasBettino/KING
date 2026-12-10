@@ -52,8 +52,8 @@ export default function App() {
           <div className="flex items-center justify-between px-5 pb-3 pt-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-brand-600 text-xl text-white shadow-lg shadow-accent-500/40">♠</span>
-              <h1 className="font-display text-[1.65rem] uppercase leading-none tracking-wide">
-                Bisca <span className="text-gradient">Clandestina</span>
+              <h1 className="font-display text-[1.9rem] uppercase leading-none tracking-wide">
+                I <span className="text-gradient">Ludopatici</span>
               </h1>
             </div>
             <div className="flex items-center gap-2">

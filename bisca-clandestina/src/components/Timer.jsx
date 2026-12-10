@@ -17,7 +17,8 @@ const DEFAULT = {
 const load = () => {
   try {
     const s = JSON.parse(localStorage.getItem(LS));
-    return s ? { ...DEFAULT, ...s } : DEFAULT;
+    const m = s ? { ...DEFAULT, ...s } : DEFAULT;
+    return SOUNDS[m.levelSound] ? m : { ...m, levelSound: 'cash' }; // suono salvato non più esistente
   } catch {
     return DEFAULT;
   }
@@ -105,12 +106,6 @@ export default function Timer() {
       return { ...s, idx: i, remaining: s.minutes * 60000, endAt: Date.now() + s.minutes * 60000 };
     }), []);
   const resetLevel = () => setT((s) => ({ ...s, remaining: s.minutes * 60000, endAt: Date.now() + s.minutes * 60000 }));
-  const allIn = () => {
-    unlockAudio();
-    play('allin');
-    buzz([100, 50, 100, 50, 300]);
-    setFlash({ title: 'ALL-IN!', sub: '🔥 Tutti zitti 🔥', red: true });
-  };
 
   const [sb, bb] = t.levels[t.idx];
   const nextL = t.levels[t.idx + 1];
@@ -162,8 +157,6 @@ export default function Timer() {
         </div>
       </section>
 
-      <button className="btn-hot w-full animate-glow !py-5 font-display text-3xl uppercase tracking-[0.2em]" onClick={allIn}>🔥 All-in 🔥</button>
-
       <section className="card">
         <h3 className="h-title">Suono a cambio livello</h3>
         <div className="flex flex-wrap gap-2">
@@ -176,7 +169,7 @@ export default function Timer() {
       </section>
 
       {flash && (
-        <div className={`pointer-events-none fixed inset-0 z-[70] flex animate-flash flex-col items-center justify-center ${flash.red ? 'bg-hot-600/90' : 'bg-brand-900/90'}`}>
+        <div className={`pointer-events-none fixed inset-0 z-[70] flex animate-flash flex-col items-center justify-center bg-brand-900/90`}>
           <div className="animate-pop font-display text-8xl uppercase text-white drop-shadow-lg">{flash.title}</div>
           <div className="mt-2 text-2xl font-bold text-white">{flash.sub}</div>
         </div>

@@ -139,7 +139,7 @@ export function StoreProvider({ children }) {
           if (n) Object.assign(n, { del: true, t: t() });
         });
       },
-      exportJson: () => JSON.stringify({ app: 'bisca-clandestina', version: 1, exportedAt: new Date().toISOString(), ...core(dataRef.current) }, null, 2),
+      exportJson: () => JSON.stringify({ app: 'i-ludopatici', version: 1, exportedAt: new Date().toISOString(), ...core(dataRef.current) }, null, 2),
       importJson(text, { replace = false } = {}) {
         const j = JSON.parse(text);
         if (!j || !Array.isArray(j.players) || !Array.isArray(j.nights)) throw new Error('File non valido');

@@ -1,4 +1,4 @@
-# ♠ Bisca Clandestina
+# ♠ I Ludopatici
 
 PWA mobile-first per le serate di poker tra amici (React + Vite + Tailwind + Lucide).
 Funziona **subito offline con localStorage** (+ export/import JSON) e, se vuoi, si **sincronizza in tempo reale con Supabase** così tutti vedono gli stessi dati.
@@ -20,7 +20,7 @@ Tre schede:
 
 - **Serata**: biglietto con data/ora, host + bottone Google Maps, buy-in, rebuy, posti; **Ci sono / Pacco** live, lista confermati/paccari/silenziosi, checklist "chi porta cosa", invito WhatsApp.
 - **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
-- **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), tasto **ALL-IN**, schermo sempre acceso, continua anche in background.
+- **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), schermo sempre acceso, continua anche in background.
 
 ## Aspetto
 
