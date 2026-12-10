@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { CalendarDays, MapPin, Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation } from 'lucide-react';
+import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar, Empty } from './ui.jsx';
 import NightForm from './NightForm.jsx';
-import { countdown, dateLong, timeShort, mapsUrl, waUrl, eur } from '../lib/util.js';
+import { countdown, timeShort, mapsUrl, waUrl, eur, dateLong } from '../lib/util.js';
 import { play, buzz, unlockAudio } from '../lib/sounds.js';
 
 const SUGGEST = ['🍺 Birre', '🎰 Fiche', '🥔 Patatine', '🍕 Pizza', '🃏 Carte', '🧊 Ghiaccio', '🥤 Bibite'];
@@ -19,7 +19,7 @@ export default function NextNight({ onResults, onNeedMe }) {
         <Empty emoji="🌙" title="Nessuna serata in programma">
           Qualcuno deve pur organizzare. Tocca a te?
           <div className="mt-4">
-            <button className="btn-gold" onClick={() => setEdit(true)}><Plus size={16} /> Organizza la prossima serata</button>
+            <button className="btn-accent" onClick={() => setEdit(true)}><Plus size={16} /> Organizza la prossima serata</button>
           </div>
         </Empty>
         {edit && <NightForm onClose={() => setEdit(false)} />}
@@ -27,6 +27,7 @@ export default function NextNight({ onResults, onNeedMe }) {
     );
   }
 
+  const d = new Date(next.date);
   const host = playerById(next.hostId);
   const rsvp = next.rsvp || {};
   const going = players.filter((p) => rsvp[p.id]?.v === 'in');
@@ -56,96 +57,99 @@ export default function NextNight({ onResults, onNeedMe }) {
   };
 
   return (
-    <div className="space-y-4">
-      {/* Card principale */}
-      <section className="card-felt">
-        <div className="flex items-start justify-between gap-2">
-          <div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.25em] text-gold-400/90">Prossima serata</div>
-            <div className="mt-1 flex items-center gap-2 font-display text-2xl font-bold capitalize leading-tight text-white">
-              <CalendarDays className="shrink-0 text-gold-400" size={22} />
-              {dateLong(next.date)}
+    <div className="space-y-5">
+      {/* Biglietto della serata */}
+      <section className="ticket">
+        <div className="ticket-top px-5 pb-8 pt-5 text-white">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-display text-sm uppercase tracking-[0.32em] text-white/80">Prossima serata</span>
+            <span className={`chip !border-white/25 ${cd.tone === 'live' ? '!bg-hot-500 text-white' : '!bg-black/25 text-white'}`}>{cd.label}</span>
+          </div>
+          <div className="mt-4 flex items-end gap-4">
+            <div className="font-display text-[7rem] leading-[0.78] drop-shadow-[0_6px_0_rgb(0_0_0/0.18)]">{d.getDate()}</div>
+            <div className="min-w-0 pb-0.5">
+              <div className="font-display text-[2rem] uppercase leading-none">{d.toLocaleDateString('it-IT', { month: 'long' })}</div>
+              <div className="mt-1 text-sm font-extrabold uppercase tracking-[0.2em] text-white/80">{d.toLocaleDateString('it-IT', { weekday: 'long' })}</div>
+              <div className="mt-2 inline-block rounded-xl bg-black/30 px-3 py-1 font-display text-4xl leading-none tracking-wide">{timeShort(next.date)}</div>
             </div>
-            <div className="mt-0.5 font-display text-4xl font-black text-gold-400">{timeShort(next.date)}</div>
-          </div>
-          <div className="text-right">
-            <span className={`chip ${cd.tone === 'live' ? 'border-blood-400 bg-blood-500/30 text-white' : 'border-gold-500/50 text-gold-300'}`}>{cd.label}</span>
-            <button className="mt-2 flex items-center gap-1 text-xs text-stone-300 underline-offset-2 hover:underline" onClick={() => setEdit(true)}>
-              <Pencil size={12} /> modifica
-            </button>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-2 text-sm">
-          <Info icon={<Home size={16} />} label="A casa di" value={host ? `${host.emoji} ${host.name}` : '—'} />
-          <Info icon={<Euro size={16} />} label="Buy-in" value={eur(next.buyIn)} />
-          <Info icon={<RefreshCw size={16} />} label="Rebuy" value={next.rebuyAllowed ? `Sì · ${eur(next.rebuyCost)}` : 'No'} />
-          <Info icon={<Users size={16} />} label="Posti" value={`${going.length}/${next.maxSeats}${full ? ' · PIENO' : ''}`} />
-        </div>
+        <div className="ticket-bottom px-5 pb-5 pt-6">
+          <div className="grid grid-cols-2 gap-2.5">
+            <Info icon={<Home size={14} />} label="A casa di" value={host ? `${host.emoji} ${host.name}` : '—'} />
+            <Info icon={<Euro size={14} />} label="Buy-in" value={eur(next.buyIn)} />
+            <Info icon={<RefreshCw size={14} />} label="Rebuy" value={next.rebuyAllowed ? `Sì · ${eur(next.rebuyCost)}` : 'No'} />
+            <Info icon={<Users size={14} />} label="Posti" value={`${going.length}/${next.maxSeats}${full ? ' · PIENO' : ''}`} />
+          </div>
 
-        <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/40">
-          <div className={`h-full rounded-full ${full ? 'bg-blood-500' : 'bg-gold-500'}`} style={{ width: `${Math.min(100, (going.length / next.maxSeats) * 100)}%` }} />
-        </div>
+          <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/40">
+            <div className={`h-full rounded-full ${full ? 'bg-hot-500' : 'bg-gradient-to-r from-accent-400 to-alt-400'}`} style={{ width: `${Math.min(100, (going.length / next.maxSeats) * 100)}%` }} />
+          </div>
 
-        <div className="mt-4 flex gap-2">
-          <a
-            className={`btn-ghost flex-1 ${query ? '' : 'pointer-events-none opacity-40'}`}
-            href={query ? mapsUrl(query) : undefined}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <Navigation size={16} /> {next.address ? next.address.split(',')[0] : 'Apri Maps'}
-          </a>
-          <a className="btn-ghost" href={waUrl(shareText())} target="_blank" rel="noreferrer" aria-label="Condividi su WhatsApp">
-            <Share2 size={16} /> Invita
-          </a>
+          <div className="mt-4 flex gap-2">
+            <a
+              className={`btn-accent flex-1 ${query ? '' : 'pointer-events-none opacity-40'}`}
+              href={query ? mapsUrl(query) : undefined}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <Navigation size={16} /> <span className="truncate">{next.address ? next.address.split(',')[0] : 'Apri Maps'}</span>
+            </a>
+            <a className="btn-ghost" href={waUrl(shareText())} target="_blank" rel="noreferrer" aria-label="Condividi su WhatsApp">
+              <Share2 size={16} /> Invita
+            </a>
+            <button className="btn-ghost !px-3.5" onClick={() => setEdit(true)} aria-label="Modifica serata"><Pencil size={16} /></button>
+          </div>
         </div>
       </section>
 
       {/* Ci sono / Pacco */}
       <section className="card">
-        <h3 className="h-title mb-3">Ci sei o fai pacco?</h3>
+        <h3 className="h-title">Ci sei o fai pacco?</h3>
         <div className="grid grid-cols-2 gap-3">
           <button
             onClick={() => answer('in')}
             disabled={full && myV !== 'in'}
-            className={`btn !py-4 !text-base ${myV === 'in' ? 'bg-emerald-500 text-black ring-4 ring-emerald-300/40' : 'btn-green'}`}
+            className={`rounded-3xl py-5 text-center font-display text-2xl uppercase tracking-wide transition active:scale-95 disabled:opacity-40 ${myV === 'in' ? 'bg-gradient-to-br from-ok-300 to-ok-500 text-ink-950 shadow-[0_0_34px] shadow-ok-500/50 ring-2 ring-ok-300' : 'bg-ok-500/15 text-ok-300 ring-1 ring-ok-500/40'}`}
           >
-            🔥 Ci sono
+            <div className="text-4xl">🔥</div>
+            Ci sono
           </button>
           <button
             onClick={() => answer('out')}
-            className={`btn !py-4 !text-base ${myV === 'out' ? 'bg-blood-500 text-white ring-4 ring-blood-400/40' : 'btn-red'}`}
+            className={`rounded-3xl py-5 text-center font-display text-2xl uppercase tracking-wide transition active:scale-95 ${myV === 'out' ? 'bg-gradient-to-br from-hot-400 to-hot-600 text-white shadow-[0_0_34px] shadow-hot-500/50 ring-2 ring-hot-400' : 'bg-hot-500/15 text-hot-400 ring-1 ring-hot-500/40'}`}
           >
-            📦 Pacco
+            <div className="text-4xl">📦</div>
+            Pacco
           </button>
         </div>
-        {!me && <p className="mt-2 text-center text-xs text-stone-400">Prima dì chi sei: tocca un pulsante.</p>}
-        {full && myV !== 'in' && <p className="mt-2 text-center text-xs text-blood-400">Posti finiti! Chiedi all'host di allargare il tavolo.</p>}
+        {!me && <p className="mt-3 text-center text-xs text-stone-400">Prima dì chi sei: tocca un pulsante.</p>}
+        {full && myV !== 'in' && <p className="mt-3 text-center text-xs text-hot-400">Posti finiti! Chiedi all'host di allargare il tavolo.</p>}
 
-        <ChipList title={`Confermati (${going.length})`} list={going} tone="ok" me={me} />
-        <ChipList title={`Paccari (${flaked.length})`} list={flaked} tone="ko" me={me} />
-        <ChipList title={`Zitti zitti (${silent.length})`} list={silent} tone="mute" me={me} />
+        <ChipList title={`Confermati · ${going.length}`} list={going} tone="ok" me={me} />
+        <ChipList title={`Paccari · ${flaked.length}`} list={flaked} tone="ko" me={me} />
+        <ChipList title={`Zitti zitti · ${silent.length}`} list={silent} tone="mute" me={me} />
       </section>
 
       {/* Chi porta cosa */}
       <section className="card">
-        <h3 className="h-title mb-3">Chi porta cosa?</h3>
+        <h3 className="h-title">Chi porta cosa?</h3>
         <ul className="space-y-2">
           {next.bring.map((b) => {
             const by = playerById(b.by);
             const mine = b.by && b.by === me;
             return (
-              <li key={b.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-ink-900 p-2 pl-3">
-                <span className="flex-1 text-sm font-semibold">{b.label}</span>
+              <li key={b.id} className="flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-black/25 p-2 pl-4">
+                <span className="flex-1 text-sm font-bold">{b.label}</span>
                 {by ? (
-                  <button className={`chip ${mine ? 'border-gold-500 text-gold-300' : ''}`} onClick={() => (mine ? claimBring(b.id, null) : null)} title={mine ? 'Tocca per rinunciare' : ''}>
+                  <button className={`chip ${mine ? '!border-accent-400 !bg-accent-500/20 text-accent-300' : ''}`} onClick={() => (mine ? claimBring(b.id, null) : null)} title={mine ? 'Tocca per rinunciare' : ''}>
                     {by.emoji} {by.name}{mine && <X size={12} />}
                   </button>
                 ) : (
-                  <button className="btn-gold btn-sm" onClick={() => (me ? claimBring(b.id, me) : onNeedMe())}>Lo porto io</button>
+                  <button className="btn-accent btn-sm" onClick={() => (me ? claimBring(b.id, me) : onNeedMe())}>Lo porto io</button>
                 )}
-                <button className="p-1 text-stone-500 hover:text-blood-400" onClick={() => removeBring(b.id)} aria-label="Rimuovi">
+                <button className="p-1.5 text-stone-500 hover:text-hot-400" onClick={() => removeBring(b.id)} aria-label="Rimuovi">
                   <X size={16} />
                 </button>
               </li>
@@ -155,16 +159,16 @@ export default function NextNight({ onResults, onNeedMe }) {
         </ul>
         <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); submitItem(); }}>
           <input className="input" placeholder="Aggiungi (es. 🍫 Cioccolata)" value={newItem} onChange={(e) => setNewItem(e.target.value)} />
-          <button className="btn-ghost" aria-label="Aggiungi"><Plus size={18} /></button>
+          <button className="btn-ghost !px-4" aria-label="Aggiungi"><Plus size={18} /></button>
         </form>
-        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1">
+        <div className="no-scrollbar mt-2.5 flex gap-2 overflow-x-auto pb-1">
           {SUGGEST.filter((s) => !next.bring.some((b) => b.label === s)).map((s) => (
-            <button key={s} className="chip shrink-0 hover:border-gold-500" onClick={() => submitItem(s)}>+ {s}</button>
+            <button key={s} className="chip shrink-0 hover:border-accent-400" onClick={() => submitItem(s)}>+ {s}</button>
           ))}
         </div>
       </section>
 
-      <button className="btn-gold w-full !py-3.5" onClick={onResults}>
+      <button className="btn-accent w-full !py-4 text-base" onClick={onResults}>
         <Trophy size={18} /> Serata finita? Inserisci i risultati
       </button>
 
@@ -174,22 +178,22 @@ export default function NextNight({ onResults, onNeedMe }) {
 }
 
 const Info = ({ icon, label, value }) => (
-  <div className="rounded-xl bg-black/30 px-3 py-2">
-    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-gold-400/80">{icon}{label}</div>
-    <div className="mt-0.5 truncate font-semibold text-white">{value}</div>
+  <div className="rounded-2xl border border-white/[0.08] bg-black/25 px-3.5 py-2.5">
+    <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-alt-300/90">{icon}{label}</div>
+    <div className="mt-0.5 truncate font-bold text-white">{value}</div>
   </div>
 );
 
 function ChipList({ title, list, tone, me }) {
   if (!list.length) return null;
-  const cls = tone === 'ok' ? 'border-emerald-500/40 bg-emerald-500/10' : tone === 'ko' ? 'border-blood-500/40 bg-blood-500/10 line-through decoration-blood-400/70' : 'opacity-60';
+  const cls = tone === 'ok' ? '!border-ok-500/40 !bg-ok-500/10' : tone === 'ko' ? '!border-hot-500/40 !bg-hot-500/10 line-through decoration-hot-400/70' : 'opacity-60';
   return (
-    <div className="mt-4">
-      <div className="mb-1.5 text-[11px] font-bold uppercase tracking-widest text-stone-400">{title}</div>
+    <div className="mt-5">
+      <div className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-stone-400">{title}</div>
       <div className="flex flex-wrap gap-1.5">
         {list.map((p) => (
-          <span key={p.id} className={`chip ${cls} ${p.id === me ? 'ring-1 ring-gold-500' : ''}`}>
-            <Avatar p={p} size={18} /> {p.name}
+          <span key={p.id} className={`chip !pl-1 ${cls} ${p.id === me ? 'ring-2 ring-accent-400' : ''}`}>
+            <Avatar p={p} size={22} /> {p.name}
           </span>
         ))}
       </div>

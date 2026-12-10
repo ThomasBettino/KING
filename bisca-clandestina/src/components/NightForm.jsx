@@ -61,13 +61,13 @@ export default function NightForm({ onClose }) {
           </div>
         </div>
         <label className="flex items-center gap-3 rounded-xl border border-white/10 bg-ink-800 p-3">
-          <input type="checkbox" className="h-5 w-5 accent-yellow-500" checked={f.rebuyAllowed} onChange={(e) => set('rebuyAllowed', e.target.checked)} />
+          <input type="checkbox" className="h-5 w-5 accent-accent-500" checked={f.rebuyAllowed} onChange={(e) => set('rebuyAllowed', e.target.checked)} />
           <span className="flex-1 text-sm font-semibold">Rebuy consentiti</span>
           {f.rebuyAllowed && (
             <input inputMode="decimal" className="input !w-24 text-center" value={f.rebuyCost} onChange={(e) => set('rebuyCost', e.target.value)} aria-label="Costo rebuy" />
           )}
         </label>
-        <button className="btn-gold w-full">{next ? 'Salva modifiche' : 'Crea serata'}</button>
+        <button className="btn-accent w-full">{next ? 'Salva modifiche' : 'Crea serata'}</button>
       </form>
     </Modal>
   );

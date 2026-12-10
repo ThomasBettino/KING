@@ -114,39 +114,61 @@ export default function Timer() {
 
   const [sb, bb] = t.levels[t.idx];
   const nextL = t.levels[t.idx + 1];
-  const pct = Math.min(100, Math.max(0, 100 - (remaining / len) * 100));
+  const frac = Math.min(1, Math.max(0, remaining / len));
   const low = remaining < 60000 && t.running;
+  const R = 128;
+  const C = 2 * Math.PI * R;
+  const [mm, ss] = mmss(remaining).split(':');
 
   return (
-    <div className="space-y-4">
-      <section className="card-felt text-center">
-        <div className="text-[11px] font-bold uppercase tracking-[0.3em] text-gold-400">Livello {t.idx + 1} / {t.levels.length}</div>
-        <div className={`my-1 font-display text-[5.5rem] font-black leading-none tabular-nums ${low ? 'text-blood-400' : 'text-white'}`}>{mmss(remaining)}</div>
-        <div className="mx-auto h-2 max-w-xs overflow-hidden rounded-full bg-black/40">
-          <div className="h-full bg-gold-500 transition-all" style={{ width: `${pct}%` }} />
+    <div className="space-y-5">
+      <section className="card flex flex-col items-center !py-6">
+        <div className="relative h-[300px] w-[300px]">
+          <svg viewBox="0 0 300 300" className="absolute inset-0 -rotate-90" aria-hidden="true">
+            <defs>
+              <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor={`rgb(var(--${low ? 'hot-400' : 'accent-400'}))`} />
+                <stop offset="100%" stopColor={`rgb(var(--${low ? 'hot-600' : 'alt-400'}))`} />
+              </linearGradient>
+            </defs>
+            <circle cx="150" cy="150" r={R} fill="none" stroke="rgb(255 255 255 / 0.07)" strokeWidth="14" />
+            <circle
+              cx="150" cy="150" r={R} fill="none" stroke="url(#ring)" strokeWidth="14" strokeLinecap="round"
+              strokeDasharray={C} strokeDashoffset={C * (1 - frac)}
+              style={{ transition: 'stroke-dashoffset .25s linear', filter: 'drop-shadow(0 0 8px rgb(var(--accent-500) / .7))' }}
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <div className="font-display text-xs uppercase tracking-[0.4em] text-alt-300">Livello {t.idx + 1}/{t.levels.length}</div>
+            <div className={`mt-1 font-display text-[5.2rem] leading-none ${low ? 'text-hot-400' : 'text-white'}`} style={{ textShadow: '0 0 28px rgb(var(--accent-500) / .55)' }}>
+              {[...mm].map((c, i) => <span key={`m${i}`} className="digit">{c}</span>)}
+              <span className="colon">:</span>
+              {[...ss].map((c, i) => <span key={`s${i}`} className="digit">{c}</span>)}
+            </div>
+            <div className="mt-2 rounded-full bg-white/10 px-4 py-1 font-display text-2xl tracking-wide text-accent-300">{sb} / {bb}</div>
+            <div className="mt-2 text-xs font-bold text-stone-400">{nextL ? `Poi ${nextL[0]} / ${nextL[1]}` : 'Ultimo livello: finalissima!'}</div>
+          </div>
         </div>
-        <div className="mt-4 font-display text-3xl font-bold text-gold-300">{sb} <span className="text-stone-400">/</span> {bb}</div>
-        <div className="mt-1 text-xs text-stone-300">{nextL ? `Prossimo: ${nextL[0]} / ${nextL[1]}` : 'Ultimo livello: finalissima!'}</div>
 
-        <div className="mt-5 flex items-center justify-center gap-3">
-          <button className="btn-ghost !p-3" onClick={() => goto(t.idx - 1)} aria-label="Livello precedente"><SkipBack /></button>
-          <button className={`!rounded-full !p-5 ${t.running ? 'btn-red' : 'btn-gold'}`} onClick={toggle} aria-label={t.running ? 'Pausa' : 'Avvia'}>{t.running ? <Pause size={30} /> : <Play size={30} />}</button>
-          <button className="btn-ghost !p-3" onClick={() => goto(t.idx + 1)} aria-label="Livello successivo"><SkipForward /></button>
+        <div className="mt-4 flex items-center justify-center gap-4">
+          <button className="btn-ghost !p-3.5" onClick={() => goto(t.idx - 1)} aria-label="Livello precedente"><SkipBack size={20} /></button>
+          <button className={`!rounded-full !p-6 ${t.running ? 'btn-hot' : 'btn-accent'}`} onClick={toggle} aria-label={t.running ? 'Pausa' : 'Avvia'}>{t.running ? <Pause size={30} /> : <Play size={30} />}</button>
+          <button className="btn-ghost !p-3.5" onClick={() => goto(t.idx + 1)} aria-label="Livello successivo"><SkipForward size={20} /></button>
         </div>
-        <div className="mt-3 flex justify-center gap-2">
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
           <button className="btn-ghost btn-sm" onClick={resetLevel}><RotateCcw size={14} /> Riavvia livello</button>
           <button className="btn-ghost btn-sm" onClick={() => { setMute(!mute); setMuted(!mute); }}>{mute ? <VolumeX size={14} /> : <Volume2 size={14} />} {mute ? 'Muto' : 'Audio'}</button>
           <button className="btn-ghost btn-sm" onClick={() => setCfg(true)}><Settings2 size={14} /> Bui</button>
         </div>
       </section>
 
-      <button className="btn-red w-full !py-5 !text-2xl font-display tracking-widest" onClick={allIn}>🔥 ALL-IN 🔥</button>
+      <button className="btn-hot w-full animate-glow !py-5 font-display text-3xl uppercase tracking-[0.2em]" onClick={allIn}>🔥 All-in 🔥</button>
 
       <section className="card">
-        <h3 className="h-title mb-2">Suono a cambio livello</h3>
+        <h3 className="h-title">Suono a cambio livello</h3>
         <div className="flex flex-wrap gap-2">
           {Object.entries(SOUNDS).filter(([k]) => k !== 'beep').map(([k, s]) => (
-            <button key={k} className={`chip !py-1.5 !text-sm ${t.levelSound === k ? 'border-gold-500 bg-gold-500/15 text-gold-300' : ''}`} onClick={() => { unlockAudio(); play(k); setT({ ...t, levelSound: k }); }}>
+            <button key={k} className={`chip !py-2 !text-sm ${t.levelSound === k ? '!border-accent-400 !bg-accent-500/20 text-accent-300' : ''}`} onClick={() => { unlockAudio(); play(k); setT({ ...t, levelSound: k }); }}>
               {s.emoji} {s.label}
             </button>
           ))}
@@ -154,8 +176,8 @@ export default function Timer() {
       </section>
 
       {flash && (
-        <div className={`pointer-events-none fixed inset-0 z-[70] flex animate-flash flex-col items-center justify-center ${flash.red ? 'bg-blood-600/90' : 'bg-felt-900/90'}`}>
-          <div className="animate-pop font-display text-7xl font-black text-gold-300 drop-shadow-lg">{flash.title}</div>
+        <div className={`pointer-events-none fixed inset-0 z-[70] flex animate-flash flex-col items-center justify-center ${flash.red ? 'bg-hot-600/90' : 'bg-brand-900/90'}`}>
+          <div className="animate-pop font-display text-8xl uppercase text-white drop-shadow-lg">{flash.title}</div>
           <div className="mt-2 text-2xl font-bold text-white">{flash.sub}</div>
         </div>
       )}
@@ -183,13 +205,13 @@ function LevelsEditor({ t, onClose, onSave }) {
               <input inputMode="numeric" className="input" value={l[0]} onChange={(e) => set(i, 0, e.target.value)} aria-label="Small blind" />
               <span className="text-stone-500">/</span>
               <input inputMode="numeric" className="input" value={l[1]} onChange={(e) => set(i, 1, e.target.value)} aria-label="Big blind" />
-              <button className="p-1 text-stone-500 hover:text-blood-400" onClick={() => setLevels((ls) => ls.filter((_, k) => k !== i))} disabled={levels.length < 2}><Trash2 size={16} /></button>
+              <button className="p-1 text-stone-500 hover:text-hot-400" onClick={() => setLevels((ls) => ls.filter((_, k) => k !== i))} disabled={levels.length < 2}><Trash2 size={16} /></button>
             </div>
           ))}
         </div>
         <button className="btn-ghost btn-sm" onClick={() => { const last = levels[levels.length - 1]; setLevels([...levels, [String(Number(last[0]) * 2), String(Number(last[1]) * 2)]]); }}><Plus size={14} /> Aggiungi livello</button>
         <button
-          className="btn-gold w-full"
+          className="btn-accent w-full"
           onClick={() => onSave({ minutes: Math.max(1, parseInt(minutes) || 15), levels: levels.map(([a, b]) => [Number(a) || 0, Number(b) || 0]) })}
         >
           Salva e riparti da livello 1

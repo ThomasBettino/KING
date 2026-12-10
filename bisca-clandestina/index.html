@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="neon">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#04160f" />
+    <meta name="theme-color" content="#080510" />
     <meta name="description" content="Bisca Clandestina: classifica, soldi veri e goliardia per le vostre serate di poker tra amici." />
     <meta property="og:title" content="Bisca Clandestina ♠" />
     <meta property="og:description" content="Ci sei o fai pacco? Classifica, bilancio e trash talk delle serate poker." />
@@ -24,6 +24,11 @@
           var fake = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; } };
           try { Object.defineProperty(window, 'localStorage', { value: fake }); } catch (e2) {}
         }
+        // tema salvato, applicato subito per evitare il "flash" dei colori
+        try {
+          var t = localStorage.getItem('bisca.v1.theme');
+          document.documentElement.setAttribute('data-theme', ['neon', 'velluto', 'tavolo'].indexOf(t) >= 0 ? t : 'neon');
+        } catch (e3) {}
       })();
     </script>
   </head>

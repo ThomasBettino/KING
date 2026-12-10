@@ -1,9 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Trash2, Plus, Wand2 } from 'lucide-react';
+import { Trash2, Wand2 } from 'lucide-react';
 import Modal from './Modal.jsx';
 import { Avatar, Stepper } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
-import { MANUAL_BADGES } from '../lib/stats.js';
 import { eur, num, toLocalInput, uid } from '../lib/util.js';
 
 const PRESETS = [
@@ -27,7 +26,6 @@ export default function ResultForm({ night, onClose }) {
     if (night) return night.entries.map((e) => ({ playerId: e.playerId, rebuys: e.rebuys || 0, payout: String(e.payout ?? 0), position: e.position, manual: true }));
     return players.filter((p) => rsvp[p.id]?.v === 'in').map((p) => ({ playerId: p.id, rebuys: 0, payout: '', position: 0, manual: false }));
   });
-  const [awards, setAwards] = useState(night?.awards || []);
   const [err, setErr] = useState('');
 
   // posizioni effettive: automatiche (per incasso) finché non vengono toccate a mano
@@ -68,8 +66,6 @@ export default function ResultForm({ night, onClose }) {
     setRows((rs) => rs.map((r, i) => ({ ...r, payout: String(byPos[eff[i] - 1] ?? 0) })));
   };
 
-  const addAward = () => setAwards((a) => [...a, { playerId: rows[0]?.playerId || players[0]?.id, badge: MANUAL_BADGES[0].id }]);
-
   const save = () => {
     setErr('');
     if (rows.length < 2) return setErr('Servono almeno 2 giocatori.');
@@ -86,7 +82,6 @@ export default function ResultForm({ night, onClose }) {
         rebuyCost: rc,
         entries: rows.map((r, i) => ({ playerId: r.playerId, rebuys: r.rebuys, payout: num(r.payout), position: eff[i] })).sort((a, b) => a.position - b.position),
         pacchi,
-        awards: awards.filter((a) => a.playerId),
       },
       { closeNext: !editing && !!next }
     );
@@ -119,7 +114,7 @@ export default function ResultForm({ night, onClose }) {
             {players.map((p) => {
               const on = rows.some((r) => r.playerId === p.id);
               return (
-                <button key={p.id} type="button" onClick={() => toggle(p)} className={`chip !py-1.5 !text-sm ${on ? 'border-gold-500 bg-gold-500/15 text-gold-300' : 'text-stone-400'}`}>
+                <button key={p.id} type="button" onClick={() => toggle(p)} className={`chip !py-1.5 !text-sm ${on ? 'border-accent-500 bg-accent-500/15 text-accent-300' : 'text-stone-400'}`}>
                   {p.emoji} {p.name}
                 </button>
               );
@@ -138,7 +133,7 @@ export default function ResultForm({ night, onClose }) {
                   <div className="flex items-center gap-2">
                     <Avatar p={p} size={32} />
                     <span className="flex-1 truncate font-bold">{p?.name}</span>
-                    <span className={`text-sm font-bold tabular-nums ${net > 0 ? 'text-emerald-400' : net < 0 ? 'text-blood-400' : 'text-stone-400'}`}>{eur(net, { sign: true })}</span>
+                    <span className={`text-sm font-bold tabular-nums ${net > 0 ? 'text-ok-400' : net < 0 ? 'text-hot-400' : 'text-stone-400'}`}>{eur(net, { sign: true })}</span>
                   </div>
                   <div className="mt-2 grid grid-cols-[auto_1fr_5.5rem] items-end gap-2">
                     <div>
@@ -162,16 +157,16 @@ export default function ResultForm({ night, onClose }) {
               );
             })}
 
-            <div className="rounded-xl border border-gold-500/30 bg-gold-500/5 p-3">
+            <div className="rounded-xl border border-accent-500/30 bg-accent-500/5 p-3">
               <div className="flex items-center justify-between text-sm">
-                <span>Piatto totale <b className="text-gold-300">{eur(pot)}</b></span>
+                <span>Piatto totale <b className="text-accent-300">{eur(pot)}</b></span>
                 <span>Incassato <b>{eur(paid)}</b></span>
-                <span className={Math.abs(diff) > 0.01 ? 'font-bold text-blood-400' : 'font-bold text-emerald-400'}>{Math.abs(diff) > 0.01 ? `Δ ${eur(diff, { sign: true })}` : '✓ Quadra'}</span>
+                <span className={Math.abs(diff) > 0.01 ? 'font-bold text-hot-400' : 'font-bold text-ok-400'}>{Math.abs(diff) > 0.01 ? `Δ ${eur(diff, { sign: true })}` : '✓ Quadra'}</span>
               </div>
               <div className="mt-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <Wand2 size={14} className="shrink-0 text-gold-400" />
+                <Wand2 size={14} className="shrink-0 text-accent-400" />
                 {PRESETS.map((pr) => (
-                  <button key={pr.label} type="button" className="chip shrink-0 hover:border-gold-500" onClick={() => applyPreset(pr.shares)}>{pr.label}</button>
+                  <button key={pr.label} type="button" className="chip shrink-0 hover:border-accent-500" onClick={() => applyPreset(pr.shares)}>{pr.label}</button>
                 ))}
               </div>
               <p className="mt-1 text-[11px] text-stone-500">Metti la posizione (o l'incasso) e i preset dividono il piatto per te.</p>
@@ -179,30 +174,14 @@ export default function ResultForm({ night, onClose }) {
           </div>
         )}
 
-        <div>
-          <label className="label">Premi ignoranti (facoltativo)</label>
-          {awards.map((a, i) => (
-            <div key={i} className="mb-2 flex gap-2">
-              <select className="input" value={a.badge} onChange={(e) => setAwards((x) => x.map((y, k) => (k === i ? { ...y, badge: e.target.value } : y)))}>
-                {MANUAL_BADGES.map((b) => <option key={b.id} value={b.id}>{b.emoji} {b.name}</option>)}
-              </select>
-              <select className="input" value={a.playerId} onChange={(e) => setAwards((x) => x.map((y, k) => (k === i ? { ...y, playerId: e.target.value } : y)))}>
-                {players.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-              </select>
-              <button type="button" className="p-2 text-stone-500 hover:text-blood-400" onClick={() => setAwards((x) => x.filter((_, k) => k !== i))}><Trash2 size={18} /></button>
-            </div>
-          ))}
-          <button type="button" className="btn-ghost btn-sm" onClick={addAward} disabled={!players.length}><Plus size={14} /> Assegna un premio</button>
-        </div>
-
-        {err && <p className="rounded-lg bg-blood-500/20 p-2 text-sm text-blood-400">{err}</p>}
+        {err && <p className="rounded-lg bg-hot-500/20 p-2 text-sm text-hot-400">{err}</p>}
         <div className="flex gap-2">
           {editing && (
-            <button className="btn-ghost !text-blood-400" onClick={() => { if (confirm('Eliminare questa serata dallo storico?')) { deleteNight(night.id); onClose(); } }}>
+            <button className="btn-ghost !text-hot-400" onClick={() => { if (confirm('Eliminare questa serata dallo storico?')) { deleteNight(night.id); onClose(); } }}>
               <Trash2 size={16} />
             </button>
           )}
-          <button className="btn-gold flex-1 !py-3" onClick={save}>{editing ? 'Salva modifiche' : 'Salva serata e aggiorna classifica'}</button>
+          <button className="btn-accent flex-1 !py-3" onClick={save}>{editing ? 'Salva modifiche' : 'Salva serata e aggiorna classifica'}</button>
         </div>
       </div>
     </Modal>

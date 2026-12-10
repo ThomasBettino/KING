@@ -1,28 +1,7 @@
 import assert from 'node:assert/strict';
-import { settle } from '../src/lib/settle.js';
 import { mergeStates } from '../src/lib/merge.js';
-import { computeStats, autoBadges, sortRows } from '../src/lib/stats.js';
+import { computeStats, sortRows } from '../src/lib/stats.js';
 import { demoState } from '../src/lib/demo.js';
-
-// --- settle ---
-{
-  const bal = { a: 50, b: -20, c: -30, d: 10, e: -10 };
-  const { transfers } = settle(bal, 1);
-  const net = {};
-  transfers.forEach((t) => { net[t.from] = (net[t.from] || 0) - t.amount; net[t.to] = (net[t.to] || 0) + t.amount; });
-  for (const k of Object.keys(bal)) assert.equal(Math.round((net[k] || 0) * 100), Math.round(bal[k] * 100), `saldo ${k}`);
-  assert.ok(transfers.length <= 4, 'max n-1 bonifici');
-
-  // arrotondamento con residuo: 33.33/33.33/-66.66 -> somma sempre 0
-  const r = settle({ a: 33.33, b: 33.33, c: -66.66 }, 1);
-  const tot = r.transfers.reduce((s, t) => s + (t.to === 'c' ? -t.amount : t.amount), 0);
-  assert.equal(Object.values(r.adjusted).reduce((a, b) => a + b, 0), 0);
-  assert.ok(Number.isFinite(tot));
-
-  // importi identici: 1 solo bonifico per coppia
-  assert.equal(settle({ a: 20, b: -20, c: 10, d: -10 }).transfers.length, 2);
-  assert.equal(settle({}).transfers.length, 0);
-}
 
 // --- stats su dati demo ---
 {
@@ -31,9 +10,6 @@ import { demoState } from '../src/lib/demo.js';
   const totalNet = rows.reduce((a, r) => a + r.net, 0);
   assert.ok(Math.abs(totalNet) < 0.01, `i saldi devono fare 0, fa ${totalNet}`);
   assert.ok(rows.every((r) => r.wins <= r.played));
-  const badges = autoBadges(rows);
-  assert.ok(badges.find((b) => b.id === 'bancomat').winners[0].net <= Math.min(...rows.map((r) => r.net)) + 1e-9);
-  assert.ok(badges.find((b) => b.id === 'boss').winners[0].net >= Math.max(...rows.map((r) => r.net)) - 1e-9);
   assert.equal(sortRows(rows, 'net')[0].net, Math.max(...rows.map((r) => r.net)));
 }
 

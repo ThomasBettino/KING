@@ -47,14 +47,14 @@ export default function Gufa({ player, onClose }) {
           <span key={`${seed}-${i}`} className="absolute -top-10 animate-fall opacity-0" style={{ left: `${x.l}%`, animationDelay: `${x.d}s`, fontSize: x.s, animationFillMode: 'both' }}>{x.e}</span>
         ))}
       </div>
-      <div className="relative w-full max-w-sm animate-shake rounded-3xl border-2 border-blood-500 bg-ink-900 p-5 text-center shadow-2xl shadow-blood-600/40" onClick={(e) => e.stopPropagation()}>
+      <div className="relative w-full max-w-sm animate-shake rounded-3xl border-2 border-hot-500 bg-ink-900 p-5 text-center shadow-2xl shadow-hot-600/40" onClick={(e) => e.stopPropagation()}>
         <button className="absolute right-3 top-3 text-stone-500" onClick={onClose} aria-label="Chiudi"><X /></button>
         <div className="text-6xl">{player.emoji}</div>
-        <div className="mt-1 font-display text-xs font-bold uppercase tracking-[0.3em] text-blood-400">Gufata per {player.name}</div>
+        <div className="mt-1 font-display text-xs font-bold uppercase tracking-[0.3em] text-hot-400">Gufata per {player.name}</div>
         <p className="mt-3 text-lg font-semibold leading-snug text-stone-100">{msg}</p>
         <div className="mt-5 grid grid-cols-2 gap-2">
           <button className="btn-ghost" onClick={() => setSeed((s) => s + 1)}><Shuffle size={16} /> Un altro</button>
-          <a className="btn-green" href={waUrl(`📣 ${msg}`)} target="_blank" rel="noreferrer"><Send size={16} /> WhatsApp</a>
+          <a className="btn-ok" href={waUrl(`📣 ${msg}`)} target="_blank" rel="noreferrer"><Send size={16} /> WhatsApp</a>
         </div>
       </div>
     </div>

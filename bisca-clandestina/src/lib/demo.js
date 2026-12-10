@@ -38,7 +38,6 @@ export function demoState() {
       rebuyCost,
       entries,
       pacchi: absent.filter(() => r() < 0.5).map((p) => p.id),
-      awards: r() < 0.7 ? [{ playerId: playing[playing.length - 1].id, badge: r() < 0.5 ? 'piangina' : 'allin' }] : [],
       t,
     });
   }

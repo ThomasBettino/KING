@@ -16,12 +16,15 @@ Prova rapida: ⚙️ → **Carica dati demo**.
 
 ## Funzioni
 
-- **Serata**: data/ora, host + bottone Google Maps, buy-in, rebuy, posti, **Ci sono / Pacco** live, lista confermati/paccari/silenziosi, checklist "chi porta cosa", invito WhatsApp.
-- **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile.
-- **Ignorante**: Bacheca della Vergogna (Bancomat, Paccaro Seriale, Re del Rebuy, Cucchiaio di Legno, Il Boss) automatica; premi assegnabili a fine serata (Piangina, All-in al buio…); **Gufa** con trash talk + pioggia di emoji + WhatsApp; soundboard.
-- **Timer**: bui configurabili, suono a cambio livello (cash, gallo, drammatico…), tasto **ALL-IN**, schermo sempre acceso, continua anche se la scheda va in background.
-- **Conti**: "chi deve a chi" con il minimo di bonifici, arrotondamento a 1€ / 0,50€ / centesimo, da ultima serata, stagione intera, serata specifica o manuale; copia o invia su WhatsApp.
-- **Risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
+Tre schede:
+
+- **Serata**: biglietto con data/ora, host + bottone Google Maps, buy-in, rebuy, posti; **Ci sono / Pacco** live, lista confermati/paccari/silenziosi, checklist "chi porta cosa", invito WhatsApp.
+- **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
+- **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), tasto **ALL-IN**, schermo sempre acceso, continua anche in background.
+
+## Aspetto
+
+⚙️ → **Aspetto** cambia tema: **Neon Notte** (default), **Velluto**, **Tavolo verde**. Ogni scheda ha il suo sfondo. I colori sono variabili CSS in `src/index.css`: per un tema nuovo basta aggiungere un blocco `[data-theme='...']` e una voce in `src/lib/theme.js`.
 
 ## Sincronizzazione con Supabase (5 minuti, gratis)
 
@@ -51,12 +54,13 @@ In alternativa pre-configura tutto con `.env` (vedi `.env.example`).
                  "bring": [{ "id", "label", "by", "t", "del"? }], "closed" },
   "nights":   [{ "id", "date", "host", "buyIn", "rebuyCost",
                  "entries": [{ "playerId", "rebuys", "payout", "position" }],
-                 "pacchi": ["playerId"], "awards": [{ "playerId", "badge" }], "t", "del"? }]
+                 "pacchi": ["playerId"], "t", "del"? }]
 }
 ```
 Saldo di una serata = `payout − buyIn − rebuys × rebuyCost`. `t` è il timestamp dell'ultima modifica usato dal merge.
 
 ## Note
 
+- I font (Anton, DM Sans) sono inclusi nel pacchetto: nessuna richiesta a server esterni.
 - I suoni sono sintetizzati con WebAudio (nessun file): su iOS partono dopo il primo tocco.
 - Rigenera le icone con `npm run icons` (richiede Playwright).

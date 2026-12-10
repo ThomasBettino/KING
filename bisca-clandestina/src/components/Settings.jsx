@@ -3,6 +3,7 @@ import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Copy, Check } from 'l
 import Modal from './Modal.jsx';
 import { Avatar } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
+import { THEMES, currentTheme, applyTheme } from '../lib/theme.js';
 
 const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
 
@@ -13,6 +14,7 @@ export default function Settings({ onClose }) {
   const [emoji, setEmoji] = useState(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
   const [msg, setMsg] = useState('');
   const [copied, setCopied] = useState(false);
+  const [theme, setTheme] = useState(currentTheme);
   const [draft, setDraft] = useState({ url: cfg.url || '', key: cfg.key || '', room: cfg.room || '' });
   const file = useRef();
 
@@ -59,42 +61,60 @@ export default function Settings({ onClose }) {
     <Modal title="⚙️ Impostazioni" onClose={onClose} wide>
       <div className="space-y-6">
         <section>
-          <h3 className="h-title mb-2">Giocatori</h3>
+          <h3 className="h-title">Aspetto</h3>
+          <div className="grid grid-cols-3 gap-2">
+            {THEMES.map((t) => (
+              <button
+                key={t.id}
+                onClick={() => setTheme(applyTheme(t.id))}
+                className={`rounded-2xl border p-3 text-center transition active:scale-95 ${theme === t.id ? 'border-accent-400 bg-accent-500/15' : 'border-white/10 bg-white/[0.04]'}`}
+              >
+                <div className="mb-2 flex justify-center -space-x-2">
+                  {t.swatch.map((c) => <span key={c} className="h-6 w-6 rounded-full ring-2 ring-ink-900" style={{ background: c }} />)}
+                </div>
+                <div className="text-xs font-extrabold">{t.name}</div>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h3 className="h-title">Giocatori</h3>
           <ul className="space-y-2">
             {players.map((p) => (
               <li key={p.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-ink-800 p-2">
                 <Avatar p={p} />
                 <input className="input !py-1.5" defaultValue={p.name} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && updatePlayer(p.id, { name: e.target.value.trim() })} />
-                <button className={`btn-sm ${me === p.id ? 'btn-gold' : 'btn-ghost'}`} onClick={() => setMe(p.id)}>{me === p.id ? 'Sei tu' : 'Sono io'}</button>
-                <button className="p-1.5 text-stone-500 hover:text-blood-400" onClick={() => confirm(`Rimuovere ${p.name}? (lo storico resta nei conti)`) && removePlayer(p.id)}><Trash2 size={16} /></button>
+                <button className={`btn-sm ${me === p.id ? 'btn-accent' : 'btn-ghost'}`} onClick={() => setMe(p.id)}>{me === p.id ? 'Sei tu' : 'Sono io'}</button>
+                <button className="p-1.5 text-stone-500 hover:text-hot-400" onClick={() => confirm(`Rimuovere ${p.name}? (lo storico resta nei conti)`) && removePlayer(p.id)}><Trash2 size={16} /></button>
               </li>
             ))}
           </ul>
           <form onSubmit={add} className="mt-3 space-y-2">
             <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
               {EMOJIS.map((e) => (
-                <button type="button" key={e} onClick={() => setEmoji(e)} className={`h-9 w-9 shrink-0 rounded-full text-lg ${emoji === e ? 'bg-gold-500/30 ring-2 ring-gold-500' : 'bg-white/5'}`}>{e}</button>
+                <button type="button" key={e} onClick={() => setEmoji(e)} className={`h-9 w-9 shrink-0 rounded-full text-lg ${emoji === e ? 'bg-accent-500/30 ring-2 ring-accent-500' : 'bg-white/5'}`}>{e}</button>
               ))}
             </div>
             <div className="flex gap-2">
               <input className="input" placeholder="Nome / soprannome" value={name} onChange={(e) => setName(e.target.value)} maxLength={20} />
-              <button className="btn-gold"><UserPlus size={16} /> Aggiungi</button>
+              <button className="btn-accent"><UserPlus size={16} /> Aggiungi</button>
             </div>
           </form>
         </section>
 
         <section>
-          <h3 className="h-title mb-1 flex items-center gap-2"><Cloud size={18} /> Sincronizzazione (Supabase)</h3>
+          <h3 className="h-title"><Cloud size={18} /> Sincronizzazione (Supabase)</h3>
           <p className="mb-2 text-xs text-stone-400">
             Senza sync i dati stanno solo su questo telefono. Con Supabase (gratis) tutti vedono gli stessi dati in tempo reale: vedi README, serve 5 minuti.
           </p>
           {syncEnabled && (
-            <div className="mb-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm">
-              <div className="font-bold text-emerald-400">
+            <div className="mb-3 rounded-xl border border-ok-500/30 bg-ok-500/10 p-3 text-sm">
+              <div className="font-bold text-ok-400">
                 {sync.status === 'error' ? '⚠️ Errore di sync' : sync.status === 'syncing' ? '🔄 Sincronizzo…' : '🟢 Sincronizzato'}
               </div>
-              {sync.error && <div className="mt-1 break-words text-xs text-blood-400">{sync.error}</div>}
-              <button className="btn-gold mt-2 w-full" onClick={copyInvite}>{copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? 'Link copiato!' : 'Copia link invito (per WhatsApp)'}</button>
+              {sync.error && <div className="mt-1 break-words text-xs text-hot-400">{sync.error}</div>}
+              <button className="btn-accent mt-2 w-full" onClick={copyInvite}>{copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? 'Link copiato!' : 'Copia link invito (per WhatsApp)'}</button>
               <p className="mt-1 text-[11px] text-stone-400">Chi apre il link entra direttamente nella vostra stanza. Non pubblicarlo fuori dal gruppo.</p>
             </div>
           )}
@@ -106,14 +126,14 @@ export default function Settings({ onClose }) {
               <button className="btn-ghost" type="button" onClick={() => setDraft({ ...draft, room: newRoom() })}>Genera</button>
             </div>
             <div className="flex gap-2">
-              <button className="btn-green flex-1" onClick={() => { setCfg(draft); setMsg('Sync configurata'); }}>Salva e collega</button>
+              <button className="btn-ok flex-1" onClick={() => { setCfg(draft); setMsg('Sync configurata'); }}>Salva e collega</button>
               {syncEnabled && <button className="btn-ghost" onClick={() => { setCfg({ url: '', key: '', room: '' }); setDraft({ url: '', key: '', room: '' }); }}>Scollega</button>}
             </div>
           </div>
         </section>
 
         <section>
-          <h3 className="h-title mb-2">Backup dati (JSON)</h3>
+          <h3 className="h-title">Backup dati (JSON)</h3>
           <div className="grid grid-cols-2 gap-2">
             <button className="btn-ghost" onClick={download}><Download size={16} /> Esporta</button>
             <button className="btn-ghost" onClick={() => file.current.click()}><Upload size={16} /> Importa</button>
@@ -121,10 +141,10 @@ export default function Settings({ onClose }) {
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button className="btn-ghost btn-sm" onClick={() => { s.loadDemo(); setMsg('✅ Dati demo caricati'); }}>Carica dati demo</button>
-            <button className="btn-ghost btn-sm !text-blood-400" onClick={() => confirm('Cancello TUTTO (giocatori, serate, classifica) da questo dispositivo. Sicuro?') && (s.resetAll(), setMsg('Tutto azzerato'))}>Azzera tutto</button>
+            <button className="btn-ghost btn-sm !text-hot-400" onClick={() => confirm('Cancello TUTTO (giocatori, serate, classifica) da questo dispositivo. Sicuro?') && (s.resetAll(), setMsg('Tutto azzerato'))}>Azzera tutto</button>
           </div>
         </section>
-        {msg && <p className="text-center text-sm text-gold-300">{msg}</p>}
+        {msg && <p className="text-center text-sm text-accent-300">{msg}</p>}
       </div>
     </Modal>
   );
