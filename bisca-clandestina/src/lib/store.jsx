@@ -6,6 +6,7 @@ import { isStandalone } from './platform.js';
 import { syncRound } from './syncer.js';
 import { demoState } from './demo.js';
 import { computeStats, livePlayers, liveNights } from './stats.js';
+import { rsvpEntry, tornEntry, untornEntry } from './tickets.js';
 
 const LS_DATA = 'bisca.v1.data';
 const LS_ME = 'bisca.v1.me';
@@ -107,7 +108,32 @@ export function StoreProvider({ children }) {
       },
       setRsvp(playerId, v) {
         mutate((s) => {
-          if (s.nextNight) s.nextNight.rsvp[playerId] = { v, t: t() };
+          if (!s.nextNight) return;
+          s.nextNight.rsvp ||= {};
+          s.nextNight.rsvp[playerId] = rsvpEntry(s.nextNight.rsvp[playerId], v, t());
+        });
+      },
+      /** biglietti mandati: a tutti compare l'invito (si segna solo la prima volta) */
+      sendTicket(by) {
+        mutate((s) => {
+          const n = s.nextNight;
+          if (n && !n.closed && !n.ticketAt) Object.assign(n, { ticketAt: t(), ticketBy: by ?? null, t: t() });
+        });
+      },
+      /** biglietto strappato all'ingresso (da chi arriva, o da chi lo fa entrare) */
+      tearTicket(playerId, by) {
+        mutate((s) => {
+          const n = s.nextNight;
+          if (!n || n.closed) return;
+          n.rsvp ||= {};
+          n.rsvp[playerId] = tornEntry(n.rsvp[playerId], by, t());
+        });
+      },
+      untearTicket(playerId) {
+        mutate((s) => {
+          const n = s.nextNight;
+          if (!n || n.closed || !n.rsvp?.[playerId]) return;
+          n.rsvp[playerId] = untornEntry(n.rsvp[playerId], t());
         });
       },
       addBring(label) {

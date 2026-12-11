@@ -3,7 +3,7 @@ import Modal from './Modal.jsx';
 import { useStore } from '../lib/store.jsx';
 import { defaultNextDate, toLocalInput, num } from '../lib/util.js';
 
-export default function NightForm({ onClose }) {
+export default function NightForm({ onClose, onCreated }) {
   const { players, next, saveNextNight, me } = useStore();
   const [f, setF] = useState(() => ({
     title: next?.title ?? '',
@@ -19,6 +19,7 @@ export default function NightForm({ onClose }) {
 
   const submit = (e) => {
     e.preventDefault();
+    const isNew = !next;
     saveNextNight({
       title: f.title.trim(),
       date: new Date(f.date).toISOString(),
@@ -30,6 +31,7 @@ export default function NightForm({ onClose }) {
       maxSeats: Math.max(2, Math.round(num(f.maxSeats)) || 8),
     });
     onClose();
+    if (isNew) onCreated?.(); // serata nuova: subito il foglio per mandare i biglietti
   };
 
   return (

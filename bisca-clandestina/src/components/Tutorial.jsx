@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Navigation, Megaphone, Pencil, Trophy, Camera, Settings as Cog } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Navigation, Megaphone, Pencil, Trophy, Camera, Settings as Cog, Scissors, ChevronsDown, Ticket as TicketIcon } from 'lucide-react';
 
 /* Piccole "finte schermate" per mostrare dove toccare */
 const Mock = ({ children, className = '' }) => (
@@ -79,7 +79,37 @@ const SLIDES = [
     ),
   },
   {
-    title: '3 · Chi porta cosa',
+    title: '3 · Il biglietto d’ingresso',
+    text: 'Chi organizza manda i biglietti: arrivano su WhatsApp e qui nell’app. Quando arrivi alla serata apri il tuo biglietto nella scheda Serata e strappalo: tutti vedono chi è già lì, e il biglietto finisce nella collezione del tuo profilo.',
+    demo: (
+      <div className="mx-auto w-full max-w-[270px]">
+        <div className="ticket">
+          <div className="ticket-top px-4 pb-6 pt-3.5 text-white">
+            <div className="flex items-center justify-between text-[9px] font-extrabold uppercase tracking-[0.2em] text-white/80">
+              <span>♠ I Ludopatici</span>
+              <span>N° 0427</span>
+            </div>
+            <div className="mt-2 font-display text-[1.7rem] uppercase leading-none">Torneo di Natale</div>
+            <div className="mt-2.5 flex items-end gap-2.5">
+              <span className="font-display text-6xl leading-[0.8]">18</span>
+              <span className="font-display text-lg uppercase leading-none">
+                Dicembre
+                <span className="mt-1 block font-sans text-[10px] font-extrabold tracking-[0.2em] text-white/80">ore 21:00</span>
+              </span>
+            </div>
+          </div>
+          <div className="ticket-bottom flex items-center justify-between gap-2 px-4 pb-3.5 pt-3.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-alt-300">
+            <span className="flex items-center gap-1.5">
+              <Scissors size={12} /> Strappa all’ingresso
+            </span>
+            <ChevronsDown size={16} className="animate-bounce text-stone-400" />
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
+    title: '4 · Chi porta cosa',
     text: 'Sotto c’è la lista della spesa: tocca Lo porto io su birre, fiche o patatine, oppure aggiungi altro. Il tasto con l’indirizzo apre Google Maps fino a casa dell’host.',
     demo: (
       <Mock className="space-y-2">
@@ -91,7 +121,7 @@ const SLIDES = [
     ),
   },
   {
-    title: '4 · Classifica e gufate',
+    title: '5 · Classifica e gufate',
     text: 'Dopo ogni serata la classifica si aggiorna da sola: saldo in euro, punti, vittorie, rebuy. Tocca un nome per le statistiche, tocca 📣 per gufarlo con un insulto da mandare su WhatsApp.',
     demo: (
       <Mock className="space-y-2">
@@ -111,7 +141,7 @@ const SLIDES = [
     ),
   },
   {
-    title: '5 · Il timer dei bui',
+    title: '6 · Il timer dei bui',
     text: 'Durante la partita la scheda Timer scandisce i livelli dei bui e suona a ogni cambio. Si avvia con ▶︎ e i bui si cambiano dal tasto Bui.',
     demo: (
       <Mock className="flex flex-col items-center !py-5">
@@ -124,11 +154,12 @@ const SLIDES = [
   },
   {
     title: 'Per chi organizza',
-    text: 'Con la matita ✏️ crei o modifichi la serata (anche con un titolo). A fine partita tocca Inserisci i risultati: la classifica si aggiorna per tutti. In ⚙️ gestisci giocatori, tema e link d’invito, e trovi come mettere l’app sulla Home.',
+    text: 'Con la matita ✏️ crei o modifichi la serata (anche con un titolo), poi mandi i biglietti 🎟️ su WhatsApp. A fine partita tocca Inserisci i risultati: la classifica si aggiorna per tutti. In ⚙️ gestisci giocatori, tema e link d’invito, e trovi come mettere l’app sulla Home.',
     last: true,
     demo: (
       <Mock className="space-y-2">
         <Row left="Crea o modifica la serata" right={<span className="btn-ghost !p-2"><Pencil size={14} /></span>} />
+        <Row left="Manda i biglietti" right={<span className="btn-ghost !p-2"><TicketIcon size={14} /></span>} />
         <Row left="Inserisci i risultati" right={<span className="btn-accent !p-2"><Trophy size={14} /></span>} />
         <Row left="Giocatori, tema, invito" right={<span className="btn-ghost !p-2"><Cog size={14} /></span>} />
       </Mock>

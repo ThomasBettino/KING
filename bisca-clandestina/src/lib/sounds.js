@@ -135,11 +135,20 @@ export const SOUNDS = {
   },
 };
 
+// Effetti dell'app che non si scelgono nel timer
+const FX = {
+  /** carta che si strappa */
+  rip: (c) => {
+    for (let i = 0; i < 8; i++) noise(c, { t: i * 0.03 + Math.random() * 0.012, d: 0.04 + Math.random() * 0.05, v: 0.14 + Math.random() * 0.14, hp: 1400 + Math.random() * 2600 });
+    noise(c, { t: 0.01, d: 0.3, v: 0.1, hp: 800, lp: 5000 });
+  },
+};
+
 export function play(name) {
   if (muted) return;
   const c = ac();
-  const s = SOUNDS[name];
-  if (c && s) s.play(c);
+  const s = SOUNDS[name]?.play || FX[name];
+  if (c && s) s(c);
 }
 
 export const buzz = (pattern = [200, 80, 200]) => {

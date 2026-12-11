@@ -6,11 +6,21 @@
 
 export const ACTIONS = {
   profile: 'Metti la tua foto',
+  tickets: 'I tuoi biglietti',
   install: 'Come si fa',
   tutorial: 'Apri la guida',
 };
 
 export const CHANGELOG = [
+  {
+    v: 6,
+    title: 'Biglietto d’ingresso',
+    items: [
+      { icon: '🎟️', title: 'I biglietti della serata', text: 'Chi organizza manda il biglietto: arriva su WhatsApp con l’immagine e qui nell’app compare l’invito, con Ci sono / Pacco.' },
+      { icon: '✂️', title: 'Strappalo all’ingresso', text: 'Quando arrivi alla serata apri il tuo biglietto nella scheda Serata e strappalo: tutti vedono chi è già lì.' },
+      { icon: '🗂️', title: 'La tua collezione', text: 'Ogni biglietto strappato resta nel tuo profilo: tocca la tua faccina in alto a destra.', action: 'tickets' },
+    ],
+  },
   {
     v: 5,
     title: 'Registrazione e app sulla Home',

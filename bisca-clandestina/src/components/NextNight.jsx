@@ -1,17 +1,22 @@
 import { useState } from 'react';
-import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation, BookOpen, Link2, Smartphone } from 'lucide-react';
+import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Navigation, BookOpen, Link2, Smartphone, Ticket as TicketIcon, ChevronRight, Scissors, Send } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar, Empty } from './ui.jsx';
 import NightForm from './NightForm.jsx';
-import { countdown, timeShort, mapsUrl, waUrl, eur, dateLong } from '../lib/util.js';
+import TicketSheet from './TicketSheet.jsx';
+import MyTicket from './MyTicket.jsx';
+import { countdown, timeShort, mapsUrl, eur } from '../lib/util.js';
+import { arrivals, ticketNo } from '../lib/tickets.js';
 import { play, buzz, unlockAudio } from '../lib/sounds.js';
 import { parseInvite } from '../lib/remote.js';
 
 const SUGGEST = ['🍺 Birre', '🎰 Fiche', '🥔 Patatine', '🍕 Pizza', '🃏 Carte', '🧊 Ghiaccio', '🥤 Bibite'];
 
 export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
-  const { next, players, me, setRsvp, playerById, addBring, claimBring, removeBring, invite, syncEnabled, setCfg, sync } = useStore();
+  const { next, players, me, setRsvp, playerById, addBring, claimBring, removeBring, syncEnabled, setCfg, sync, tearTicket, untearTicket } = useStore();
   const [edit, setEdit] = useState(false);
+  const [send, setSend] = useState(null); // null | { fresh }: foglio per mandare i biglietti
+  const [mine, setMine] = useState(false); // il mio biglietto (da strappare)
   const [newItem, setNewItem] = useState('');
   const [joinText, setJoinText] = useState('');
   const [joinErr, setJoinErr] = useState('');
@@ -83,7 +88,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
           </div>
         </Empty>
         {helpLink}
-        {edit && <NightForm onClose={() => setEdit(false)} />}
+        {edit && <NightForm onClose={() => setEdit(false)} onCreated={() => setSend({ fresh: true })} />}
       </div>
     );
   }
@@ -99,6 +104,25 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
   const cd = countdown(next.date);
   const query = next.address || (host ? `${host.name}` : '');
 
+  // biglietti: chi è entrato (strappato) e chi aspettiamo tra i confermati
+  const sent = !!next.ticketAt;
+  const entered = arrivals(next)
+    .map((a) => ({ ...a, p: playerById(a.id) }))
+    .filter((a) => a.p && !a.p.del);
+  const inside = new Set(entered.map((a) => a.id));
+  const waiting = going.filter((p) => !inside.has(p.id));
+  const myTorn = me ? rsvp[me]?.torn || null : null;
+  const letIn = (p) => {
+    if (!confirm(`Segno l’arrivo di ${p.name}? Il suo biglietto verrà strappato.`)) return;
+    unlockAudio();
+    play('rip');
+    buzz(40);
+    tearTicket(p.id, me);
+  };
+  const letOut = (p) => {
+    if (confirm(`Rimettere a posto il biglietto di ${p.name}? Tornerà tra quelli da strappare.`)) untearTicket(p.id);
+  };
+
   const answer = (v) => {
     if (!me) return onNeedMe();
     unlockAudio();
@@ -107,8 +131,6 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
     if (v === 'out' && myV !== 'out') { play('trombone'); buzz([60, 40, 60]); }
   };
 
-  const shareText = () =>
-    `♠️ I LUDOPATICI ♠️\n${next.title ? `🎉 ${next.title}\n` : ''}📅 ${dateLong(next.date)} ore ${timeShort(next.date)}\n🏠 ${host ? host.name : 'da definire'}${next.address ? ` (${next.address})` : ''}\n💶 Buy-in ${eur(next.buyIn)}${next.rebuyAllowed ? ` · rebuy ${eur(next.rebuyCost)}` : ' · niente rebuy'}\n🪑 ${going.length}/${next.maxSeats} confermati\n\nConferma qui (Ci sono / Pacco): ${invite || location.origin + location.pathname}`;
 
   const submitItem = (label) => {
     const l = (label ?? newItem).trim();
@@ -162,12 +184,90 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
             >
               <Navigation size={16} /> <span className="truncate">{next.address ? next.address.split(',')[0] : 'Apri Maps'}</span>
             </a>
-            <a className="btn-ghost" href={waUrl(shareText())} target="_blank" rel="noreferrer" aria-label="Condividi su WhatsApp">
-              <Share2 size={16} /> Invita
-            </a>
+            <button className="btn-ghost" onClick={() => setSend({})} aria-label="Biglietto d’ingresso da mandare su WhatsApp">
+              <TicketIcon size={16} /> Biglietto
+            </button>
             <button className="btn-ghost !px-3.5" onClick={() => setEdit(true)} aria-label="Modifica serata"><Pencil size={16} /></button>
           </div>
         </div>
+      </section>
+
+      {/* Biglietti d'ingresso */}
+      <section className="card">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <h3 className="h-title !mb-0">Biglietti</h3>
+          {(going.length > 0 || entered.length > 0) ? (
+            (sent || entered.length > 0) && (
+              <span className="chip shrink-0 !border-ok-500/40 !bg-ok-500/10 text-ok-300">🎟️ Dentro {entered.length}/{Math.max(going.length, entered.length)}</span>
+            )
+          ) : (
+            sent && <span className="chip shrink-0 !border-ok-500/40 !bg-ok-500/10 text-ok-300">🎟️ Mandati</span>
+          )}
+        </div>
+
+        {!sent && (
+          <div className="rounded-2xl border border-accent-400/40 bg-accent-500/10 p-3.5">
+            <p className="text-sm leading-snug text-stone-200">
+              Manda a tutti il <b className="text-white">biglietto d’ingresso</b>: arriva su WhatsApp con l’immagine e qui nell’app come invito.
+            </p>
+            <button className="btn-accent mt-3 w-full" onClick={() => setSend({})}>
+              <TicketIcon size={17} /> Manda i biglietti
+            </button>
+          </div>
+        )}
+
+        {me && (
+          <button onClick={() => setMine(true)} className={`${sent ? '' : 'mt-3'} flex w-full items-stretch overflow-hidden rounded-2xl text-left shadow-lg shadow-black/30 transition active:scale-[0.98]`}>
+            <span className="flex w-[5.5rem] shrink-0 flex-col items-center justify-center bg-gradient-to-br from-[rgb(var(--hero-a))] to-[rgb(var(--hero-b))] py-3 text-white">
+              <TicketIcon size={22} />
+              <span className="mt-1 font-display text-lg leading-none tracking-wider">{ticketNo(next.id, me)}</span>
+            </span>
+            <span className="flex min-w-0 flex-1 items-center gap-2 border-l-2 border-dashed border-white/25 bg-white/[0.06] px-3 py-2.5">
+              <span className="min-w-0 flex-1">
+                <b className="block text-sm">{myTorn ? `Strappato alle ${timeShort(myTorn)} ✅` : 'Il tuo biglietto'}</b>
+                <span className="block text-xs leading-snug text-stone-400">{myTorn ? 'È salvato nel tuo profilo' : 'Aprilo e strappalo quando arrivi'}</span>
+              </span>
+              <ChevronRight size={18} className="shrink-0 text-stone-400" />
+            </span>
+          </button>
+        )}
+
+        {entered.length > 0 && (
+          <div className="mt-4">
+            <div className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-stone-400">Dentro · {entered.length}</div>
+            <div className="flex flex-wrap gap-1.5">
+              {entered.map((a) => (
+                <button key={a.id} onClick={() => letOut(a.p)} className={`chip !pl-1 !border-ok-500/40 !bg-ok-500/10 ${a.id === me ? 'ring-2 ring-accent-400' : ''}`}>
+                  <Avatar p={a.p} size={22} /> {a.p.name} <span className="font-extrabold text-ok-300">✓ {timeShort(a.at)}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {(sent || entered.length > 0) && waiting.length > 0 && (
+          <div className="mt-4">
+            <div className="mb-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-stone-400">
+              Da strappare · {waiting.length} <span className="normal-case tracking-normal text-stone-500">· tocca chi arriva</span>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {waiting.map((p) => (
+                <button key={p.id} onClick={() => letIn(p)} className={`chip !pl-1 text-stone-300 ${p.id === me ? 'ring-2 ring-accent-400' : ''}`}>
+                  <Avatar p={p} size={22} className="opacity-80" /> {p.name} <Scissors size={12} className="text-stone-500" />
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {sent && entered.length === 0 && waiting.length === 0 && (
+          <p className="mt-3 text-xs leading-snug text-stone-400">
+            Chi risponde <b className="text-stone-300">Ci sono</b> compare qui: all’ingresso tocca il suo nome e il biglietto si strappa.
+          </p>
+        )}
+        {sent && (
+          <button className="btn-ghost btn-sm mt-4" onClick={() => setSend({})}>
+            <Send size={14} /> Rimanda su WhatsApp
+          </button>
+        )}
       </section>
 
       {/* Ci sono / Pacco */}
@@ -240,7 +340,9 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
 
       {helpLink}
 
-      {edit && <NightForm onClose={() => setEdit(false)} />}
+      {edit && <NightForm onClose={() => setEdit(false)} onCreated={() => setSend({ fresh: true })} />}
+      {send && <TicketSheet fresh={send.fresh} onClose={() => setSend(null)} />}
+      {mine && me && <MyTicket onClose={() => setMine(false)} />}
     </div>
   );
 }

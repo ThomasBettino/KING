@@ -38,6 +38,7 @@ export function demoState() {
       rebuyCost,
       entries,
       pacchi: absent.filter(() => r() < 0.5).map((p) => p.id),
+      torn: Object.fromEntries(playing.map((p, k) => [p.id, d.getTime() - 20 * 60000 + k * 5 * 60000])), // biglietti strappati all'ingresso
       t,
     });
   }

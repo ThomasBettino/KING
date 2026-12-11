@@ -3,8 +3,10 @@ import { Camera, ImagePlus, Trash2, Users, X, Check } from 'lucide-react';
 import Modal from './Modal.jsx';
 import PhotoCropper from './PhotoCropper.jsx';
 import { Avatar } from './ui.jsx';
+import { TicketStub } from './Ticket.jsx';
 import { useStore } from '../lib/store.jsx';
 import { EMOJIS, randomEmoji, sameName } from '../lib/util.js';
+import { ticketsOf } from '../lib/tickets.js';
 
 /**
  * Registrazione e profilo.
@@ -148,7 +150,8 @@ function PhotoSlot({ photo, onPick, onClear }) {
 }
 
 function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
-  const { players, updatePlayer } = useStore();
+  const { players, updatePlayer, raw, playerById } = useStore();
+  const tickets = ticketsOf(raw, p.id);
   const [draft, setDraft] = useState(p.name);
   const [err, setErr] = useState('');
 
@@ -189,6 +192,24 @@ function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
           <button type="button" className="btn-ghost w-full" onClick={() => updatePlayer(p.id, { photo: '' })}>
             <Trash2 size={16} /> Togli la foto
           </button>
+        )}
+      </div>
+
+      <div className="mt-5">
+        <div className="label flex items-center justify-between">
+          <span>🎟️ I tuoi biglietti</span>
+          {tickets.length > 0 && <span className="text-stone-400">{tickets.length}</span>}
+        </div>
+        {tickets.length ? (
+          <div className="no-scrollbar -mx-5 flex gap-3 overflow-x-auto px-5 pb-2 pt-1">
+            {tickets.map((t) => (
+              <TicketStub key={t.key} t={t} host={playerById(t.hostId)} />
+            ))}
+          </div>
+        ) : (
+          <p className="rounded-2xl border border-dashed border-white/15 p-3 text-sm leading-snug text-stone-400">
+            Ancora nessuno. Alla prossima serata strappa il biglietto all’ingresso: lo ritrovi qui, in collezione.
+          </p>
         )}
       </div>
 
