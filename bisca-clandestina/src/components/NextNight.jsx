@@ -1,19 +1,79 @@
 import { useState } from 'react';
-import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation, BookOpen } from 'lucide-react';
+import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation, BookOpen, Link2, Smartphone } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar, Empty } from './ui.jsx';
 import NightForm from './NightForm.jsx';
 import { countdown, timeShort, mapsUrl, waUrl, eur, dateLong } from '../lib/util.js';
 import { play, buzz, unlockAudio } from '../lib/sounds.js';
+import { parseInvite } from '../lib/remote.js';
+import { isIOS, isStandalone } from '../lib/platform.js';
 
 const SUGGEST = ['🍺 Birre', '🎰 Fiche', '🥔 Patatine', '🍕 Pizza', '🃏 Carte', '🧊 Ghiaccio', '🥤 Bibite'];
 
-export default function NextNight({ onResults, onNeedMe, onHelp }) {
-  const { next, players, me, setRsvp, playerById, addBring, claimBring, removeBring, invite } = useStore();
+export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
+  const { next, players, me, setRsvp, playerById, addBring, claimBring, removeBring, invite, syncEnabled, setCfg, sync } = useStore();
   const [edit, setEdit] = useState(false);
   const [newItem, setNewItem] = useState('');
+  const [joinText, setJoinText] = useState('');
+  const [joinErr, setJoinErr] = useState('');
+  const [hintOff, setHintOff] = useState(() => {
+    try {
+      return !!localStorage.getItem('bisca.v1.installHint');
+    } catch {
+      return true;
+    }
+  });
 
-  const whoBanner = !me && (
+  // App vuota e non collegata (es. appena aggiunta alla Home dell'iPhone): prima si collega al gruppo
+  const needJoin = !syncEnabled && players.length === 0;
+  const connecting = syncEnabled && players.length === 0 && sync.status !== 'ok' && sync.status !== 'error';
+  const join = (e) => {
+    e.preventDefault();
+    const c = parseInvite(joinText.trim());
+    if (!c) return setJoinErr('Link non valido: copia tutto il link ricevuto su WhatsApp.');
+    setCfg({ url: c.url, key: c.key, room: c.room });
+    setJoinText('');
+    setJoinErr('');
+  };
+  const joinCard = needJoin ? (
+    <form onSubmit={join} className="card !border-alt-400/50 shadow-[0_0_28px_-8px] shadow-alt-500/50">
+      <div className="flex items-center gap-2 font-display text-lg uppercase tracking-wide"><Link2 size={18} className="text-alt-300" /> Collega l’app al gruppo</div>
+      <p className="mt-1 text-sm text-stone-300">Incolla il link d’invito che ti hanno mandato su WhatsApp: vedrai serate, classifica e foto del gruppo.</p>
+      <div className="mt-3 flex gap-2">
+        <input className="input" placeholder="Incolla qui il link" value={joinText} onChange={(e) => { setJoinText(e.target.value); setJoinErr(''); }} aria-label="Link d’invito" />
+        <button className="btn-accent">Collega</button>
+      </div>
+      {joinErr && <p className="mt-2 text-xs font-bold text-hot-400">{joinErr}</p>}
+    </form>
+  ) : connecting ? (
+    <p className="card text-center text-sm font-bold text-alt-300">⏳ Mi collego al gruppo…</p>
+  ) : null;
+
+  const installHint = !hintOff && isIOS() && !isStandalone() && (
+    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3 pl-4">
+      <Smartphone size={20} className="shrink-0 text-alt-300" />
+      <button className="min-w-0 flex-1 text-left text-sm" onClick={onInstall}>
+        <b className="block">Mettila sulla Home dell’iPhone</b>
+        <span className="text-stone-400">Si apre come un’app vera. Tocca per vedere come.</span>
+      </button>
+      <button
+        className="p-1.5 text-stone-500"
+        onClick={() => {
+          try {
+            localStorage.setItem('bisca.v1.installHint', '1');
+          } catch {
+            /* ignore */
+          }
+          setHintOff(true);
+        }}
+        aria-label="Nascondi"
+      >
+        <X size={16} />
+      </button>
+    </div>
+  );
+
+  const whoBanner = !me && !joinCard && (
     <button onClick={onNeedMe} className="card flex w-full items-center gap-3 !border-accent-400/60 text-left shadow-[0_0_28px_-8px] shadow-accent-500/60">
       <span className="text-3xl">👋</span>
       <span className="min-w-0 flex-1">
@@ -32,6 +92,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
   if (!next) {
     return (
       <div className="space-y-5">
+        {joinCard}
         {whoBanner}
         <Empty emoji="🌙" title="Nessuna serata in programma">
           Qualcuno deve pur organizzare. Tocca a te?
@@ -39,6 +100,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
             <button className="btn-accent" onClick={() => setEdit(true)}><Plus size={16} /> Organizza la prossima serata</button>
           </div>
         </Empty>
+        {installHint}
         {helpLink}
         {edit && <NightForm onClose={() => setEdit(false)} />}
       </div>
@@ -76,6 +138,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
 
   return (
     <div className="space-y-5">
+      {joinCard}
       {whoBanner}
       {/* Biglietto della serata */}
       <section className="ticket">
@@ -194,6 +257,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
         <Trophy size={18} /> Serata finita? Inserisci i risultati
       </button>
 
+      {installHint}
       {helpLink}
 
       {edit && <NightForm onClose={() => setEdit(false)} />}

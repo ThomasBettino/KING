@@ -1,0 +1,52 @@
+// Novità mostrate a tutti nel pop-up "Novità" alla prima apertura dopo un aggiornamento.
+//
+// QUANDO AGGIUNGI UNA FUNZIONE: metti una voce IN CIMA con `v` = ultimo + 1.
+// Ogni voce ha un titolo e una o più righe { icon, title, text, action? }.
+// `action` (facoltativa) aggiunge un pulsante: vedi ACTIONS qui sotto.
+
+export const ACTIONS = {
+  profile: 'Metti la tua foto',
+  install: 'Come si fa',
+  tutorial: 'Apri la guida',
+};
+
+export const CHANGELOG = [
+  {
+    v: 4,
+    title: 'Novità sempre in vista',
+    items: [
+      { icon: '🎉', title: 'Questo pop-up', text: 'Da oggi, quando aggiungiamo qualcosa, lo trovi qui appena apri l’app. Se l’app è già aperta compare il pulsante «Aggiorna».' },
+      { icon: '📲', title: 'Mettila sulla Home', text: 'Su iPhone: Safari → Condividi → «Aggiungi alla schermata Home». Si apre come un’app vera, senza barre del browser.', action: 'install' },
+    ],
+  },
+  {
+    v: 3,
+    title: 'Foto profilo',
+    items: [
+      { icon: '📸', title: 'La tua faccia, finalmente', text: 'Registrati con una foto presa dal telefono, oppure tocca la tua faccina in alto a destra per metterla o cambiarla.', action: 'profile' },
+      { icon: '🖼️', title: 'Foto anche agli amici', text: 'Chi organizza può mettere la foto agli altri da ⚙️ → Giocatori, toccando la faccina.' },
+    ],
+  },
+  {
+    v: 2,
+    title: 'Guida all’app',
+    items: [{ icon: '📖', title: 'Come funziona', text: 'In fondo alla scheda Serata c’è «Come funziona l’app?»: la guida passo passo.', action: 'tutorial' }],
+  },
+  {
+    v: 1,
+    title: 'Titolo della serata',
+    items: [{ icon: '🏷️', title: 'Dai un nome alla serata', text: 'Con la matita ✏️ chi organizza può scrivere un titolo, es. «Torneo di Natale».' }],
+  },
+];
+
+export const LATEST = CHANGELOG[0].v;
+
+// Chi ha già visto la guida (arrivata con la v2) conosce tutto fino a lì.
+export const BASELINE = 2;
+
+/** Le novità non ancora viste (dalla più recente), o null se non c'è niente di nuovo. */
+export function unseenSince(seenRaw) {
+  const seen = Number(seenRaw) > 0 ? Number(seenRaw) : BASELINE;
+  const list = CHANGELOG.filter((r) => r.v > seen);
+  return list.length ? list : null;
+}

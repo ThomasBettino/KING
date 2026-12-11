@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { uid, now } from './util.js';
 import { core, mergeStates } from './merge.js';
-import { syncEnabled, parseInvite, inviteLink } from './remote.js';
+import { syncEnabled, parseInvite, inviteLink, inviteHash } from './remote.js';
+import { isStandalone } from './platform.js';
 import { syncRound } from './syncer.js';
 import { demoState } from './demo.js';
 import { computeStats, livePlayers, liveNights } from './stats.js';
@@ -31,7 +32,6 @@ function loadSyncCfg() {
   const invite = parseInvite(location.hash);
   if (invite) {
     localStorage.setItem(LS_SYNC, JSON.stringify(invite));
-    history.replaceState(null, '', location.pathname + location.search);
     return invite;
   }
   const saved = readLS(LS_SYNC, null);
@@ -191,6 +191,16 @@ export function StoreProvider({ children }) {
   }, []);
 
   const enabled = syncEnabled(cfg);
+
+  // L'invito resta nell'indirizzo (#join=...): sull'iPhone l'icona sulla Home ha una memoria
+  // separata da Safari e così, aggiungendo l'app alla Home, si porta dietro il collegamento.
+  useEffect(() => {
+    if (isStandalone()) return;
+    const want = enabled ? inviteHash(cfg) : '';
+    const has = /[#&]join=/.test(location.hash) ? location.hash : '';
+    if (has !== want) history.replaceState(null, '', location.pathname + location.search + want);
+  }, [enabled, cfg.url, cfg.key, cfg.room]);
+
   useEffect(() => {
     if (!enabled) {
       setSync({ status: 'off', last: null, error: null });

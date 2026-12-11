@@ -9,6 +9,10 @@ import ResultForm from './components/ResultForm.jsx';
 import Gufa from './components/Gufa.jsx';
 import Tutorial from './components/Tutorial.jsx';
 import Profile from './components/Profile.jsx';
+import WhatsNew from './components/WhatsNew.jsx';
+import InstallGuide from './components/InstallGuide.jsx';
+import { CHANGELOG, LATEST, unseenSince } from './lib/changelog.js';
+import { newerBuildAvailable } from './lib/update.js';
 import { Avatar } from './components/ui.jsx';
 
 const TABS = [
@@ -16,6 +20,23 @@ const TABS = [
   { id: 'rank', label: 'Classifica', icon: Trophy },
   { id: 'timer', label: 'Timer', icon: TimerIcon },
 ];
+
+const LS_TUTORIAL = 'bisca.v1.tutorial';
+const LS_SEEN = 'bisca.v1.seen'; // ultima versione delle novità già vista
+const lsGet = (k) => {
+  try {
+    return localStorage.getItem(k);
+  } catch {
+    return null;
+  }
+};
+const lsSet = (k, v) => {
+  try {
+    localStorage.setItem(k, String(v));
+  } catch {
+    /* ignore */
+  }
+};
 
 const Scene = () => (
   <div className="scene" aria-hidden="true">
@@ -37,22 +58,47 @@ export default function App() {
   const [settings, setSettings] = useState(false);
   const [gufa, setGufa] = useState(null);
   const [whoAmI, setWhoAmI] = useState(false);
-  // la guida si apre da sola la prima volta su ogni telefono
-  const [tutorial, setTutorial] = useState(() => {
-    try {
-      return !localStorage.getItem('bisca.v1.tutorial');
-    } catch {
-      return false;
-    }
-  });
+  // la guida si apre da sola la prima volta su ogni telefono...
+  const [tutorial, setTutorial] = useState(() => !lsGet(LS_TUTORIAL));
+  // ...poi, a ogni aggiornamento, il pop-up con le novità non ancora viste
+  const [news, setNews] = useState(() => (lsGet(LS_TUTORIAL) ? { list: unseenSince(lsGet(LS_SEEN)), all: false } : null));
+  const [install, setInstall] = useState(false);
+  const [updateReady, setUpdateReady] = useState(false);
+
   const closeTutorial = () => {
-    try {
-      localStorage.setItem('bisca.v1.tutorial', '1');
-    } catch {
-      /* ignore */
-    }
+    lsSet(LS_TUTORIAL, '1');
+    lsSet(LS_SEEN, LATEST); // chi ha appena visto la guida non ha bisogno delle novità vecchie
     setTutorial(false);
   };
+  const closeNews = () => {
+    lsSet(LS_SEEN, LATEST);
+    setNews(null);
+  };
+  const newsAction = (a) => {
+    closeNews();
+    if (a === 'profile') setWhoAmI(true);
+    if (a === 'install') setInstall(true);
+    if (a === 'tutorial') setTutorial(true);
+  };
+
+  // App rimasta aperta (o ripresa dalla Home dell'iPhone): controlla se c'è una versione nuova
+  useEffect(() => {
+    if (!import.meta.env.PROD) return;
+    let alive = true;
+    const check = async () => {
+      if (alive && document.visibilityState === 'visible' && (await newerBuildAvailable())) setUpdateReady(true);
+    };
+    const first = setTimeout(check, 20000);
+    const iv = setInterval(check, 5 * 60 * 1000);
+    const onVis = () => document.visibilityState === 'visible' && check();
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      alive = false;
+      clearTimeout(first);
+      clearInterval(iv);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
 
   useEffect(() => localStorage.setItem('bisca.v1.tab', tab), [tab]);
 
@@ -90,7 +136,7 @@ export default function App() {
         </header>
 
         <main className="flex-1 px-4 pb-36 pt-2">
-          {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} onHelp={() => setTutorial(true)} />}
+          {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} onHelp={() => setTutorial(true)} onInstall={() => setInstall(true)} />}
           {tab === 'rank' && <Standings onGufa={setGufa} onResults={() => setResults({})} onEditNight={(night) => setResults({ night })} />}
           {tab === 'timer' && <Timer />}
         </main>
@@ -116,11 +162,34 @@ export default function App() {
       </div>
 
       {results && <ResultForm night={results.night} onClose={() => setResults(null)} />}
-      {settings && <Settings onClose={() => setSettings(false)} onHelp={() => { setSettings(false); setTutorial(true); }} />}
+      {settings && (
+        <Settings
+          onClose={() => setSettings(false)}
+          onHelp={() => { setSettings(false); setTutorial(true); }}
+          onNews={() => { setSettings(false); setNews({ list: CHANGELOG, all: true }); }}
+          onInstall={() => { setSettings(false); setInstall(true); }}
+        />
+      )}
       {gufa && <Gufa player={gufa} onClose={() => setGufa(null)} />}
       {tutorial && <Tutorial hasName={!!me} onClose={closeTutorial} onName={() => { closeTutorial(); setWhoAmI(true); }} />}
 
       {whoAmI && <Profile onClose={() => setWhoAmI(false)} />}
+      {news?.list && !tutorial && <WhatsNew releases={news.list} all={news.all} onClose={closeNews} onAction={newsAction} />}
+      {install && <InstallGuide onClose={() => setInstall(false)} />}
+
+      {updateReady && (
+        <button
+          onClick={() => location.reload()}
+          className="fixed inset-x-4 top-[calc(env(safe-area-inset-top)+4.5rem)] z-[45] mx-auto flex max-w-sm animate-pop items-center gap-3 rounded-2xl border border-accent-400/60 bg-ink-900/95 p-3 text-left shadow-2xl shadow-accent-500/30 backdrop-blur"
+        >
+          <span className="text-2xl">🎉</span>
+          <span className="min-w-0 flex-1">
+            <b className="block text-sm">C’è un aggiornamento!</b>
+            <span className="text-xs text-stone-400">Tocca per aggiornare e vedere le novità</span>
+          </span>
+          <span className="btn-accent btn-sm shrink-0">Aggiorna</span>
+        </button>
+      )}
     </div>
   );
 }
