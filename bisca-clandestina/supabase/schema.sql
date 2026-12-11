@@ -7,9 +7,11 @@ create table if not exists public.rooms (
 
 alter table public.rooms enable row level security;
 
--- Accesso con la anon key. La sicurezza è il codice stanza (lungo e non indovinabile).
--- Nessuno può elencare le stanze: la select richiede di conoscere l'id esatto via filtro,
--- ma per semplicità la policy è aperta: usa un codice lungo e non pubblicarlo.
+-- Accesso con la chiave pubblica del progetto, senza login: chi ha la chiave può leggere e
+-- scrivere le stanze. La chiave viaggia solo dentro il link d'invito: non pubblicarlo fuori dal gruppo.
 create policy "rooms read"   on public.rooms for select using (true);
 create policy "rooms insert" on public.rooms for insert with check (true);
 create policy "rooms update" on public.rooms for update using (true) with check (true);
+
+-- Permessi espliciti per l'API (innocui se già presenti)
+grant select, insert, update on public.rooms to anon, authenticated;

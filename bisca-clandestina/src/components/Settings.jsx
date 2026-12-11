@@ -4,6 +4,7 @@ import Modal from './Modal.jsx';
 import { Avatar } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
 import { THEMES, currentTheme, applyTheme } from '../lib/theme.js';
+import { parseInvite } from '../lib/remote.js';
 
 const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
 
@@ -16,6 +17,17 @@ export default function Settings({ onClose }) {
   const [copied, setCopied] = useState(false);
   const [theme, setTheme] = useState(currentTheme);
   const [draft, setDraft] = useState({ url: cfg.url || '', key: cfg.key || '', room: cfg.room || '' });
+  const [inviteText, setInviteText] = useState('');
+
+  const joinFromLink = () => {
+    const c = parseInvite(inviteText.trim());
+    if (!c) return setMsg('❌ Link non valido: copia tutto il link ricevuto su WhatsApp');
+    const next = { url: c.url, key: c.key, room: c.room };
+    setCfg(next);
+    setDraft(next);
+    setInviteText('');
+    setMsg('✅ Collegato: ora vedi i dati del gruppo');
+  };
   const file = useRef();
 
   const add = (e) => {
@@ -108,19 +120,28 @@ export default function Settings({ onClose }) {
           <p className="mb-2 text-xs text-stone-400">
             Senza sync i dati stanno solo su questo telefono. Con Supabase (gratis) tutti vedono gli stessi dati in tempo reale: vedi README, serve 5 minuti.
           </p>
+          {!syncEnabled && (
+            <div className="mb-3 rounded-2xl border border-alt-400/30 bg-alt-500/10 p-3">
+              <div className="text-sm font-bold">Hai ricevuto un link d'invito?</div>
+              <div className="mt-2 flex gap-2">
+                <input className="input" placeholder="Incolla qui il link" value={inviteText} onChange={(e) => setInviteText(e.target.value)} />
+                <button className="btn-accent" type="button" onClick={joinFromLink}>Entra</button>
+              </div>
+            </div>
+          )}
           {syncEnabled && (
-            <div className="mb-3 rounded-xl border border-ok-500/30 bg-ok-500/10 p-3 text-sm">
-              <div className="font-bold text-ok-400">
+            <div className={`mb-3 rounded-xl border p-3 text-sm ${sync.status === 'error' ? 'border-hot-500/40 bg-hot-500/10' : 'border-ok-500/30 bg-ok-500/10'}`}>
+              <div className={`font-bold ${sync.status === 'error' ? 'text-hot-400' : 'text-ok-400'}`}>
                 {sync.status === 'error' ? '⚠️ Errore di sync' : sync.status === 'syncing' ? '🔄 Sincronizzo…' : '🟢 Sincronizzato'}
               </div>
-              {sync.error && <div className="mt-1 break-words text-xs text-hot-400">{sync.error}</div>}
+              {sync.error && <div className="mt-1 break-words text-xs text-stone-200">{sync.error}</div>}
               <button className="btn-accent mt-2 w-full" onClick={copyInvite}>{copied ? <Check size={16} /> : <Link2 size={16} />} {copied ? 'Link copiato!' : 'Copia link invito (per WhatsApp)'}</button>
               <p className="mt-1 text-[11px] text-stone-400">Chi apre il link entra direttamente nella vostra stanza. Non pubblicarlo fuori dal gruppo.</p>
             </div>
           )}
           <div className="space-y-2">
             <input className="input" placeholder="Project URL (https://xxxx.supabase.co)" value={draft.url} onChange={(e) => setDraft({ ...draft, url: e.target.value.trim() })} />
-            <input className="input" placeholder="anon public key" value={draft.key} onChange={(e) => setDraft({ ...draft, key: e.target.value.trim() })} />
+            <input className="input" placeholder="Chiave pubblica (sb_publishable_… o anon)" value={draft.key} onChange={(e) => setDraft({ ...draft, key: e.target.value.trim() })} />
             <div className="flex gap-2">
               <input className="input" placeholder="Codice stanza (es. venerdi-poker-42)" value={draft.room} onChange={(e) => setDraft({ ...draft, room: e.target.value.trim() })} />
               <button className="btn-ghost" type="button" onClick={() => setDraft({ ...draft, room: newRoom() })}>Genera</button>
