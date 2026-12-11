@@ -22,6 +22,8 @@ Tre schede:
 - **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
 - **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), schermo sempre acceso, continua anche in background.
 
+**Guida**: al primo avvio si apre un tutorial a schede (come scrivere il proprio nome, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza). Si riapre da "Come funziona l'app?" in fondo alla scheda Serata o da ⚙️. Finché non hai scelto il tuo nome, in cima alla Serata c'è il riquadro "Chi sei?".
+
 ## Aspetto
 
 ⚙️ → **Aspetto** cambia tema: **Neon Notte** (default), **Velluto**, **Tavolo verde**. Ogni scheda ha il suo sfondo. I colori sono variabili CSS in `src/index.css`: per un tema nuovo basta aggiungere un blocco `[data-theme='...']` e una voce in `src/lib/theme.js`.

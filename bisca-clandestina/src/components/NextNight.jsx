@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation } from 'lucide-react';
+import { Home, Euro, RefreshCw, Users, Pencil, Trophy, Plus, X, Share2, Navigation, BookOpen } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar, Empty } from './ui.jsx';
 import NightForm from './NightForm.jsx';
@@ -8,22 +8,40 @@ import { play, buzz, unlockAudio } from '../lib/sounds.js';
 
 const SUGGEST = ['🍺 Birre', '🎰 Fiche', '🥔 Patatine', '🍕 Pizza', '🃏 Carte', '🧊 Ghiaccio', '🥤 Bibite'];
 
-export default function NextNight({ onResults, onNeedMe }) {
+export default function NextNight({ onResults, onNeedMe, onHelp }) {
   const { next, players, me, setRsvp, playerById, addBring, claimBring, removeBring, invite } = useStore();
   const [edit, setEdit] = useState(false);
   const [newItem, setNewItem] = useState('');
 
+  const whoBanner = !me && (
+    <button onClick={onNeedMe} className="card flex w-full items-center gap-3 !border-accent-400/60 text-left shadow-[0_0_28px_-8px] shadow-accent-500/60">
+      <span className="text-3xl">👋</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display text-lg uppercase tracking-wide">Chi sei?</span>
+        <span className="block text-sm text-stone-300">Tocca qui e scrivi il tuo nome per poter dire se ci sei.</span>
+      </span>
+      <span className="btn-accent btn-sm shrink-0">Il mio nome</span>
+    </button>
+  );
+  const helpLink = (
+    <button className="mx-auto flex items-center gap-1.5 text-sm font-bold text-stone-400 underline-offset-4 hover:underline" onClick={onHelp}>
+      <BookOpen size={15} /> Come funziona l'app?
+    </button>
+  );
+
   if (!next) {
     return (
-      <>
+      <div className="space-y-5">
+        {whoBanner}
         <Empty emoji="🌙" title="Nessuna serata in programma">
           Qualcuno deve pur organizzare. Tocca a te?
           <div className="mt-4">
             <button className="btn-accent" onClick={() => setEdit(true)}><Plus size={16} /> Organizza la prossima serata</button>
           </div>
         </Empty>
+        {helpLink}
         {edit && <NightForm onClose={() => setEdit(false)} />}
-      </>
+      </div>
     );
   }
 
@@ -58,6 +76,7 @@ export default function NextNight({ onResults, onNeedMe }) {
 
   return (
     <div className="space-y-5">
+      {whoBanner}
       {/* Biglietto della serata */}
       <section className="ticket">
         <div className="ticket-top px-5 pb-8 pt-5 text-white">
@@ -174,6 +193,8 @@ export default function NextNight({ onResults, onNeedMe }) {
       <button className="btn-accent w-full !py-4 text-base" onClick={onResults}>
         <Trophy size={18} /> Serata finita? Inserisci i risultati
       </button>
+
+      {helpLink}
 
       {edit && <NightForm onClose={() => setEdit(false)} />}
     </div>

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Copy, Check } from 'lucide-react';
+import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Copy, Check, BookOpen } from 'lucide-react';
 import Modal from './Modal.jsx';
 import { Avatar } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
@@ -8,7 +8,7 @@ import { parseInvite } from '../lib/remote.js';
 
 const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
 
-export default function Settings({ onClose }) {
+export default function Settings({ onClose, onHelp }) {
   const s = useStore();
   const { players, me, setMe, addPlayer, updatePlayer, removePlayer, cfg, setCfg, sync, syncEnabled, invite } = s;
   const [name, setName] = useState('');
@@ -72,6 +72,8 @@ export default function Settings({ onClose }) {
   return (
     <Modal title="⚙️ Impostazioni" onClose={onClose} wide>
       <div className="space-y-6">
+        <button className="btn-ghost w-full" onClick={onHelp}><BookOpen size={16} /> Come funziona l'app (guida)</button>
+
         <section>
           <h3 className="h-title">Aspetto</h3>
           <div className="grid grid-cols-3 gap-2">
