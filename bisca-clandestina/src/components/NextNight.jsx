@@ -47,7 +47,7 @@ export default function NextNight({ onResults, onNeedMe }) {
   };
 
   const shareText = () =>
-    `♠️ I LUDOPATICI ♠️\n📅 ${dateLong(next.date)} ore ${timeShort(next.date)}\n🏠 ${host ? host.name : 'da definire'}${next.address ? ` (${next.address})` : ''}\n💶 Buy-in ${eur(next.buyIn)}${next.rebuyAllowed ? ` · rebuy ${eur(next.rebuyCost)}` : ' · niente rebuy'}\n🪑 ${going.length}/${next.maxSeats} confermati\n\nConferma qui (Ci sono / Pacco): ${invite || location.origin + location.pathname}`;
+    `♠️ I LUDOPATICI ♠️\n${next.title ? `🎉 ${next.title}\n` : ''}📅 ${dateLong(next.date)} ore ${timeShort(next.date)}\n🏠 ${host ? host.name : 'da definire'}${next.address ? ` (${next.address})` : ''}\n💶 Buy-in ${eur(next.buyIn)}${next.rebuyAllowed ? ` · rebuy ${eur(next.rebuyCost)}` : ' · niente rebuy'}\n🪑 ${going.length}/${next.maxSeats} confermati\n\nConferma qui (Ci sono / Pacco): ${invite || location.origin + location.pathname}`;
 
   const submitItem = (label) => {
     const l = (label ?? newItem).trim();
@@ -65,6 +65,9 @@ export default function NextNight({ onResults, onNeedMe }) {
             <span className="font-display text-sm uppercase tracking-[0.32em] text-white/80">Prossima serata</span>
             <span className={`chip !border-white/25 ${cd.tone === 'live' ? '!bg-hot-500 text-white' : '!bg-black/25 text-white'}`}>{cd.label}</span>
           </div>
+          {next.title && (
+            <h2 className="mt-3 break-words font-display text-[2.2rem] uppercase leading-[0.95] tracking-wide drop-shadow-[0_3px_0_rgb(0_0_0/0.18)]">{next.title}</h2>
+          )}
           <div className="mt-4 flex items-end gap-4">
             <div className="font-display text-[7rem] leading-[0.78] drop-shadow-[0_6px_0_rgb(0_0_0/0.18)]">{d.getDate()}</div>
             <div className="min-w-0 pb-0.5">

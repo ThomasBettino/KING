@@ -6,6 +6,7 @@ import { defaultNextDate, toLocalInput, num } from '../lib/util.js';
 export default function NightForm({ onClose }) {
   const { players, next, saveNextNight, me } = useStore();
   const [f, setF] = useState(() => ({
+    title: next?.title ?? '',
     date: next ? toLocalInput(next.date) : defaultNextDate(),
     hostId: next?.hostId ?? me ?? '',
     address: next?.address ?? '',
@@ -19,6 +20,7 @@ export default function NightForm({ onClose }) {
   const submit = (e) => {
     e.preventDefault();
     saveNextNight({
+      title: f.title.trim(),
       date: new Date(f.date).toISOString(),
       hostId: f.hostId || null,
       address: f.address.trim(),
@@ -33,6 +35,10 @@ export default function NightForm({ onClose }) {
   return (
     <Modal title={next ? 'Modifica serata' : 'Nuova serata'} onClose={onClose}>
       <form onSubmit={submit} className="space-y-3">
+        <div>
+          <label className="label">Titolo (facoltativo)</label>
+          <input className="input" placeholder="es. Torneo di Natale" maxLength={40} value={f.title} onChange={(e) => set('title', e.target.value)} />
+        </div>
         <div>
           <label className="label">Data e ora</label>
           <input type="datetime-local" required className="input" value={f.date} onChange={(e) => set('date', e.target.value)} />
