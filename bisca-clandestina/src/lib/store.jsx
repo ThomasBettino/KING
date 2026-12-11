@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { uid, now, stable } from './util.js';
+import { uid, now } from './util.js';
 import { core, mergeStates } from './merge.js';
-import { pull, push, syncEnabled, parseInvite, inviteLink } from './remote.js';
+import { syncEnabled, parseInvite, inviteLink } from './remote.js';
+import { syncRound } from './syncer.js';
 import { demoState } from './demo.js';
 import { computeStats, livePlayers, liveNights } from './stats.js';
 
@@ -74,9 +75,10 @@ export function StoreProvider({ children }) {
   const api = useMemo(() => {
     const t = () => now();
     return {
-      addPlayer(name, emoji = '🃏') {
+      /** extra: campi in più, es. { photo } con la foto profilo */
+      addPlayer(name, emoji = '🃏', extra = {}) {
         const id = uid();
-        mutate((s) => s.players.push({ id, name: name.trim(), emoji, t: t() }));
+        mutate((s) => s.players.push({ id, name: name.trim(), emoji, ...extra, t: t() }));
         return id;
       },
       updatePlayer(id, patch) {
@@ -159,6 +161,7 @@ export function StoreProvider({ children }) {
   /* ---------- sincronizzazione ---------- */
   const busy = useRef(false);
   const again = useRef(false);
+  const remoteCache = useRef(null); // ultimo stato remoto visto, per non riscaricarlo
   const cfgRef = useRef(cfg);
   cfgRef.current = cfg;
 
@@ -172,12 +175,9 @@ export function StoreProvider({ children }) {
     busy.current = true;
     setSync((s) => ({ ...s, status: 'syncing' }));
     try {
-      const remote = await pull(c);
-      const merged = mergeStates(dataRef.current, remote);
-      if (stable(merged) !== stable(core(dataRef.current))) {
-        setData((prev) => ({ ...prev, ...mergeStates(prev, remote) }));
-      }
-      if (!remote || stable(merged) !== stable(core(remote))) await push(c, merged);
+      const res = await syncRound(c, dataRef.current, remoteCache.current);
+      remoteCache.current = res.cache;
+      if (res.localChanged) setData((prev) => ({ ...prev, ...mergeStates(prev, res.remote) }));
       setSync({ status: 'ok', last: Date.now(), error: null });
     } catch (e) {
       setSync({ status: 'error', last: null, error: String(e.message || e) });

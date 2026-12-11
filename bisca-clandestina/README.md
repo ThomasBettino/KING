@@ -22,7 +22,9 @@ Tre schede:
 - **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
 - **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), schermo sempre acceso, continua anche in background.
 
-**Guida**: al primo avvio si apre un tutorial a schede (come scrivere il proprio nome, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza). Si riapre da "Come funziona l'app?" in fondo alla scheda Serata o da ⚙️. Finché non hai scelto il tuo nome, in cima alla Serata c'è il riquadro "Chi sei?".
+**Registrazione e foto profilo**: tocca ❓ in alto a destra (o il riquadro "Chi sei?" in cima alla Serata). Se il tuo nome c'è già lo tocchi; se sei nuovo tocchi **Foto**, scegli un'immagine qualsiasi dal telefono, la sistemi (trascini per spostarla, pizzichi o usi la barra per ingrandirla), scrivi il nome e premi **Entra**. La foto diventa il tuo avatar ovunque: classifica, presenze, chi porta cosa, gufate. Per cambiarla o toglierla tocca la tua faccina in alto a destra (lì puoi anche scegliere un'emoji o cambiare nome). Chi organizza può mettere la foto anche agli amici da ⚙️ → *Giocatori*, toccando la faccina. Le foto vengono ritagliate e compresse sul telefono (160×160, pochi KB) e le vede tutto il gruppo.
+
+**Guida**: al primo avvio si apre un tutorial a schede (registrazione con foto, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza). Si riapre da "Come funziona l'app?" in fondo alla scheda Serata o da ⚙️.
 
 ## Aspetto
 
@@ -42,6 +44,8 @@ In alternativa pre-configura tutto con `.env` (vedi `.env.example`).
 
 **Come gestisce i conflitti**: il documento è unico per stanza, ma l'app fa un merge per elemento (ultima modifica vince) a ogni sync (ogni 8s e a ogni modifica), quindi due persone che confermano la presenza insieme non si sovrascrivono. Le cancellazioni sono "soft".
 
+**Traffico leggero**: ogni 8 secondi l'app chiede solo la data dell'ultima modifica della stanza (pochi byte) e riscarica i dati, foto comprese, solo quando qualcuno ha cambiato qualcosa.
+
 **Sicurezza**: non c'è login; chi ha il link/codice stanza può leggere e scrivere. Va benissimo per un gruppo di amici, ma non pubblicare il link.
 
 ## Deploy e installazione
@@ -52,7 +56,7 @@ In alternativa pre-configura tutto con `.env` (vedi `.env.example`).
 
 ```jsonc
 {
-  "players":  [{ "id", "name", "emoji", "t", "del"? }],
+  "players":  [{ "id", "name", "emoji", "photo"?, "t", "del"? }],   // photo = data URL WebP/JPEG 160×160
   "nextNight": { "id", "date", "hostId", "address", "buyIn", "rebuyAllowed", "rebuyCost", "maxSeats",
                  "rsvp": { "<playerId>": { "v": "in|out", "t" } },
                  "bring": [{ "id", "label", "by", "t", "del"? }], "closed" },

@@ -29,7 +29,7 @@ export default function Standings({ onGufa, onResults, onEditNight }) {
       <div className="grid grid-cols-3 gap-2.5">
         <Tile label="Serate" value={played} />
         <Tile label="In gioco" value={eur(moved)} />
-        <Tile label="Re del Rebuy" value={rebuyKing && rebuyKing.rebuySpend > 0 ? `${rebuyKing.player.emoji}${eur(rebuyKing.rebuySpend)}` : '—'} />
+        <Tile label="Re del Rebuy" value={rebuyKing && rebuyKing.rebuySpend > 0 ? <><Avatar p={rebuyKing.player} size={22} className="-mt-1 mr-1" />{eur(rebuyKing.rebuySpend)}</> : '—'} />
       </div>
 
       <div className="flex items-center justify-between">

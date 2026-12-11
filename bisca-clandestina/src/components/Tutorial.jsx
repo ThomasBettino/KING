@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X, ChevronLeft, ChevronRight, Navigation, Megaphone, Pencil, Trophy, Settings as Cog } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, Navigation, Megaphone, Pencil, Trophy, Camera, Settings as Cog } from 'lucide-react';
 
 /* Piccole "finte schermate" per mostrare dove toccare */
 const Mock = ({ children, className = '' }) => (
@@ -29,8 +29,8 @@ const SLIDES = [
     ),
   },
   {
-    title: '1 · Scrivi il tuo nome',
-    text: 'Tocca il ❓ in alto a destra. Se il tuo nome c’è già toccalo, altrimenti scrivilo e premi Entra. Il telefono se lo ricorda: lo fai una volta sola.',
+    title: '1 · Registrati',
+    text: 'Tocca il ❓ in alto a destra. Se il tuo nome c’è già toccalo. Se sei nuovo tocca Foto, scegli un’immagine dal telefono (se vuoi), scrivi il nome e premi Entra. Il telefono se lo ricorda; per cambiare foto tocca la tua faccina in alto.',
     nameCta: true,
     demo: (
       <Mock className="space-y-3">
@@ -48,8 +48,13 @@ const SLIDES = [
             <span className="chip">🐺 Luca</span>
             <span className="chip">🐍 Sara</span>
           </div>
-          <div className="mt-2 flex gap-1.5">
-            <span className="flex-1 truncate rounded-xl border border-white/10 px-3 py-2 text-xs text-stone-400">Scrivi il tuo nome</span>
+          <div className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-stone-400">Sei nuovo? Registrati</div>
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="flex h-12 w-12 shrink-0 animate-pulse flex-col items-center justify-center rounded-full border-2 border-dashed border-accent-400/80 bg-accent-500/15 text-accent-300">
+              <Camera size={15} />
+              <span className="text-[8px] font-extrabold uppercase">Foto</span>
+            </span>
+            <span className="min-w-0 flex-1 truncate rounded-xl border border-white/10 px-3 py-2 text-xs text-stone-400">Il tuo nome</span>
             <span className="btn-accent btn-sm">Entra</span>
           </div>
         </div>
@@ -181,7 +186,7 @@ export default function Tutorial({ onClose, onName, hasName }) {
                 <h2 className="mt-7 font-display text-[2rem] uppercase leading-none tracking-wide">{s.title}</h2>
                 <p className="mt-3 text-[15px] leading-relaxed text-stone-300">{s.text}</p>
                 {s.nameCta && !hasName && (
-                  <button className="btn-accent mt-5 w-full !py-3.5" onClick={onName}>Scrivi il mio nome adesso</button>
+                  <button className="btn-accent mt-5 w-full !py-3.5" onClick={onName}>Registrati adesso</button>
                 )}
               </div>
             </div>
@@ -206,7 +211,7 @@ export default function Tutorial({ onClose, onName, hasName }) {
             hasName ? (
               <button className="btn-accent flex-1 !py-3.5" onClick={onClose}>Iniziamo</button>
             ) : (
-              <button className="btn-accent flex-1 !py-3.5" onClick={onName}>Scrivi il mio nome e inizia</button>
+              <button className="btn-accent flex-1 !py-3.5" onClick={onName}>Registrati e inizia</button>
             )
           ) : (
             <button className="btn-accent flex-1 !py-3.5" onClick={() => go(i + 1)}>Avanti <ChevronRight size={18} /></button>

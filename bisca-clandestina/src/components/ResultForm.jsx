@@ -121,8 +121,8 @@ export default function ResultForm({ night, onClose }) {
             {players.map((p) => {
               const on = rows.some((r) => r.playerId === p.id);
               return (
-                <button key={p.id} type="button" onClick={() => toggle(p)} className={`chip !py-1.5 !text-sm ${on ? 'border-accent-500 bg-accent-500/15 text-accent-300' : 'text-stone-400'}`}>
-                  {p.emoji} {p.name}
+                <button key={p.id} type="button" onClick={() => toggle(p)} className={`chip !py-1 !pl-1 !text-sm ${on ? 'border-accent-500 bg-accent-500/15 text-accent-300' : 'text-stone-400'}`}>
+                  <Avatar p={p} size={24} className={on ? '' : 'opacity-60'} /> {p.name}
                 </button>
               );
             })}
