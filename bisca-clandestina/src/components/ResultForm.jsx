@@ -18,6 +18,7 @@ export default function ResultForm({ night, onClose }) {
   const editing = !!night;
   const rsvp = next?.rsvp || {};
 
+  const [title, setTitle] = useState(night?.title ?? next?.title ?? '');
   const [date, setDate] = useState(() => toLocalInput(night?.date || next?.date || new Date()));
   const [buyIn, setBuyIn] = useState(String(night?.buyIn ?? next?.buyIn ?? 20));
   const [rebuyCost, setRebuyCost] = useState(String(night?.rebuyCost ?? next?.rebuyCost ?? night?.buyIn ?? next?.buyIn ?? 20));
@@ -76,6 +77,7 @@ export default function ResultForm({ night, onClose }) {
     saveNight(
       {
         id: night?.id || uid(),
+        title: title.trim(),
         date: new Date(date).toISOString(),
         host: hostId,
         buyIn: bi,
@@ -93,6 +95,11 @@ export default function ResultForm({ night, onClose }) {
   return (
     <Modal title={editing ? 'Modifica serata' : 'Risultati della serata'} onClose={onClose} wide>
       <div className="space-y-4">
+        <div>
+          <label className="label">Titolo (facoltativo)</label>
+          <input className="input" placeholder="es. Torneo di Natale" maxLength={40} value={title} onChange={(e) => setTitle(e.target.value)} />
+        </div>
+
         <div className="grid grid-cols-3 gap-2">
           <div className="col-span-3 sm:col-span-1">
             <label className="label">Data</label>

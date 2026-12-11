@@ -56,6 +56,12 @@ import { pull, parseInvite } from '../src/lib/remote.js';
   const m2 = mergeStates(B, A);
   assert.equal(JSON.stringify(m2.nextNight.rsvp), JSON.stringify(m.nextNight.rsvp));
   assert.equal(JSON.stringify(mergeStates(m, m)), JSON.stringify(m));
+  // il titolo cambiato su un telefono sopravvive alle conferme fatte su un altro
+  const D = structuredClone(base); D.nextNight.title = 'La rivincita'; D.nextNight.t = T + 7000;
+  const E = structuredClone(base); E.nextNight.rsvp[p2.id] = { v: 'in', t: T + 8000 };
+  const de = mergeStates(D, E);
+  assert.equal(de.nextNight.title, 'La rivincita');
+  assert.equal(de.nextNight.rsvp[p2.id].v, 'in');
   // chiusura serata non viene "resuscitata"
   const C = structuredClone(base); C.nextNight.closed = true; C.nextNight.t = T + 9000;
   assert.equal(mergeStates(B, C).nextNight.closed, true);

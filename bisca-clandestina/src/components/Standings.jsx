@@ -96,8 +96,8 @@ export default function Standings({ onGufa, onResults, onEditNight }) {
               return (
                 <li key={n.id} className="card flex items-center gap-3 !p-3 !pl-4">
                   <div className="flex-1">
-                    <div className="font-display text-lg uppercase tracking-wide">{dateShort(n.date)}</div>
-                    <div className="text-xs text-stone-400">{n.entries.length} giocatori · buy-in {eur(n.buyIn)} · 🏆 {wp ? wp.name : '—'}</div>
+                    <div className="break-words font-display text-lg uppercase tracking-wide">{n.title || dateShort(n.date)}</div>
+                    <div className="text-xs text-stone-400">{n.title ? `${dateShort(n.date)} · ` : ''}{n.entries.length} giocatori · buy-in {eur(n.buyIn)} · 🏆 {wp ? wp.name : '—'}</div>
                   </div>
                   <button className="btn-ghost btn-sm !px-3" onClick={() => onEditNight(n)} aria-label="Modifica serata"><Pencil size={14} /></button>
                 </li>

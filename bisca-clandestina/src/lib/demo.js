@@ -48,6 +48,7 @@ export function demoState() {
     id: uid(),
     createdAt: t,
     t,
+    title: 'Torneo di Natale',
     date: next.toISOString(),
     hostId: players[0].id,
     address: 'Via Roma 1, Milano',
