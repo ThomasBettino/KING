@@ -8,6 +8,7 @@ import { initialView, clampView, zoomView, sourceRect } from '../src/lib/photo.j
 import { sameName } from '../src/lib/util.js';
 import { CHANGELOG, LATEST, BASELINE, ACTIONS, unseenSince } from '../src/lib/changelog.js';
 import { inviteHash } from '../src/lib/remote.js';
+import { onboardingNeeded, firstStep } from '../src/lib/onboarding.js';
 
 // --- remote: header giusti per chiavi nuove e legacy, URL normalizzato, link invito ---
 {
@@ -130,6 +131,22 @@ import { inviteHash } from '../src/lib/remote.js';
   assert.equal(unseenSince(String(LATEST)), null); // già tutto visto
   assert.deepEqual(unseenSince(null).map((r) => r.v), vs.filter((v) => v > BASELINE)); // chi c'era prima del pop-up
   assert.deepEqual(unseenSince(String(LATEST - 1)).map((r) => r.v), [LATEST]);
+}
+
+// --- registrazione al primo avvio ---
+{
+  const marco = { id: 'm', name: 'Marco', emoji: '🦈' };
+  assert.equal(onboardingNeeded({ mePlayer: null, askedPhoto: false }), 'register');
+  assert.equal(onboardingNeeded({ mePlayer: marco, askedPhoto: false }), 'photo'); // registrato senza foto
+  assert.equal(onboardingNeeded({ mePlayer: marco, askedPhoto: true }), null); // chiesta una volta basta
+  assert.equal(onboardingNeeded({ mePlayer: { ...marco, photo: 'data:x' }, askedPhoto: false }), null);
+  // da dove parte
+  assert.equal(firstStep({ mode: 'photo', syncEnabled: true, players: [marco], synced: true }), 'photo');
+  assert.equal(firstStep({ mode: 'register', syncEnabled: false, players: [], synced: false }), 'join'); // app vuota e scollegata
+  assert.equal(firstStep({ mode: 'register', syncEnabled: true, players: [], synced: false }), 'loading'); // aspetta il gruppo
+  assert.equal(firstStep({ mode: 'register', syncEnabled: true, players: [], synced: true }), 'name'); // gruppo nuovo
+  assert.equal(firstStep({ mode: 'register', syncEnabled: true, players: [marco], synced: false }), 'who');
+  assert.equal(firstStep({ mode: 'register', syncEnabled: false, players: [marco], synced: false }), 'who'); // solo locale
 }
 
 // --- link d'invito: quello nell'indirizzo si rilegge uguale ---

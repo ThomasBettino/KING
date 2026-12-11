@@ -22,20 +22,22 @@ Tre schede:
 - **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
 - **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), schermo sempre acceso, continua anche in background.
 
-**Registrazione e foto profilo**: tocca ❓ in alto a destra (o il riquadro "Chi sei?" in cima alla Serata). Se il tuo nome c'è già lo tocchi; se sei nuovo tocchi **Foto**, scegli un'immagine qualsiasi dal telefono, la sistemi (trascini per spostarla, pizzichi o usi la barra per ingrandirla), scrivi il nome e premi **Entra**. La foto diventa il tuo avatar ovunque: classifica, presenze, chi porta cosa, gufate. Per cambiarla o toglierla tocca la tua faccina in alto a destra (lì puoi anche scegliere un'emoji o cambiare nome). Chi organizza può mettere la foto anche agli amici da ⚙️ → *Giocatori*, toccando la faccina. Le foto vengono ritagliate e compresse sul telefono (160×160, pochi KB) e le vede tutto il gruppo.
+**Registrazione al primo avvio**: chi apre l'app per la prima volta trova una schermata a tutto schermo che chiede **nome** e poi **foto**. Se nel gruppo ci sono già dei nomi si parte da **"Chi sei?"** e basta toccare il proprio. Chi è nuovo scrive il nome: se c'è già, l'app lo segnala e si può toccare **Sono io**. Poi si sceglie un'immagine qualsiasi dal telefono e la si sistema: si trascina per spostarla, si pizzica o si usa la barra per ingrandirla. La foto si può saltare (*Salta, la metto dopo*); a chi è registrato senza foto l'app la chiede una volta. Se l'app si apre senza link d'invito, il primo passo chiede di incollarlo, oppure c'è *Non ho un link: organizzo io*. Se il collegamento non va compaiono **Riprova** e **Incolla un altro link**. L'ultima schermata porta anche alla guida per mettere l'app sulla Home.
 
-**Guida**: al primo avvio si apre un tutorial a schede (registrazione con foto, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza). Si riapre da "Come funziona l'app?" in fondo alla scheda Serata o da ⚙️.
+**Foto profilo**: la foto diventa il tuo avatar ovunque: classifica, presenze, chi porta cosa, gufate. Per cambiarla o toglierla tocca la tua faccina in alto a destra (lì puoi anche scegliere un'emoji o cambiare nome). Chi organizza può mettere la foto anche agli amici da ⚙️ → *Giocatori*, toccando la faccina. Le foto vengono ritagliate e compresse sul telefono (160×160, pochi KB) e le vede tutto il gruppo.
+
+**Guida**: al primo avvio, dopo la registrazione, si apre un tutorial a schede: profilo e foto, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza. Si riapre dal riquadro **Come funziona l'app** in fondo alla scheda Serata o da ⚙️.
 
 **Novità**: dopo ogni aggiornamento, chi apre l'app trova un pop-up con le novità che non ha ancora visto (una volta sola). Se l'app era già aperta, ad esempio ripresa dalla Home dell'iPhone, compare il pulsante **"C'è un aggiornamento"**: l'app confronta la sua versione con `version.json`, generato a ogni build. Tutte le novità sono in ⚙️ → **Novità**. Per annunciare una funzione nuova basta aggiungere una voce in cima a `src/lib/changelog.js`.
 
 ## Sulla schermata Home
 
 - **iPhone**: apri il link con Safari → tasto **Condividi** (il quadrato con la freccia; su iOS recenti può stare nel menu **···** accanto all'indirizzo) → **Aggiungi alla schermata Home** → **Aggiungi**.
-- **Android**: Chrome → menu **⋮** → **Installa app** / **Aggiungi a schermata Home**. Quando Chrome lo permette, in ⚙️ → **Sulla Home** c'è direttamente il pulsante **Installa l'app**.
+- **Android**: Chrome → menu **⋮** → **Installa app** / **Aggiungi a schermata Home**. Quando Chrome lo permette, nella guida c'è direttamente il pulsante **Installa adesso**.
 
-La guida passo passo è in ⚙️ → **Sulla Home**. Su iPhone, finché l'app è aperta in Safari, in fondo alla scheda Serata c'è anche un promemoria.
+La guida passo passo si apre dal riquadro **Mettila sulla Home**, sempre in fondo alla scheda Serata, oppure da ⚙️ → **Sulla Home**. Ha due schede, **iPhone** e **Android**, e si apre già su quella del telefono in uso. Ogni passo ha una schermata disegnata con evidenziato il punto da toccare. In fondo c'è il tasto per copiare il link da mandare agli amici.
 
-Sull'iPhone l'app sulla Home ha una memoria separata da Safari. Per questo il link d'invito resta nell'indirizzo (`#join=…`), così l'icona se lo porta dietro. Se un'app appena installata parte vuota, la scheda Serata mostra il riquadro **"Collega l'app al gruppo"**: si incolla lì il link d'invito.
+Sull'iPhone l'app sulla Home ha una memoria separata da Safari. Per questo il link d'invito resta nell'indirizzo (`#join=…`), così l'icona se lo porta dietro. Se un'app appena installata parte vuota, la registrazione chiede subito il link d'invito; c'è anche il riquadro **"Collega l'app al gruppo"** nella scheda Serata.
 
 ## Aspetto
 

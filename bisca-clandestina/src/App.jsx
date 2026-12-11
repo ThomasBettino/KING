@@ -11,6 +11,8 @@ import Tutorial from './components/Tutorial.jsx';
 import Profile from './components/Profile.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import InstallGuide from './components/InstallGuide.jsx';
+import Welcome from './components/Welcome.jsx';
+import { onboardingNeeded } from './lib/onboarding.js';
 import { CHANGELOG, LATEST, unseenSince } from './lib/changelog.js';
 import { newerBuildAvailable } from './lib/update.js';
 import { Avatar } from './components/ui.jsx';
@@ -23,6 +25,7 @@ const TABS = [
 
 const LS_TUTORIAL = 'bisca.v1.tutorial';
 const LS_SEEN = 'bisca.v1.seen'; // ultima versione delle novità già vista
+const LS_ASKED_PHOTO = 'bisca.v1.askedPhoto'; // la foto l'abbiamo già chiesta (una volta basta)
 const lsGet = (k) => {
   try {
     return localStorage.getItem(k);
@@ -58,13 +61,20 @@ export default function App() {
   const [settings, setSettings] = useState(false);
   const [gufa, setGufa] = useState(null);
   const [whoAmI, setWhoAmI] = useState(false);
-  // la guida si apre da sola la prima volta su ogni telefono...
+  // al primo avvio: registrazione (nome + foto); a chi è registrato senza foto la chiediamo una volta
+  const [onboard, setOnboard] = useState(() => onboardingNeeded({ mePlayer: me ? playerById(me) : null, askedPhoto: !!lsGet(LS_ASKED_PHOTO) }));
+  // poi la guida, che si apre da sola la prima volta su ogni telefono...
   const [tutorial, setTutorial] = useState(() => !lsGet(LS_TUTORIAL));
   // ...poi, a ogni aggiornamento, il pop-up con le novità non ancora viste
   const [news, setNews] = useState(() => (lsGet(LS_TUTORIAL) ? { list: unseenSince(lsGet(LS_SEEN)), all: false } : null));
   const [install, setInstall] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
 
+  const closeOnboarding = (next) => {
+    lsSet(LS_ASKED_PHOTO, '1');
+    setOnboard(null);
+    if (next === 'install') setInstall(true);
+  };
   const closeTutorial = () => {
     lsSet(LS_TUTORIAL, '1');
     lsSet(LS_SEEN, LATEST); // chi ha appena visto la guida non ha bisogno delle novità vecchie
@@ -171,10 +181,11 @@ export default function App() {
         />
       )}
       {gufa && <Gufa player={gufa} onClose={() => setGufa(null)} />}
-      {tutorial && <Tutorial hasName={!!me} onClose={closeTutorial} onName={() => { closeTutorial(); setWhoAmI(true); }} />}
+      {onboard && <Welcome mode={onboard} onDone={closeOnboarding} />}
+      {tutorial && !onboard && !install && <Tutorial hasName={!!me} onClose={closeTutorial} onName={() => { closeTutorial(); setWhoAmI(true); }} />}
 
       {whoAmI && <Profile onClose={() => setWhoAmI(false)} />}
-      {news?.list && !tutorial && <WhatsNew releases={news.list} all={news.all} onClose={closeNews} onAction={newsAction} />}
+      {news?.list && !tutorial && !onboard && !install && <WhatsNew releases={news.list} all={news.all} onClose={closeNews} onAction={newsAction} />}
       {install && <InstallGuide onClose={() => setInstall(false)} />}
 
       {updateReady && (

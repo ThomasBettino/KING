@@ -6,7 +6,6 @@ import NightForm from './NightForm.jsx';
 import { countdown, timeShort, mapsUrl, waUrl, eur, dateLong } from '../lib/util.js';
 import { play, buzz, unlockAudio } from '../lib/sounds.js';
 import { parseInvite } from '../lib/remote.js';
-import { isIOS, isStandalone } from '../lib/platform.js';
 
 const SUGGEST = ['🍺 Birre', '🎰 Fiche', '🥔 Patatine', '🍕 Pizza', '🃏 Carte', '🧊 Ghiaccio', '🥤 Bibite'];
 
@@ -16,13 +15,6 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
   const [newItem, setNewItem] = useState('');
   const [joinText, setJoinText] = useState('');
   const [joinErr, setJoinErr] = useState('');
-  const [hintOff, setHintOff] = useState(() => {
-    try {
-      return !!localStorage.getItem('bisca.v1.installHint');
-    } catch {
-      return true;
-    }
-  });
 
   // App vuota e non collegata (es. appena aggiunta alla Home dell'iPhone): prima si collega al gruppo
   const needJoin = !syncEnabled && players.length === 0;
@@ -49,30 +41,6 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
     <p className="card text-center text-sm font-bold text-alt-300">⏳ Mi collego al gruppo…</p>
   ) : null;
 
-  const installHint = !hintOff && isIOS() && !isStandalone() && (
-    <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.05] p-3 pl-4">
-      <Smartphone size={20} className="shrink-0 text-alt-300" />
-      <button className="min-w-0 flex-1 text-left text-sm" onClick={onInstall}>
-        <b className="block">Mettila sulla Home dell’iPhone</b>
-        <span className="text-stone-400">Si apre come un’app vera. Tocca per vedere come.</span>
-      </button>
-      <button
-        className="p-1.5 text-stone-500"
-        onClick={() => {
-          try {
-            localStorage.setItem('bisca.v1.installHint', '1');
-          } catch {
-            /* ignore */
-          }
-          setHintOff(true);
-        }}
-        aria-label="Nascondi"
-      >
-        <X size={16} />
-      </button>
-    </div>
-  );
-
   const whoBanner = !me && !joinCard && (
     <button onClick={onNeedMe} className="card flex w-full items-center gap-3 !border-accent-400/60 text-left shadow-[0_0_28px_-8px] shadow-accent-500/60">
       <span className="text-3xl">👋</span>
@@ -83,10 +51,24 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
       <span className="btn-accent btn-sm shrink-0">Registrati</span>
     </button>
   );
+  // sempre in fondo alla Serata: guida dell'app e come metterla sulla Home
   const helpLink = (
-    <button className="mx-auto flex items-center gap-1.5 text-sm font-bold text-stone-400 underline-offset-4 hover:underline" onClick={onHelp}>
-      <BookOpen size={15} /> Come funziona l'app?
-    </button>
+    <div className="grid grid-cols-2 gap-2.5">
+      <button className="card flex flex-col items-start gap-2.5 !p-4 text-left transition active:scale-95" onClick={onHelp}>
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg"><BookOpen size={19} /></span>
+        <span>
+          <b className="block text-sm leading-tight">Come funziona l’app</b>
+          <span className="mt-0.5 block text-xs text-stone-400">La guida passo passo</span>
+        </span>
+      </button>
+      <button className="card flex flex-col items-start gap-2.5 !border-alt-400/40 !p-4 text-left transition active:scale-95" onClick={onInstall}>
+        <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-alt-400 to-brand-600 text-white shadow-lg"><Smartphone size={19} /></span>
+        <span>
+          <b className="block text-sm leading-tight">Mettila sulla Home</b>
+          <span className="mt-0.5 block text-xs text-stone-400">Passo passo per iPhone e Android</span>
+        </span>
+      </button>
+    </div>
   );
 
   if (!next) {
@@ -100,7 +82,6 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
             <button className="btn-accent" onClick={() => setEdit(true)}><Plus size={16} /> Organizza la prossima serata</button>
           </div>
         </Empty>
-        {installHint}
         {helpLink}
         {edit && <NightForm onClose={() => setEdit(false)} />}
       </div>
@@ -257,7 +238,6 @@ export default function NextNight({ onResults, onNeedMe, onHelp, onInstall }) {
         <Trophy size={18} /> Serata finita? Inserisci i risultati
       </button>
 
-      {installHint}
       {helpLink}
 
       {edit && <NightForm onClose={() => setEdit(false)} />}
