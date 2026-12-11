@@ -129,7 +129,7 @@ const SLIDES = [
   },
   {
     title: 'Per chi organizza',
-    text: 'Con la matita ✏️ crei o modifichi la serata (anche con un titolo). A fine partita tocca Inserisci i risultati: la classifica si aggiorna per tutti. In ⚙️ gestisci giocatori, tema e link d’invito.',
+    text: 'Con la matita ✏️ crei o modifichi la serata (anche con un titolo). A fine partita tocca Inserisci i risultati: la classifica si aggiorna per tutti. In ⚙️ gestisci giocatori, tema e link d’invito, e trovi come mettere l’app sulla Home.',
     last: true,
     demo: (
       <Mock className="space-y-2">

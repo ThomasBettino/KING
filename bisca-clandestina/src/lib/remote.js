@@ -60,9 +60,9 @@ export async function push(cfg, data) {
 }
 
 // Link invito: contiene URL + anon key (pubbliche per design) + codice stanza.
+export const inviteHash = (cfg) => `#join=${btoa(unescape(encodeURIComponent(JSON.stringify({ url: cfg.url, key: cfg.key, room: cfg.room }))))}`;
 export function inviteLink(cfg) {
-  const payload = btoa(unescape(encodeURIComponent(JSON.stringify({ url: cfg.url, key: cfg.key, room: cfg.room }))));
-  return `${location.origin}${location.pathname}#join=${payload}`;
+  return `${location.origin}${location.pathname}${inviteHash(cfg)}`;
 }
 export function parseInvite(hash) {
   const m = /[#&]join=([^&]+)/.exec(hash || '');

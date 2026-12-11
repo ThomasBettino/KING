@@ -1,5 +1,5 @@
 /* Service worker minimale: app shell offline (stale-while-revalidate sullo stesso origin). */
-const CACHE = 'bisca-v1';
+const CACHE = 'bisca-v2'; // cambiare nome svuota la cache vecchia
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './manifest.webmanifest', './icon.svg'])).then(() => self.skipWaiting()));
@@ -16,6 +16,7 @@ self.addEventListener('fetch', (e) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase & co: mai in cache
+  if (url.pathname.endsWith('/version.json')) return; // controllo aggiornamenti: sempre dalla rete
 
   if (req.mode === 'navigate') {
     // network-first per l'HTML, fallback offline

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Check, BookOpen, Camera, X } from 'lucide-react';
+import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Check, BookOpen, Camera, X, Sparkles, Smartphone } from 'lucide-react';
 import Modal from './Modal.jsx';
 import PhotoCropper from './PhotoCropper.jsx';
 import { Avatar } from './ui.jsx';
@@ -8,7 +8,7 @@ import { THEMES, currentTheme, applyTheme } from '../lib/theme.js';
 import { parseInvite } from '../lib/remote.js';
 import { EMOJIS, randomEmoji } from '../lib/util.js';
 
-export default function Settings({ onClose, onHelp }) {
+export default function Settings({ onClose, onHelp, onNews, onInstall }) {
   const s = useStore();
   const { players, me, setMe, addPlayer, updatePlayer, removePlayer, cfg, setCfg, sync, syncEnabled, invite } = s;
   const [name, setName] = useState('');
@@ -85,7 +85,13 @@ export default function Settings({ onClose, onHelp }) {
   return (
     <Modal title="⚙️ Impostazioni" onClose={onClose} wide>
       <div className="space-y-6">
-        <button className="btn-ghost w-full" onClick={onHelp}><BookOpen size={16} /> Come funziona l'app (guida)</button>
+        <div className="grid gap-2">
+          <button className="btn-ghost w-full" onClick={onHelp}><BookOpen size={16} /> Come funziona l'app (guida)</button>
+          <div className="grid grid-cols-2 gap-2">
+            <button className="btn-ghost" onClick={onNews}><Sparkles size={16} /> Novità</button>
+            <button className="btn-ghost" onClick={onInstall}><Smartphone size={16} /> Sulla Home</button>
+          </div>
+        </div>
 
         <section>
           <h3 className="h-title">Aspetto</h3>

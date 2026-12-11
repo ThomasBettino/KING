@@ -6,6 +6,8 @@ import { pull, push, stamp, parseInvite } from '../src/lib/remote.js';
 import { syncRound } from '../src/lib/syncer.js';
 import { initialView, clampView, zoomView, sourceRect } from '../src/lib/photo.js';
 import { sameName } from '../src/lib/util.js';
+import { CHANGELOG, LATEST, BASELINE, ACTIONS, unseenSince } from '../src/lib/changelog.js';
+import { inviteHash } from '../src/lib/remote.js';
 
 // --- remote: header giusti per chiavi nuove e legacy, URL normalizzato, link invito ---
 {
@@ -110,6 +112,30 @@ import { sameName } from '../src/lib/util.js';
   // foto verticale: si parte più in alto del centro (lì di solito c'è la faccia)
   const vp = initialView(1000, 2000, B);
   assert.ok(sourceRect(vp, B).sy < (2000 - 1000) / 2);
+}
+
+// --- novità: versioni in ordine, pop-up solo con quello che non hai visto ---
+{
+  const vs = CHANGELOG.map((r) => r.v);
+  assert.deepEqual(vs, [...vs].sort((a, b) => b - a), 'CHANGELOG va dal più recente');
+  assert.equal(new Set(vs).size, vs.length, 'versioni ripetute');
+  assert.equal(LATEST, vs[0]);
+  for (const r of CHANGELOG) {
+    assert.ok(r.title && r.items.length, `voce ${r.v} vuota`);
+    for (const it of r.items) {
+      assert.ok(it.icon && it.title && it.text, `riga incompleta nella v${r.v}`);
+      if (it.action) assert.ok(ACTIONS[it.action], `azione sconosciuta: ${it.action}`);
+    }
+  }
+  assert.equal(unseenSince(String(LATEST)), null); // già tutto visto
+  assert.deepEqual(unseenSince(null).map((r) => r.v), vs.filter((v) => v > BASELINE)); // chi c'era prima del pop-up
+  assert.deepEqual(unseenSince(String(LATEST - 1)).map((r) => r.v), [LATEST]);
+}
+
+// --- link d'invito: quello nell'indirizzo si rilegge uguale ---
+{
+  const cfg = { url: 'https://abc.supabase.co', key: 'sb_publishable_xyz', room: 'stanza-è-42' };
+  assert.deepEqual(parseInvite('https://x.github.io/KING/' + inviteHash(cfg)), cfg);
 }
 
 // --- nomi doppi in registrazione ---

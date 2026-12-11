@@ -26,6 +26,17 @@ Tre schede:
 
 **Guida**: al primo avvio si apre un tutorial a schede (registrazione con foto, Ci sono / Pacco, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza). Si riapre da "Come funziona l'app?" in fondo alla scheda Serata o da ⚙️.
 
+**Novità**: dopo ogni aggiornamento, chi apre l'app trova un pop-up con le novità che non ha ancora visto (una volta sola). Se l'app era già aperta, ad esempio ripresa dalla Home dell'iPhone, compare il pulsante **"C'è un aggiornamento"**: l'app confronta la sua versione con `version.json`, generato a ogni build. Tutte le novità sono in ⚙️ → **Novità**. Per annunciare una funzione nuova basta aggiungere una voce in cima a `src/lib/changelog.js`.
+
+## Sulla schermata Home
+
+- **iPhone**: apri il link con Safari → tasto **Condividi** (il quadrato con la freccia; su iOS recenti può stare nel menu **···** accanto all'indirizzo) → **Aggiungi alla schermata Home** → **Aggiungi**.
+- **Android**: Chrome → menu **⋮** → **Installa app** / **Aggiungi a schermata Home**. Quando Chrome lo permette, in ⚙️ → **Sulla Home** c'è direttamente il pulsante **Installa l'app**.
+
+La guida passo passo è in ⚙️ → **Sulla Home**. Su iPhone, finché l'app è aperta in Safari, in fondo alla scheda Serata c'è anche un promemoria.
+
+Sull'iPhone l'app sulla Home ha una memoria separata da Safari. Per questo il link d'invito resta nell'indirizzo (`#join=…`), così l'icona se lo porta dietro. Se un'app appena installata parte vuota, la scheda Serata mostra il riquadro **"Collega l'app al gruppo"**: si incolla lì il link d'invito.
+
 ## Aspetto
 
 ⚙️ → **Aspetto** cambia tema: **Neon Notte** (default), **Velluto**, **Tavolo verde**. Ogni scheda ha il suo sfondo. I colori sono variabili CSS in `src/index.css`: per un tema nuovo basta aggiungere un blocco `[data-theme='...']` e una voce in `src/lib/theme.js`.
