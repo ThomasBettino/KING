@@ -29,33 +29,28 @@ const SLIDES = [
     ),
   },
   {
-    title: '1 · Registrati',
-    text: 'Tocca il ❓ in alto a destra. Se il tuo nome c’è già toccalo. Se sei nuovo tocca Foto, scegli un’immagine dal telefono (se vuoi), scrivi il nome e premi Entra. Il telefono se lo ricorda; per cambiare foto tocca la tua faccina in alto.',
+    title: '1 · Il tuo profilo',
+    text: 'La prima volta l’app ti chiede nome e foto. Per cambiarli tocca la tua faccina in alto a destra: lì puoi anche scegliere un’emoji. Se usi il telefono di un altro, tocca «Non sei tu?».',
     nameCta: true,
     demo: (
       <Mock className="space-y-3">
         <div className="flex items-center justify-between">
           <span className="font-display text-lg uppercase">♠ I Ludopatici</span>
           <div className="flex gap-1.5">
-            <Dot hot>❓</Dot>
+            <Dot hot>😎</Dot>
             <Dot><Cog size={15} /></Dot>
           </div>
         </div>
-        <div className="rounded-2xl bg-black/30 p-3">
-          <div className="font-display text-lg uppercase text-gradient">Chi sei?</div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            <span className="chip">🦈 Marco</span>
-            <span className="chip">🐺 Luca</span>
-            <span className="chip">🐍 Sara</span>
-          </div>
-          <div className="mt-3 text-[10px] font-extrabold uppercase tracking-[0.18em] text-stone-400">Sei nuovo? Registrati</div>
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="flex h-12 w-12 shrink-0 animate-pulse flex-col items-center justify-center rounded-full border-2 border-dashed border-accent-400/80 bg-accent-500/15 text-accent-300">
-              <Camera size={15} />
-              <span className="text-[8px] font-extrabold uppercase">Foto</span>
+        <div className="flex items-center gap-3 rounded-2xl bg-black/30 p-3">
+          <span className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 text-3xl">
+            😎
+            <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-accent-500 text-accent-on ring-2 ring-ink-900">
+              <Camera size={12} />
             </span>
-            <span className="min-w-0 flex-1 truncate rounded-xl border border-white/10 px-3 py-2 text-xs text-stone-400">Il tuo nome</span>
-            <span className="btn-accent btn-sm">Entra</span>
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="font-display text-lg uppercase text-gradient">Il tuo profilo</div>
+            <span className="btn-accent btn-sm mt-1.5">Cambia foto</span>
           </div>
         </div>
       </Mock>

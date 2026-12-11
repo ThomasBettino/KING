@@ -12,6 +12,14 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 5,
+    title: 'Registrazione e app sulla Home',
+    items: [
+      { icon: '🪪', title: 'Registrazione al primo avvio', text: 'Chi apre l’app per la prima volta sceglie il suo nome e mette la sua foto. A chi è già registrato senza foto la chiediamo una volta.' },
+      { icon: '📲', title: 'Tasto «Mettila sulla Home»', text: 'In fondo alla scheda Serata: la guida passo passo, con le schermate, per iPhone e per Android.', action: 'install' },
+    ],
+  },
+  {
     v: 4,
     title: 'Novità sempre in vista',
     items: [
