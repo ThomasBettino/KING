@@ -1,0 +1,45 @@
+name: Pubblica I Ludopatici su GitHub Pages
+
+# A ogni modifica dell'app su master: test, build e pubblicazione sul branch gh-pages,
+# che GitHub Pages serve su https://<utente>.github.io/<repository>/
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'bisca-clandestina/**'
+      - '.github/workflows/deploy-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bisca-clandestina
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bisca-clandestina/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Pubblica sul branch gh-pages
+        working-directory: bisca-clandestina/dist
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          touch .nojekyll
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Pubblica ${GITHUB_SHA}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Font self-hosted (solo glifi latini): funzionano offline e dentro le pagine protette */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'DM Sans Variable';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+}
+
+/* ───────────── TEMI ─────────────
+   Ogni tema definisce le stesse variabili (canali RGB separati da spazio). */
+:root,
+[data-theme='neon'] {
+  --ink-950: 8 5 16;  --ink-900: 13 9 24;  --ink-800: 21 15 38;  --ink-700: 31 23 54;  --ink-600: 45 34 78;  --ink-500: 66 51 110;
+  --accent-300: 255 166 214; --accent-400: 255 98 178; --accent-500: 245 52 150; --accent-600: 205 20 112; --on-accent: 255 255 255;
+  --brand-500: 124 92 255; --brand-600: 98 68 235; --brand-700: 74 50 190; --brand-800: 50 34 140; --brand-900: 32 22 95; --brand-950: 20 13 62;
+  --alt-300: 150 236 255; --alt-400: 80 220 252; --alt-500: 30 190 240;
+  --ok-300: 150 255 200; --ok-400: 70 240 160; --ok-500: 28 210 130;
+  --hot-400: 255 96 112; --hot-500: 240 50 80; --hot-600: 200 28 60;
+  --fg-100: 247 243 255; --fg-200: 230 224 248; --fg-300: 200 192 224; --fg-400: 160 150 190; --fg-500: 122 112 152; --fg-600: 88 80 114;
+  --hero-a: 255 62 160; --hero-b: 96 60 240;
+}
+[data-theme='velluto'] {
+  --ink-950: 14 6 8;  --ink-900: 22 10 13;  --ink-800: 33 15 19;  --ink-700: 47 22 27;  --ink-600: 66 33 39;  --ink-500: 90 47 54;
+  --accent-300: 246 226 170; --accent-400: 232 196 112; --accent-500: 208 160 64; --accent-600: 164 120 36; --on-accent: 30 12 14;
+  --brand-500: 176 44 66; --brand-600: 146 30 52; --brand-700: 116 22 42; --brand-800: 86 16 32; --brand-900: 58 11 23; --brand-950: 38 7 15;
+  --alt-300: 250 190 150; --alt-400: 236 150 100; --alt-500: 214 112 70;
+  --ok-300: 170 230 180; --ok-400: 110 200 140; --ok-500: 70 170 110;
+  --hot-400: 244 100 86; --hot-500: 218 60 52; --hot-600: 172 36 36;
+  --fg-100: 250 241 226; --fg-200: 236 224 202; --fg-300: 212 197 174; --fg-400: 172 154 132; --fg-500: 132 116 98; --fg-600: 98 86 72;
+  --hero-a: 170 38 62; --hero-b: 64 12 26;
+}
+[data-theme='tavolo'] {
+  --ink-950: 6 10 8;  --ink-900: 11 17 14;  --ink-800: 17 26 21;  --ink-700: 25 37 30;  --ink-600: 36 52 43;  --ink-500: 54 74 62;
+  --accent-300: 246 221 138; --accent-400: 233 199 90; --accent-500: 212 175 55; --accent-600: 176 141 30; --on-accent: 8 12 10;
+  --brand-500: 27 122 86; --brand-600: 20 96 68; --brand-700: 14 71 51; --brand-800: 10 51 38; --brand-900: 7 35 25; --brand-950: 4 22 15;
+  --alt-300: 140 230 200; --alt-400: 90 212 176; --alt-500: 50 186 150;
+  --ok-300: 110 231 183; --ok-400: 52 211 153; --ok-500: 16 185 129;
+  --hot-400: 224 51 79; --hot-500: 194 22 47; --hot-600: 155 16 37;
+  --fg-100: 245 245 240; --fg-200: 230 230 222; --fg-300: 208 208 198; --fg-400: 160 164 154; --fg-500: 116 122 114; --fg-600: 84 90 82;
+  --hero-a: 22 110 78; --hero-b: 6 40 28;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: rgb(var(--ink-950));
+  color: rgb(var(--fg-100));
+  font-family: 'DM Sans Variable', 'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button { touch-action: manipulation; }
+input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iOS */
+
+/* ───────────── SFONDI ─────────────
+   Tre scene a dissolvenza (una per scheda) + pattern di semi di carte. */
+.scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: rgb(var(--ink-950)); pointer-events: none; }
+.scene-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
+[data-tab='home'] .l-home, [data-tab='rank'] .l-rank, [data-tab='timer'] .l-timer { opacity: 1; }
+.l-home {
+  background:
+    radial-gradient(70% 45% at 0% 0%, rgb(var(--accent-500) / 0.34), transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, rgb(var(--brand-600) / 0.5), transparent 70%),
+    radial-gradient(40% 30% at 90% 15%, rgb(var(--alt-500) / 0.14), transparent 70%);
+}
+.l-rank {
+  background:
+    radial-gradient(65% 45% at 100% 0%, rgb(var(--alt-500) / 0.26), transparent 70%),
+    radial-gradient(70% 50% at 0% 100%, rgb(var(--accent-500) / 0.3), transparent 70%),
+    radial-gradient(50% 35% at 10% 20%, rgb(var(--brand-600) / 0.3), transparent 70%);
+}
+.l-timer {
+  background:
+    radial-gradient(75% 45% at 50% 0%, rgb(var(--hot-500) / 0.3), transparent 70%),
+    radial-gradient(70% 45% at 50% 100%, rgb(var(--brand-600) / 0.5), transparent 70%);
+}
+.scene-suits {
+  position: absolute; inset: 0; opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170' fill='white'%3E%3Cg transform='translate(14 18) rotate(-12) scale(1.3)'%3E%3Cpath d='M12 2C8 7 3 10 3 14a4.5 4.5 0 0 0 8 2.7c-.1 2-.8 3.7-2.5 5.3h7c-1.7-1.6-2.4-3.3-2.5-5.3a4.5 4.5 0 0 0 8-2.7c0-4-5-7-9-12z'/%3E%3C/g%3E%3Cg transform='translate(104 10) rotate(10) scale(1.1)'%3E%3Cpath d='M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21z'/%3E%3C/g%3E%3Cg transform='translate(110 98) rotate(-8) scale(1.25)'%3E%3Cpath d='M12 2l7 10-7 10-7-10z'/%3E%3C/g%3E%3Cg transform='translate(22 104) rotate(14) scale(1.1)'%3E%3Cpath d='M12 2.5a4 4 0 0 0-3.4 6.1 4.2 4.2 0 1 0 2.4 7.6c-.1 2-.8 3.7-2.5 5.3h7c-1.7-1.6-2.4-3.3-2.5-5.3a4.2 4.2 0 1 0 2.4-7.6A4 4 0 0 0 12 2.5z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 170px 170px;
+}
+.scene-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgb(0 0 0 / 0.55)); }
+
+@layer components {
+  /* superfici */
+  .card {
+    @apply relative rounded-[26px] p-4 backdrop-blur-md;
+    background: linear-gradient(160deg, rgb(var(--ink-700) / 0.78), rgb(var(--ink-800) / 0.72));
+    border: 1px solid rgb(255 255 255 / 0.08);
+    box-shadow: 0 14px 34px -14px rgb(0 0 0 / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  }
+  /* biglietto della serata: due metà con tacche semicircolari */
+  .ticket { filter: drop-shadow(0 20px 28px rgb(var(--hero-a) / 0.28)); }
+  .ticket-top, .ticket-bottom { position: relative; }
+  .ticket-top {
+    border-radius: 28px 28px 0 0;
+    background:
+      radial-gradient(90% 120% at 100% 0%, rgb(255 255 255 / 0.16), transparent 55%),
+      linear-gradient(135deg, rgb(var(--hero-a)) 0%, rgb(var(--hero-b)) 100%);
+    -webkit-mask: radial-gradient(circle 13px at 0 100%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, #0000 96%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 13px at 0 100%, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 100%, #0000 96%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket-bottom {
+    border-radius: 0 0 28px 28px;
+    background: linear-gradient(180deg, rgb(var(--ink-700)), rgb(var(--ink-800)));
+    -webkit-mask: radial-gradient(circle 13px at 0 0, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, #0000 96%, #000) right / 51% 100% no-repeat;
+    mask: radial-gradient(circle 13px at 0 0, #0000 96%, #000) left / 51% 100% no-repeat, radial-gradient(circle 13px at 100% 0, #0000 96%, #000) right / 51% 100% no-repeat;
+  }
+  .ticket-bottom::before {
+    content: ''; position: absolute; left: 22px; right: 22px; top: -1px;
+    border-top: 2px dashed rgb(255 255 255 / 0.22);
+  }
+
+  /* bottoni */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-extrabold tracking-wide transition active:scale-95 disabled:opacity-40 disabled:active:scale-100;
+  }
+  .btn-accent { @apply btn bg-gradient-to-br from-accent-400 to-accent-600 text-accent-on shadow-lg shadow-accent-500/40 hover:brightness-110; }
+  .btn-ok { @apply btn bg-gradient-to-br from-ok-300 to-ok-500 text-ink-950 shadow-lg shadow-ok-500/30 hover:brightness-110; }
+  .btn-hot { @apply btn bg-gradient-to-br from-hot-400 to-hot-600 text-white shadow-lg shadow-hot-500/40 hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/[0.12] bg-white/[0.06] text-stone-200 hover:bg-white/10; }
+  .btn-sm { @apply px-3.5 py-2 text-xs; }
+
+  /* form */
+  .input {
+    @apply w-full rounded-2xl border border-white/10 bg-ink-900/80 px-4 py-3 text-stone-100 placeholder:text-stone-500 focus:border-accent-400 focus:outline-none focus:ring-2 focus:ring-accent-500/40;
+  }
+  .label { @apply mb-1.5 block text-[11px] font-extrabold uppercase tracking-[0.18em] text-alt-300/90; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1 text-xs font-bold; }
+
+  /* titoli */
+  .h-title { @apply mb-3 flex items-center gap-2 font-display text-xl uppercase tracking-wide text-stone-100; }
+  .h-title::before { content: ''; width: 6px; height: 1.05em; border-radius: 9999px; background: linear-gradient(180deg, rgb(var(--accent-400)), rgb(var(--alt-400))); }
+  .text-gradient { background: linear-gradient(90deg, rgb(var(--accent-300)), rgb(var(--accent-500)) 55%, rgb(var(--alt-400))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+.safe-t { padding-top: env(safe-area-inset-top); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.digit { display: inline-block; width: 0.6em; text-align: center; }
+.colon { display: inline-block; width: 0.32em; text-align: center; }
