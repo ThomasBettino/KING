@@ -32,18 +32,31 @@ async function call(url, opts) {
   throw new Error(`Supabase ${r.status}: ${body}`);
 }
 
-export async function pull(cfg) {
-  const r = await call(`${base(cfg)}/rest/v1/rooms?id=eq.${encodeURIComponent(cfg.room)}&select=data`, { headers: headers(cfg) });
+const roomUrl = (cfg) => `${base(cfg)}/rest/v1/rooms?id=eq.${encodeURIComponent(cfg.room)}`;
+
+/** Solo la data dell'ultima modifica della stanza: pochi byte, si può chiedere spesso. */
+export async function stamp(cfg) {
+  const r = await call(`${roomUrl(cfg)}&select=updated_at`, { headers: headers(cfg) });
   const rows = await r.json();
-  return rows[0]?.data || null;
+  return rows[0]?.updated_at || null;
 }
 
+/** Tutti i dati della stanza (foto comprese) + la data dell'ultima modifica. */
+export async function pull(cfg) {
+  const r = await call(`${roomUrl(cfg)}&select=data,updated_at`, { headers: headers(cfg) });
+  const rows = await r.json();
+  return { data: rows[0]?.data || null, stamp: rows[0]?.updated_at || null };
+}
+
+/** Salva i dati; ritorna la nuova data di modifica come la scrive il server. */
 export async function push(cfg, data) {
-  await call(`${base(cfg)}/rest/v1/rooms?on_conflict=id`, {
+  const r = await call(`${base(cfg)}/rest/v1/rooms?on_conflict=id&select=updated_at`, {
     method: 'POST',
-    headers: headers(cfg, { Prefer: 'resolution=merge-duplicates,return=minimal' }),
+    headers: headers(cfg, { Prefer: 'resolution=merge-duplicates,return=representation' }),
     body: JSON.stringify({ id: cfg.room, data, updated_at: new Date().toISOString() }),
   });
+  const rows = await r.json().catch(() => null);
+  return (Array.isArray(rows) && rows[0]?.updated_at) || null;
 }
 
 // Link invito: contiene URL + anon key (pubbliche per design) + codice stanza.

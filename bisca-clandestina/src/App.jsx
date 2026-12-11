@@ -8,7 +8,7 @@ import Settings from './components/Settings.jsx';
 import ResultForm from './components/ResultForm.jsx';
 import Gufa from './components/Gufa.jsx';
 import Tutorial from './components/Tutorial.jsx';
-import Modal from './components/Modal.jsx';
+import Profile from './components/Profile.jsx';
 import { Avatar } from './components/ui.jsx';
 
 const TABS = [
@@ -28,7 +28,7 @@ const Scene = () => (
 );
 
 export default function App() {
-  const { players, me, setMe, addPlayer, sync, syncEnabled, syncNow, playerById } = useStore();
+  const { me, sync, syncEnabled, syncNow, playerById } = useStore();
   const [tab, setTab] = useState(() => {
     const t = localStorage.getItem('bisca.v1.tab');
     return TABS.some((x) => x.id === t) ? t : 'home'; // schede vecchie (ignorante/conti) -> home
@@ -37,7 +37,6 @@ export default function App() {
   const [settings, setSettings] = useState(false);
   const [gufa, setGufa] = useState(null);
   const [whoAmI, setWhoAmI] = useState(false);
-  const [newName, setNewName] = useState('');
   // la guida si apre da sola la prima volta su ogni telefono
   const [tutorial, setTutorial] = useState(() => {
     try {
@@ -82,7 +81,7 @@ export default function App() {
               >
                 <SyncIcon size={17} className={sync.status === 'syncing' ? 'animate-spin' : ''} />
               </button>
-              <button onClick={() => setWhoAmI(true)} className="rounded-full ring-2 ring-accent-400/70" aria-label="Chi sei">
+              <button onClick={() => setWhoAmI(true)} className="rounded-full ring-2 ring-accent-400/70" aria-label={mePlayer ? 'Il tuo profilo' : 'Chi sei'}>
                 {mePlayer ? <Avatar p={mePlayer} size={40} /> : <span className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-base">❓</span>}
               </button>
               <button onClick={() => setSettings(true)} className={`${round} text-stone-200`} aria-label="Impostazioni"><Cog size={18} /></button>
@@ -121,31 +120,7 @@ export default function App() {
       {gufa && <Gufa player={gufa} onClose={() => setGufa(null)} />}
       {tutorial && <Tutorial hasName={!!me} onClose={closeTutorial} onName={() => { closeTutorial(); setWhoAmI(true); }} />}
 
-      {whoAmI && (
-        <Modal title="Chi sei?" onClose={() => setWhoAmI(false)}>
-          <p className="mb-3 text-sm text-stone-400">Se il tuo nome c'è già, toccalo. Se non c'è, scrivilo qui sotto e premi <b className="text-stone-200">Entra</b>. Il telefono se lo ricorda.</p>
-          <div className="flex flex-wrap gap-2">
-            {players.map((p) => (
-              <button key={p.id} className={`chip !py-2 !text-sm ${me === p.id ? 'border-accent-400 bg-accent-500/20 text-accent-300' : ''}`} onClick={() => { setMe(p.id); setWhoAmI(false); }}>
-                {p.emoji} {p.name}
-              </button>
-            ))}
-          </div>
-          <form
-            className="mt-4 flex gap-2"
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!newName.trim()) return;
-              setMe(addPlayer(newName, ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁'][Math.floor(Math.random() * 8)]));
-              setNewName('');
-              setWhoAmI(false);
-            }}
-          >
-            <input className="input" placeholder="Non ci sono? Scrivi il tuo nome" value={newName} onChange={(e) => setNewName(e.target.value)} maxLength={20} />
-            <button className="btn-accent">Entra</button>
-          </form>
-        </Modal>
-      )}
+      {whoAmI && <Profile onClose={() => setWhoAmI(false)} />}
     </div>
   );
 }

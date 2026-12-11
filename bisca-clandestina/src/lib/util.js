@@ -51,6 +51,13 @@ export const waUrl = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`
 
 export const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
+/** Emoji usate come avatar quando un giocatore non ha la foto */
+export const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
+export const randomEmoji = () => pick(EMOJIS);
+
+/** Stesso nome a meno di maiuscole e spazi */
+export const sameName = (a, b) => (a || '').trim().toLowerCase().replace(/\s+/g, ' ') === (b || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
 /** JSON stringify con chiavi ordinate: utile per confrontare stati */
 export const stable = (v) =>
   JSON.stringify(v, (_, x) =>

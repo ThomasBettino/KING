@@ -1,18 +1,18 @@
 import { useRef, useState } from 'react';
-import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Copy, Check, BookOpen } from 'lucide-react';
+import { Trash2, Download, Upload, Link2, Cloud, UserPlus, Check, BookOpen, Camera, X } from 'lucide-react';
 import Modal from './Modal.jsx';
+import PhotoCropper from './PhotoCropper.jsx';
 import { Avatar } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
 import { THEMES, currentTheme, applyTheme } from '../lib/theme.js';
 import { parseInvite } from '../lib/remote.js';
-
-const EMOJIS = ['🦈', '🐺', '🎩', '🦊', '🐍', '🤡', '🐷', '🦁', '🐻', '🦉', '🐙', '🦄', '💀', '👽', '🤠', '😎'];
+import { EMOJIS, randomEmoji } from '../lib/util.js';
 
 export default function Settings({ onClose, onHelp }) {
   const s = useStore();
   const { players, me, setMe, addPlayer, updatePlayer, removePlayer, cfg, setCfg, sync, syncEnabled, invite } = s;
   const [name, setName] = useState('');
-  const [emoji, setEmoji] = useState(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
+  const [emoji, setEmoji] = useState(randomEmoji);
   const [msg, setMsg] = useState('');
   const [copied, setCopied] = useState(false);
   const [theme, setTheme] = useState(currentTheme);
@@ -29,6 +29,19 @@ export default function Settings({ onClose, onHelp }) {
     setMsg('✅ Collegato: ora vedi i dati del gruppo');
   };
   const file = useRef();
+  // foto dei giocatori: chi organizza può metterla anche per gli amici
+  const photoInput = useRef();
+  const photoFor = useRef(null);
+  const [crop, setCrop] = useState(null); // { file, id }
+  const pickPhoto = (id) => {
+    photoFor.current = id;
+    photoInput.current?.click();
+  };
+  const onPhoto = (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (f && photoFor.current) setCrop({ file: f, id: photoFor.current });
+  };
 
   const add = (e) => {
     e.preventDefault();
@@ -36,7 +49,7 @@ export default function Settings({ onClose, onHelp }) {
     const id = addPlayer(name, emoji);
     if (!me) setMe(id);
     setName('');
-    setEmoji(EMOJIS[Math.floor(Math.random() * EMOJIS.length)]);
+    setEmoji(randomEmoji());
   };
 
   const download = () => {
@@ -97,13 +110,25 @@ export default function Settings({ onClose, onHelp }) {
           <ul className="space-y-2">
             {players.map((p) => (
               <li key={p.id} className="flex items-center gap-2 rounded-xl border border-white/10 bg-ink-800 p-2">
-                <Avatar p={p} />
-                <input className="input !py-1.5" defaultValue={p.name} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && updatePlayer(p.id, { name: e.target.value.trim() })} />
-                <button className={`btn-sm ${me === p.id ? 'btn-accent' : 'btn-ghost'}`} onClick={() => setMe(p.id)}>{me === p.id ? 'Sei tu' : 'Sono io'}</button>
+                <div className="relative shrink-0">
+                  <button type="button" className="relative block rounded-full" onClick={() => pickPhoto(p.id)} aria-label={`${p.photo ? 'Cambia' : 'Metti'} la foto di ${p.name}`} title="Foto">
+                    <Avatar p={p} size={40} />
+                    <span className="absolute -bottom-1 -right-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-accent-500 text-accent-on ring-2 ring-ink-800"><Camera size={10} /></span>
+                  </button>
+                  {p.photo && (
+                    <button type="button" className="absolute -left-1 -top-1 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-hot-500 text-white ring-2 ring-ink-800" onClick={() => confirm(`Togliere la foto di ${p.name}?`) && updatePlayer(p.id, { photo: '' })} aria-label={`Togli la foto di ${p.name}`}>
+                      <X size={11} />
+                    </button>
+                  )}
+                </div>
+                <input className="input min-w-0 flex-1 !py-1.5" defaultValue={p.name} onBlur={(e) => e.target.value.trim() && e.target.value !== p.name && updatePlayer(p.id, { name: e.target.value.trim() })} />
+                <button className={`btn-sm shrink-0 whitespace-nowrap ${me === p.id ? 'btn-accent' : 'btn-ghost'}`} onClick={() => setMe(p.id)}>{me === p.id ? 'Sei tu' : 'Sono io'}</button>
                 <button className="p-1.5 text-stone-500 hover:text-hot-400" onClick={() => confirm(`Rimuovere ${p.name}? (lo storico resta nei conti)`) && removePlayer(p.id)}><Trash2 size={16} /></button>
               </li>
             ))}
           </ul>
+          {players.length > 0 && <p className="mt-2 text-[11px] text-stone-500">Tocca la faccina per mettere o cambiare la foto di un giocatore.</p>}
+          <input ref={photoInput} type="file" accept="image/*" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={onPhoto} />
           <form onSubmit={add} className="mt-3 space-y-2">
             <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
               {EMOJIS.map((e) => (
@@ -169,6 +194,7 @@ export default function Settings({ onClose, onHelp }) {
         </section>
         {msg && <p className="text-center text-sm text-accent-300">{msg}</p>}
       </div>
+      {crop && <PhotoCropper file={crop.file} onDone={(url) => { updatePlayer(crop.id, { photo: url }); setCrop(null); }} onCancel={() => setCrop(null)} />}
     </Modal>
   );
 }

@@ -147,7 +147,8 @@ input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iOS 
   .text-gradient { background: linear-gradient(90deg, rgb(var(--accent-300)), rgb(var(--accent-500)) 55%, rgb(var(--alt-400))); -webkit-background-clip: text; background-clip: text; color: transparent; }
 }
 
-.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+/* almeno 20px sotto (come pb-5), di più sugli iPhone con la barra home */
+.safe-b { padding-bottom: max(env(safe-area-inset-bottom), 1.25rem); }
 .safe-t { padding-top: env(safe-area-inset-top); }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .digit { display: inline-block; width: 0.6em; text-align: center; }

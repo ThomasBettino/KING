@@ -18,9 +18,9 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
       <span className="text-3xl">👋</span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-lg uppercase tracking-wide">Chi sei?</span>
-        <span className="block text-sm text-stone-300">Tocca qui e scrivi il tuo nome per poter dire se ci sei.</span>
+        <span className="block text-sm text-stone-300">Tocca qui: scegli il tuo nome o registrati con nome e foto.</span>
       </span>
-      <span className="btn-accent btn-sm shrink-0">Il mio nome</span>
+      <span className="btn-accent btn-sm shrink-0">Registrati</span>
     </button>
   );
   const helpLink = (
@@ -99,7 +99,7 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
 
         <div className="ticket-bottom px-5 pb-5 pt-6">
           <div className="grid grid-cols-2 gap-2.5">
-            <Info icon={<Home size={14} />} label="A casa di" value={host ? `${host.emoji} ${host.name}` : '—'} />
+            <Info icon={<Home size={14} />} label="A casa di" value={host ? <><Avatar p={host} size={20} className="-mt-0.5 mr-1.5" />{host.name}</> : '—'} />
             <Info icon={<Euro size={14} />} label="Buy-in" value={eur(next.buyIn)} />
             <Info icon={<RefreshCw size={14} />} label="Rebuy" value={next.rebuyAllowed ? `Sì · ${eur(next.rebuyCost)}` : 'No'} />
             <Info icon={<Users size={14} />} label="Posti" value={`${going.length}/${next.maxSeats}${full ? ' · PIENO' : ''}`} />
@@ -165,8 +165,8 @@ export default function NextNight({ onResults, onNeedMe, onHelp }) {
               <li key={b.id} className="flex items-center gap-2 rounded-2xl border border-white/[0.08] bg-black/25 p-2 pl-4">
                 <span className="flex-1 text-sm font-bold">{b.label}</span>
                 {by ? (
-                  <button className={`chip ${mine ? '!border-accent-400 !bg-accent-500/20 text-accent-300' : ''}`} onClick={() => (mine ? claimBring(b.id, null) : null)} title={mine ? 'Tocca per rinunciare' : ''}>
-                    {by.emoji} {by.name}{mine && <X size={12} />}
+                  <button className={`chip !pl-1 ${mine ? '!border-accent-400 !bg-accent-500/20 text-accent-300' : ''}`} onClick={() => (mine ? claimBring(b.id, null) : null)} title={mine ? 'Tocca per rinunciare' : ''}>
+                    <Avatar p={by} size={20} /> {by.name}{mine && <X size={12} />}
                   </button>
                 ) : (
                   <button className="btn-accent btn-sm" onClick={() => (me ? claimBring(b.id, me) : onNeedMe())}>Lo porto io</button>

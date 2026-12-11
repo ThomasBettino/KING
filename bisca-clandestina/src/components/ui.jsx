@@ -1,13 +1,23 @@
 import { eur } from '../lib/util.js';
 
-export const Avatar = ({ p, size = 36 }) => (
-  <span
-    className="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 shadow-inner ring-1 ring-white/20"
-    style={{ width: size, height: size, fontSize: size * 0.55 }}
-  >
-    {p?.emoji || '🃏'}
-  </span>
-);
+/** Foto del giocatore se l'ha caricata, altrimenti la sua emoji */
+export const Avatar = ({ p, size = 36, className = '' }) =>
+  p?.photo ? (
+    <img
+      src={p.photo}
+      alt=""
+      draggable={false}
+      className={`inline-block shrink-0 rounded-full bg-ink-800 object-cover align-middle ring-1 ring-white/20 ${className}`}
+      style={{ width: size, height: size }}
+    />
+  ) : (
+    <span
+      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 align-middle shadow-inner ring-1 ring-white/20 ${className}`}
+      style={{ width: size, height: size, fontSize: size * 0.55 }}
+    >
+      {p?.emoji || '🃏'}
+    </span>
+  );
 
 export const Money = ({ v, className = '', big = false }) => (
   <span className={`font-display tabular-nums tracking-wide ${big ? 'text-[1.7rem] leading-none' : 'text-lg'} ${v > 0 ? 'text-ok-400' : v < 0 ? 'text-hot-400' : 'text-stone-400'} ${className}`}>

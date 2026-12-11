@@ -2,7 +2,10 @@ import assert from 'node:assert/strict';
 import { mergeStates } from '../src/lib/merge.js';
 import { computeStats, sortRows } from '../src/lib/stats.js';
 import { demoState } from '../src/lib/demo.js';
-import { pull, parseInvite } from '../src/lib/remote.js';
+import { pull, push, stamp, parseInvite } from '../src/lib/remote.js';
+import { syncRound } from '../src/lib/syncer.js';
+import { initialView, clampView, zoomView, sourceRect } from '../src/lib/photo.js';
+import { sameName } from '../src/lib/util.js';
 
 // --- remote: header giusti per chiavi nuove e legacy, URL normalizzato, link invito ---
 {
@@ -24,6 +27,94 @@ import { pull, parseInvite } from '../src/lib/remote.js';
   globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); };
   await assert.rejects(pull(cfg), /Non riesco a raggiungere Supabase/);
 }
+
+// --- remote: controllo leggero (solo updated_at), pull con data, push che ritorna la data del server ---
+{
+  const calls = [];
+  const cfg = { url: 'https://abc.supabase.co', key: 'sb_publishable_xyz', room: 'r1' };
+  globalThis.fetch = async (url, opts) => {
+    calls.push({ url, opts });
+    if (opts && opts.method === 'POST') return { ok: true, json: async () => [{ updated_at: '2026-12-11T10:00:00.5+00:00' }] };
+    return { ok: true, json: async () => [{ updated_at: 'S1', data: { players: [] } }] };
+  };
+  assert.equal(await stamp(cfg), 'S1');
+  assert.ok(calls[0].url.endsWith('rooms?id=eq.r1&select=updated_at'), calls[0].url);
+  assert.deepEqual(await pull(cfg), { data: { players: [] }, stamp: 'S1' });
+  assert.ok(calls[1].url.endsWith('&select=data,updated_at'));
+  assert.equal(await push(cfg, { players: [] }), '2026-12-11T10:00:00.5+00:00');
+  assert.ok(calls[2].url.includes('on_conflict=id') && calls[2].url.includes('select=updated_at'));
+  assert.match(calls[2].opts.headers.Prefer, /return=representation/);
+  globalThis.fetch = async () => ({ ok: true, json: async () => [] });
+  assert.deepEqual(await pull(cfg), { data: null, stamp: null });
+  assert.equal(await stamp(cfg), null);
+}
+
+// --- sync: scarica tutto (foto comprese) solo quando sul server è cambiato qualcosa ---
+{
+  const cfg = { url: 'https://abc.supabase.co', key: 'k', room: 'r1' };
+  const server = { stamp: null, data: null, n: 0 };
+  const log = [];
+  const io = {
+    stamp: async () => { log.push('stamp'); return server.stamp; },
+    pull: async () => { log.push('pull'); return { data: server.data, stamp: server.stamp }; },
+    push: async (_c, d) => { log.push('push'); server.data = structuredClone(d); server.stamp = `S${++server.n}`; return server.stamp; },
+  };
+  const photo = 'data:image/webp;base64,' + 'A'.repeat(9000);
+  let local = { players: [{ id: 'a', name: 'Anna', emoji: '🦈', photo, t: 1 }], nights: [], nextNight: null };
+  // 1) stanza vuota: scarica, poi carica i dati locali
+  let r = await syncRound(cfg, local, null, io);
+  assert.deepEqual(log.splice(0), ['stamp', 'pull', 'push']);
+  assert.equal(r.cache.stamp, 'S1');
+  // 2) niente di nuovo: solo il controllo leggero, nessun download né upload
+  r = await syncRound(cfg, local, r.cache, io);
+  assert.deepEqual(log.splice(0), ['stamp']);
+  assert.equal(r.localChanged, false);
+  // 3) modifica locale: carica senza riscaricare
+  local = structuredClone(local); local.players.push({ id: 'b', name: 'Bea', emoji: '🐺', t: 2 });
+  r = await syncRound(cfg, local, r.cache, io);
+  assert.deepEqual(log.splice(0), ['stamp', 'push']);
+  // 4) un altro telefono cambia la foto: il controllo lo vede e scarica
+  server.data.players.find((p) => p.id === 'b').photo = 'data:image/jpeg;base64,BBBB';
+  server.data.players.find((p) => p.id === 'b').t = 3;
+  server.stamp = 'S-altro';
+  r = await syncRound(cfg, local, r.cache, io);
+  assert.deepEqual(log.splice(0), ['stamp', 'pull']);
+  assert.equal(r.localChanged, true);
+  assert.equal(r.merged.players.find((p) => p.id === 'b').photo, 'data:image/jpeg;base64,BBBB');
+  assert.equal(r.merged.players.find((p) => p.id === 'a').photo, photo);
+  // 5) cambio stanza: la cache vecchia non vale
+  r = await syncRound({ ...cfg, room: 'r2' }, local, r.cache, io);
+  assert.equal(log.splice(0)[1], 'pull');
+}
+
+// --- foto: ritaglio sempre dentro l'immagine, zoom attorno al punto toccato ---
+{
+  const W = 4000, H = 3000, B = 300;
+  const v0 = initialView(W, H, B);
+  assert.equal(v0.scale, B / H); // copre il riquadro col lato corto
+  const r0 = sourceRect(v0, B);
+  assert.ok(Math.abs(r0.size - H) < 1e-6 && Math.abs(r0.sx - (W - H) / 2) < 1e-6 && r0.sy === 0);
+  // trascinando oltre il bordo l'immagine si ferma
+  const far = clampView({ ...v0, x: 500, y: -9999 }, W, H, B);
+  assert.equal(far.x, 0);
+  assert.ok(Math.abs(far.y - (B - H * v0.scale)) < 1e-9);
+  // zoom: il punto sotto il dito resta fermo e il ritaglio resta dentro l'immagine
+  const v1 = zoomView(v0, 2, W, H, B, 150, 150);
+  const before = { x: (150 - v0.x) / v0.scale, y: (150 - v0.y) / v0.scale };
+  const after = { x: (150 - v1.x) / v1.scale, y: (150 - v1.y) / v1.scale };
+  assert.ok(Math.abs(before.x - after.x) < 1e-6 && Math.abs(before.y - after.y) < 1e-6);
+  const r1 = sourceRect(v1, B);
+  assert.ok(r1.sx >= 0 && r1.sy >= 0 && r1.sx + r1.size <= W + 1e-6 && r1.sy + r1.size <= H + 1e-6);
+  assert.equal(zoomView(v0, 99, W, H, B).zoom, 4);
+  assert.equal(zoomView(v0, 0.1, W, H, B).zoom, 1);
+  // foto verticale: si parte più in alto del centro (lì di solito c'è la faccia)
+  const vp = initialView(1000, 2000, B);
+  assert.ok(sourceRect(vp, B).sy < (2000 - 1000) / 2);
+}
+
+// --- nomi doppi in registrazione ---
+assert.ok(sameName(' Marco  B ', 'marco b'));
+assert.ok(!sameName('Marco', 'Marco B'));
 
 // --- stats su dati demo ---
 {
@@ -65,5 +156,14 @@ import { pull, parseInvite } from '../src/lib/remote.js';
   // chiusura serata non viene "resuscitata"
   const C = structuredClone(base); C.nextNight.closed = true; C.nextNight.t = T + 9000;
   assert.equal(mergeStates(B, C).nextNight.closed, true);
+  // la foto messa su un telefono sopravvive alle conferme fatte su un altro
+  const F = structuredClone(base); F.players[1].photo = 'data:image/webp;base64,XYZ'; F.players[1].t = T + 10000;
+  const G = structuredClone(base); G.nextNight.rsvp[p1.id] = { v: 'in', t: T + 11000 };
+  const fg = mergeStates(F, G);
+  assert.equal(fg.players.find((p) => p.id === F.players[1].id).photo, 'data:image/webp;base64,XYZ');
+  assert.equal(fg.nextNight.rsvp[p1.id].v, 'in');
+  // ...e anche toglierla (photo vuota, più recente) vince
+  const H2 = structuredClone(F); H2.players[1].photo = ''; H2.players[1].t = T + 12000;
+  assert.equal(mergeStates(F, H2).players.find((p) => p.id === F.players[1].id).photo, '');
 }
 console.log('✅ tutti i test passati');
