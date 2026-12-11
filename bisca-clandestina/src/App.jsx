@@ -7,6 +7,7 @@ import Timer from './components/Timer.jsx';
 import Settings from './components/Settings.jsx';
 import ResultForm from './components/ResultForm.jsx';
 import Gufa from './components/Gufa.jsx';
+import Tutorial from './components/Tutorial.jsx';
 import Modal from './components/Modal.jsx';
 import { Avatar } from './components/ui.jsx';
 
@@ -37,6 +38,22 @@ export default function App() {
   const [gufa, setGufa] = useState(null);
   const [whoAmI, setWhoAmI] = useState(false);
   const [newName, setNewName] = useState('');
+  // la guida si apre da sola la prima volta su ogni telefono
+  const [tutorial, setTutorial] = useState(() => {
+    try {
+      return !localStorage.getItem('bisca.v1.tutorial');
+    } catch {
+      return false;
+    }
+  });
+  const closeTutorial = () => {
+    try {
+      localStorage.setItem('bisca.v1.tutorial', '1');
+    } catch {
+      /* ignore */
+    }
+    setTutorial(false);
+  };
 
   useEffect(() => localStorage.setItem('bisca.v1.tab', tab), [tab]);
 
@@ -74,7 +91,7 @@ export default function App() {
         </header>
 
         <main className="flex-1 px-4 pb-36 pt-2">
-          {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} />}
+          {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} onHelp={() => setTutorial(true)} />}
           {tab === 'rank' && <Standings onGufa={setGufa} onResults={() => setResults({})} onEditNight={(night) => setResults({ night })} />}
           {tab === 'timer' && <Timer />}
         </main>
@@ -100,12 +117,13 @@ export default function App() {
       </div>
 
       {results && <ResultForm night={results.night} onClose={() => setResults(null)} />}
-      {settings && <Settings onClose={() => setSettings(false)} />}
+      {settings && <Settings onClose={() => setSettings(false)} onHelp={() => { setSettings(false); setTutorial(true); }} />}
       {gufa && <Gufa player={gufa} onClose={() => setGufa(null)} />}
+      {tutorial && <Tutorial hasName={!!me} onClose={closeTutorial} onName={() => { closeTutorial(); setWhoAmI(true); }} />}
 
       {whoAmI && (
         <Modal title="Chi sei?" onClose={() => setWhoAmI(false)}>
-          <p className="mb-3 text-sm text-stone-400">Scegli il tuo nome per confermare presenze e portare roba. Lo ricorderò su questo telefono.</p>
+          <p className="mb-3 text-sm text-stone-400">Se il tuo nome c'è già, toccalo. Se non c'è, scrivilo qui sotto e premi <b className="text-stone-200">Entra</b>. Il telefono se lo ricorda.</p>
           <div className="flex flex-wrap gap-2">
             {players.map((p) => (
               <button key={p.id} className={`chip !py-2 !text-sm ${me === p.id ? 'border-accent-400 bg-accent-500/20 text-accent-300' : ''}`} onClick={() => { setMe(p.id); setWhoAmI(false); }}>
