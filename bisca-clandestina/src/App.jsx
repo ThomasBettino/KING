@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CalendarDays, Trophy, Timer as TimerIcon, Settings as Cog, Cloud, CloudOff, CloudAlert, RefreshCw } from 'lucide-react';
 import { useStore } from './lib/store.jsx';
 import NextNight from './components/NextNight.jsx';
@@ -12,7 +12,9 @@ import Profile from './components/Profile.jsx';
 import WhatsNew from './components/WhatsNew.jsx';
 import InstallGuide from './components/InstallGuide.jsx';
 import Welcome from './components/Welcome.jsx';
+import TicketInvite from './components/TicketInvite.jsx';
 import { onboardingNeeded } from './lib/onboarding.js';
+import { inviteDue, newArrivals, arrivals, arrivalKey } from './lib/tickets.js';
 import { CHANGELOG, LATEST, unseenSince } from './lib/changelog.js';
 import { newerBuildAvailable } from './lib/update.js';
 import { Avatar } from './components/ui.jsx';
@@ -26,6 +28,7 @@ const TABS = [
 const LS_TUTORIAL = 'bisca.v1.tutorial';
 const LS_SEEN = 'bisca.v1.seen'; // ultima versione delle novità già vista
 const LS_ASKED_PHOTO = 'bisca.v1.askedPhoto'; // la foto l'abbiamo già chiesta (una volta basta)
+const LS_TICKET_SEEN = 'bisca.v1.ticketSeen'; // serata di cui si è già visto l'invito col biglietto
 const lsGet = (k) => {
   try {
     return localStorage.getItem(k);
@@ -52,7 +55,7 @@ const Scene = () => (
 );
 
 export default function App() {
-  const { me, sync, syncEnabled, syncNow, playerById } = useStore();
+  const { me, sync, syncEnabled, syncNow, playerById, next } = useStore();
   const [tab, setTab] = useState(() => {
     const t = localStorage.getItem('bisca.v1.tab');
     return TABS.some((x) => x.id === t) ? t : 'home'; // schede vecchie (ignorante/conti) -> home
@@ -69,6 +72,10 @@ export default function App() {
   const [news, setNews] = useState(() => (lsGet(LS_TUTORIAL) ? { list: unseenSince(lsGet(LS_SEEN)), all: false } : null));
   const [install, setInstall] = useState(false);
   const [updateReady, setUpdateReady] = useState(false);
+  // biglietti: l'invito compare una volta per serata, gli arrivi si annunciano a chi ha l'app aperta
+  const [ticketSeen, setTicketSeen] = useState(() => lsGet(LS_TICKET_SEEN));
+  const [arrived, setArrived] = useState(null); // { ids, k }
+  const known = useRef(null);
 
   const closeOnboarding = (next) => {
     lsSet(LS_ASKED_PHOTO, '1');
@@ -86,7 +93,7 @@ export default function App() {
   };
   const newsAction = (a) => {
     closeNews();
-    if (a === 'profile') setWhoAmI(true);
+    if (a === 'profile' || a === 'tickets') setWhoAmI(true);
     if (a === 'install') setInstall(true);
     if (a === 'tutorial') setTutorial(true);
   };
@@ -111,6 +118,30 @@ export default function App() {
   }, []);
 
   useEffect(() => localStorage.setItem('bisca.v1.tab', tab), [tab]);
+
+  // qualcuno ha appena strappato il biglietto: lo vedono tutti quelli con l'app aperta
+  useEffect(() => {
+    if (!next) return;
+    if (!known.current) {
+      known.current = new Set(arrivals(next).map((a) => arrivalKey(next, a)));
+      return;
+    }
+    const fresh = newArrivals(next, known.current, { me });
+    if (fresh.length) setArrived({ ids: fresh.map((a) => a.id), k: Date.now() });
+  }, [next, me]);
+  useEffect(() => {
+    if (!arrived) return undefined;
+    const tm = setTimeout(() => setArrived(null), 4500);
+    return () => clearTimeout(tm);
+  }, [arrived]);
+  const closeInvite = () => {
+    if (!next) return;
+    lsSet(LS_TICKET_SEEN, next.id);
+    setTicketSeen(next.id);
+  };
+  const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa;
+  const showInvite = !overlay && inviteDue({ next, me, seen: ticketSeen });
+  const arrivedPlayers = (arrived?.ids || []).map((id) => playerById(id)).filter(Boolean);
 
   const mePlayer = me ? playerById(me) : null;
   const SyncIcon = !syncEnabled ? CloudOff : sync.status === 'error' ? CloudAlert : sync.status === 'syncing' ? RefreshCw : Cloud;
@@ -187,6 +218,22 @@ export default function App() {
       {whoAmI && <Profile onClose={() => setWhoAmI(false)} />}
       {news?.list && !tutorial && !onboard && !install && <WhatsNew releases={news.list} all={news.all} onClose={closeNews} onAction={newsAction} />}
       {install && <InstallGuide onClose={() => setInstall(false)} />}
+      {showInvite && <TicketInvite onClose={closeInvite} />}
+
+      {arrivedPlayers.length > 0 && (
+        <div
+          key={arrived.k}
+          role="status"
+          className="pointer-events-none fixed inset-x-4 z-[45] mx-auto flex max-w-sm animate-toast-in items-center gap-3 rounded-2xl border border-ok-400/50 bg-ink-900/95 p-3 shadow-2xl shadow-black/60 backdrop-blur"
+          style={{ bottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 5.5rem)' }}
+        >
+          <Avatar p={arrivedPlayers[0]} size={38} />
+          <span className="min-w-0 flex-1 text-sm leading-snug">
+            🎟️ <b>{arrivedPlayers.map((p) => p.name).join(', ').replace(/, ([^,]*)$/, ' e $1')}</b>{' '}
+            {arrivedPlayers.length === 1 ? 'ha strappato il biglietto: è alla serata!' : 'hanno strappato il biglietto: sono alla serata!'}
+          </span>
+        </div>
+      )}
 
       {updateReady && (
         <button

@@ -4,9 +4,10 @@ import { useStore } from '../lib/store.jsx';
 import { sortRows } from '../lib/stats.js';
 import { Avatar, Empty, Money } from './ui.jsx';
 import { dateShort, eur } from '../lib/util.js';
+import { ticketsOf } from '../lib/tickets.js';
 
 export default function Standings({ onGufa, onResults, onEditNight }) {
-  const { stats, nights, players, loadDemo, playerById } = useStore();
+  const { stats, nights, players, loadDemo, playerById, raw } = useStore();
   const [by, setBy] = useState('net');
   const [open, setOpen] = useState(null);
 
@@ -76,6 +77,7 @@ export default function Standings({ onGufa, onResults, onEditNight }) {
                   <div className="col-span-3 text-stone-400">
                     Ultime posizioni: {r.form.length ? r.form.map((p) => `${p}°`).join(' · ') : '—'}
                   </div>
+                  <div className="col-span-3 -mt-1 text-stone-400">🎟️ Biglietti strappati: <b className="text-stone-200">{ticketsOf(raw, r.player.id).length}</b></div>
                 </div>
               )}
             </li>

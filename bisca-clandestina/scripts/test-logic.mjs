@@ -5,10 +5,11 @@ import { demoState } from '../src/lib/demo.js';
 import { pull, push, stamp, parseInvite } from '../src/lib/remote.js';
 import { syncRound } from '../src/lib/syncer.js';
 import { initialView, clampView, zoomView, sourceRect } from '../src/lib/photo.js';
-import { sameName } from '../src/lib/util.js';
+import { sameName, stable } from '../src/lib/util.js';
 import { CHANGELOG, LATEST, BASELINE, ACTIONS, unseenSince } from '../src/lib/changelog.js';
 import { inviteHash } from '../src/lib/remote.js';
 import { onboardingNeeded, firstStep } from '../src/lib/onboarding.js';
+import { ticketNo, nightNumber, rsvpEntry, tornEntry, untornEntry, arrivals, tornSnapshot, ticketsOf, inviteDue, newArrivals, inviteText } from '../src/lib/tickets.js';
 
 // --- remote: header giusti per chiavi nuove e legacy, URL normalizzato, link invito ---
 {
@@ -208,5 +209,84 @@ assert.ok(!sameName('Marco', 'Marco B'));
   // ...e anche toglierla (photo vuota, più recente) vince
   const H2 = structuredClone(F); H2.players[1].photo = ''; H2.players[1].t = T + 12000;
   assert.equal(mergeStates(F, H2).players.find((p) => p.id === F.players[1].id).photo, '');
+}
+// --- biglietti d'ingresso: numeri, strappo, merge tra telefoni, invito, collezione, annunci ---
+{
+  const base = demoState();
+  const [p0, p1, p2, p3] = base.players;
+  const n = base.nextNight;
+  const T = Date.now();
+  // numero del biglietto: 4 cifre, stabile, diverso tra persone
+  assert.match(ticketNo(n.id, p0.id), /^\d{4}$/);
+  assert.equal(ticketNo(n.id, p0.id), ticketNo(n.id, p0.id));
+  assert.notEqual(ticketNo(n.id, p0.id), ticketNo(n.id, p1.id));
+  // numero della serata: dopo le 5 serate demo è la 6ª
+  assert.equal(nightNumber(base, n.date), 6);
+  // strappare rende "Ci sono"; restare "Ci sono" tiene lo strappo, "Pacco" lo toglie
+  const torn = tornEntry({ v: 'out', t: 1 }, p1.id, T);
+  assert.deepEqual(torn, { v: 'in', t: T, torn: T, tornBy: p1.id });
+  assert.equal(rsvpEntry(torn, 'in', T + 1).torn, T);
+  assert.equal(rsvpEntry(torn, 'out', T + 1).torn, undefined);
+  assert.deepEqual(rsvpEntry(undefined, 'in', T), { v: 'in', t: T });
+  assert.deepEqual(untornEntry(torn, T + 2), { v: 'in', t: T + 2 });
+  // due telefoni strappano insieme biglietti diversi: restano entrambi (merge persona per persona)
+  const A = structuredClone(base);
+  const B = structuredClone(base);
+  A.nextNight.rsvp[p2.id] = tornEntry(A.nextNight.rsvp[p2.id], p2.id, T + 100);
+  B.nextNight.rsvp[p3.id] = tornEntry(B.nextNight.rsvp[p3.id], p0.id, T + 200);
+  const m = mergeStates(A, B);
+  assert.deepEqual(arrivals(m.nextNight).map((a) => a.id), [p2.id, p3.id]);
+  assert.equal(arrivals(m.nextNight)[1].by, p0.id);
+  assert.equal(stable(mergeStates(B, A).nextNight.rsvp), stable(m.nextNight.rsvp), 'stesso risultato in qualunque ordine');
+  // "biglietti mandati" è un campo della serata con t nuovo: vince sulla copia vecchia e non cancella gli strappi
+  const S = structuredClone(base);
+  Object.assign(S.nextNight, { ticketAt: T + 300, ticketBy: p0.id, t: T + 300 });
+  const ms = mergeStates(B, S);
+  assert.equal(ms.nextNight.ticketAt, T + 300);
+  assert.ok(ms.nextNight.rsvp[p3.id].torn, 'lo strappo arrivato da B resta');
+  // invito: una volta per serata, non a chi l'ha mandato, non a chi non è registrato, non prima dell'invio
+  assert.equal(inviteDue({ next: ms.nextNight, me: p1.id, seen: null }), true);
+  assert.equal(inviteDue({ next: ms.nextNight, me: p1.id, seen: ms.nextNight.id }), false);
+  assert.equal(inviteDue({ next: ms.nextNight, me: p0.id, seen: null }), false);
+  assert.equal(inviteDue({ next: ms.nextNight, me: null, seen: null }), false);
+  assert.equal(inviteDue({ next: base.nextNight, me: p1.id, seen: null }), false);
+  assert.equal(inviteDue({ next: { ...ms.nextNight, closed: true }, me: p1.id, seen: null }), false);
+  // fotografia per lo storico e collezione nel profilo
+  const snap = tornSnapshot(m.nextNight.rsvp);
+  assert.deepEqual(snap, { [p2.id]: T + 100, [p3.id]: T + 200 });
+  const st = structuredClone(m);
+  let col = ticketsOf(st, p2.id);
+  assert.equal(col[0].live, true, 'serata in corso: il biglietto strappato è già in collezione');
+  assert.equal(col[0].no, ticketNo(n.id, p2.id));
+  st.nights.push({ id: 'chiusa', nextId: n.id, title: n.title, date: n.date, host: n.hostId, address: n.address, buyIn: 20, rebuyCost: 10, entries: [], pacchi: [], torn: snap, t: T });
+  st.nextNight.closed = true;
+  col = ticketsOf(st, p2.id);
+  const closed = col.find((x) => x.key === 'chiusa');
+  assert.ok(closed && !closed.live, 'chiusa la serata, il biglietto passa nello storico');
+  assert.equal(closed.no, ticketNo(n.id, p2.id), 'con lo stesso numero');
+  assert.equal(closed.nightNo, 6);
+  assert.equal(col.filter((x) => x.live).length, 0, 'la serata chiusa non conta due volte');
+  assert.deepEqual(ticketsOf(st, null), []);
+  // nelle serate demo ha il biglietto chi ha giocato
+  const played = base.nights.filter((x) => x.entries.some((e) => e.playerId === p0.id)).length;
+  assert.equal(ticketsOf(base, p0.id).length, played);
+  // annunci degli arrivi: solo nuovi, recenti, non i propri né quelli segnati da me
+  const known = new Set();
+  const nx = structuredClone(m.nextNight);
+  assert.deepEqual(newArrivals(nx, known, { me: p2.id, now: T + 1000 }).map((a) => a.id), [p3.id]);
+  assert.deepEqual(newArrivals(nx, known, { me: p2.id, now: T + 1000 }), [], 'già annunciati');
+  nx.rsvp[p1.id] = tornEntry(nx.rsvp[p1.id], p1.id, T);
+  assert.deepEqual(newArrivals(nx, known, { me: null, now: T + 5 * 60000 }), [], 'troppo vecchio');
+  nx.rsvp[p0.id] = tornEntry(nx.rsvp[p0.id], p2.id, T + 2000);
+  assert.deepEqual(newArrivals(nx, known, { me: p2.id, now: T + 3000 }), [], 'segnato da me');
+  // testo del messaggio WhatsApp
+  const txt = inviteText({ next: n, host: p0, going: 2, link: 'https://x/KING/#join=abc' });
+  assert.match(txt, /BIGLIETTO D’INGRESSO/);
+  assert.match(txt, /Torneo di Natale/);
+  assert.match(txt, /2\/8 confermati/);
+  assert.match(txt, /#join=abc$/);
+  const txt0 = inviteText({ next: n, host: p0, going: 0, link: 'https://x/' });
+  assert.match(txt0, /🪑 8 posti/, 'appena creata: niente "0/8 confermati"');
+  assert.doesNotMatch(txt0, /confermati/);
 }
 console.log('✅ tutti i test passati');

@@ -4,6 +4,7 @@ import Modal from './Modal.jsx';
 import { Avatar, Stepper } from './ui.jsx';
 import { useStore } from '../lib/store.jsx';
 import { eur, num, toLocalInput, uid } from '../lib/util.js';
+import { tornSnapshot } from '../lib/tickets.js';
 
 const PRESETS = [
   { label: 'Vince tutto', shares: [1] },
@@ -74,8 +75,10 @@ export default function ResultForm({ night, onClose }) {
     if (Math.abs(diff) > 0.01 && !confirm(`Gli incassi non tornano col piatto (${eur(pot)} vs ${eur(paid)}, differenza ${eur(diff)}). Salvo comunque?`)) return;
     const playing = new Set(rows.map((r) => r.playerId));
     const pacchi = night?.pacchi ?? players.filter((p) => !playing.has(p.id) && rsvp[p.id]).map((p) => p.id);
+    const closing = !editing && !!next;
     saveNight(
       {
+        ...(night || {}), // modificando si tengono i campi che qui non si vedono (es. biglietti strappati)
         id: night?.id || uid(),
         title: title.trim(),
         date: new Date(date).toISOString(),
@@ -84,8 +87,10 @@ export default function ResultForm({ night, onClose }) {
         rebuyCost: rc,
         entries: rows.map((r, i) => ({ playerId: r.playerId, rebuys: r.rebuys, payout: num(r.payout), position: eff[i] })).sort((a, b) => a.position - b.position),
         pacchi,
+        // chiudendo la serata, i biglietti strappati finiscono nello storico (e nei profili)
+        ...(closing ? { nextId: next.id, address: next.address || '', torn: tornSnapshot(next.rsvp) } : {}),
       },
-      { closeNext: !editing && !!next }
+      { closeNext: closing }
     );
     onClose();
   };
