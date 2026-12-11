@@ -2,6 +2,28 @@ import assert from 'node:assert/strict';
 import { mergeStates } from '../src/lib/merge.js';
 import { computeStats, sortRows } from '../src/lib/stats.js';
 import { demoState } from '../src/lib/demo.js';
+import { pull, parseInvite } from '../src/lib/remote.js';
+
+// --- remote: header giusti per chiavi nuove e legacy, URL normalizzato, link invito ---
+{
+  const calls = [];
+  globalThis.fetch = async (url, opts) => { calls.push({ url, opts }); return { ok: true, json: async () => [] }; };
+  await pull({ url: 'https://abc.supabase.co/', key: 'sb_publishable_xyz', room: 'r1' });
+  assert.equal(calls[0].opts.headers.apikey, 'sb_publishable_xyz');
+  assert.equal(calls[0].opts.headers.Authorization, undefined);
+  assert.ok(calls[0].url.startsWith('https://abc.supabase.co/rest/v1/rooms?id=eq.r1'));
+  await pull({ url: 'abc.supabase.co/rest/v1/', key: 'eyJhbGciOiJIUzI1NiJ9.x.y', room: 'r1' });
+  assert.equal(calls[1].opts.headers.Authorization, 'Bearer eyJhbGciOiJIUzI1NiJ9.x.y');
+  assert.ok(calls[1].url.startsWith('https://abc.supabase.co/rest/v1/rooms?'));
+  const cfg = { url: 'https://abc.supabase.co', key: 'sb_publishable_xyz', room: 'stanza42' };
+  const link = 'https://x.github.io/KING/#join=' + Buffer.from(JSON.stringify(cfg)).toString('base64');
+  assert.deepEqual(parseInvite(link), cfg);
+  assert.equal(parseInvite('https://x.github.io/KING/'), null);
+  globalThis.fetch = async () => ({ ok: false, status: 404, text: async () => '{"code":"PGRST205","message":"Could not find the table public.rooms"}' });
+  await assert.rejects(pull(cfg), /Tabella "rooms" non trovata/);
+  globalThis.fetch = async () => { throw new TypeError('Failed to fetch'); };
+  await assert.rejects(pull(cfg), /Non riesco a raggiungere Supabase/);
+}
 
 // --- stats su dati demo ---
 {

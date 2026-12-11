@@ -30,9 +30,11 @@ Tre schede:
 
 1. Crea un progetto su [supabase.com](https://supabase.com).
 2. **SQL Editor** → incolla ed esegui `supabase/schema.sql`.
-3. **Project Settings → API**: copia *Project URL* e *anon public key*.
+3. Copia l'URL del progetto (`https://xxxx.supabase.co`, in **Project Settings → Data API** o dal tasto **Connect**) e la chiave pubblica (**Project Settings → API Keys**: la *Publishable key* `sb_publishable_…`, oppure la vecchia *anon key*).
 4. Nell'app: ⚙️ → *Sincronizzazione* → incolla URL e key, premi **Genera** per il codice stanza → **Salva e collega**.
-5. Premi **Copia link invito** e mandalo nel gruppo WhatsApp: chi lo apre è già collegato (il link contiene URL, anon key e codice stanza).
+5. Premi **Copia link invito** (o **Invita** sulla serata) e mandalo nel gruppo WhatsApp: chi lo apre è già collegato (il link contiene URL, chiave pubblica e codice stanza). Se qualcuno apre l'app senza il link (es. su iPhone dalla schermata Home), basta incollare il link in ⚙️ → *Hai ricevuto un link d'invito?*.
+
+Nota: Supabase mette in pausa i progetti gratuiti dopo circa una settimana senza utilizzo; si riattivano dalla dashboard.
 
 In alternativa pre-configura tutto con `.env` (vedi `.env.example`).
 
