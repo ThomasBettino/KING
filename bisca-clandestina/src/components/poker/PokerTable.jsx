@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowLeft, BookOpen, Coffee, Hand, Play, LogOut, Ban, KeyRound, Share2, X, Minus, Plus, Crown, Trophy, Eye, EllipsisVertical, Users, Loader2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, Coffee, Hand, Play, LogOut, Ban, KeyRound, Share2, X, Minus, Plus, Crown, Trophy, Eye, EllipsisVertical, Users, Loader2, Martini } from 'lucide-react';
 import { useStore } from '../../lib/store.jsx';
 import { TableClient } from '../../lib/poker/client.js';
 import { usePokerRoom } from '../../lib/poker/room.js';
@@ -14,6 +14,9 @@ import { PlayingCard, HoleMini, ChipStack } from './Cards.jsx';
 import { chips, chipsShort, moveLabel, clock, MEDAL } from './format.js';
 import Rules from './Rules.jsx';
 import { tableLayout } from './layout.js';
+import { usePresence, presenceOf, serverNow, drinkById } from '../../lib/presence.js';
+import { DrinkArt, BarSheet } from '../Drinks.jsx';
+import { Dot } from '../Online.jsx';
 
 /* ───────────── collegamento al tavolo ───────────── */
 
@@ -50,7 +53,13 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   const now = c.now();
   const [menu, setMenu] = useState(false);
   const [rules, setRules] = useState(false);
+  const [bar, setBar] = useState(false);
   const [toasts, setToasts] = useState([]);
+  // chi è online e cosa beve (al tavolo si controlla spesso)
+  const pres = usePresence(6000);
+  const pnow = serverNow();
+  const presOf = (pid) => presenceOf(pres, pid, pnow);
+  const myDrink = me ? presOf(me).drink : null;
 
   const playerOf = (pid) => playerById(pid) || { name: s.ps.find((p) => p.pid === pid)?.name || '?', emoji: '🃏' };
   const nameOf = (pid) => (pid === me ? 'Tu' : playerById(pid)?.name || s.ps.find((p) => p.pid === pid)?.name || s.byName || '?');
@@ -69,6 +78,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   };
 
   useTableEvents(c, me, nameOf, toast, now);
+  useDrinkToasts(s, me, pres, nameOf, toast);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -98,6 +108,9 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
           <div className="truncate font-display text-xl uppercase leading-tight tracking-wide">{cfgT?.title || 'Tavolo'}</div>
           <div className="truncate text-[11px] font-bold text-stone-400">{sub}</div>
         </div>
+        <button onClick={() => setBar(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06]" aria-label="Bar: ordina da bere" title="Bar">
+          {myDrink ? <DrinkArt id={myDrink.id} size={28} /> : <Martini size={18} />}
+        </button>
         <button onClick={() => setMenu(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06]" aria-label="Menu del tavolo">
           <EllipsisVertical size={19} />
         </button>
@@ -124,7 +137,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
           <button className="btn-ghost mt-4" onClick={onClose}>Torna ai tavoli</button>
         </Center>
       ) : s.status === 'open' ? (
-        <WaitingRoom s={s} c={c} me={me} playerOf={playerOf} run={run} onNeedMe={onNeedMe} onClose={onClose} />
+        <WaitingRoom s={s} c={c} me={me} playerOf={playerOf} presOf={presOf} run={run} onNeedMe={onNeedMe} onClose={onClose} />
       ) : s.status === 'cancelled' ? (
         <Center>
           <div className="text-5xl">🛑</div>
@@ -135,7 +148,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
       ) : (
         <>
           <div className="relative min-h-0 flex-1">
-            <Felt s={s} c={c} me={me} now={now} playerOf={playerOf} nameOf={nameOf} />
+            <Felt s={s} c={c} me={me} now={now} playerOf={playerOf} nameOf={nameOf} presOf={presOf} myDrink={myDrink} onBar={() => setBar(true)} />
           </div>
           <MyPanel s={s} c={c} me={me} now={now} seated={seated} playerOf={playerOf} nameOf={nameOf} run={run} />
           {s.status === 'done' && <GameOver s={s} me={me} playerOf={playerOf} onClose={onClose} />}
@@ -156,6 +169,15 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
         />
       )}
       {rules && <Rules onClose={() => setRules(false)} />}
+      {bar && (
+        <BarSheet
+          onClose={() => setBar(false)}
+          onNeedMe={() => {
+            setBar(false);
+            onNeedMe();
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -251,6 +273,26 @@ function useTableEvents(c, me, nameOf, toast, now) {
   }, [lv, s.status]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
+/** Al tavolo si vede chi ordina da bere */
+function useDrinkToasts(s, me, pres, nameOf, toast) {
+  const known = useRef(null);
+  const now = serverNow();
+  const cur = s.ps.filter((p) => p.pid !== me).map((p) => [p.pid, presenceOf(pres, p.pid, now).drink]);
+  const sig = pres.ready ? cur.map(([pid, d]) => `${pid}:${d ? d.at : 0}`).join('|') : '';
+  useEffect(() => {
+    if (!pres.ready) return;
+    const prev = known.current;
+    known.current = new Map(cur.map(([pid, d]) => [pid, d ? d.at : 0]));
+    if (!prev) return; // quello che bevevano già prima non fa notizia
+    for (const [pid, d] of cur) {
+      if (!d || !prev.has(pid) || prev.get(pid) === d.at || serverNow() - d.at > 120000) continue;
+      const k = drinkById(d.id);
+      toast(`${k.emoji} ${nameOf(pid)} ${k.act}`);
+      play('clink');
+    }
+  }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
 /* ───────────── il tavolo verde ───────────── */
 
 /** misura di un elemento, aggiornata quando cambia (ad esempio quando si apre il pannello del rilancio) */
@@ -283,7 +325,7 @@ const Dealer = ({ className = '' }) => (
   </span>
 );
 
-function Felt({ s, c, me, now, playerOf, nameOf }) {
+function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar }) {
   const [ref, size] = useSize();
   const h = s.hand;
   const L = !h ? s.last : null; // tra una mano e l'altra si vede com'è andata
@@ -346,12 +388,31 @@ function Felt({ s, c, me, now, playerOf, nameOf }) {
             </div>
           )}
 
+          {/* la mia bibita, sul panno davanti a me (toccandola si apre il Bar) */}
+          {!spectator && lay.myDrink && (
+            <button
+              onClick={onBar}
+              className="absolute z-10 flex items-center justify-center"
+              style={{ left: lay.myDrink.x - lay.myDrink.size / 2, top: lay.myDrink.y - lay.myDrink.size / 2, width: lay.myDrink.size, height: lay.myDrink.size }}
+              aria-label={myDrink ? `La tua bibita: ${drinkById(myDrink.id).name}. Tocca per il Bar` : 'Bar: ordina da bere'}
+            >
+              {myDrink ? (
+                <DrinkArt key={myDrink.at} id={myDrink.id} size={lay.myDrink.size} className="animate-pop drop-shadow-[0_5px_4px_rgb(0_0_0/0.55)]" />
+              ) : (
+                <span className="flex h-[80%] w-[80%] items-center justify-center rounded-full border-2 border-dashed border-white/20 bg-black/10 text-white/40">
+                  <Martini size={Math.round(lay.myDrink.size * 0.4)} />
+                </span>
+              )}
+            </button>
+          )}
+
           {people.map((p, i) => {
             const pos = spectator ? i : (i - myIdx + k) % k;
             return (
               <SeatOnFelt
                 key={p.pid}
                 p={p}
+                pr={presOf(p.pid)}
                 xy={lay.seats[pos]}
                 chip={lay.chips[pos]}
                 mine={!lay.shown[pos]}
@@ -388,7 +449,7 @@ function HandResult({ L, nameOf }) {
   return <div className="animate-pop rounded-2xl bg-black/45 px-3 py-1.5 text-center">{lines}</div>;
 }
 
-function SeatOnFelt({ p, xy, chip, mine, sc, s, now, playerOf, nameOf, winners, winCards }) {
+function SeatOnFelt({ p, pr, xy, chip, mine, sc, s, now, playerOf, nameOf, winners, winCards }) {
   const h = s.hand;
   const L = !h ? s.last : null;
   const inHand = h && h.pids.includes(p.pid);
@@ -431,7 +492,12 @@ function SeatOnFelt({ p, xy, chip, mine, sc, s, now, playerOf, nameOf, winners, 
               </span>
             ) : null}
             {isBtn && <Dealer className="absolute -right-2 top-0" />}
-            {p.away && !p.out && <span className="absolute -left-1 -top-1 text-sm" title="Assente">💤</span>}
+            {p.away && !p.out ? <span className="absolute -left-1 -top-1 text-sm" title="Assente">💤</span> : <Dot on={pr.online} className="absolute left-0 top-1.5" />}
+            {pr.drink && (
+              <span className="absolute -left-4 bottom-1 z-10">
+                <DrinkArt key={pr.drink.at} id={pr.drink.id} size={27} className="animate-pop drop-shadow-[0_2px_2px_rgb(0_0_0/0.6)]" />
+              </span>
+            )}
             {won > 0 && <span className="absolute -top-5 left-1/2 -translate-x-1/2 animate-float-up whitespace-nowrap font-display text-lg text-ok-300 drop-shadow">+{chipsShort(won)}</span>}
           </div>
           <div className="z-10 -mt-1 w-full rounded-lg bg-ink-900/90 px-1 py-0.5 text-center ring-1 ring-white/10">
@@ -679,7 +745,7 @@ function RaisePanel({ L, h, onCancel, onGo, busy }) {
 
 /* ───────────── sala d'attesa ───────────── */
 
-function WaitingRoom({ s, c, me, playerOf, run, onNeedMe, onClose }) {
+function WaitingRoom({ s, c, me, playerOf, presOf, run, onNeedMe, onClose }) {
   const { cfg: sync, playerById } = useStore();
   const cf = s.cfg;
   const seated = s.ps.some((p) => p.pid === me);
@@ -734,7 +800,11 @@ function WaitingRoom({ s, c, me, playerOf, run, onNeedMe, onClose }) {
         {seats.map((p, i) =>
           p ? (
             <div key={i} className={`flex flex-col items-center gap-1 rounded-2xl border p-2.5 ${p.pid === me ? 'border-accent-400/60 bg-accent-500/10' : 'border-white/10 bg-white/[0.04]'}`}>
-              <Avatar p={playerOf(p.pid)} size={46} />
+              <span className="relative">
+                <Avatar p={playerOf(p.pid)} size={46} />
+                <Dot on={presOf(p.pid).online} className="absolute -right-0.5 top-0" />
+                {presOf(p.pid).drink && <DrinkArt id={presOf(p.pid).drink.id} size={26} className="absolute -bottom-1.5 -left-3 drop-shadow-[0_2px_2px_rgb(0_0_0/0.5)]" />}
+              </span>
               <span className="w-full truncate text-center text-xs font-bold">{p.pid === me ? 'Tu' : playerOf(p.pid).name}</span>
               {p.pid === s.by && <span className="text-[10px] font-bold text-accent-300"><Crown size={10} className="-mt-0.5 inline" /> capotavola</span>}
             </div>

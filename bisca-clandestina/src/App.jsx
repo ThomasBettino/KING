@@ -16,6 +16,9 @@ import TicketInvite from './components/TicketInvite.jsx';
 import Poker from './components/poker/Poker.jsx';
 import PokerTable from './components/poker/PokerTable.jsx';
 import { usePokerRoom } from './lib/poker/room.js';
+import { usePresenceEngine } from './lib/presence.js';
+import { OnlineLine, OnlineSheet } from './components/Online.jsx';
+import { BarSheet } from './components/Drinks.jsx';
 import { eur } from './lib/util.js';
 import { onboardingNeeded } from './lib/onboarding.js';
 import { inviteDue, newArrivals, arrivals, arrivalKey } from './lib/tickets.js';
@@ -70,7 +73,11 @@ const Scene = () => (
 );
 
 export default function App() {
-  const { me, sync, syncEnabled, syncNow, playerById, next, cfg } = useStore();
+  const { me, sync, syncEnabled, syncNow, playerById, next, cfg, players } = useStore();
+  // chi è online: un battito ogni 30 secondi finché l'app è aperta (vedi lib/presence.js)
+  usePresenceEngine(cfg, me, players.map((p) => p.id));
+  const [online, setOnline] = useState(false);
+  const [bar, setBar] = useState(false);
   const [pokerTid, setPokerTid] = useState(linkedTable);
   const [tab, setTab] = useState(() => {
     if (linkedTable()) return 'poker';
@@ -118,6 +125,8 @@ export default function App() {
     if (a === 'install') setInstall(true);
     if (a === 'tutorial') setTutorial(true);
     if (a === 'poker') setTab('poker');
+    if (a === 'online') setOnline(true);
+    if (a === 'bar') setBar(true);
   };
 
   // App rimasta aperta (o ripresa dalla Home dell'iPhone): controlla se c'è una versione nuova
@@ -180,7 +189,7 @@ export default function App() {
     lsSet(LS_TICKET_SEEN, next.id);
     setTicketSeen(next.id);
   };
-  const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa || pokerTid;
+  const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa || pokerTid || online || bar;
   const showInvite = !overlay && inviteDue({ next, me, seen: ticketSeen });
   const arrivedPlayers = (arrived?.ids || []).map((id) => playerById(id)).filter(Boolean);
 
@@ -196,9 +205,12 @@ export default function App() {
           <div className="flex items-center justify-between px-5 pb-3 pt-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-brand-600 text-xl text-white shadow-lg shadow-accent-500/40">♠</span>
-              <h1 className="font-display text-[1.9rem] uppercase leading-none tracking-wide">
-                I <span className="text-gradient">Ludopatici</span>
-              </h1>
+              <div className="min-w-0">
+                <h1 className="whitespace-nowrap font-display text-[1.65rem] uppercase leading-none tracking-wide min-[375px]:text-[1.9rem]">
+                  I <span className="text-gradient">Ludopatici</span>
+                </h1>
+                {syncEnabled && <OnlineLine onClick={() => setOnline(true)} />}
+              </div>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -264,6 +276,8 @@ export default function App() {
       {whoAmI && <Profile onClose={() => setWhoAmI(false)} />}
       {news?.list && !tutorial && !onboard && !install && <WhatsNew releases={news.list} all={news.all} onClose={closeNews} onAction={newsAction} />}
       {install && <InstallGuide onClose={() => setInstall(false)} />}
+      {online && <OnlineSheet onClose={() => setOnline(false)} onBar={() => { setOnline(false); setBar(true); }} />}
+      {bar && <BarSheet onClose={() => setBar(false)} onNeedMe={() => { setBar(false); setWhoAmI(true); }} />}
       {showInvite && <TicketInvite onClose={closeInvite} />}
 
       {arrivedPlayers.length > 0 && (
