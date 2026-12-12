@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it" data-theme="neon">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#080510" />
+    <meta name="description" content="I Ludopatici: classifica, soldi veri e goliardia per le vostre serate di poker tra amici." />
+    <meta property="og:title" content="I Ludopatici ♠" />
+    <meta property="og:description" content="Ci sei o fai pacco? Classifica, bilancio e trash talk delle serate poker." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Ludopatici" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>I Ludopatici</title>
+    <meta name="claude:search" content="I Ludopatici è un'app per gestire le serate di poker tra amici, con un look scuro a neon in rosa, viola e azzurro e temi alternativi. Ci si registra con nome e foto profilo presa dal telefono. Mostra la prossima serata come un biglietto con conferma delle presenze e lista di cosa portare, la classifica con il saldo in euro e il tasto per gufare i giocatori, e un timer dei bui ad anello con suoni." />
+    <script>
+      // Se il browser blocca localStorage (es. pagine in frame), usa la memoria: l'app funziona comunque.
+      (function () {
+        try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); } catch (e) {
+          var m = {};
+          var fake = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); }, removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; } };
+          try { Object.defineProperty(window, 'localStorage', { value: fake }); } catch (e2) {}
+        }
+        // tema salvato, applicato subito per evitare il "flash" dei colori
+        try {
+          var t = localStorage.getItem('bisca.v1.theme');
+          document.documentElement.setAttribute('data-theme', ['neon', 'velluto', 'tavolo'].indexOf(t) >= 0 ? t : 'neon');
+        } catch (e3) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-VJHjx4N1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D9PRDQZw.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
