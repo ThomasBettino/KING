@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalS
 import { ArrowLeft, BookOpen, Coffee, Hand, Play, LogOut, Ban, KeyRound, Share2, X, Minus, Plus, Crown, Trophy, Eye, EllipsisVertical, Users, Loader2 } from 'lucide-react';
 import { useStore } from '../../lib/store.jsx';
 import { TableClient } from '../../lib/poker/client.js';
+import { usePokerRoom } from '../../lib/poker/room.js';
+import { ledger } from '../../lib/poker/ledger.js';
 import { legal, levelInfo, buildPots, prizeTable, pool, nextSys, PAYOUTS, SPEEDS, REBUY_MS, T } from '../../lib/poker/engine.js';
 import { bestHand } from '../../lib/poker/cards.js';
 import { inviteLink } from '../../lib/remote.js';
@@ -688,6 +690,8 @@ function WaitingRoom({ s, c, me, playerOf, run, onNeedMe, onClose }) {
   const pot = pool(s);
   const prizes = prizeTable({ ...s, n0: Math.max(2, s.ps.length) });
   const myName = playerById(me)?.name || '';
+  const room = usePokerRoom(sync);
+  const wallet = me && room.loaded && !room.error ? ledger(room.tables, me).balance : null;
   const share = () => {
     const text = `♠️ ${s.byName || 'Qualcuno'} ha aperto un tavolo di poker: «${cf.title}»\n💶 Ingresso ${eur(cf.entry)} · ${chips(cf.chips)} fiches · ${cf.seats} posti\n\nSiediti qui 👉 ${tableLink(sync, s.tid)}`;
     window.open(waUrl(text), '_blank');
@@ -746,9 +750,16 @@ function WaitingRoom({ s, c, me, playerOf, run, onNeedMe, onClose }) {
       <div className="mt-5 space-y-2">
         {!seated && (
           me ? (
-            <button className="btn-accent w-full !py-3.5 text-base" disabled={full || !!c.busy} onClick={() => run(() => c.join(myName))}>
-              {full ? 'Tavolo pieno' : `🪑 Siediti · ${cf.entry ? `paghi ${eur(cf.entry)}` : 'gratis'}`}
-            </button>
+            <div>
+              <button className="btn-accent w-full !py-3.5 text-base" disabled={full || !!c.busy} onClick={() => run(() => c.join(myName))}>
+                {full ? 'Tavolo pieno' : `🪑 Siediti · ${cf.entry ? `paghi ${eur(cf.entry)}` : 'gratis'}`}
+              </button>
+              {!full && cf.entry > 0 && wallet != null && (
+                <p className="mt-1.5 text-center text-xs text-stone-400">
+                  Il tuo saldo: <b className="text-stone-200">{eur(wallet)}</b> → <b className={wallet - cf.entry < 0 ? 'text-hot-400' : 'text-stone-200'}>{eur(wallet - cf.entry)}</b> dopo l’ingresso
+                </p>
+              )}
+            </div>
           ) : (
             <button className="btn-accent w-full !py-3.5" onClick={onNeedMe}>Registrati per sederti</button>
           )

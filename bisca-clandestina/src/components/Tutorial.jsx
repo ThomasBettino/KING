@@ -154,7 +154,7 @@ const SLIDES = [
   },
   {
     title: '7 · Poker online',
-    text: 'Nella scheda Poker apri un tavolo (ingresso in euro, posti, velocità dei bui) e mandi l’invito su WhatsApp: ognuno gioca dal suo telefono, con tutte le regole del Texas Hold’em. Partite, vittorie e saldo li trovi nel tuo profilo.',
+    text: 'Nella scheda Poker apri un tavolo (ingresso in euro, posti, velocità dei bui) e mandi l’invito su WhatsApp: ognuno gioca dal suo telefono, con tutte le regole del Texas Hold’em. Parti con 20€ di regalo: partite, vittorie e saldo li trovi nel tuo profilo.',
     demo: (
       <Mock className="!p-4">
         <div className="relative mx-auto h-32 w-full rounded-[50%] bg-gradient-to-b from-brand-500 to-brand-800 shadow-[inset_0_0_30px_rgb(0_0_0/0.5)] ring-[6px] ring-ink-700">

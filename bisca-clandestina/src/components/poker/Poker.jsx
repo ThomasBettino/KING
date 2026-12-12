@@ -172,13 +172,13 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
                 <Avatar p={who(r.pid, r.name)} size={32} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1 truncate font-bold">
-                    {who(r.pid, r.name).name} {i === 0 && r.balance > 0 && <Crown size={13} className="shrink-0 text-accent-400" />}
+                    {who(r.pid, r.name).name} {i === 0 && r.net > 0 && <Crown size={13} className="shrink-0 text-accent-400" />}
                   </span>
                   <span className="block text-[11px] text-stone-400">
                     {r.games} {r.games === 1 ? 'partita' : 'partite'} · {r.wins} {r.wins === 1 ? 'vittoria' : 'vittorie'}
                   </span>
                 </span>
-                <span className={`font-display text-lg tabular-nums ${r.balance > 0 ? 'text-ok-400' : r.balance < 0 ? 'text-hot-400' : 'text-stone-400'}`}>{eur(r.balance, { sign: true })}</span>
+                <span className={`font-display text-lg tabular-nums ${r.net > 0 ? 'text-ok-400' : r.net < 0 ? 'text-hot-400' : 'text-stone-300'}`}>{eur(r.balance)}</span>
               </li>
             ))}
           </ol>
