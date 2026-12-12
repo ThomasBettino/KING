@@ -6,6 +6,8 @@
   `src/components/poker/` (schermate), `supabase/poker.sql` (tabelle e funzioni: chi ha il progetto Supabase lo esegue una volta).
   Se cambi le regole in `engine.js`, i tavoli già giocati vengono rigiocati con le regole nuove: non cambiare il significato delle mosse esistenti.
   Regali in euro a tutto il gruppo ("dai 20€ a tutti"): `GIFTS` in `src/lib/poker/ledger.js`, una riga per regalo (id nuovo, data); non togliere quelli già dati.
+- Chi è online e il Bar: `src/lib/presence.js` (battito ogni 30 s, bibite in `DRINKS`), disegni in `src/components/Drinks.jsx`, liste in `src/components/Online.jsx`.
+  Le righe di presenza stanno nella stessa tabella `rooms` delle serate (id `<gruppo>~presenza~<giocatore>`): la sync delle serate deve continuare a leggere solo `id=eq.<gruppo>`.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.
 

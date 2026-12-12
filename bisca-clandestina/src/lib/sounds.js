@@ -162,6 +162,14 @@ const FX = {
     tone(c, { f: 990, t: 0.12, d: 0.2, type: 'sine', v: 0.2 });
   },
   win: (c) => [523, 659, 784, 1047].forEach((f, i) => tone(c, { f, t: i * 0.09, d: 0.25, type: 'triangle', v: 0.16 })),
+  /** il Bar: due bicchieri che fanno cin cin */
+  clink: (c) => {
+    [0, 0.17].forEach((t, i) => {
+      tone(c, { f: i ? 2794 : 2637, t, d: 0.55, type: 'sine', v: 0.11 });
+      tone(c, { f: i ? 3951 : 3729, t: t + 0.004, d: 0.32, type: 'sine', v: 0.05 });
+      tone(c, { f: 6200, t, d: 0.06, type: 'triangle', v: 0.04 });
+    });
+  },
 };
 
 export function play(name) {

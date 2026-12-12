@@ -289,4 +289,148 @@ assert.ok(!sameName('Marco', 'Marco B'));
   assert.match(txt0, /🪑 8 posti/, 'appena creata: niente "0/8 confermati"');
   assert.doesNotMatch(txt0, /confermati/);
 }
+
+// --- presenza: chi è online (senza fidarsi degli orologi dei telefoni) e cosa beve ---
+{
+  const P = await import('../src/lib/presence.js');
+  const { observe, statusOf, liveDrink, seenLabel, cleanRow, ONLINE_MS, DRINK_MS, BEAT_MS } = P;
+  assert.deepEqual(P.DRINKS.map((d) => d.id), ['birra', 'vino', 'coca', 'acqua', 'te']);
+  for (const d of P.DRINKS) assert.ok(d.name && d.the && d.emoji && d.note && d.served && d.act, d.id);
+  assert.equal(P.drinkById('te').name, 'Tè');
+  assert.ok(ONLINE_MS > 2 * BEAT_MS, 'un battito perso non basta per sparire');
+
+  const now = 1_800_000_000_000;
+  const row = (at, extra = {}) => ({ at, off: false, drink: null, ...extra });
+  // prima occhiata: mi fido di "at", ma mai del futuro
+  let seen = observe({}, { a: row(now - 10000), b: row(now - 200000), c: row(now + 3600000) }, ['a', 'b', 'c', 'd'], now);
+  assert.equal(seen.a.seenAt, now - 10000);
+  assert.equal(seen.c.seenAt, now, 'orologio avanti di un’ora: lo conto visto adesso, non nel futuro');
+  assert.deepEqual(seen.d, { at: null, seenAt: null });
+  const st = (pid, rows, t = now) => statusOf(rows[pid], seen[pid], t);
+  let rows = { a: row(now - 10000), b: row(now - 200000), c: row(now + 3600000) };
+  assert.equal(st('a', rows).online, true);
+  assert.equal(st('b', rows).online, false, 'ultimo segnale 200 secondi fa');
+  assert.equal(st('c', rows).online, true);
+  assert.equal(st('c', rows, now + ONLINE_MS + 1).online, false, 'smette di scrivere: sparisce anche con l’orologio avanti');
+  assert.deepEqual(statusOf(undefined, seen.d, now), { online: false, lastAt: null, drink: null });
+  assert.equal(st('b', rows).lastAt, now - 200000);
+  assert.equal(st('a', rows).lastAt, now, 'online: visto adesso');
+
+  // orologio indietro di 5 minuti: alla prima occhiata sembra via, al battito dopo è online
+  const t1 = now + 30000;
+  rows = { a: row(now - 10000), b: row(t1 - 300000) };
+  seen = observe(seen, rows, ['a', 'b'], t1, now);
+  assert.equal(seen.a.seenAt, now - 10000, 'stesso "at": niente di nuovo');
+  assert.equal(seen.b.seenAt, now, 'ha scritto dopo il controllo di prima');
+  assert.equal(statusOf(rows.b, seen.b, t1).online, true);
+  assert.equal(statusOf(rows.b, seen.b, t1).lastAt, t1);
+  const same = observe(seen, rows, ['a', 'b'], t1 + 1000, t1);
+  assert.equal(same.a, seen.a, 'riga uguale: stesso oggetto');
+
+  // app chiusa: off, e "visto" dall'ultimo segnale
+  const t2 = t1 + 30000;
+  rows = { a: row(t2 - 2000, { off: true }), b: rows.b };
+  seen = observe(seen, rows, ['a', 'b'], t2, t1);
+  assert.equal(statusOf(rows.a, seen.a, t2).online, false);
+  assert.equal(statusOf(rows.a, seen.a, t2).lastAt, t2 - 2000);
+  // ero via da un'ora: un cambio vecchio di 40 minuti non lo fa sembrare online
+  const t3 = t2 + 3600000;
+  rows = { a: row(t3 - 2400000), b: rows.b };
+  seen = observe(seen, rows, ['a', 'b'], t3, t2);
+  assert.equal(statusOf(rows.a, seen.a, t3).online, false);
+  // un giocatore nuovo (non chiesto prima): prima occhiata, non "appena visto"
+  const s4 = observe(seen, { a: rows.a, n: row(t3 - 3000000) }, ['a', 'n'], t3 + 1000, t3);
+  assert.equal(statusOf(row(t3 - 3000000), s4.n, t3 + 1000).online, false);
+
+  // bibite: valgono 4 ore, quelle sconosciute non esistono
+  assert.equal(liveDrink({ id: 'birra', at: now - 1000 }, now).id, 'birra');
+  assert.equal(liveDrink({ id: 'birra', at: now - DRINK_MS - 1 }, now), null, 'la birra di ieri sera non conta');
+  assert.equal(liveDrink({ id: null, at: now }, now), null, '«niente, grazie»');
+  assert.equal(cleanRow({ at: now, drink: { id: 'assenzio', at: now } }).drink.id, null);
+  assert.equal(cleanRow({ at: 'ieri' }), null);
+  assert.equal(cleanRow(null), null);
+  assert.equal(statusOf(row(now - 999999, { off: true, drink: { id: 'vino', at: now - 1000 } }), null, now).drink.id, 'vino', 'la bibita resta anche da offline');
+
+  // "visto ... fa"
+  assert.equal(seenLabel(null, now), 'non ancora visto');
+  assert.equal(seenLabel(now - 20000, now), 'visto poco fa');
+  assert.equal(seenLabel(now - 5 * 60000, now), 'visto 5 min fa');
+  assert.equal(seenLabel(now - 60 * 60000, now), 'visto 1 ora fa');
+  assert.equal(seenLabel(now - 3 * 3600000, now), 'visto 3 ore fa');
+  assert.match(seenLabel(now - 20 * 3600000, now), /^visto (ieri|oggi) alle \d\d:\d\d$/);
+  assert.equal(seenLabel(now - 3 * 86400000, now), 'visto 3 giorni fa');
+  assert.match(seenLabel(now - 40 * 86400000, now), /^visto il \d+ \S+/);
+
+  // Supabase: righe nella tabella rooms, id "<gruppo>~presenza~<giocatore>"
+  const cfg = { url: 'https://abc.supabase.co/', key: 'sb_publishable_xyz', room: 'gr"up,po' };
+  const calls = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    calls.push({ url, opts });
+    if (opts.method === 'POST') return { ok: true, json: async () => null };
+    return {
+      ok: true,
+      json: async () => [
+        { id: 'gr"up,po~presenza~p1', data: { at: now, off: false, drink: { id: 'coca', at: now } } },
+        { id: 'gr"up,po~presenza~p2', data: { boh: 1 } },
+        { id: 'altro~presenza~p3', data: { at: now } },
+      ],
+    };
+  };
+  await P.writePresence(cfg, 'p1', { at: now, off: false, drink: null }, { keepalive: true });
+  assert.equal(calls[0].url, 'https://abc.supabase.co/rest/v1/rooms?on_conflict=id');
+  assert.match(calls[0].opts.headers.Prefer, /resolution=merge-duplicates/);
+  assert.equal(calls[0].opts.keepalive, true);
+  assert.equal(JSON.parse(calls[0].opts.body).id, 'gr"up,po~presenza~p1');
+  const got = await P.readPresence(cfg, ['p1', 'p2']);
+  const q = decodeURIComponent(calls[1].url.split('id=in.')[1]);
+  assert.equal(q, '("gr\\"up,po~presenza~p1","gr\\"up,po~presenza~p2")&select=id,data', 'virgolette e virgole nel codice del gruppo');
+  assert.deepEqual(Object.keys(got), ['p1'], 'righe rovinate o di altri gruppi: ignorate');
+  assert.equal(got.p1.drink.id, 'coca');
+  assert.deepEqual(await P.readPresence(cfg, []), {});
+
+  // il motore: legge prima di scrivere (non cancella la bibita scelta da un altro telefono),
+  // ordina da bere, dice "vado via" quando l'app si chiude
+  const listeners = {};
+  globalThis.document = { visibilityState: 'visible', addEventListener: (k, f) => (listeners[k] = f), removeEventListener: () => {} };
+  globalThis.window = { addEventListener: () => {}, removeEventListener: () => {} };
+  const server = { 'r9~presenza~me': { at: 5, off: false, drink: { id: 'vino', at: Date.now() - 60000 } } };
+  const writes = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    if (url.includes('/rpc/')) return { ok: false, status: 404, text: async () => '{"code":"PGRST202"}' };
+    if (opts.method === 'POST') {
+      const b = JSON.parse(opts.body);
+      server[b.id] = b.data;
+      writes.push(b);
+      return { ok: true };
+    }
+    const ids = decodeURIComponent(url.split('id=in.(')[1].split(')&')[0]).split(',').map((s) => JSON.parse(s));
+    return { ok: true, json: async () => ids.filter((id) => server[id]).map((id) => ({ id, data: server[id] })) };
+  };
+  const flush = async () => {
+    for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0));
+  };
+  const c9 = { url: 'https://x.supabase.co', key: 'k', room: 'r9' };
+  P.startPresence(c9, 'me', ['me', 'amico']);
+  await flush();
+  assert.equal(writes.length, 1, 'primo battito');
+  assert.equal(writes[0].data.drink.id, 'vino', 'la bibita scelta dall’altro telefono resta');
+  assert.equal(writes[0].data.off, false);
+  server['r9~presenza~amico'] = { at: Date.now() + 1000, off: false, drink: { id: 'birra', at: Date.now() } };
+  P.orderDrink('te');
+  await flush();
+  assert.equal(writes.at(-1).data.drink.id, 'te', 'ordinato: scritto subito');
+  globalThis.document.visibilityState = 'hidden';
+  listeners.visibilitychange();
+  await flush();
+  assert.equal(writes.at(-1).data.off, true, 'app in secondo piano: offline');
+  globalThis.document.visibilityState = 'visible';
+  listeners.visibilitychange();
+  await flush();
+  assert.equal(writes.at(-1).data.off, false, 'di nuovo qui');
+  P.stopPresence();
+  await flush();
+  assert.equal(writes.at(-1).data.off, true);
+  delete globalThis.document;
+  delete globalThis.window;
+}
 console.log('✅ tutti i test passati');

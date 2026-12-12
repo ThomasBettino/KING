@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Plus, Play, Eye, Crown, Loader2, CloudOff } from 'lucide-react';
+import { BookOpen, Plus, Play, Eye, Crown, Loader2, CloudOff, Martini } from 'lucide-react';
 import { useStore } from '../../lib/store.jsx';
 import { usePokerRoom, recheckSetup } from '../../lib/poker/room.js';
 import { onlineStandings } from '../../lib/poker/ledger.js';
@@ -10,6 +10,9 @@ import PokerBalance from './Balance.jsx';
 import CreateTable from './CreateTable.jsx';
 import Rules from './Rules.jsx';
 import { MEDAL } from './format.js';
+import { usePresence, presenceOf } from '../../lib/presence.js';
+import { OnlineStrip, OnlineSheet } from '../Online.jsx';
+import { BarSheet, DrinkArt } from '../Drinks.jsx';
 
 const ago = (ms) => {
   const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
@@ -27,6 +30,10 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
   const [rules, setRules] = useState(false);
   const [checking, setChecking] = useState(false);
   const [past, setPast] = useState(false);
+  const [bar, setBar] = useState(false);
+  const [online, setOnline] = useState(false);
+  const pres = usePresence();
+  const myDrink = me ? presenceOf(pres, me).drink : null;
 
   if (!syncEnabled) {
     return (
@@ -66,11 +73,16 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <h2 className="h-title !mb-0">Poker online</h2>
-        <button className="btn-ghost btn-sm" onClick={() => setRules(true)}>
-          <BookOpen size={14} /> Regole
-        </button>
+        <div className="flex shrink-0 gap-2">
+          <button className="btn-ghost btn-sm" onClick={() => setBar(true)}>
+            {myDrink ? <DrinkArt id={myDrink.id} size={18} className="-my-1" /> : <Martini size={14} />} Bar
+          </button>
+          <button className="btn-ghost btn-sm" onClick={() => setRules(true)}>
+            <BookOpen size={14} /> Regole
+          </button>
+        </div>
       </div>
 
       {room.error && <p className="rounded-2xl bg-hot-500/10 px-3 py-2 text-xs font-bold text-hot-400">📡 {room.error}</p>}
@@ -86,6 +98,8 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
           <span className="btn-accent btn-sm shrink-0"><Play size={14} /> Entra</span>
         </button>
       ))}
+
+      <OnlineStrip onAll={() => setOnline(true)} />
 
       <div className="card">
         <div className="mb-3 flex items-center justify-between">
@@ -223,6 +237,24 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
 
       {create && <CreateTable onClose={() => setCreate(false)} onCreated={(tid) => { setCreate(false); onOpen(tid); }} />}
       {rules && <Rules onClose={() => setRules(false)} />}
+      {online && (
+        <OnlineSheet
+          onClose={() => setOnline(false)}
+          onBar={() => {
+            setOnline(false);
+            setBar(true);
+          }}
+        />
+      )}
+      {bar && (
+        <BarSheet
+          onClose={() => setBar(false)}
+          onNeedMe={() => {
+            setBar(false);
+            onNeedMe();
+          }}
+        />
+      )}
     </div>
   );
 }

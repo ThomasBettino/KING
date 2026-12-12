@@ -8,6 +8,7 @@ export const SEAT_W = 80; // un posto: avatar + targhetta col nome
 export const SEAT_H = 96; // etichetta della mossa + avatar + targhetta
 export const CHIP_W = 62; // fiches puntate (pillola con l'importo)
 export const CHIP_H = 22;
+export const DRINK = 44; // la mia bibita sul tavolo
 const GAP = 3; // spazio tra le carte in tavola
 const POT_H = 32; // scritta del piatto sopra le carte (riga + margine)
 
@@ -147,5 +148,41 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
   });
   const bannerW = Math.max(130, Math.floor(half * 2));
 
-  return { W, H, sc, sw, sh, felt, card, boardW, boardY, potW, zones, onZone, seats, shown, seatBox, chips, bannerTop: bTop, bannerW, markY: Math.round(boardY + (H - boardY) * 0.5) };
+  // la mia bibita: sul panno davanti a me, accanto alle mie fiches, lontano da posti, fiches e carte
+  let myDrink = null;
+  // se non c'è posto (tanti giocatori su uno schermo piccolo) si prova un bicchiere più piccolo
+  for (const f of spectator ? [] : [1, 0.8, 0.66]) {
+    if (myDrink) break;
+    const size = Math.round(DRINK * sc * f);
+    const fr = Math.min(felt.w, felt.h) / 2; // raggio delle curve del tavolo
+    const fx = felt.x + felt.w / 2;
+    const fy = felt.y + felt.h / 2;
+    const inFelt = (x, y) => Math.hypot(Math.max(Math.abs(x - fx) - (felt.w / 2 - fr), 0), Math.max(Math.abs(y - fy) - (felt.h / 2 - fr), 0)) <= fr - 6;
+    const banner = { x1: cx - bannerW / 2, x2: cx + bannerW / 2, y1: bTop, y2: bTop + 60 };
+    const free = (bx) =>
+      !onZone(bx) &&
+      !overlap(bx, banner) &&
+      seatBox.every((sb, j) => !shown[j] || !overlap(bx, sb)) &&
+      chips.every((c) => !overlap(bx, box(c.x, c.y, CHIP_W, CHIP_H)));
+    for (let dx = CHIP_W / 2 + 6 + size / 2; dx < W / 2 && !myDrink; dx += 6) {
+      for (const side of [-1, 1]) {
+        const x = Math.round(cx + side * dx);
+        const fits = (y) => {
+          const bx = box(x, y, size, size);
+          return inFelt(bx.x1, bx.y1) && inFelt(bx.x2, bx.y1) && inFelt(bx.x1, bx.y2) && inFelt(bx.x2, bx.y2);
+        };
+        let y = Math.round(H - size / 2 - 8);
+        while (y > boardY && !fits(y)) y -= 2; // il più in basso possibile restando sul panno
+        for (const yy of [y, y - 10, y - 20]) {
+          if (yy > boardY && fits(yy) && free(box(x, yy, size, size))) {
+            myDrink = { x, y: yy, size };
+            break;
+          }
+        }
+        if (myDrink) break;
+      }
+    }
+  }
+
+  return { W, H, sc, sw, sh, felt, card, boardW, boardY, potW, zones, onZone, seats, shown, seatBox, chips, myDrink, bannerTop: bTop, bannerW, markY: Math.round(boardY + (H - boardY) * 0.5) };
 }

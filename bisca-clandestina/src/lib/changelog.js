@@ -11,9 +11,19 @@ export const ACTIONS = {
   tutorial: 'Apri la guida',
   poker: 'Apri il poker',
   balance: 'Il tuo saldo',
+  bar: 'Ordina da bere',
+  online: 'Chi è online',
 };
 
 export const CHANGELOG = [
+  {
+    v: 10,
+    title: 'Il Bar e chi è online',
+    items: [
+      { icon: '🍺', title: 'Il Bar', text: 'Al tavolo da poker c’è il tasto Bar: birra, vino, coca, acqua o tè. La bibita compare disegnata al tuo posto e gli altri vedono cosa bevi (e tu cosa bevono loro).', action: 'bar' },
+      { icon: '🟢', title: 'Chi è online', text: 'In alto, sotto «I Ludopatici», il pallino verde dice quanti del gruppo hanno l’app aperta adesso. Toccalo per vedere chi c’è e quando hai visto gli altri l’ultima volta. Il pallino c’è anche ai tavoli.', action: 'online' },
+    ],
+  },
   {
     v: 9,
     title: 'Check!',
