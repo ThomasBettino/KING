@@ -12,7 +12,11 @@ function ac() {
     if (!C) return null;
     ctx = new C();
   }
-  if (ctx.state === 'suspended') ctx.resume();
+  // "interrupted" su iPhone: dopo una telefonata o dopo aver usato il microfono
+  if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+    const p = ctx.resume();
+    if (p && p.catch) p.catch(() => {});
+  }
   return ctx;
 }
 /** Da chiamare dentro un gesto utente per "sbloccare" l'audio su iOS */
@@ -162,6 +166,11 @@ const FX = {
     tone(c, { f: 990, t: 0.12, d: 0.2, type: 'sine', v: 0.2 });
   },
   win: (c) => [523, 659, 784, 1047].forEach((f, i) => tone(c, { f, t: i * 0.09, d: 0.25, type: 'triangle', v: 0.16 })),
+  /** chat del tavolo: arriva un messaggio */
+  msg: (c) => {
+    tone(c, { f: 740, f2: 1180, d: 0.09, type: 'sine', v: 0.16 });
+    tone(c, { f: 1180, t: 0.08, d: 0.16, type: 'sine', v: 0.11 });
+  },
   /** il Bar: due bicchieri che fanno cin cin */
   clink: (c) => {
     [0, 0.17].forEach((t, i) => {

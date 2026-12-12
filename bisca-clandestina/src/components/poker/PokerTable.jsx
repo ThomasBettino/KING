@@ -17,6 +17,9 @@ import { tableLayout } from './layout.js';
 import { usePresence, presenceOf, serverNow, drinkById } from '../../lib/presence.js';
 import { DrinkArt, BarSheet } from '../Drinks.jsx';
 import { Dot } from '../Online.jsx';
+import { useTableChat, unreadOf } from '../../lib/chat.js';
+import { voiceClock } from '../../lib/voice.js';
+import { ChatButton, ChatSheet } from './Chat.jsx';
 
 /* ───────────── collegamento al tavolo ───────────── */
 
@@ -46,7 +49,7 @@ export const tableLink = (cfg, tid) => `${inviteLink(cfg)}&poker=${encodeURIComp
 /* ───────────── pagina del tavolo ───────────── */
 
 export default function PokerTable({ tid, onClose, onNeedMe }) {
-  const { cfg, me, playerById } = useStore();
+  const { cfg, me, playerById, syncEnabled } = useStore();
   const c = useTable(cfg, tid, me);
   useTick(250);
   const s = c.s;
@@ -54,6 +57,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   const [menu, setMenu] = useState(false);
   const [rules, setRules] = useState(false);
   const [bar, setBar] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   // chi è online e cosa beve (al tavolo si controlla spesso)
   const pres = usePresence(6000);
@@ -63,10 +67,10 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
 
   const playerOf = (pid) => playerById(pid) || { name: s.ps.find((p) => p.pid === pid)?.name || '?', emoji: '🃏' };
   const nameOf = (pid) => (pid === me ? 'Tu' : playerById(pid)?.name || s.ps.find((p) => p.pid === pid)?.name || s.byName || '?');
-  const toast = (text, tone = 'info') => {
+  const toast = (text, tone = 'info', onTap = null) => {
     const id = Math.random();
-    setToasts((t) => [...t.slice(-2), { id, text, tone }]);
-    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 3800);
+    setToasts((t) => [...t.slice(-2), { id, text, tone, onTap }]);
+    setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), onTap ? 5000 : 3800);
   };
   const run = async (fn) => {
     unlockAudio();
@@ -77,8 +81,13 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
     }
   };
 
+  // la chat del tavolo (scritta e vocale)
+  const chat = useTableChat(cfg, tid, syncEnabled && c.loaded && s.status !== 'none');
+  const unread = chatOpen ? 0 : unreadOf(chat.msgs, me, chat.readAt);
+
   useTableEvents(c, me, nameOf, toast, now);
   useDrinkToasts(s, me, pres, nameOf, toast);
+  useChatToasts(chat, me, chatOpen, (pid, m) => (pid === me ? 'Tu' : playerById(pid)?.name || m.name || nameOf(pid)), toast, () => setChatOpen(true));
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -100,18 +109,19 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   return (
     <div className="fixed inset-0 z-50 flex flex-col overflow-hidden bg-ink-950" role="dialog" aria-modal="true" aria-label="Tavolo di poker">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_60%_at_50%_35%,rgb(var(--brand-800)/0.55),transparent_75%)]" />
-      <header className="safe-t relative z-20 flex items-center gap-2 px-3 pb-1 pt-2">
-        <button onClick={onClose} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06]" aria-label="Torna ai tavoli">
+      <header className="safe-t relative z-20 flex items-center gap-1.5 px-3 pb-1 pt-2 min-[375px]:gap-2">
+        <button onClick={onClose} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] min-[375px]:h-10 min-[375px]:w-10" aria-label="Torna ai tavoli">
           <ArrowLeft size={19} />
         </button>
         <div className="min-w-0 flex-1 text-center">
           <div className="truncate font-display text-xl uppercase leading-tight tracking-wide">{cfgT?.title || 'Tavolo'}</div>
           <div className="truncate text-[11px] font-bold text-stone-400">{sub}</div>
         </div>
-        <button onClick={() => setBar(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06]" aria-label="Bar: ordina da bere" title="Bar">
+        {c.loaded && s.status !== 'none' && <ChatButton unread={unread} onClick={() => setChatOpen(true)} />}
+        <button onClick={() => setBar(true)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] min-[375px]:h-10 min-[375px]:w-10" aria-label="Bar: ordina da bere" title="Bar">
           {myDrink ? <DrinkArt id={myDrink.id} size={28} /> : <Martini size={18} />}
         </button>
-        <button onClick={() => setMenu(true)} className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06]" aria-label="Menu del tavolo">
+        <button onClick={() => setMenu(true)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] min-[375px]:h-10 min-[375px]:w-10" aria-label="Menu del tavolo">
           <EllipsisVertical size={19} />
         </button>
       </header>
@@ -121,11 +131,25 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
       )}
 
       <div className="pointer-events-none absolute inset-x-0 top-[calc(env(safe-area-inset-top)+4.2rem)] z-40 flex flex-col items-center gap-1.5 px-4">
-        {toasts.map((t) => (
-          <div key={t.id} className={`max-w-sm animate-toast-in rounded-2xl px-3.5 py-2 text-center text-sm font-bold shadow-xl shadow-black/50 backdrop-blur ${t.tone === 'bad' ? 'bg-hot-600/90 text-white' : 'bg-ink-800/95 text-stone-100 ring-1 ring-white/10'}`}>
-            {t.text}
-          </div>
-        ))}
+        {toasts.map((t) => {
+          const cls = `max-w-sm animate-toast-in rounded-2xl px-3.5 py-2 text-center text-sm font-bold shadow-xl shadow-black/50 backdrop-blur ${t.tone === 'bad' ? 'bg-hot-600/90 text-white' : 'bg-ink-800/95 text-stone-100 ring-1 ring-white/10'}`;
+          return t.onTap ? (
+            <button
+              key={t.id}
+              className={`pointer-events-auto ${cls}`}
+              onClick={() => {
+                setToasts((x) => x.filter((y) => y.id !== t.id));
+                t.onTap();
+              }}
+            >
+              {t.text}
+            </button>
+          ) : (
+            <div key={t.id} className={cls}>
+              {t.text}
+            </div>
+          );
+        })}
       </div>
 
       {!c.loaded ? (
@@ -169,6 +193,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
         />
       )}
       {rules && <Rules onClose={() => setRules(false)} />}
+      {chatOpen && <ChatSheet chat={chat} me={me} playerOf={playerOf} nameOf={nameOf} onClose={() => setChatOpen(false)} onNeedMe={() => { setChatOpen(false); onNeedMe(); }} />}
       {bar && (
         <BarSheet
           onClose={() => setBar(false)}
@@ -291,6 +316,28 @@ function useDrinkToasts(s, me, pres, nameOf, toast) {
       play('clink');
     }
   }, [sig]); // eslint-disable-line react-hooks/exhaustive-deps
+}
+
+/** I messaggi della chat che arrivano mentre si gioca: avviso (che apre la chat) e un "plop" */
+function useChatToasts(chat, me, open, whoOf, toast, onOpen) {
+  const known = useRef(null);
+  const last = chat.msgs.length ? chat.msgs[chat.msgs.length - 1].id : '';
+  useEffect(() => {
+    if (!chat.ready) return;
+    const prev = known.current;
+    known.current = new Set(chat.msgs.map((m) => m.id));
+    if (!prev) return; // i messaggi già scritti prima di entrare non suonano
+    const fresh = chat.msgs.filter((m) => !prev.has(m.id) && m.pid !== me && !m.local);
+    if (!fresh.length) return;
+    play('msg');
+    if (open) return;
+    buzz(30);
+    for (const m of fresh.slice(-2)) {
+      const who = whoOf(m.pid, m);
+      const text = m.k === 'v' ? `🎤 ${who} ha mandato un vocale (${voiceClock(m.dur)})` : `💬 ${who}: ${m.text.length > 70 ? `${m.text.slice(0, 68)}…` : m.text}`;
+      toast(text, 'info', onOpen);
+    }
+  }, [chat.ready, chat.msgs.length, last]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 /* ───────────── il tavolo verde ───────────── */
