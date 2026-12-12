@@ -9,9 +9,20 @@ export const ACTIONS = {
   tickets: 'I tuoi biglietti',
   install: 'Come si fa',
   tutorial: 'Apri la guida',
+  poker: 'Apri il poker',
+  balance: 'Il tuo saldo',
 };
 
 export const CHANGELOG = [
+  {
+    v: 7,
+    title: 'Poker online',
+    items: [
+      { icon: '♠️', title: 'Texas Hold’em tra di voi', text: 'Nuova scheda Poker: apri un tavolo, decidi l’ingresso in euro e giocate ognuno dal suo telefono. Fiches, bui che salgono, rilanci, all-in e showdown: tutte le regole del Texas.', action: 'poker' },
+      { icon: '📲', title: 'Invito al tavolo', text: 'Dalla sala d’attesa mandi il link su WhatsApp: chi lo apre si ritrova nella sala d’attesa e si siede con un tocco. Chi ha l’app aperta vede l’avviso.' },
+      { icon: '💶', title: 'Partite e saldo nel profilo', text: 'Nel tuo profilo trovi le partite fatte, le vittorie e il saldo aggiornato: ingresso, rebuy e premi, con il saldo prima e dopo ogni movimento.', action: 'balance' },
+    ],
+  },
   {
     v: 6,
     title: 'Biglietto d’ingresso',

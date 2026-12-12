@@ -69,7 +69,7 @@ input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iOS 
    Tre scene a dissolvenza (una per scheda) + pattern di semi di carte. */
 .scene { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: rgb(var(--ink-950)); pointer-events: none; }
 .scene-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; }
-[data-tab='home'] .l-home, [data-tab='rank'] .l-rank, [data-tab='timer'] .l-timer { opacity: 1; }
+[data-tab='home'] .l-home, [data-tab='rank'] .l-rank, [data-tab='poker'] .l-poker, [data-tab='timer'] .l-timer { opacity: 1; }
 .l-home {
   background:
     radial-gradient(70% 45% at 0% 0%, rgb(var(--accent-500) / 0.34), transparent 70%),
@@ -81,6 +81,12 @@ input, select, textarea { font-size: 16px; } /* evita lo zoom automatico su iOS 
     radial-gradient(65% 45% at 100% 0%, rgb(var(--alt-500) / 0.26), transparent 70%),
     radial-gradient(70% 50% at 0% 100%, rgb(var(--accent-500) / 0.3), transparent 70%),
     radial-gradient(50% 35% at 10% 20%, rgb(var(--brand-600) / 0.3), transparent 70%);
+}
+.l-poker {
+  background:
+    radial-gradient(80% 45% at 50% 0%, rgb(var(--brand-500) / 0.42), transparent 70%),
+    radial-gradient(60% 45% at 0% 100%, rgb(var(--ok-500) / 0.16), transparent 70%),
+    radial-gradient(60% 45% at 100% 85%, rgb(var(--accent-500) / 0.24), transparent 70%);
 }
 .l-timer {
   background:

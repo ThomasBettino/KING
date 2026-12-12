@@ -1,7 +1,10 @@
 # I Ludopatici: note per chi sviluppa
 
 - App React (Vite) + Tailwind + lucide-react in questa cartella. Dati in localStorage, sync opzionale con Supabase (vedi README).
-- Test: `npm test` (logica pura, `scripts/test-logic.mjs`). Build: `npm run build`.
+- Test: `npm test` (logica pura: `scripts/test-logic.mjs`, e il motore del poker: `scripts/test-poker.mjs`). Build: `npm run build`.
+- Poker online: `src/lib/poker/` (motore deterministico che rigioca il registro delle mosse, chiamate a Supabase, lobby e saldo),
+  `src/components/poker/` (schermate), `supabase/poker.sql` (tabelle e funzioni: chi ha il progetto Supabase lo esegue una volta).
+  Se cambi le regole in `engine.js`, i tavoli già giocati vengono rigiocati con le regole nuove: non cambiare il significato delle mosse esistenti.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.
 

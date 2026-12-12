@@ -7,6 +7,8 @@ import { TicketStub } from './Ticket.jsx';
 import { useStore } from '../lib/store.jsx';
 import { EMOJIS, randomEmoji, sameName } from '../lib/util.js';
 import { ticketsOf } from '../lib/tickets.js';
+import { usePokerRoom } from '../lib/poker/room.js';
+import PokerBalance from './poker/Balance.jsx';
 
 /**
  * Registrazione e profilo.
@@ -150,8 +152,9 @@ function PhotoSlot({ photo, onPick, onClear }) {
 }
 
 function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
-  const { players, updatePlayer, raw, playerById } = useStore();
+  const { players, updatePlayer, raw, playerById, cfg, syncEnabled } = useStore();
   const tickets = ticketsOf(raw, p.id);
+  const room = usePokerRoom(cfg);
   const [draft, setDraft] = useState(p.name);
   const [err, setErr] = useState('');
 
@@ -212,6 +215,13 @@ function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
           </p>
         )}
       </div>
+
+      {syncEnabled && (room.setup === 'ok' || room.tables.length > 0) && (
+        <div className="mt-5">
+          <div className="label">♠️ Poker online</div>
+          <PokerBalance tables={room.tables} pid={p.id} limit={5} title={false} />
+        </div>
+      )}
 
       {!p.photo && (
         <div className="mt-4">

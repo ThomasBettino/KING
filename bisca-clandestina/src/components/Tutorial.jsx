@@ -153,6 +153,29 @@ const SLIDES = [
     ),
   },
   {
+    title: '7 · Poker online',
+    text: 'Nella scheda Poker apri un tavolo (ingresso in euro, posti, velocità dei bui) e mandi l’invito su WhatsApp: ognuno gioca dal suo telefono, con tutte le regole del Texas Hold’em. Partite, vittorie e saldo li trovi nel tuo profilo.',
+    demo: (
+      <Mock className="!p-4">
+        <div className="relative mx-auto h-32 w-full rounded-[50%] bg-gradient-to-b from-brand-500 to-brand-800 shadow-[inset_0_0_30px_rgb(0_0_0/0.5)] ring-[6px] ring-ink-700">
+          <div className="absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 gap-1">
+            {['A♠', 'K♥', '7♦'].map((c) => (
+              <span key={c} className={`flex h-10 w-7 items-center justify-center rounded bg-white text-xs font-extrabold ${c.includes('♥') || c.includes('♦') ? 'text-[#d3183a]' : 'text-[#17131f]'}`}>{c}</span>
+            ))}
+            <span className="h-10 w-7 rounded border border-dashed border-white/25" />
+            <span className="h-10 w-7 rounded border border-dashed border-white/25" />
+          </div>
+          <span className="absolute left-1/2 top-2 -translate-x-1/2 rounded-full bg-black/50 px-2 text-[10px] font-extrabold">Piatto 1.200</span>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-1.5 text-center text-[11px] font-extrabold">
+          <span className="rounded-full bg-hot-500/15 py-1.5 text-hot-400 ring-1 ring-hot-500/40">Lascia</span>
+          <span className="rounded-full bg-gradient-to-br from-ok-300 to-ok-500 py-1.5 text-ink-950">Chiama 200</span>
+          <span className="rounded-full bg-gradient-to-br from-accent-400 to-accent-600 py-1.5 text-accent-on">Rilancia</span>
+        </div>
+      </Mock>
+    ),
+  },
+  {
     title: 'Per chi organizza',
     text: 'Con la matita ✏️ crei o modifichi la serata (anche con un titolo), poi mandi i biglietti 🎟️ su WhatsApp. A fine partita tocca Inserisci i risultati: la classifica si aggiorna per tutti. In ⚙️ gestisci giocatori, tema e link d’invito, e trovi come mettere l’app sulla Home.',
     last: true,
