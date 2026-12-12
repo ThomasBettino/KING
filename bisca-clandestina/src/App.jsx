@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { CalendarDays, Trophy, Timer as TimerIcon, Settings as Cog, Cloud, CloudOff, CloudAlert, RefreshCw } from 'lucide-react';
+import { CalendarDays, Trophy, Timer as TimerIcon, Spade, Settings as Cog, Cloud, CloudOff, CloudAlert, RefreshCw } from 'lucide-react';
 import { useStore } from './lib/store.jsx';
 import NextNight from './components/NextNight.jsx';
 import Standings from './components/Standings.jsx';
@@ -13,6 +13,10 @@ import WhatsNew from './components/WhatsNew.jsx';
 import InstallGuide from './components/InstallGuide.jsx';
 import Welcome from './components/Welcome.jsx';
 import TicketInvite from './components/TicketInvite.jsx';
+import Poker from './components/poker/Poker.jsx';
+import PokerTable from './components/poker/PokerTable.jsx';
+import { usePokerRoom } from './lib/poker/room.js';
+import { eur } from './lib/util.js';
 import { onboardingNeeded } from './lib/onboarding.js';
 import { inviteDue, newArrivals, arrivals, arrivalKey } from './lib/tickets.js';
 import { CHANGELOG, LATEST, unseenSince } from './lib/changelog.js';
@@ -22,6 +26,7 @@ import { Avatar } from './components/ui.jsx';
 const TABS = [
   { id: 'home', label: 'Serata', icon: CalendarDays },
   { id: 'rank', label: 'Classifica', icon: Trophy },
+  { id: 'poker', label: 'Poker', icon: Spade },
   { id: 'timer', label: 'Timer', icon: TimerIcon },
 ];
 
@@ -29,6 +34,15 @@ const LS_TUTORIAL = 'bisca.v1.tutorial';
 const LS_SEEN = 'bisca.v1.seen'; // ultima versione delle novità già vista
 const LS_ASKED_PHOTO = 'bisca.v1.askedPhoto'; // la foto l'abbiamo già chiesta (una volta basta)
 const LS_TICKET_SEEN = 'bisca.v1.ticketSeen'; // serata di cui si è già visto l'invito col biglietto
+// link a un tavolo di poker (#join=...&poker=<id>, vedi tableLink): l'app si apre lì
+const linkedTable = () => {
+  const m = /[#&]poker=([^&]+)/.exec(location.hash || '');
+  try {
+    return m ? decodeURIComponent(m[1]) : null;
+  } catch {
+    return null;
+  }
+};
 const lsGet = (k) => {
   try {
     return localStorage.getItem(k);
@@ -48,6 +62,7 @@ const Scene = () => (
   <div className="scene" aria-hidden="true">
     <div className="scene-layer l-home" />
     <div className="scene-layer l-rank" />
+    <div className="scene-layer l-poker" />
     <div className="scene-layer l-timer" />
     <div className="scene-suits" />
     <div className="scene-vignette" />
@@ -55,8 +70,10 @@ const Scene = () => (
 );
 
 export default function App() {
-  const { me, sync, syncEnabled, syncNow, playerById, next } = useStore();
+  const { me, sync, syncEnabled, syncNow, playerById, next, cfg } = useStore();
+  const [pokerTid, setPokerTid] = useState(linkedTable);
   const [tab, setTab] = useState(() => {
+    if (linkedTable()) return 'poker';
     const t = localStorage.getItem('bisca.v1.tab');
     return TABS.some((x) => x.id === t) ? t : 'home'; // schede vecchie (ignorante/conti) -> home
   });
@@ -76,6 +93,10 @@ export default function App() {
   const [ticketSeen, setTicketSeen] = useState(() => lsGet(LS_TICKET_SEEN));
   const [arrived, setArrived] = useState(null); // { ids, k }
   const known = useRef(null);
+  // poker: fuori dalla scheda si controlla ogni tanto se qualcuno ha aperto un tavolo
+  const room = usePokerRoom(cfg, { poll: pokerTid || tab === 'poker' ? 0 : 20000 });
+  const [pokerNews, setPokerNews] = useState(null); // { t, k }
+  const knownTables = useRef(null);
 
   const closeOnboarding = (next) => {
     lsSet(LS_ASKED_PHOTO, '1');
@@ -93,9 +114,10 @@ export default function App() {
   };
   const newsAction = (a) => {
     closeNews();
-    if (a === 'profile' || a === 'tickets') setWhoAmI(true);
+    if (a === 'profile' || a === 'tickets' || a === 'balance') setWhoAmI(true);
     if (a === 'install') setInstall(true);
     if (a === 'tutorial') setTutorial(true);
+    if (a === 'poker') setTab('poker');
   };
 
   // App rimasta aperta (o ripresa dalla Home dell'iPhone): controlla se c'è una versione nuova
@@ -134,12 +156,31 @@ export default function App() {
     const tm = setTimeout(() => setArrived(null), 4500);
     return () => clearTimeout(tm);
   }, [arrived]);
+
+  // un amico ha appena aperto un tavolo di poker: lo vede chi ha l'app aperta
+  useEffect(() => {
+    if (!room.loaded || room.setup !== 'ok') return;
+    if (!knownTables.current) {
+      knownTables.current = new Set(room.tables.map((t) => t.tid));
+      return;
+    }
+    const fresh = room.tables.filter((t) => !knownTables.current.has(t.tid) && t.status === 'open' && t.by !== me);
+    room.tables.forEach((t) => knownTables.current.add(t.tid));
+    if (fresh.length) setPokerNews({ t: fresh[0], k: Date.now() });
+  }, [room.tables, room.loaded, room.setup, me]);
+  useEffect(() => {
+    if (!pokerNews) return undefined;
+    const tm = setTimeout(() => setPokerNews(null), 9000);
+    return () => clearTimeout(tm);
+  }, [pokerNews]);
+  // pallino sulla scheda Poker: un tavolo aperto dove non sei seduto, o una partita in cui giochi
+  const pokerDot = room.tables.some((t) => (t.status === 'open' && !(me && t.players[me])) || (t.status === 'running' && me && t.players[me]));
   const closeInvite = () => {
     if (!next) return;
     lsSet(LS_TICKET_SEEN, next.id);
     setTicketSeen(next.id);
   };
-  const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa;
+  const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa || pokerTid;
   const showInvite = !overlay && inviteDue({ next, me, seen: ticketSeen });
   const arrivedPlayers = (arrived?.ids || []).map((id) => playerById(id)).filter(Boolean);
 
@@ -179,6 +220,7 @@ export default function App() {
         <main className="flex-1 px-4 pb-36 pt-2">
           {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} onHelp={() => setTutorial(true)} onInstall={() => setInstall(true)} />}
           {tab === 'rank' && <Standings onGufa={setGufa} onResults={() => setResults({})} onEditNight={(night) => setResults({ night })} />}
+          {tab === 'poker' && <Poker onOpen={setPokerTid} onNeedMe={() => setWhoAmI(true)} onSettings={() => setSettings(true)} />}
           {tab === 'timer' && <Timer />}
         </main>
 
@@ -193,7 +235,10 @@ export default function App() {
                   aria-label={label}
                   className={`flex items-center justify-center gap-2 rounded-full py-3 text-sm font-extrabold uppercase tracking-wide transition-all duration-300 ${on ? 'flex-[2.2] bg-gradient-to-br from-accent-400 to-accent-600 text-accent-on shadow-lg shadow-accent-500/40' : 'flex-1 text-stone-400'}`}
                 >
-                  <Icon size={20} strokeWidth={on ? 2.6 : 2} />
+                  <span className="relative">
+                    <Icon size={20} strokeWidth={on ? 2.6 : 2} />
+                    {id === 'poker' && pokerDot && !on && <span className="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-accent-400 ring-2 ring-ink-900" />}
+                  </span>
                   {on && label}
                 </button>
               );
@@ -202,6 +247,7 @@ export default function App() {
         </nav>
       </div>
 
+      {pokerTid && !onboard && !tutorial && <PokerTable tid={pokerTid} onClose={() => setPokerTid(null)} onNeedMe={() => setWhoAmI(true)} />}
       {results && <ResultForm night={results.night} onClose={() => setResults(null)} />}
       {settings && (
         <Settings
@@ -233,6 +279,24 @@ export default function App() {
             {arrivedPlayers.length === 1 ? 'ha strappato il biglietto: è alla serata!' : 'hanno strappato il biglietto: sono alla serata!'}
           </span>
         </div>
+      )}
+
+      {pokerNews && !pokerTid && !overlay && (
+        <button
+          key={pokerNews.k}
+          onClick={() => {
+            setPokerTid(pokerNews.t.tid);
+            setPokerNews(null);
+          }}
+          className="fixed inset-x-4 z-[45] mx-auto flex max-w-sm animate-toast-in items-center gap-3 rounded-2xl border border-accent-400/50 bg-ink-900/95 p-3 text-left shadow-2xl shadow-black/60 backdrop-blur"
+          style={{ bottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 5.5rem)' }}
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 text-xl text-accent-on">♠</span>
+          <span className="min-w-0 flex-1 text-sm leading-snug">
+            <b>{playerById(pokerNews.t.by)?.name || pokerNews.t.byName}</b> ha aperto un tavolo di poker: «{pokerNews.t.title}», {pokerNews.t.cfg.entry ? eur(pokerNews.t.cfg.entry) : 'gratis'}
+          </span>
+          <span className="btn-accent btn-sm shrink-0">Siediti</span>
+        </button>
       )}
 
       {updateReady && (

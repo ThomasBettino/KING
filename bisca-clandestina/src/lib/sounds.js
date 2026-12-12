@@ -142,6 +142,26 @@ const FX = {
     for (let i = 0; i < 8; i++) noise(c, { t: i * 0.03 + Math.random() * 0.012, d: 0.04 + Math.random() * 0.05, v: 0.14 + Math.random() * 0.14, hp: 1400 + Math.random() * 2600 });
     noise(c, { t: 0.01, d: 0.3, v: 0.1, hp: 800, lp: 5000 });
   },
+  /* poker online */
+  card: (c) => noise(c, { d: 0.09, v: 0.22, hp: 2200, lp: 9000 }),
+  deal: (c) => {
+    for (let i = 0; i < 4; i++) noise(c, { t: i * 0.09, d: 0.07, v: 0.18, hp: 2400, lp: 9000 });
+  },
+  chip: (c) => {
+    tone(c, { f: 2600, f2: 2200, d: 0.05, type: 'triangle', v: 0.12 });
+    tone(c, { f: 3100, f2: 2700, t: 0.045, d: 0.05, type: 'triangle', v: 0.1 });
+    tone(c, { f: 2400, t: 0.1, d: 0.06, type: 'triangle', v: 0.08 });
+  },
+  knock: (c) => {
+    tone(c, { f: 180, f2: 90, d: 0.08, type: 'sine', v: 0.4 });
+    tone(c, { f: 170, f2: 85, t: 0.13, d: 0.08, type: 'sine', v: 0.35 });
+  },
+  fold: (c) => noise(c, { d: 0.22, v: 0.12, hp: 600, lp: 3000 }),
+  turn: (c) => {
+    tone(c, { f: 660, d: 0.12, type: 'sine', v: 0.2 });
+    tone(c, { f: 990, t: 0.12, d: 0.2, type: 'sine', v: 0.2 });
+  },
+  win: (c) => [523, 659, 784, 1047].forEach((f, i) => tone(c, { f, t: i * 0.09, d: 0.25, type: 'triangle', v: 0.16 })),
 };
 
 export function play(name) {

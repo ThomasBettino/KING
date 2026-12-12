@@ -3,14 +3,14 @@
 
 // Le chiavi "anon" legacy sono JWT (eyJ...) e vanno anche in Authorization;
 // le nuove chiavi "sb_publishable_..." vanno solo nell'header apikey.
-const headers = (cfg, extra = {}) => ({
+export const headers = (cfg, extra = {}) => ({
   apikey: cfg.key,
   ...(cfg.key.startsWith('eyJ') ? { Authorization: `Bearer ${cfg.key}` } : {}),
   'Content-Type': 'application/json',
   ...extra,
 });
 // Accetta anche URL incollati senza https:// o con /rest/v1 in fondo
-const base = (cfg) => {
+export const base = (cfg) => {
   const u = cfg.url.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
   return /^https?:\/\//.test(u) ? u : `https://${u}`;
 };

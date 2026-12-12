@@ -28,6 +28,10 @@ export default {
         stamp: { '0%': { transform: 'scale(2.4) rotate(-12deg)', opacity: 0 }, '60%': { transform: 'scale(.92) rotate(-12deg)', opacity: 1 }, '100%': { transform: 'scale(1) rotate(-12deg)', opacity: 1 } },
         'ticket-in': { '0%': { transform: 'translateY(70px) rotate(-7deg) scale(.88)', opacity: 0 }, '100%': { transform: 'none', opacity: 1 } },
         'toast-in': { '0%': { transform: 'translateY(24px)', opacity: 0 }, '100%': { transform: 'none', opacity: 1 } },
+        // poker: la carta arriva dal centro del tavolo (solo il primo fotogramma: poi resta la sua rotazione)
+        deal: { '0%': { transform: 'translateY(-22px) scale(.6)', opacity: 0 } },
+        'float-up': { '0%': { transform: 'translateY(8px)', opacity: 0 }, '15%': { opacity: 1 }, '100%': { transform: 'translateY(-30px)', opacity: 0 } },
+        'turn-glow': { '0%,100%': { boxShadow: '0 0 0 0 rgb(var(--accent-400) / 0.0)' }, '50%': { boxShadow: '0 0 22px 4px rgb(var(--accent-400) / 0.55)' } },
       },
       animation: {
         fall: 'fall 2.6s linear forwards',
@@ -37,6 +41,9 @@ export default {
         stamp: 'stamp .45s .25s ease-out both',
         'ticket-in': 'ticket-in .7s .1s cubic-bezier(.2,.9,.3,1.15) both',
         'toast-in': 'toast-in .3s ease-out both',
+        deal: 'deal .38s cubic-bezier(.2,.8,.3,1.1) backwards',
+        'float-up': 'float-up 2.2s ease-out forwards',
+        'turn-glow': 'turn-glow 1.6s ease-in-out infinite',
       },
     },
   },

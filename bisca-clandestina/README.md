@@ -16,10 +16,11 @@ Prova rapida: ⚙️ → **Carica dati demo**.
 
 ## Funzioni
 
-Tre schede:
+Quattro schede:
 
 - **Serata**: biglietto con data/ora, host + bottone Google Maps, buy-in, rebuy, posti; **Ci sono / Pacco** live, lista confermati/paccari/silenziosi, checklist "chi porta cosa", **biglietto d'ingresso** da mandare su WhatsApp.
 - **Classifica**: ordinabile per **Saldo €** o **Punti** (N − posizione + 1, +2 al vincitore); serate, vittorie, podii, ultimi posti, Re del Rebuy, pacchi, storico modificabile. Ogni giocatore ha il tasto **Gufa** (trash talk + pioggia di emoji + WhatsApp). Da qui si inseriscono i **risultati serata**: partecipanti, rebuy, incasso, posizione (automatica dall'incasso o a mano), preset di spartizione del piatto, controllo che i conti quadrino.
+- **Poker**: Texas Hold'em online tra amici, ognuno dal suo telefono (vedi *Poker online* qui sotto).
 - **Timer**: bui configurabili, anello di avanzamento, suono a cambio livello (cash, gallo, drammatico…), schermo sempre acceso, continua anche in background.
 
 **Biglietto d'ingresso**: appena si crea la prossima serata si apre il biglietto da mandare al gruppo (si riapre dal tasto **Biglietto** sulla serata). **Manda su WhatsApp** prepara un'immagine 1080×1350 con titolo, data, ora, casa, indirizzo, buy-in e rebuy, più un messaggio con tutti i dettagli e il link all'app: si sceglie il gruppo e si invia. Dove il telefono non condivide immagini (es. dal computer) l'immagine si scarica e WhatsApp si apre con il testo. Da quel momento chi apre l'app trova il pop-up **"C'è un biglietto per te!"** con il suo biglietto personale (nome e numero) e i tasti Ci sono / Pacco; il pop-up compare una volta sola per serata. All'ingresso ogni persona **strappa il biglietto**: tira giù la parte di sotto oppure preme **Strappa: sono qui!**. Si può anche segnare l'arrivo di qualcun altro toccando il suo nome nella lista **Da strappare**. A tutti compare l'avviso "Marco ha strappato il biglietto: è alla serata!". I biglietti strappati restano nel profilo, nella collezione **I tuoi biglietti**, e in classifica si vede quanti ne ha ognuno. Un biglietto strappato per sbaglio si rimette a posto.
@@ -28,9 +29,24 @@ Tre schede:
 
 **Foto profilo**: la foto diventa il tuo avatar ovunque: classifica, presenze, chi porta cosa, gufate. Per cambiarla o toglierla tocca la tua faccina in alto a destra (lì puoi anche scegliere un'emoji o cambiare nome). Chi organizza può mettere la foto anche agli amici da ⚙️ → *Giocatori*, toccando la faccina. Le foto vengono ritagliate e compresse sul telefono (160×160, pochi KB) e le vede tutto il gruppo.
 
-**Guida**: al primo avvio, dopo la registrazione, si apre un tutorial a schede: profilo e foto, Ci sono / Pacco, il biglietto d'ingresso, chi porta cosa, classifica e gufate, timer, cosa fa chi organizza. Si riapre dal riquadro **Come funziona l'app** in fondo alla scheda Serata o da ⚙️.
+**Guida**: al primo avvio, dopo la registrazione, si apre un tutorial a schede: profilo e foto, Ci sono / Pacco, il biglietto d'ingresso, chi porta cosa, classifica e gufate, timer, poker online, cosa fa chi organizza. Si riapre dal riquadro **Come funziona l'app** in fondo alla scheda Serata o da ⚙️.
 
 **Novità**: dopo ogni aggiornamento, chi apre l'app trova un pop-up con le novità che non ha ancora visto (una volta sola). Se l'app era già aperta, ad esempio ripresa dalla Home dell'iPhone, compare il pulsante **"C'è un aggiornamento"**: l'app confronta la sua versione con `version.json`, generato a ogni build. Tutte le novità sono in ⚙️ → **Novità**. Per annunciare una funzione nuova basta aggiungere una voce in cima a `src/lib/changelog.js`.
+
+## Poker online
+
+Texas Hold'em **No Limit**, torneo *sit & go*, giocato ognuno dal suo telefono. Serve la sincronizzazione con Supabase e, **una volta sola**, lo script `supabase/poker.sql` (vedi sotto): finché manca, la scheda Poker mostra i passaggi con il tasto per copiarlo.
+
+- **Apri un tavolo**: nome, **ingresso in euro** (anche gratis), posti (2–9), velocità dei bui (5, 8 o 12 minuti a livello), tempo per decidere (20, 30 o 45 secondi), premi (vince tutto, 70/30, 60/30/10), rebuy nei primi 2 o 4 livelli. Ognuno parte con 10.000 fiches, bui da 50/100.
+- **Sala d'attesa**: ci si siede (l'ingresso finisce nel saldo), ci si alza (torna indietro), **Invita su WhatsApp** manda un link che apre l'app dritta sul tavolo. Chi ha l'app aperta vede l'avviso del tavolo nuovo. Chi l'ha aperto preme **Inizia la partita** (almeno 2 giocatori) o lo annulla.
+- **Al tavolo**: mazziere che gira, piccolo e grande buio, preflop, flop, turn, river e showdown; **Lascia / Passa / Chiama / Punta / Rilancia / All-in** con il cursore (min, ½ piatto, piatto, all-in), regola del rilancio minimo, piatti laterali, piatto diviso, fiche dispari al primo a sinistra del mazziere, carte di chi vince evidenziate. Il tempo per decidere si vede sull'anello; se scade il banco passa o lascia e ti mette in pausa finché non tocchi **Sono qui!**. A fine mano, chi ha vinto senza showdown può **mostrare** le carte. Chi resta senza fiches nei livelli con rebuy ha 30 secondi per **rientrare** (paga di nuovo l'ingresso).
+- **Fine partita**: classifica finale con i premi; il montepremi (ingressi + rebuy) va ai primi secondo la ripartizione scelta (se i giocatori sono pochi si pagano meno posti).
+- **Saldo**: nella scheda Poker e nel profilo si vedono partite, vittorie e saldo in euro, con ogni movimento (ingresso, rebuy, rimborso, premio) e il **saldo prima → dopo**. C'è anche la **classifica online**. I soldi veri non passano dall'app.
+- **Cambio telefono**: chi apre il tavolo da un altro telefono tocca **Gioca da qui**: il telefono vecchio smette di valere (e al tavolo lo vedono tutti).
+
+**Come funziona**: ogni tavolo è un registro di mosse numerate (`poker_log`, leggibile da tutti) che ogni telefono rigioca con le stesse regole (`src/lib/poker/engine.js`), usando l'ora del server: tutti vedono la stessa identica partita. Una mossa entra solo se ha il numero giusto, quindi due telefoni che scrivono insieme non si pestano i piedi. I mazzi li mescola il server e restano in una tabella che dall'app non si legge (`poker_deck`): ognuno riceve solo le sue due carte, con una chiave segreta che il suo telefono sceglie quando si siede; carte in tavola e showdown escono solo al momento giusto. Le mosse automatiche (nuova mano, carte in tavola, tempo scaduto, fine partita) le scrive il primo telefono al tavolo che se ne accorge. Se qualcuno scopre carte fuori tempo la mano si annulla, le fiches tornano a tutti e compare un avviso. I tavoli finiti vengono rigiocati per intero prima di entrare nel saldo.
+
+**Attivazione (una volta)**: Supabase → il progetto del gruppo → **SQL Editor** → **New query** → incolla `supabase/poker.sql` → **Run**. Lo script si può rieseguire senza perdere le partite e non tocca la tabella delle serate. Test: `npm test` prova anche il motore (mani a scenario e centinaia di tornei a caso con controllo di fiches e soldi).
 
 ## Sulla schermata Home
 
@@ -48,7 +64,7 @@ Sull'iPhone l'app sulla Home ha una memoria separata da Safari. Per questo il li
 ## Sincronizzazione con Supabase (5 minuti, gratis)
 
 1. Crea un progetto su [supabase.com](https://supabase.com).
-2. **SQL Editor** → incolla ed esegui `supabase/schema.sql`.
+2. **SQL Editor** → incolla ed esegui `supabase/schema.sql` (e, per il poker online, anche `supabase/poker.sql`).
 3. Copia l'URL del progetto (`https://xxxx.supabase.co`, in **Project Settings → Data API** o dal tasto **Connect**) e la chiave pubblica (**Project Settings → API Keys**: la *Publishable key* `sb_publishable_…`, oppure la vecchia *anon key*).
 4. Nell'app: ⚙️ → *Sincronizzazione* → incolla URL e key, premi **Genera** per il codice stanza → **Salva e collega**.
 5. Premi **Copia link invito** (oppure manda il **Biglietto** della serata, che contiene il link) e mandalo nel gruppo WhatsApp: chi lo apre è già collegato (il link contiene URL, chiave pubblica e codice stanza). Se qualcuno apre l'app senza il link (es. su iPhone dalla schermata Home), basta incollare il link in ⚙️ → *Hai ricevuto un link d'invito?*.
