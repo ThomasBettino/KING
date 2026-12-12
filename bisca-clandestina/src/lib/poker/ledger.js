@@ -6,6 +6,12 @@ import { readCfg } from './engine.js';
 const round2 = (n) => Math.round(n * 100) / 100;
 const toMs = (at) => (typeof at === 'number' ? at : Date.parse(at));
 
+/**
+ * Regali a tutto il gruppo: valgono per tutti, anche per chi non ha ancora giocato,
+ * e compaiono nel saldo come primo movimento. Per farne un altro basta aggiungere una riga.
+ */
+export const GIFTS = [{ id: 'regalo-20', amount: 20, at: Date.UTC(2026, 11, 12), title: '20€ a tutti' }];
+
 /** Le mosse che servono alla lobby e al saldo (le altre restano nel registro del tavolo) */
 export const MARKER_KINDS = ['create', 'join', 'leave', 'start', 'cancel', 'rebuy', 'end'];
 
@@ -96,10 +102,11 @@ export function summarizeRoom(rows) {
 
 /**
  * Il conto di un giocatore: partite, vittorie, saldo e movimenti con il saldo prima e dopo.
- * tables: riassunti (summarize o summarizeMarkers).
+ * tables: riassunti (summarize o summarizeMarkers). Il saldo comprende i regali (GIFTS);
+ * net è solo quello che si è vinto o perso ai tavoli.
  */
-export function ledger(tables, pid) {
-  const moves = [];
+export function ledger(tables, pid, { gifts = GIFTS } = {}) {
+  const moves = gifts.map((g) => ({ pid, amount: round2(g.amount), kind: 'gift', at: g.at, seq: -1, tid: `regalo:${g.id}`, title: g.title, place: null }));
   let games = 0;
   let wins = 0;
   let cashes = 0;
@@ -113,24 +120,26 @@ export function ledger(tables, pid) {
   }
   moves.sort((x, y) => x.at - y.at || x.seq - y.seq);
   let balance = 0;
+  let net = 0;
   for (const m of moves) {
     m.before = balance;
     balance = round2(balance + m.amount);
     m.after = balance;
+    if (m.kind !== 'gift') net = round2(net + m.amount);
   }
-  return { games, wins, cashes, balance, moves: moves.reverse() };
+  return { games, wins, cashes, balance, net, moves: moves.reverse() };
 }
 
-/** Classifica del poker online: saldo di tutti quelli che hanno giocato */
-export function onlineStandings(tables) {
+/** Classifica del poker online: saldo di tutti quelli che hanno giocato (regali compresi) */
+export function onlineStandings(tables, { gifts = GIFTS } = {}) {
   const ids = new Set();
   for (const t of tables) for (const m of t.money) ids.add(m.pid);
   return [...ids]
     .map((pid) => {
-      const l = ledger(tables, pid);
+      const l = ledger(tables, pid, { gifts });
       const name = tables.map((t) => t.players[pid]?.name).find(Boolean) || '';
-      return { pid, name, games: l.games, wins: l.wins, balance: l.balance };
+      return { pid, name, games: l.games, wins: l.wins, balance: l.balance, net: l.net };
     })
-    .filter((r) => r.games > 0 || r.balance !== 0)
+    .filter((r) => r.games > 0 || r.net !== 0)
     .sort((x, y) => y.balance - x.balance || y.wins - x.wins);
 }

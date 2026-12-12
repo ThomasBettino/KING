@@ -15,6 +15,13 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 8,
+    title: 'Regalo della casa',
+    items: [
+      { icon: '🎁', title: '20€ a tutti', text: 'Nel poker online ognuno parte con 20€ di saldo, anche chi non ha ancora giocato: l’ingresso si scala da lì e le vincite si aggiungono. Prima di sederti vedi quanto ti resta.', action: 'balance' },
+    ],
+  },
+  {
     v: 7,
     title: 'Poker online',
     items: [

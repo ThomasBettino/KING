@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js';
 import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, REBUY_MS, LEVELS } from '../src/lib/poker/engine.js';
-import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS } from '../src/lib/poker/ledger.js';
+import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
 import { stable } from '../src/lib/util.js';
 
 /* ───────── carte ───────── */
@@ -445,13 +445,22 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
     assert.equal(mk.players[pid].place, full.players[pid].place);
     assert.equal(ledger([mk], pid).balance, ledger([full], pid).balance);
   }
-  const L = ledger([full], winner);
+  const L = ledger([full], winner, { gifts: [] });
   assert.equal(L.balance, 11);
   assert.deepEqual([L.games, L.wins, L.cashes], [1, 1, 1]);
   assert.deepEqual(L.moves.map((m) => [m.kind, m.before, m.after]), [['prize', -10, 11], ['entry', 0, -10]]);
+  // il regalo a tutti: è il primo movimento e il saldo parte da lì
+  const G = ledger([full], winner, { gifts: [{ id: 'x', amount: 20, at: 0, title: 'Regalo' }] });
+  assert.deepEqual([G.balance, G.net], [31, 11]);
+  assert.deepEqual(G.moves.map((m) => [m.kind, m.before, m.after]), [['prize', 10, 31], ['entry', 20, 10], ['gift', 0, 20]]);
+  const given = GIFTS.reduce((t, g) => t + g.amount, 0);
+  assert.equal(given, 20);
   const st = onlineStandings([full]);
   assert.equal(st[0].pid, winner);
-  assert.equal(st.reduce((t, r) => t + r.balance, 0), 0, 'quello che vince uno lo perdono gli altri');
+  assert.equal(st.reduce((t, r) => t + r.net, 0), 0, 'quello che vince uno lo perdono gli altri');
+  assert.ok(st.every((r) => r.balance === r.net + given), 'il regalo vale per tutti');
+  const nobody = ledger([full], 'zz');
+  assert.deepEqual([nobody.games, nobody.balance, nobody.net, nobody.moves.length], [0, given, 0, GIFTS.length], 'anche chi non ha mai giocato');
 }
 
 /* ───────── tavolo: posti, uscite prima del via, annullamento ───────── */
@@ -473,8 +482,9 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.ok(S.push({ type: 'cancel', pid: 'a' }));
   assert.equal(S.s.status, 'cancelled');
   const L = ledger([summarize(S.s)], 'b');
-  assert.equal(L.balance, 0);
-  assert.equal(ledger([summarize(S.s)], 'a').balance, 0);
+  assert.equal(L.net, 0);
+  assert.equal(L.balance, GIFTS.reduce((t, g) => t + g.amount, 0));
+  assert.equal(ledger([summarize(S.s)], 'a').net, 0);
   assert.equal(readCfg({ seats: 99, entry: -3, turnSec: 1 }).seats, 9);
   assert.equal(readCfg({ entry: -3 }).entry, 0);
 }

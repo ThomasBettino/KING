@@ -5,6 +5,7 @@
 - Poker online: `src/lib/poker/` (motore deterministico che rigioca il registro delle mosse, chiamate a Supabase, lobby e saldo),
   `src/components/poker/` (schermate), `supabase/poker.sql` (tabelle e funzioni: chi ha il progetto Supabase lo esegue una volta).
   Se cambi le regole in `engine.js`, i tavoli già giocati vengono rigiocati con le regole nuove: non cambiare il significato delle mosse esistenti.
+  Regali in euro a tutto il gruppo ("dai 20€ a tutti"): `GIFTS` in `src/lib/poker/ledger.js`, una riga per regalo (id nuovo, data); non togliere quelli già dati.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.
 
