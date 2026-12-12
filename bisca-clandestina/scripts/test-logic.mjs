@@ -433,4 +433,231 @@ assert.ok(!sameName('Marco', 'Marco B'));
   delete globalThis.document;
   delete globalThis.window;
 }
+// --- vocali: codec ADPCM, ricampionamento, taglio dei silenzi, WAV ---
+{
+  const V = await import('../src/lib/voice.js');
+  const tone = (f, rate, secs, amp = 0.5) => Float32Array.from({ length: Math.round(rate * secs) }, (_, i) => amp * Math.sin((2 * Math.PI * f * i) / rate));
+  const rms = (x, a = 0, b = x.length) => {
+    let s = 0;
+    for (let i = a; i < b; i++) s += x[i] * x[i];
+    return Math.sqrt(s / (b - a));
+  };
+  // ricampionamento: la voce passa, quello che non ci sta a 16 kHz sparisce
+  for (const inR of [48000, 44100]) {
+    const a = V.resample(tone(1000, inR, 1), inR, 16000);
+    assert.equal(a.length, 16000);
+    assert.ok(Math.abs(rms(a, 300, a.length - 300) - 0.3536) < 0.01, `1 kHz intatto a ${inR}`);
+    const b = V.resample(tone(12000, inR, 1), inR, 16000);
+    assert.ok(rms(b, 300, b.length - 300) < 0.3536 * 0.01, `12 kHz tagliato a ${inR}`);
+  }
+  assert.deepEqual([...V.resample(Float32Array.from([0.1, -0.2]), 16000, 16000)].map((x) => +x.toFixed(3)), [0.1, -0.2]);
+
+  // ADPCM: andata e ritorno su una "voce" (armoniche che cambiano), dispari compreso
+  const R = 16000;
+  const x = new Int16Array(R * 2 + 1);
+  let ph = 0;
+  for (let i = 0; i < x.length; i++) {
+    const t = i / R;
+    const f0 = 120 + 40 * Math.sin(2 * Math.PI * t);
+    ph += (2 * Math.PI * f0) / R;
+    let s = 0;
+    for (let h = 1; h <= 20; h++) s += Math.exp(-(((h * f0 - 700) / 500) ** 2)) * Math.sin(h * ph) + 0.3 * Math.exp(-(((h * f0 - 2000) / 600) ** 2)) * Math.sin(h * ph);
+    x[i] = Math.round(2500 * s * (0.6 + 0.4 * Math.sin(2 * Math.PI * 3 * t))); // picchi sui 23000, come una voce a volume pieno
+  }
+  const enc = V.adpcmEncode(x);
+  assert.equal(enc.length, Math.ceil(x.length / 2), '4 bit a campione');
+  const dec = V.adpcmDecode(enc, x.length);
+  let se = 0;
+  let ss = 0;
+  for (let i = 0; i < x.length; i++) {
+    se += (x[i] - dec[i]) ** 2;
+    ss += x[i] ** 2;
+  }
+  assert.ok(10 * Math.log10(ss / se) > 18, 'la voce si capisce (SNR > 18 dB)');
+  assert.deepEqual(V.adpcmDecode(enc, x.length), dec, 'decodifica sempre uguale');
+  assert.equal(V.adpcmDecode(new Uint8Array(1), 5).length, 5, 'dati corti: niente errori');
+
+  // dal microfono al vocale: via i silenzi, volume su, durata giusta
+  assert.equal(V.prepareVoice(new Float32Array(48000), 48000), null, 'tutto silenzio');
+  const mix = new Float32Array(48000 * 3);
+  mix.set(tone(440, 48000, 1, 0.2), 48000);
+  const v = V.prepareVoice(mix, 48000);
+  assert.ok(Math.abs(v.dur - 1.4) < 0.05, `1 s di voce + 0,2 s per parte (${v.dur})`);
+  assert.equal(v.pcm.length, Math.round(v.dur * 16000));
+  assert.equal(v.rate, 16000);
+  assert.match(v.wave, /^[0-9]{28}$/);
+  assert.ok(Math.max(...v.pcm.map(Math.abs)) > 0.85 * 32767, 'volume portato su');
+  const long = V.prepareVoice(tone(300, 16000, 33, 0.3), 16000);
+  assert.equal(long.dur, V.VOICE_MAX_S, 'mai più di 30 secondi');
+
+  // formato salvato, WAV, base64
+  const saved = V.encodeVoice(v);
+  assert.deepEqual(Object.keys(saved).sort(), ['a', 'n', 'r']);
+  const back = V.decodeVoice(JSON.parse(JSON.stringify(saved)));
+  assert.equal(back.rate, 16000);
+  assert.equal(back.pcm.length, v.pcm.length);
+  for (const bad of [null, {}, { ...saved, n: 0 }, { ...saved, n: 1.5 }, { ...saved, r: 99 }, { ...saved, a: '***' }, { ...saved, n: saved.n * 3 }]) assert.equal(V.decodeVoice(bad), null);
+  const w = V.wavBytes(Int16Array.from([1, -2, 32767]), 16000);
+  const dv = new DataView(w.buffer);
+  assert.equal(String.fromCharCode(...w.slice(0, 4)) + String.fromCharCode(...w.slice(8, 12)), 'RIFFWAVE');
+  assert.deepEqual([dv.getUint32(4, true), dv.getUint16(22, true), dv.getUint32(24, true), dv.getUint16(34, true), dv.getUint32(40, true)], [42, 1, 16000, 16, 6]);
+  assert.deepEqual([dv.getInt16(44, true), dv.getInt16(46, true), dv.getInt16(48, true)], [1, -2, 32767]);
+  const rnd = Uint8Array.from({ length: 70000 }, (_, i) => (i * 7919) % 256);
+  assert.deepEqual(V.fromB64(V.toB64(rnd)), rnd, 'base64 anche oltre i 32 KB');
+  assert.deepEqual([0, 7.4, 29.6, 75].map(V.voiceClock), ['0:00', '0:07', '0:30', '1:15']);
+  assert.match(V.micError({ name: 'NotAllowedError' }), /bloccato/);
+}
+
+// --- chat del tavolo: id, filtri PostgREST, messaggi, chiamate e store ---
+{
+  const C = await import('../src/lib/chat.js');
+  assert.equal(C.chatPrefix('r1', 'tA'), 'r1~chat~tA~');
+  assert.equal(C.voiceRowId('r1', 'tA', 'm1'), 'r1~voce~tA~m1');
+  assert.equal(C.likePattern('gr_u%p\\o* x~chat~t1~'), 'gr\\_u\\%p\\\\o_ x~chat~t1~*', '_ % \\ letterali, * diventa _');
+  assert.match(C.newMid(), /^[0-9a-z]{13,}$/);
+  assert.equal(C.serverMs('2026-12-12T14:04:31.295383+00:00'), Date.parse('2026-12-12T14:04:31.295Z'), 'microsecondi del server');
+  assert.ok(Number.isNaN(C.serverMs(null)));
+
+  // messaggi validi e no
+  assert.deepEqual(C.cleanMsg({ pid: 't', name: 'Thomas', k: 't', text: '  ciao  ' }), { pid: 't', name: 'Thomas', k: 't', text: 'ciao' });
+  assert.equal(C.cleanMsg({ pid: 't', k: 't', text: '   ' }), null);
+  assert.equal(C.cleanMsg({ k: 't', text: 'chi sono?' }), null);
+  assert.equal(C.cleanMsg({ pid: 't', k: 'x', text: 'boh' }), null);
+  assert.equal(C.cleanMsg({ pid: 't', k: 't', text: 'x'.repeat(500) }).text.length, C.MAX_TEXT);
+  assert.deepEqual(C.cleanMsg({ pid: 'l', k: 'v', dur: 99, w: '12a3<b>' }), { pid: 'l', name: '', k: 'v', dur: 60, w: '123' });
+  assert.equal(C.cleanMsg({ pid: 'l', k: 'v', dur: 0 }), null);
+  const pre = C.chatPrefix('r1', 'tA');
+  assert.deepEqual(C.rowToMsg({ id: pre + 'm1', updated_at: '2026-12-12T10:00:00+00:00', data: { pid: 't', k: 't', text: 'ok' } }, pre), {
+    id: 'm1',
+    t: Date.parse('2026-12-12T10:00:00Z'),
+    pid: 't',
+    name: '',
+    k: 't',
+    text: 'ok',
+  });
+  assert.equal(C.rowToMsg({ id: 'r1~chat~tB~m1', updated_at: '2026-12-12T10:00:00Z', data: { pid: 't', k: 't', text: 'altro tavolo' } }, pre), null);
+  assert.equal(C.rowToMsg({ id: pre + 'm1', updated_at: 'boh', data: { pid: 't', k: 't', text: 'x' } }, pre), null);
+
+  // unione: il server vince sulla copia locale, ordine per ora, tetto
+  const local = { id: 'b', t: 5, pid: 't', k: 't', text: 'x', local: true, state: 'sending' };
+  const merged = C.mergeMsgs([{ id: 'a', t: 1 }, local], [{ id: 'b', t: 6, pid: 't', k: 't', text: 'x' }, { id: 'c', t: 3 }]);
+  assert.deepEqual(merged.map((m) => m.id), ['a', 'c', 'b']);
+  assert.equal(merged[2].local, undefined);
+  assert.deepEqual(C.mergeMsgs([{ id: 'a', t: 1 }, { id: 'b', t: 1 }], [{ id: 'c', t: 2 }], 2).map((m) => m.id), ['b', 'c']);
+  const old = [{ id: 'z', t: 1 }];
+  assert.equal(C.mergeMsgs(old, []), old, 'niente di nuovo: stesso array');
+  assert.equal(C.unreadOf([{ pid: 'm', t: 10 }, { pid: 't', t: 11 }, { pid: 'm', t: 5 }, { pid: 'l', t: 12, local: true }], 't', 6), 1);
+
+  // chiamate
+  const cfg = { url: 'https://x.supabase.co', key: 'k', room: 'r_1' };
+  const calls = [];
+  let reply = () => ({ ok: true, status: 200, json: async () => [] });
+  globalThis.fetch = async (url, opts = {}) => {
+    calls.push({ url, opts });
+    return reply(url, opts);
+  };
+  reply = () => ({
+    ok: true,
+    json: async () => [
+      { id: 'r_1~chat~tA~m2', updated_at: '2026-12-12T10:00:02+00:00', data: { pid: 'm', k: 't', text: 'b' } },
+      { id: 'r_1~chat~tA~m1', updated_at: '2026-12-12T10:00:01+00:00', data: { pid: 't', k: 't', text: 'a' } },
+      { id: 'rX1~chat~tA~m9', updated_at: '2026-12-12T10:00:03+00:00', data: { pid: 'x', k: 't', text: 'altro gruppo' } },
+    ],
+  });
+  const got = await C.readChat(cfg, 'tA');
+  assert.deepEqual(got.map((m) => m.id), ['m2', 'm1']);
+  assert.equal(calls[0].url, `https://x.supabase.co/rest/v1/rooms?id=like.${encodeURIComponent('r\\_1~chat~tA~*')}&select=id,data,updated_at&order=updated_at.desc&limit=${C.CHAT_LIMIT}`);
+  await C.readChat(cfg, 'tA', Date.parse('2026-12-12T10:00:00Z'));
+  assert.ok(calls[1].url.endsWith(`&updated_at=gt.${encodeURIComponent('2026-12-12T10:00:00.000Z')}`));
+  reply = () => ({ ok: false, status: 409 });
+  await C.insertRow(cfg, 'r_1~chat~tA~m3', { pid: 't', k: 't', text: 'c' }); // già scritto: va bene
+  assert.equal(calls[2].opts.method, 'POST');
+  assert.equal(calls[2].opts.headers.Prefer, 'return=minimal');
+  assert.deepEqual(JSON.parse(calls[2].opts.body), { id: 'r_1~chat~tA~m3', data: { pid: 't', k: 't', text: 'c' } }, 'l’ora la mette il server');
+  reply = () => ({ ok: false, status: 500 });
+  await assert.rejects(C.insertRow(cfg, 'x', {}), /500/);
+  const V = await import('../src/lib/voice.js');
+  const tiny = V.encodeVoice({ pcm: Int16Array.from([0, 1000, -1000, 0]), rate: 16000 });
+  reply = () => ({ ok: true, json: async () => [{ data: tiny }] });
+  assert.equal((await C.readVoice(cfg, 'tA', 'm4')).pcm.length, 4);
+  assert.ok(calls.at(-1).url.endsWith(`?id=eq.${encodeURIComponent('r_1~voce~tA~m4')}&select=data`));
+  reply = () => ({ ok: true, json: async () => [{ data: {} }] });
+  assert.equal(await C.readVoice(cfg, 'tA', 'm4'), null, 'vocale scaduto');
+  reply = () => ({ ok: true, status: 204 });
+  await C.dropOldVoices(cfg, Date.parse('2026-12-31T00:00:00Z'));
+  const drop = calls.at(-1);
+  assert.equal(drop.opts.method, 'PATCH');
+  assert.equal(drop.url, `https://x.supabase.co/rest/v1/rooms?id=like.${encodeURIComponent('r\\_1~voce~*')}&updated_at=lt.${encodeURIComponent('2026-12-01T00:00:00.000Z')}&data=neq.%7B%7D`);
+  assert.equal(drop.opts.body, '{"data":{}}');
+
+  // lo store: lettura, invio (prima l'audio, poi il messaggio), errore e nuovo tentativo, non letti
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = String(v)) };
+  globalThis.document = { visibilityState: 'visible', addEventListener: () => {}, removeEventListener: () => {} };
+  const server = new Map(); // id → { data, at }
+  let clock = Date.now() - 600000; // il server "indietro": le copie locali (ora del telefono) stanno in fondo
+  let failPosts = false;
+  calls.length = 0;
+  reply = (url, opts) => {
+    if (opts.method === 'POST') {
+      if (failPosts) return { ok: false, status: 503 };
+      const b = JSON.parse(opts.body);
+      if (server.has(b.id)) return { ok: false, status: 409 };
+      server.set(b.id, { data: b.data, at: (clock += 1000) });
+      return { ok: true, status: 201 };
+    }
+    const q = decodeURIComponent(url.split('?')[1]);
+    const since = /updated_at=gt\.([^&]+)/.exec(q);
+    const rows = [...server]
+      .filter(([id, r]) => id.startsWith('r_1~chat~tA~') && (!since || r.at > Date.parse(since[1])))
+      .map(([id, r]) => ({ id, data: r.data, updated_at: new Date(r.at).toISOString() }));
+    return { ok: true, json: async () => rows };
+  };
+  const flush = async () => {
+    for (let i = 0; i < 30; i++) await new Promise((r) => setTimeout(r, 0));
+  };
+  server.set('r_1~chat~tA~m0', { data: { pid: 'm', name: 'Marco', k: 't', text: 'ci siete?' }, at: (clock += 1000) });
+  const snap = () => C.chatSnapshot();
+  C.startChat(cfg, 'tA');
+  await flush();
+  assert.equal(snap().ready, true);
+  assert.deepEqual(snap().msgs.map((m) => m.text), ['ci siete?']);
+  assert.equal(C.unreadOf(snap().msgs, 't', snap().readAt), 1, 'il messaggio di Marco non l’ho letto');
+  assert.ok(!calls[0].url.includes('updated_at=gt'), 'la prima volta si leggono gli ultimi');
+
+  const id1 = C.sendText('  eccomi   qua ', { pid: 't', name: 'Thomas' });
+  assert.equal(snap().msgs.at(-1).state, 'sending');
+  await flush();
+  assert.deepEqual(server.get(`r_1~chat~tA~${id1}`).data, { pid: 't', name: 'Thomas', k: 't', text: 'eccomi qua' });
+  assert.ok(calls.at(-1).url.includes('updated_at=gt'), 'dopo: solo i nuovi');
+  assert.equal(snap().msgs.at(-1).local, undefined, 'la copia del server ha preso il posto di quella locale');
+  assert.equal(C.sendText('   ', { pid: 't' }), null, 'vuoto: niente');
+
+  const voice = V.prepareVoice(Float32Array.from({ length: 16000 }, (_, i) => 0.3 * Math.sin((2 * Math.PI * 220 * i) / 16000)), 16000);
+  const id2 = C.sendVoice(voice, { pid: 't', name: 'Thomas' });
+  await flush();
+  const posted = calls.filter((c) => c.opts.method === 'POST').map((c) => JSON.parse(c.opts.body).id);
+  assert.deepEqual(posted.slice(-2), [`r_1~voce~tA~${id2}`, `r_1~chat~tA~${id2}`], 'prima l’audio, poi il messaggio');
+  assert.equal(server.get(`r_1~chat~tA~${id2}`).data.k, 'v');
+  assert.equal(V.decodeVoice(server.get(`r_1~voce~tA~${id2}`).data).pcm.length, voice.pcm.length);
+
+  failPosts = true;
+  const id3 = C.sendText('rete ballerina', { pid: 't', name: 'Thomas' });
+  await flush();
+  assert.equal(snap().msgs.find((m) => m.id === id3).state, 'failed');
+  failPosts = false;
+  C.retryMsg(id3);
+  await flush();
+  assert.ok(server.has(`r_1~chat~tA~${id3}`), 'riprovato e partito');
+  assert.equal(snap().msgs.find((m) => m.id === id3).local, undefined);
+
+  C.setChatOpen(true);
+  assert.equal(C.unreadOf(snap().msgs, 't', snap().readAt), 0, 'chat aperta: tutto letto');
+  assert.ok(JSON.parse(store['bisca.v1.chatRead']).tA > 0, 'ricordato per la prossima volta');
+  assert.ok(calls.some((c) => c.opts.method === 'PATCH'), 'alla prima apertura si svuotano i vocali vecchi');
+  C.setChatOpen(false);
+  C.stopChat();
+  delete globalThis.document;
+  delete globalThis.localStorage;
+}
 console.log('✅ tutti i test passati');

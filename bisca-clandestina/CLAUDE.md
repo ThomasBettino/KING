@@ -8,6 +8,9 @@
   Regali in euro a tutto il gruppo ("dai 20€ a tutti"): `GIFTS` in `src/lib/poker/ledger.js`, una riga per regalo (id nuovo, data); non togliere quelli già dati.
 - Chi è online e il Bar: `src/lib/presence.js` (battito ogni 30 s, bibite in `DRINKS`), disegni in `src/components/Drinks.jsx`, liste in `src/components/Online.jsx`.
   Le righe di presenza stanno nella stessa tabella `rooms` delle serate (id `<gruppo>~presenza~<giocatore>`): la sync delle serate deve continuare a leggere solo `id=eq.<gruppo>`.
+- Chat del tavolo: `src/lib/chat.js` (righe `<gruppo>~chat~<tavolo>~<msg>` in `rooms`, audio dei vocali a parte in `~voce~`), `src/lib/voice.js` (microfono,
+  codec IMA ADPCM a 16 kHz, riproduzione con un solo `<audio>`), `src/components/poker/Chat.jsx`. La tabella `rooms` non permette di cancellare:
+  l'audio vecchio si svuota con un PATCH (`dropOldVoices`). Non usare MediaRecorder: iPhone e Android registrano in formati che l'altro non sempre suona.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.
 

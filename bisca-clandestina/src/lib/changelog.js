@@ -17,6 +17,14 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 11,
+    title: 'La chat del tavolo',
+    items: [
+      { icon: '💬', title: 'Scrivi al tavolo', text: 'Al tavolo da poker, in alto, c’è il tasto 💬: scrivi agli altri o tocca una frase pronta («Muoviti!», «Che culo!»…). Se un messaggio arriva mentre giochi, compare l’avviso: toccalo e si apre la chat.', action: 'poker' },
+      { icon: '🎤', title: 'I vocali', text: 'Nella chat tocca il microfono, parla (fino a 30 secondi) e premi invia. Gli altri lo ascoltano con un tocco, anche col telefono in silenzioso.' },
+    ],
+  },
+  {
     v: 10,
     title: 'Il Bar e chi è online',
     items: [
