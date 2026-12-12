@@ -514,7 +514,7 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
       {p.away && !p.out && s.status === 'running' && (
         <div className="mb-2 flex items-center gap-2 rounded-2xl border border-alt-400/30 bg-alt-500/10 p-2.5">
           <span className="text-lg">💤</span>
-          <p className="min-w-0 flex-1 text-xs leading-snug text-stone-300">Sei in pausa: passi o lasci in automatico.</p>
+          <p className="min-w-0 flex-1 text-xs leading-snug text-stone-300">Sei in pausa: fai check o lasci in automatico.</p>
           <button className="btn-accent btn-sm shrink-0" disabled={!!c.busy} onClick={() => run(() => c.send({ type: 'back' }))}>Sono qui!</button>
         </div>
       )}
@@ -566,7 +566,7 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
                 {sure ? 'Sicuro?' : 'Lascia'}
               </button>
               {Lg.canCheck ? (
-                <button className="btn-ghost flex-1 !px-2" disabled={!!c.busy} onClick={() => act('check')}>Passa</button>
+                <button className="btn-ghost flex-1 !px-2" disabled={!!c.busy} onClick={() => act('check')}>Check</button>
               ) : (
                 <button className="btn-ok flex-1 !px-2" disabled={!!c.busy} onClick={() => act('call')}>
                   {Lg.toCall >= p.chips ? `All-in ${chipsShort(Lg.toCall)}` : `Chiama ${chipsShort(Lg.toCall)}`}
@@ -872,7 +872,7 @@ function TableMenu({ s, c, me, seated, nameOf, run, onRules, onClose, onLeaveTab
           <button className="btn-ghost w-full justify-start" onClick={close(onLeaveTable)}><ArrowLeft size={16} /> Torna ai tavoli</button>
         </div>
         <p className="mt-3 pb-1 text-center text-[11px] leading-snug text-stone-500">
-          Se chiudi l’app la partita va avanti: quando tocca a te, dopo {s.cfg?.turnSec || 30} secondi il banco passa o lascia per te.
+          Se chiudi l’app la partita va avanti: quando tocca a te, dopo {s.cfg?.turnSec || 30} secondi il banco fa check o lascia per te.
         </p>
       </div>
     </div>
