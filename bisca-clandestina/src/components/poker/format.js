@@ -13,7 +13,7 @@ export function chipsShort(n) {
 
 export const MOVE_LABEL = {
   fold: 'Lascia',
-  check: 'Passa',
+  check: 'Check',
   call: 'Chiama',
   bet: 'Punta',
   raise: 'Rilancia',

@@ -46,7 +46,7 @@ export default function Rules({ onClose }) {
 
       <Sec title="Le mosse">
         <ul className="space-y-1">
-          <li><b className="text-stone-100">Passa</b>: non punti, se nessuno ha puntato.</li>
+          <li><b className="text-stone-100">Check</b>: non punti e passi la parola, se nessuno ha puntato.</li>
           <li><b className="text-stone-100">Punta</b>: metti fiches per primo (almeno il grande buio).</li>
           <li><b className="text-stone-100">Chiama</b>: metti quanto l’ultima puntata.</li>
           <li><b className="text-stone-100">Rilancia</b>: alzi la puntata, almeno di quanto era l’ultimo rilancio.</li>
@@ -86,7 +86,7 @@ export default function Rules({ onClose }) {
 
       <Sec title="Il tempo">
         <p>
-          Quando tocca a te hai qualche secondo (lo decide il tavolo). Se scade, il banco <b>passa</b> per te se si può, altrimenti <b>lascia</b>, e ti mette in pausa: nelle mani dopo fa lo stesso finché non tocchi «Sono qui!».
+          Quando tocca a te hai qualche secondo (lo decide il tavolo). Se scade, il banco fa <b>check</b> per te se si può, altrimenti <b>lascia</b>, e ti mette in pausa: nelle mani dopo fa lo stesso finché non tocchi «Sono qui!».
           Puoi anche chiudere l’app: la partita va avanti senza di te.
         </p>
       </Sec>

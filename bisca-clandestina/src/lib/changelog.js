@@ -15,6 +15,11 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 9,
+    title: 'Check!',
+    items: [{ icon: '✋', title: 'Il tasto si chiama Check', text: 'Al tavolo da poker, quando tocca a te e nessuno ha puntato, il tasto «Passa» ora si chiama «Check», come al poker vero.' }],
+  },
+  {
     v: 8,
     title: 'Regalo della casa',
     items: [
