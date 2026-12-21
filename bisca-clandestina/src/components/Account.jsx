@@ -1,11 +1,11 @@
 // Prima di entrare nel gruppo: account con email e password, poi "Chi sei?" (una volta sola per account).
 // Si vede solo quando lo script SQL del gruppo è alla versione 3 (vedi lib/access.js).
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Eye, EyeOff, LogIn, LogOut, RefreshCw, UserPlus, WifiOff, Lock, ArrowLeft } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar } from './ui.jsx';
-import { MIN_PASSWORD } from '../lib/auth.js';
+import { MIN_PASSWORD, authSettings } from '../lib/auth.js';
 import { uid, sameName } from '../lib/util.js';
 
 export default function AccountGate() {
@@ -79,8 +79,16 @@ function Checking() {
 /* ───────────── accedi / registrati ───────────── */
 
 function Login() {
-  const { access } = useStore();
+  const { access, cfg } = useStore();
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
+  const [settings, setSettings] = useState(null); // impostazioni pubbliche di Supabase Auth
+  useEffect(() => {
+    let alive = true;
+    authSettings(cfg).then((s) => alive && setSettings(s));
+    return () => {
+      alive = false;
+    };
+  }, [cfg.url, cfg.key]); // eslint-disable-line react-hooks/exhaustive-deps
   const [email, setEmail] = useState('');
   const [pw, setPw] = useState('');
   const [show, setShow] = useState(false);
@@ -137,6 +145,18 @@ function Login() {
           </button>
         ))}
       </div>
+
+      {settings?.confirm && (
+        <div className="mt-4 rounded-2xl border border-alt-400/50 bg-alt-500/10 p-3 text-sm leading-snug text-stone-200" role="note">
+          <b className="text-alt-300">⚠️ Su Supabase è accesa la conferma via email</b>: chi si registra adesso resta bloccato (le email di Supabase arrivano solo a chi gestisce il progetto).
+          Chi gestisce il gruppo: <b>Authentication → Sign In / Providers → Email</b>, spegni <b>«Confirm email»</b> e salva.
+        </div>
+      )}
+      {settings?.closed && (
+        <div className="mt-4 rounded-2xl border border-hot-500/40 bg-hot-500/10 p-3 text-sm font-bold text-hot-400" role="note">
+          Le registrazioni nuove sono chiuse su Supabase: chi ha già un account può entrare.
+        </div>
+      )}
 
       <form id="account-form" onSubmit={submit} className="mt-4 space-y-2.5" noValidate>
         <input className="input !py-3.5" type="email" inputMode="email" autoComplete="email" placeholder="La tua email" value={email} onChange={(e) => { setEmail(e.target.value); setErr(''); }} aria-label="Email" />

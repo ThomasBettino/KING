@@ -76,6 +76,7 @@ export default function PokerSetup({ cfg, onRetry, checking, mode = 'setup' }) {
         </Step>
         <Step n={4}>
           Così gli amici si registrano senza aspettare email (Supabase le manda solo a chi gestisce il progetto): in <b>Authentication → Sign In / Providers → Email</b> spegni <b>«Confirm email»</b> e salva.
+          Chi si era registrato quando era ancora accesa va cancellato in <b>Authentication → Users</b> e si registra di nuovo.
           <a className="btn-ghost btn-sm mt-1.5 flex w-max" href={authUrl(cfg.url)} target="_blank" rel="noreferrer">
             <ExternalLink size={14} /> Apri le impostazioni di Auth
           </a>
