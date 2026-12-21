@@ -32,6 +32,7 @@ export function authError(status, j = {}) {
   if (has(/email_address_invalid|invalid format|validate email|email_address_not_authorized/i)) return new AuthError('email', 'Email non valida: controlla di averla scritta bene.');
   if (status === 429 || has(/rate_limit|too many/i)) return new AuthError('rate', 'Troppi tentativi: aspetta un minuto e riprova.');
   if (has(/signup_disabled|signups not allowed/i)) return new AuthError('closed', 'Le registrazioni sono chiuse: chiedi a chi gestisce il gruppo.');
+  if (has(/user_not_found|user from sub claim|user not found/i)) return new AuthError('gone', GONE_HELP);
   if (has(/refresh_token|session_not_found|session_expired|jwt expired|bad_jwt/i)) return new AuthError('expired', 'Sessione scaduta: entra di nuovo.');
   return new AuthError('other', `Accesso non riuscito (${status}${msg ? `: ${msg.slice(0, 120)}` : ''}).`);
 }
@@ -127,6 +128,46 @@ export async function authSettings(cfg) {
   }
 }
 
+/** La sessione di questo telefono non vale più (account cancellato su Supabase o sessione chiusa): si rientra */
+export const GONE_HELP = 'Devi entrare di nuovo: la sessione di questo telefono non vale più. Se il tuo account è stato cancellato su Supabase, registrati di nuovo con «Sono nuovo» (anche con la stessa email).';
+
+let notice = null;
+/** Un avviso da far vedere una volta sola nella schermata d'accesso */
+export const setNotice = (text) => (notice = text);
+export const takeNotice = () => {
+  const n = notice;
+  notice = null;
+  return n;
+};
+
+/**
+ * L'account della sessione c'è ancora? 'ok', 'gone' (cancellato: si esce, con l'avviso) o 'unknown' (rete o altro).
+ * Un token scaduto prima si rinnova.
+ */
+export async function checkUser(cfg) {
+  const user = () => gotrue(cfg, 'user', { method: 'GET', token: sessionFor(cfg)?.access_token });
+  if (!sessionFor(cfg)) return 'gone';
+  try {
+    await user();
+    return 'ok';
+  } catch (e) {
+    let err = e;
+    if (err.code === 'expired') {
+      try {
+        await refreshSession();
+        await user();
+        return 'ok';
+      } catch (e2) {
+        err = e2;
+      }
+    }
+    if (err.code !== 'gone' && err.code !== 'expired') return 'unknown';
+    notice = GONE_HELP;
+    clearSession();
+    return 'gone';
+  }
+}
+
 /** Cosa fare quando un account è rimasto da confermare (la conferma era accesa quando si è registrato) */
 export const CONFIRM_HELP =
   'L’account è stato creato ma resta da confermare. Chi gestisce il gruppo su Supabase: spegne «Confirm email» (Authentication → Sign In / Providers → Email), poi cancella questo account in Authentication → Users; tu ti registri di nuovo con «Sono nuovo». Se invece ti arriva l’email di Supabase, tocca il link e poi entra con «Ho un account».';
@@ -168,7 +209,8 @@ export function refreshSession() {
 export async function signOut() {
   const cur = st;
   clearSession();
-  if (cur) await gotrue({ url: cur.url, key: cur.key }, 'logout', { token: cur.access_token }).catch(() => {});
+  // solo questo telefono: gli altri telefoni dello stesso account restano dentro
+  if (cur) await gotrue({ url: cur.url, key: cur.key }, 'logout?scope=local', { token: cur.access_token }).catch(() => {});
 }
 
 /** Rinnovo automatico: poco prima della scadenza, e appena l'app torna in primo piano se manca poco */

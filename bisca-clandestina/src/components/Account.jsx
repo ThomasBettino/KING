@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Eye, EyeOff, LogIn, LogOut, RefreshCw, UserPlus, WifiOff, Lock, ArrowLeft } from 'lucide-react';
 import { useStore } from '../lib/store.jsx';
 import { Avatar } from './ui.jsx';
-import { MIN_PASSWORD, authSettings } from '../lib/auth.js';
+import { MIN_PASSWORD, authSettings, takeNotice, setNotice, GONE_HELP } from '../lib/auth.js';
 import { uid, sameName } from '../lib/util.js';
 
 export default function AccountGate() {
@@ -82,6 +82,7 @@ function Login() {
   const { access, cfg } = useStore();
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [settings, setSettings] = useState(null); // impostazioni pubbliche di Supabase Auth
+  const [notice] = useState(takeNotice); // es. "il tuo account non c'è più"
   useEffect(() => {
     let alive = true;
     authSettings(cfg).then((s) => alive && setSettings(s));
@@ -146,6 +147,11 @@ function Login() {
         ))}
       </div>
 
+      {notice && (
+        <div className="mt-4 rounded-2xl border border-hot-500/40 bg-hot-500/10 p-3 text-sm font-bold leading-snug text-hot-400" role="alert">
+          {notice}
+        </div>
+      )}
       {settings?.confirm && (
         <div className="mt-4 rounded-2xl border border-alt-400/50 bg-alt-500/10 p-3 text-sm leading-snug text-stone-200" role="note">
           <b className="text-alt-300">⚠️ Su Supabase è accesa la conferma via email</b>: chi si registra adesso resta bloccato (le email di Supabase arrivano solo a chi gestisce il progetto).
@@ -224,6 +230,12 @@ function Claim() {
     try {
       await fn();
     } catch (x) {
+      // l'account di questo telefono è stato cancellato su Supabase: si esce e ci si registra di nuovo
+      if (/members_user_id_fkey|foreign key/i.test(x.message || '')) {
+        setNotice(GONE_HELP);
+        access.logout();
+        return;
+      }
       setErr(x.message || 'Qualcosa è andato storto: riprova.');
       access.retry();
     } finally {

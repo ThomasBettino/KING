@@ -7,7 +7,7 @@ import { syncRound } from './syncer.js';
 import { demoState } from './demo.js';
 import { computeStats, livePlayers, liveNights } from './stats.js';
 import { rsvpEntry, tornEntry, untornEntry } from './tickets.js';
-import { subscribeAuth, authSnapshot, sessionFor, signIn, signUp, signOut, tokenMaybeExpired } from './auth.js';
+import { subscribeAuth, authSnapshot, sessionFor, signIn, signUp, signOut, tokenMaybeExpired, checkUser } from './auth.js';
 import { accessStatus, AUTH_V, cachedServerV, fetchServerV, cachedMember, rememberMember, groupStatus, claimPlayer } from './access.js';
 
 const LS_DATA = 'bisca.v1.data';
@@ -213,6 +213,8 @@ export function StoreProvider({ children }) {
     const c = cfgRefAccess.current;
     const sess = sessionFor(c);
     if (!syncEnabled(c) || !sess) return;
+    // account cancellato su Supabase mentre il telefono era dentro: si torna all'accesso (con l'avviso)
+    if ((await checkUser(c)) === 'gone') return;
     try {
       const j = await groupStatus(c);
       setGroup(j);

@@ -754,11 +754,48 @@ assert.ok(!sameName('Marco', 'Marco B'));
   assert.equal(s2.user.email, 'marco@prova.it');
   await A.signOut();
   assert.equal(A.sessionFor(cfg), null);
-  assert.ok(calls.at(-1).url.endsWith('/auth/v1/logout'));
+  assert.ok(calls.at(-1).url.endsWith('/auth/v1/logout?scope=local'), 'esce solo questo telefono');
   assert.equal(calls.at(-1).opts.headers.Authorization, `Bearer ${s2.access_token}`);
   // registrazione con conferma email accesa: niente sessione, messaggio chiaro
   globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ id: 'u2', email: 'luca@prova.it', confirmation_sent_at: 'x' }) });
   await assert.rejects(() => A.signUp(cfg, 'luca@prova.it', 'pippo123'), (e) => e.code === 'confirm' && /Confirm email/.test(e.message));
+  // l'account della sessione c'è ancora? (cancellato su Supabase → si esce con l'avviso)
+  {
+    let userState = 'ok';
+    let refreshed = 0;
+    globalThis.fetch = async (url, opts = {}) => {
+      if (url.endsWith('/auth/v1/token?grant_type=password')) return { ok: true, status: 200, json: async () => ({ access_token: 'acc1', refresh_token: 'ref1', expires_in: 3600, user: { id: 'u9', email: 'x@prova.it' } }) };
+      if (url.endsWith('/auth/v1/token?grant_type=refresh_token')) {
+        refreshed++;
+        return userState === 'gone' ? { ok: false, status: 400, json: async () => ({ error_code: 'refresh_token_not_found' }) } : { ok: true, status: 200, json: async () => ({ access_token: 'acc2', refresh_token: 'ref2', expires_in: 3600, user: { id: 'u9', email: 'x@prova.it' } }) };
+      }
+      if (url.endsWith('/auth/v1/user')) {
+        if (userState === 'ok' || (userState === 'old-token' && opts.headers.Authorization === 'Bearer acc2')) return { ok: true, status: 200, json: async () => ({ id: 'u9' }) };
+        if (userState === 'old-token') return { ok: false, status: 401, json: async () => ({ error_code: 'bad_jwt', msg: 'invalid JWT: unable to parse or verify signature, token has invalid claims: token is expired' }) };
+        return { ok: false, status: 403, json: async () => ({ code: 403, error_code: 'user_not_found', msg: 'User from sub claim in JWT does not exist' }) };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    };
+    assert.equal(await A.checkUser(cfg), 'gone', 'senza sessione');
+    await A.signIn(cfg, 'x@prova.it', 'pippo123');
+    assert.equal(await A.checkUser(cfg), 'ok');
+    userState = 'old-token';
+    assert.equal(await A.checkUser(cfg), 'ok', 'token scaduto: si rinnova e va');
+    assert.equal(refreshed, 1);
+    assert.equal(A.takeNotice(), null);
+    userState = 'gone';
+    assert.equal(await A.checkUser(cfg), 'gone', 'account cancellato');
+    assert.equal(A.sessionFor(cfg), null, 'si esce');
+    assert.match(A.takeNotice(), /Sono nuovo/);
+    assert.equal(A.takeNotice(), null, 'l’avviso si vede una volta sola');
+    await A.signIn(cfg, 'x@prova.it', 'pippo123');
+    globalThis.fetch = async () => {
+      throw new TypeError('Failed to fetch');
+    };
+    assert.equal(await A.checkUser(cfg), 'unknown', 'senza rete non si esce');
+    assert.ok(A.sessionFor(cfg));
+    A.clearSession();
+  }
   // impostazioni pubbliche di Supabase Auth: conferma via email accesa o spenta, registrazioni chiuse
   const seen = [];
   globalThis.fetch = async (url, opts = {}) => {

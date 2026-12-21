@@ -17,6 +17,11 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 17,
+    title: 'Esci solo da qui',
+    items: [{ icon: '🚪', title: 'Esci solo da questo telefono', text: '«Esci» ora chiude l’accesso solo sul telefono che hai in mano: gli altri tuoi telefoni restano dentro. E se il tuo account viene cancellato, l’app ti riporta all’accesso e ti dice come rientrare.' }],
+  },
+  {
     v: 16,
     title: 'Accesso più chiaro',
     items: [{ icon: '🧭', title: 'Se qualcosa blocca la registrazione', text: 'Se su Supabase è ancora accesa la conferma via email, la schermata d’accesso lo dice subito e spiega a chi gestisce il gruppo cosa spegnere. Chi era rimasto bloccato trova i passi per sistemare.' }],
