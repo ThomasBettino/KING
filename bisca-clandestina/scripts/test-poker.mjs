@@ -498,7 +498,7 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.deepEqual(settleState({ ...S.s, endAt: SETTLE_FROM + 1 }).transfers, conto.transfers, 'dallo stato del motore, al tavolo');
 }
 
-/* ───────── puntate dal pannello: fiches, 2× buio, 3-bet (3× piatto), all-in ───────── */
+/* ───────── puntate dal pannello: fiches, Raise, 3-bet (3× piatto), all-in ───────── */
 {
   assert.deepEqual(CHIP_VALUES, [1000, 500, 100, 50, 10, 5]);
   assert.deepEqual(chipBreakdown(2765), [{ value: 1000, n: 2 }, { value: 500, n: 1 }, { value: 100, n: 2 }, { value: 50, n: 1 }, { value: 10, n: 1 }, { value: 5, n: 1 }]);
@@ -511,14 +511,16 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   const L = legal(S.s, p1);
   assert.deepEqual([L.current, L.mine, L.minTo, L.maxTo, L.pot], [100, 0, 200, 10000, 150]);
   const q = Object.fromEntries(quickBets(L, S.h.blinds[1]).map((x) => [x.id, x.to]));
-  assert.deepEqual(q, { bb: 200, pot: 450, allin: 10000 }, '2× buio = 200, 3× piatto = 450');
+  assert.deepEqual(q, { raise: 200, pot: 450, allin: 10000 }, 'Raise = 2× buio = 200, 3× piatto = 450');
+  assert.deepEqual(quickBets(L, S.h.blinds[1]).map((x) => x.title), ['Raise', '3-bet', 'All-in 🔥']);
   assert.deepEqual([0, 100, 150, 200, 450, 9999, 10000, 25000].map((x) => betKind(L, x)), [null, 'call', 'small', 'raise', 'raise', 'raise', 'allin', 'allin']);
   // quello che manda il pannello il motore lo accetta
   assert.ok(S.act(p1, 'raise', q.pot), '3-bet');
   const p2 = S.h.toAct;
   const L2 = legal(S.s, p2);
   const q2 = Object.fromEntries(quickBets(L2, S.h.blinds[1]).map((x) => [x.id, x.to]));
-  assert.equal(q2.bb, null, 'dopo un rilancio a 450, «2× buio» è troppo poco');
+  assert.equal(q2.raise, L2.minTo, 'dopo un rilancio a 450, «Raise» fa il rilancio minimo (2× buio è troppo poco)');
+  assert.equal(L2.minTo, 800);
   assert.equal(q2.pot, 3 * L2.pot);
   assert.equal(betKind(L2, 450 - L2.mine), 'call', 'fiches pari alla puntata da pareggiare: è una chiamata');
   assert.equal(betKind(L2, L2.minTo - L2.mine - 5), 'small');
@@ -532,7 +534,7 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.equal(betKind(L3, L3.toCall), 'allin');
   assert.ok(S.act(p3, 'allin'), 'chiamare tutto col tasto all-in');
   assert.equal(S.h.moves[p3].move, 'allin');
-  // dopo il flop: si punta, «2× buio» = 200
+  // dopo il flop: si punta, «Raise» = 2× buio = 200
   const post = { canRaise: true, current: 0, mine: 0, minTo: 100, maxTo: 5000, pot: 600, isBet: true };
   assert.deepEqual(quickBets(post, 100).map((x) => x.to), [200, 1800, 5000]);
   assert.deepEqual([50, 100, 200].map((x) => betKind(post, x)), ['small', 'bet', 'bet']);

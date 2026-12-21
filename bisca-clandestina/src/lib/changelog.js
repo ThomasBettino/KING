@@ -17,6 +17,11 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 13,
+    title: 'Raise!',
+    items: [{ icon: '🃏', title: 'Il tasto si chiama Raise', text: 'Al tavolo il tasto veloce «2× buio» ora si chiama «Raise»: punta il doppio del buio grande e, se qualcuno ha già rilanciato di più, fa il rilancio minimo.' }],
+  },
+  {
     v: 12,
     title: 'Chi deve a chi e le fiches',
     items: [
