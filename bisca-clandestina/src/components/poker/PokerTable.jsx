@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
-import { ArrowLeft, BookOpen, Coffee, Hand, Play, LogOut, Ban, KeyRound, Share2, X, Minus, Plus, Crown, Trophy, Eye, EllipsisVertical, Users, Loader2, Martini } from 'lucide-react';
+import { ArrowLeft, BookOpen, Coffee, Hand, Play, LogOut, Ban, KeyRound, Share2, X, Crown, Trophy, Eye, EllipsisVertical, Users, Loader2, Martini, Undo2 } from 'lucide-react';
 import { useStore } from '../../lib/store.jsx';
 import { TableClient } from '../../lib/poker/client.js';
 import { usePokerRoom } from '../../lib/poker/room.js';
@@ -10,7 +10,7 @@ import { inviteLink } from '../../lib/remote.js';
 import { play, buzz, unlockAudio } from '../../lib/sounds.js';
 import { eur, waUrl } from '../../lib/util.js';
 import { Avatar } from '../ui.jsx';
-import { PlayingCard, HoleMini, ChipStack } from './Cards.jsx';
+import { PlayingCard, HoleMini, ChipStack, ChipPile, Chip, CHIP_VALUES } from './Cards.jsx';
 import { chips, chipsShort, moveLabel, clock, MEDAL } from './format.js';
 import Rules from './Rules.jsx';
 import { tableLayout } from './layout.js';
@@ -20,6 +20,9 @@ import { Dot } from '../Online.jsx';
 import { useTableChat, unreadOf } from '../../lib/chat.js';
 import { voiceClock } from '../../lib/voice.js';
 import { ChatButton, ChatSheet } from './Chat.jsx';
+import { settleState } from '../../lib/poker/settle.js';
+import { quickBets, betKind } from '../../lib/poker/bets.js';
+import { TableSettle } from './Settle.jsx';
 
 /* ───────────── collegamento al tavolo ───────────── */
 
@@ -244,10 +247,16 @@ function useTableEvents(c, me, nameOf, toast, now) {
       const who = nameOf(f.pid);
       if (f.type === 'deal') play('deal');
       else if (f.type === 'board') play('card');
-      else if (f.type === 'act' || f.type === 'timeout') play(f.move === 'fold' ? 'fold' : f.move === 'check' || f.move === 'timeout' ? 'knock' : 'chip');
-      else if (f.type === 'join') toast(`🪑 ${who} si siede`);
-      else if (f.type === 'leave') toast(`🚶 ${who} si alza`);
-      else if (f.type === 'rebuy') toast(`🔁 ${who} rientra con un rebuy`);
+      else if (f.type === 'act' && f.move === 'allin') {
+        // il mio all-in ha già suonato quando ho toccato il tasto
+        if (f.pid !== me) {
+          play('allin');
+          toast(`🔥 ${who} va all-in!`);
+        }
+      } else if (f.type === 'act' || f.type === 'timeout') play(f.move === 'fold' ? 'fold' : f.move === 'check' || f.move === 'timeout' ? 'knock' : 'chip');
+      else if (f.type === 'join' && f.pid !== me) toast(`🪑 ${who} si siede`);
+      else if (f.type === 'leave' && f.pid !== me) toast(`🚶 ${who} si alza`);
+      else if (f.type === 'rebuy') toast(f.pid === me ? '🔁 Rientri in gioco: fiches piene!' : `🔁 ${who} rientra con un rebuy`);
       else if (f.type === 'away' && f.pid !== me) toast(`💤 ${who} si è assentato`);
       else if (f.type === 'back' && f.pid !== me) toast(`👋 ${who} è tornato`);
       else if (f.type === 'rekey') toast(`🔑 ${who} ora gioca da un altro telefono`);
@@ -411,11 +420,14 @@ function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar }) {
 
           {/* piatto e carte in tavola */}
           <div className="absolute left-1/2 flex -translate-x-1/2 flex-col items-center" style={{ top: lay.boardY - lay.card[1] / 2 - 32 }}>
-            <div className="mb-2 flex h-6 items-center justify-center" style={{ maxWidth: lay.potW }}>
+            <div className="mb-2 flex h-6 items-end justify-center" style={{ maxWidth: lay.potW }}>
               {h && collected > 0 && (
-                <span className="truncate rounded-full bg-black/45 px-3 py-1 text-xs font-extrabold text-stone-200">
-                  Piatto <span className="tabular-nums text-accent-300">{chips(collected)}</span>
-                  {pots.length > 1 && lay.potW >= 170 && <span className="text-stone-400"> · {pots.length - 1} {pots.length > 2 ? 'laterali' : 'laterale'}</span>}
+                <span className="flex min-w-0 items-end gap-1.5" aria-label={`Piatto: ${chips(collected)}`}>
+                  <ChipPile amount={collected} size={16} cols={3} per={3} />
+                  <span className="truncate rounded-full bg-black/55 px-2.5 py-0.5 text-[13px] font-extrabold leading-5 text-stone-200">
+                    Piatto <span className="text-[15px] tabular-nums text-accent-300">{chips(collected)}</span>
+                    {pots.length > 1 && lay.potW >= 190 && <span className="text-stone-400"> · {pots.length - 1} {pots.length > 2 ? 'laterali' : 'laterale'}</span>}
+                  </span>
                 </span>
               )}
             </div>
@@ -462,6 +474,7 @@ function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar }) {
                 pr={presOf(p.pid)}
                 xy={lay.seats[pos]}
                 chip={lay.chips[pos]}
+                cs={lay.chipScale}
                 mine={!lay.shown[pos]}
                 sc={lay.sc}
                 s={s}
@@ -496,7 +509,7 @@ function HandResult({ L, nameOf }) {
   return <div className="animate-pop rounded-2xl bg-black/45 px-3 py-1.5 text-center">{lines}</div>;
 }
 
-function SeatOnFelt({ p, pr, xy, chip, mine, sc, s, now, playerOf, nameOf, winners, winCards }) {
+function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, winners, winCards }) {
   const h = s.hand;
   const L = !h ? s.last : null;
   const inHand = h && h.pids.includes(p.pid);
@@ -515,7 +528,7 @@ function SeatOnFelt({ p, pr, xy, chip, mine, sc, s, now, playerOf, nameOf, winne
   return (
     <>
       {bet > 0 && (
-        <div className="absolute z-10 -translate-x-1/2 -translate-y-1/2" style={{ left: chip.x, top: chip.y }}>
+        <div className="absolute z-10" style={{ left: chip.x, top: chip.y, transform: `translate(-50%, -50%) scale(${cs})` }}>
           <ChipStack amount={bet} />
         </div>
       )}
@@ -549,7 +562,7 @@ function SeatOnFelt({ p, pr, xy, chip, mine, sc, s, now, playerOf, nameOf, winne
           </div>
           <div className="z-10 -mt-1 w-full rounded-lg bg-ink-900/90 px-1 py-0.5 text-center ring-1 ring-white/10">
             <div className="truncate text-[11px] font-bold leading-tight">{nameOf(p.pid)}</div>
-            <div className={`text-[11px] font-extrabold tabular-nums leading-tight ${allin ? 'text-hot-400' : 'text-accent-300'}`}>
+            <div className={`text-[13px] font-extrabold tabular-nums leading-tight ${allin ? 'text-hot-400' : 'text-accent-300'}`}>
               {p.out ? `${p.place}°` : p.bust ? 'a secco' : allin ? 'ALL-IN' : chipsShort(p.chips)}
             </div>
           </div>
@@ -579,8 +592,6 @@ const Ring = ({ on, frac, win, children }) => (
 function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
   const h = s.hand;
   const L = !h ? s.last : null;
-  const [raise, setRaise] = useState(false);
-  const [sure, setSure] = useState(false);
   const p = seated;
   const inHand = !!(h && p && h.pids.includes(me));
   const lastHand = !!(L && p && L.pids.includes(me));
@@ -593,11 +604,6 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
   const isBtn = !!(p && s.button != null && p.seat === s.button && (h || L));
   const won = L?.won?.[me] || 0;
   const winCards = (won > 0 && L?.hands?.[me]?.cards) || [];
-
-  useEffect(() => {
-    if (!Lg) setRaise(false);
-    setSure(false);
-  }, [!!Lg, h?.street]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const act = (move, to) => run(() => c.act(move, to));
 
@@ -667,31 +673,8 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
             {p.place === 1 ? '🏆 Hai vinto!' : `💀 Sei fuori: ${p.place}° posto.`} <span className="font-normal text-stone-500">Resta a guardare la fine.</span>
           </p>
         ) : Lg ? (
-          raise && Lg.canRaise ? (
-            <RaisePanel L={Lg} h={h} onCancel={() => setRaise(false)} onGo={(to) => act(Lg.isBet ? 'bet' : 'raise', to)} busy={!!c.busy} />
-          ) : (
-            <div className="flex gap-2">
-              <button
-                className={`btn flex-1 !px-2 ${sure ? 'bg-hot-500 text-white' : 'border border-hot-400/40 bg-hot-500/10 text-hot-400'}`}
-                disabled={!!c.busy}
-                onClick={() => (Lg.canCheck && !sure ? (setSure(true), setTimeout(() => setSure(false), 2500)) : act('fold'))}
-              >
-                {sure ? 'Sicuro?' : 'Lascia'}
-              </button>
-              {Lg.canCheck ? (
-                <button className="btn-ghost flex-1 !px-2" disabled={!!c.busy} onClick={() => act('check')}>Check</button>
-              ) : (
-                <button className="btn-ok flex-1 !px-2" disabled={!!c.busy} onClick={() => act('call')}>
-                  {Lg.toCall >= p.chips ? `All-in ${chipsShort(Lg.toCall)}` : `Chiama ${chipsShort(Lg.toCall)}`}
-                </button>
-              )}
-              {Lg.canRaise && (
-                <button className="btn-accent flex-1 !px-2" disabled={!!c.busy} onClick={() => setRaise(true)}>
-                  {Lg.isBet ? 'Punta' : 'Rilancia'}
-                </button>
-              )}
-            </div>
-          )
+          // una scelta nuova (mano, giro o puntata da pareggiare diversi) riparte da zero: niente fiches rimaste lì
+          <MyTurn key={`${h.n}:${h.street}:${h.current}`} L={Lg} h={h} p={p} busy={!!c.busy} act={act} />
         ) : (
           <Waiting s={s} h={h} now={now} me={me} nameOf={nameOf} due={due} canShow={canShow} onShow={() => run(() => c.showMine())} busy={!!c.busy} />
         )}
@@ -741,51 +724,130 @@ function RebuyBox({ s, p, now, c, run }) {
   );
 }
 
-function RaisePanel({ L, h, onCancel, onGo, busy }) {
+/** Quando tocca a me: lascia, check o chiama, e le puntate con le fiches colorate o coi tasti veloci */
+function MyTurn({ L, h, p, busy, act }) {
+  const [taps, setTaps] = useState([]); // fiches messe davanti, in ordine (si tolgono una alla volta)
+  const [open, setOpen] = useState(false); // fiches aperte
+  const [sure, setSure] = useState(false); // "Lascia" quando potresti fare check: prima chiede
   const toCall = L.current - L.mine;
-  const step = Math.max(1, h.blinds[0]);
-  const snap = (v) => Math.min(L.maxTo, Math.max(L.minTo, v >= L.maxTo ? L.maxTo : Math.round(v / step) * step));
-  const potTo = (f) => snap(L.current + Math.floor((L.pot + toCall) * f));
-  const [to, setTo] = useState(() => (L.minTo >= L.maxTo ? L.maxTo : potTo(0.5) > L.minTo ? potTo(0.5) : L.minTo));
-  const span = Math.max(1, L.maxTo - L.minTo);
-  const pos = Math.round(((to - L.minTo) / span) * 1000);
-  const allin = to >= L.maxTo;
-  const verb = allin ? 'All-in' : L.isBet ? 'Punta' : 'Rilancia a';
-  const quick = [
-    ['Min', L.minTo],
-    ['½ piatto', potTo(0.5)],
-    ['Piatto', potTo(1)],
-    ['All-in', L.maxTo],
-  ];
+  const added = taps.reduce((t, v) => t + v, 0);
+  const to = Math.min(L.maxTo, L.mine + added);
+  const kind = betKind(L, added);
+  const quick = quickBets(L, h.blinds[1]);
+  const close = () => {
+    setTaps([]);
+    setOpen(false);
+  };
+  const add = (v) => {
+    const room = L.maxTo - L.mine - added;
+    if (room <= 0) return;
+    setTaps([...taps, Math.min(v, room)]);
+    play('chip');
+  };
+  const allin = () => {
+    play('allin');
+    buzz([60, 40, 140]);
+    act('allin');
+  };
+  const go = () => {
+    if (!kind || kind === 'small') return;
+    if (kind === 'allin') allin();
+    else if (kind === 'call') act('call');
+    else act(kind, to);
+    close(); // la puntata parte: il pannello torna subito com'era
+  };
+  let label = 'Tocca le fiches';
+  if (kind === 'allin') label = `All-in ${chips(L.maxTo)}`;
+  else if (kind === 'call') label = `Chiama ${chips(toCall)}`;
+  else if (kind === 'bet') label = `Punta ${chips(to)}`;
+  else if (kind === 'raise') label = `Rilancia a ${chips(to)}`;
+  else if (kind === 'small') label = to < L.current ? `Per chiamare servono ${chips(toCall)}` : L.isBet ? `Puntata minima ${chips(L.minTo)}` : `Rilancio minimo a ${chips(L.minTo)}`;
+
   return (
-    <div className="animate-pop">
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-extrabold uppercase tracking-wider text-stone-400">{L.isBet ? 'Quanto punti?' : 'A quanto rilanci?'}</span>
-        <button onClick={onCancel} className="rounded-full bg-white/[0.08] p-1.5 text-stone-300" aria-label="Annulla"><X size={15} /></button>
-      </div>
-      <div className="mt-1 flex items-center gap-2">
-        <button className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08]" onClick={() => setTo(snap(to - h.blinds[1]))} aria-label="Meno"><Minus size={16} /></button>
-        <input
-          type="range"
-          min={0}
-          max={1000}
-          value={pos}
-          onChange={(e) => setTo(snap(L.minTo + (span * Number(e.target.value)) / 1000))}
-          className="h-2 min-w-0 flex-1 cursor-pointer accent-[rgb(var(--accent-500))]"
-          aria-label="Importo"
-        />
-        <button className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/[0.08]" onClick={() => setTo(snap(to + h.blinds[1]))} aria-label="Più"><Plus size={16} /></button>
-      </div>
-      <div className="mt-2 grid grid-cols-4 gap-1.5">
-        {quick.map(([label, v]) => (
-          <button key={label} className={`rounded-full border px-1 py-1.5 text-[11px] font-extrabold ${to === v ? 'border-accent-400 bg-accent-500/20 text-accent-300' : 'border-white/10 bg-white/[0.05] text-stone-300'}`} onClick={() => setTo(v)}>
-            {label}
+    <div>
+      {open && (
+        <div className="mb-2 flex animate-pop items-center justify-between" role="group" aria-label="Fiches">
+          {CHIP_VALUES.map((v) => (
+            <button
+              key={v}
+              className="h-11 w-11 rounded-full transition active:scale-90 disabled:opacity-30 min-[375px]:h-12 min-[375px]:w-12"
+              disabled={busy || to >= L.maxTo}
+              onClick={() => add(v)}
+              aria-label={`Metti una fiche da ${v}`}
+            >
+              <Chip value={v} size="100%" className="drop-shadow-[0_3px_3px_rgb(0_0_0/0.5)]" />
+            </button>
+          ))}
+        </div>
+      )}
+      {quick.length > 0 && (
+        <div className="mb-2 grid grid-cols-3 gap-1.5">
+          {quick.map((q) => {
+            const on = open && added > 0 && q.to != null && to === q.to;
+            const hot = q.id === 'allin';
+            const tone = hot
+              ? on ? 'border-hot-400 bg-hot-500 text-white' : 'border-hot-400/50 bg-hot-500/15 text-hot-400'
+              : on ? 'border-accent-400 bg-accent-500/25 text-accent-300' : 'border-white/10 bg-white/[0.06] text-stone-100';
+            return (
+              <button
+                key={q.id}
+                className={`rounded-2xl border px-1 py-1.5 leading-tight transition active:scale-95 disabled:opacity-35 ${tone}`}
+                disabled={busy || q.to == null}
+                onClick={() => {
+                  setTaps([q.to - L.mine]);
+                  setOpen(true);
+                }}
+              >
+                <span className="block text-[13px] font-extrabold">{q.title}</span>
+                <span className="block text-[11px] font-bold tabular-nums opacity-80">
+                  {q.sub ? `${q.sub} · ` : ''}
+                  {q.to == null ? 'troppo poco' : chipsShort(q.to)}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {open ? (
+        <div className="flex gap-2">
+          <button className="btn-ghost shrink-0 !px-3" disabled={!taps.length} onClick={() => setTaps(taps.slice(0, -1))} aria-label="Togli l’ultima fiche">
+            <Undo2 size={17} />
           </button>
-        ))}
-      </div>
-      <button className={`${allin ? 'btn-hot' : 'btn-accent'} mt-2.5 w-full !py-3.5 text-base`} disabled={busy} onClick={() => onGo(to)}>
-        {verb} {chips(to)}
-      </button>
+          <button className="btn-ghost shrink-0 !px-3" onClick={close} aria-label="Annulla la puntata">
+            <X size={17} />
+          </button>
+          <button
+            className={`${kind === 'allin' ? 'btn-hot' : kind === 'call' ? 'btn-ok' : 'btn-accent'} min-w-0 flex-1 !px-2 text-[15px]`}
+            disabled={busy || !kind || kind === 'small'}
+            onClick={go}
+          >
+            {added > 0 && <ChipPile amount={added} size={16} cols={3} per={3} />}
+            <span className="truncate">{label}</span>
+          </button>
+        </div>
+      ) : (
+        <div className="flex gap-2">
+          <button
+            className={`btn flex-1 !px-2 ${sure ? 'bg-hot-500 text-white' : 'border border-hot-400/40 bg-hot-500/10 text-hot-400'}`}
+            disabled={busy}
+            onClick={() => (L.canCheck && !sure ? (setSure(true), setTimeout(() => setSure(false), 2500)) : act('fold'))}
+          >
+            {sure ? 'Sicuro?' : 'Lascia'}
+          </button>
+          {L.canCheck ? (
+            <button className="btn-ghost flex-1 !px-2" disabled={busy} onClick={() => act('check')}>Check</button>
+          ) : L.toCall >= p.chips ? (
+            <button className="btn-hot flex-1 !px-2" disabled={busy} onClick={allin}>All-in {chipsShort(L.toCall)}</button>
+          ) : (
+            <button className="btn-ok flex-1 !px-2" disabled={busy} onClick={() => act('call')}>Chiama {chipsShort(L.toCall)}</button>
+          )}
+          {L.canRaise && (
+            <button className="btn-accent flex-1 !px-2" disabled={busy} onClick={() => setOpen(true)}>
+              {L.isBet ? 'Punta' : 'Rilancia'}
+            </button>
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -1000,40 +1062,49 @@ function TableMenu({ s, c, me, seated, nameOf, run, onRules, onClose, onLeaveTab
 
 function GameOver({ s, me, playerOf, onClose }) {
   const [hide, setHide] = useState(false);
+  // chi deve a chi (solo tavoli a soldi finiti dopo l'aggiornamento); dopo la fine il registro non cambia più
+  const st = useMemo(() => settleState(s), [s.lastSeq]); // eslint-disable-line react-hooks/exhaustive-deps
   const ranking = [...s.ps].sort((a, b) => (a.place || 99) - (b.place || 99));
   const mineNet = s.money.filter((m) => m.pid === me).reduce((t, m) => t + m.amount, 0);
   const winner = ranking[0];
+  const free = pool(s) === 0;
   if (hide) {
     return (
       <button className="btn-accent fixed bottom-28 left-1/2 z-40 -translate-x-1/2 shadow-2xl" onClick={() => setHide(false)}>
-        <Trophy size={16} /> Classifica finale
+        <Trophy size={16} /> {st ? 'Classifica e conti' : 'Classifica finale'}
       </button>
     );
   }
   return (
-    <div className="fixed inset-0 z-[55] flex items-center justify-center p-5" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[55] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Fine partita">
       <div className="absolute inset-0 bg-ink-950/80 backdrop-blur-sm" />
-      <div className="relative w-full max-w-sm animate-pop rounded-[30px] border border-accent-400/40 bg-ink-900 p-5 text-center shadow-2xl shadow-accent-500/20">
+      <div className="relative max-h-[calc(100dvh-2rem)] w-full max-w-sm animate-pop overflow-y-auto overscroll-contain rounded-[30px] border border-accent-400/40 bg-ink-900 px-5 pt-5 text-center shadow-2xl shadow-accent-500/20">
         <div className="text-5xl">🏆</div>
         <div className="mt-1 font-display text-3xl uppercase leading-tight">
           {winner?.pid === me ? 'Hai vinto il torneo!' : <>Vince <span className="text-gradient">{playerOf(winner?.pid).name}</span></>}
         </div>
-        <ol className="mt-4 space-y-1.5 text-left">
+        <ol className={`mt-4 text-left ${st ? 'space-y-1' : 'space-y-1.5'}`}>
           {ranking.map((p) => (
-            <li key={p.pid} className={`flex items-center gap-2.5 rounded-2xl px-3 py-2 ${p.pid === me ? 'bg-accent-500/15 ring-1 ring-accent-400/50' : 'bg-white/[0.05]'}`}>
+            <li key={p.pid} className={`flex items-center gap-2.5 rounded-2xl px-3 ${st ? 'py-1.5' : 'py-2'} ${p.pid === me ? 'bg-accent-500/15 ring-1 ring-accent-400/50' : 'bg-white/[0.05]'}`}>
               <span className="w-7 text-center text-lg">{MEDAL[p.place] || <span className="font-display text-base text-stone-500">{p.place}°</span>}</span>
-              <Avatar p={playerOf(p.pid)} size={30} />
+              <Avatar p={playerOf(p.pid)} size={st ? 26 : 30} />
               <span className="min-w-0 flex-1 truncate font-bold">{p.pid === me ? 'Tu' : playerOf(p.pid).name}</span>
               <span className={`font-display text-lg ${s.prizes[p.pid] ? 'text-ok-400' : 'text-stone-500'}`}>{s.prizes[p.pid] ? `+${eur(s.prizes[p.pid])}` : '—'}</span>
             </li>
           ))}
         </ol>
-        {s.ps.some((p) => p.pid === me) && (
-          <p className="mt-3 text-sm text-stone-300">
-            Il tuo conto su questo tavolo: <b className={mineNet > 0 ? 'text-ok-400' : mineNet < 0 ? 'text-hot-400' : ''}>{eur(mineNet, { sign: true })}</b>
-          </p>
+        {st ? (
+          <TableSettle st={st} me={me} playerOf={playerOf} />
+        ) : free ? (
+          <p className="mt-3 text-sm text-stone-300">Si giocava gratis: nessuno deve niente a nessuno 😇</p>
+        ) : (
+          s.ps.some((p) => p.pid === me) && (
+            <p className="mt-3 text-sm text-stone-300">
+              Il tuo conto su questo tavolo: <b className={mineNet > 0 ? 'text-ok-400' : mineNet < 0 ? 'text-hot-400' : ''}>{eur(mineNet, { sign: true })}</b>
+            </p>
+          )
         )}
-        <div className="mt-4 flex gap-2">
+        <div className="sticky bottom-0 -mx-5 mt-1 flex gap-2 bg-ink-900 px-5 pb-5 pt-3">
           <button className="btn-ghost flex-1" onClick={() => setHide(true)}>Guarda il tavolo</button>
           <button className="btn-accent flex-1" onClick={onClose}>Ai tavoli</button>
         </div>

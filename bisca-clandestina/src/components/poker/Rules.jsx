@@ -53,6 +53,10 @@ export default function Rules({ onClose }) {
           <li><b className="text-stone-100">Lascia</b>: butti le carte e perdi quello che hai già messo.</li>
           <li><b className="text-stone-100">All-in</b>: dentro tutto. Se gli altri hanno più fiches di te, vinci al massimo quanto hai messo (il resto va in un piatto laterale).</li>
         </ul>
+        <p className="text-xs text-stone-400">
+          Per puntare tocca <b>Punta</b> o <b>Rilancia</b> e metti le fiches: 1000 gialla, 500 viola, 100 nera, 50 verde, 10 blu, 5 rossa. Oppure i tasti veloci: <b>2× buio</b> (il doppio del buio grande),
+          <b> 3-bet</b> (tre volte il piatto) e <b>All-in</b>.
+        </p>
       </Sec>
 
       <Sec title="Le combinazioni">
@@ -95,6 +99,10 @@ export default function Rules({ onClose }) {
         <p>
           L’app tiene il conto in euro: nel tuo profilo e nella scheda Poker vedi ingressi, rebuy e premi, con il <b>saldo prima e dopo</b> ogni movimento.
           I soldi veri non passano dall’app: si sistemano tra voi, come alle serate.
+        </p>
+        <p>
+          A fine partita c’è <b>Chi deve a chi</b>: chi ha vinto vede quanto ha guadagnato e chi gli deve mandare quanto, chi ha perso vede quanto deve mandare e a chi (con meno pagamenti possibile).
+          Chi manda i soldi tocca «Li ho mandati», chi li riceve «Ricevuti»: i conti ancora aperti restano nella scheda Poker.
         </p>
       </Sec>
 

@@ -4,7 +4,27 @@ import assert from 'node:assert/strict';
 import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js';
 import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, REBUY_MS, LEVELS } from '../src/lib/poker/engine.js';
 import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
+import { settleTable, settleState, settleList, sideOf, hasSettle, isPaid, payKey, paidId, cleanMark, readMarks, writeMark, refreshMarks, markPaid, marksSnapshot, SETTLE_FROM, SETTLE_DAYS, READ_CHUNK } from '../src/lib/poker/settle.js';
+import { CHIP_VALUES, chipBreakdown, quickBets, betKind } from '../src/lib/poker/bets.js';
 import { stable } from '../src/lib/util.js';
+
+/** Chi deve a chi: ognuno manda o riceve esattamente quanto ha perso o vinto, con pochi pagamenti */
+function checkSettle(st, label) {
+  const net = Object.fromEntries(st.people.map((p) => [p.pid, Math.round(p.net * 100)]));
+  const flow = Object.fromEntries(st.people.map((p) => [p.pid, 0]));
+  for (const x of st.transfers) {
+    assert.ok(x.amount > 0 && x.from !== x.to, `${label}: pagamento strano`);
+    assert.ok(net[x.from] < 0 && net[x.to] > 0, `${label}: paga chi ha perso, riceve chi ha vinto`);
+    assert.equal(x.key, payKey(st.tid, x.from, x.to));
+    flow[x.from] -= Math.round(x.amount * 100);
+    flow[x.to] += Math.round(x.amount * 100);
+  }
+  assert.deepEqual(flow, net, `${label}: i conti non tornano`);
+  const involved = st.people.filter((p) => p.net !== 0).length;
+  assert.ok(st.transfers.length <= Math.max(0, involved - 1), `${label}: troppi pagamenti`);
+  assert.equal(new Set(st.transfers.map((x) => x.key)).size, st.transfers.length, `${label}: una sola riga per coppia`);
+  assert.ok(st.balanced, `${label}: premi diversi dal piatto`);
+}
 
 /* ───────── carte ───────── */
 {
@@ -461,6 +481,216 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.ok(st.every((r) => r.balance === r.net + given), 'il regalo vale per tutti');
   const nobody = ledger([full], 'zz');
   assert.deepEqual([nobody.games, nobody.balance, nobody.net, nobody.moves.length], [0, given, 0, GIFTS.length], 'anche chi non ha mai giocato');
+  // chi deve a chi: 10€ a testa, 70/30 → al primo 21€ (+11), al secondo 9€ (−1), il terzo −10
+  const third = S.s.ps.find((p) => p.place === 3).pid;
+  const conto = settleTable(full);
+  assert.deepEqual(conto.people.map((p) => [p.pid, p.place, p.net]), [[winner, 1, 11], [second, 2, -1], [third, 3, -10]]);
+  assert.deepEqual(conto.transfers.map((x) => [x.from, x.to, x.amount]), [[second, winner, 1], [third, winner, 10]]);
+  assert.deepEqual(sideOf(conto, second).owe.map((x) => [x.to, x.amount]), [[winner, 1]]);
+  assert.deepEqual(sideOf(conto, winner).get.map((x) => x.amount), [1, 10]);
+  checkSettle(conto, '70/30 in tre');
+  // dalle sole mosse "di contorno" esce lo stesso conto
+  assert.deepEqual(settleTable(mk).transfers, conto.transfers);
+  // partita finita prima dell'aggiornamento (il simulatore gioca nel 2023): lì i soldi erano per finta
+  assert.equal(hasSettle(full), false);
+  assert.equal(settleState(S.s), null);
+  assert.ok(hasSettle({ ...full, endAt: SETTLE_FROM }));
+  assert.deepEqual(settleState({ ...S.s, endAt: SETTLE_FROM + 1 }).transfers, conto.transfers, 'dallo stato del motore, al tavolo');
+}
+
+/* ───────── puntate dal pannello: fiches, 2× buio, 3-bet (3× piatto), all-in ───────── */
+{
+  assert.deepEqual(CHIP_VALUES, [1000, 500, 100, 50, 10, 5]);
+  assert.deepEqual(chipBreakdown(2765), [{ value: 1000, n: 2 }, { value: 500, n: 1 }, { value: 100, n: 2 }, { value: 50, n: 1 }, { value: 10, n: 1 }, { value: 5, n: 1 }]);
+  assert.deepEqual(chipBreakdown(75), [{ value: 50, n: 1 }, { value: 10, n: 2 }, { value: 5, n: 1 }]);
+  assert.deepEqual(chipBreakdown(0), []);
+  assert.deepEqual(chipBreakdown(-3), []);
+  // al via, in tre: bui 50/100, tocca a chi è dopo il buio grande
+  const S = new Sim(21).setup({ players: ['a', 'b', 'c'] }).run();
+  const p1 = S.h.toAct;
+  const L = legal(S.s, p1);
+  assert.deepEqual([L.current, L.mine, L.minTo, L.maxTo, L.pot], [100, 0, 200, 10000, 150]);
+  const q = Object.fromEntries(quickBets(L, S.h.blinds[1]).map((x) => [x.id, x.to]));
+  assert.deepEqual(q, { bb: 200, pot: 450, allin: 10000 }, '2× buio = 200, 3× piatto = 450');
+  assert.deepEqual([0, 100, 150, 200, 450, 9999, 10000, 25000].map((x) => betKind(L, x)), [null, 'call', 'small', 'raise', 'raise', 'raise', 'allin', 'allin']);
+  // quello che manda il pannello il motore lo accetta
+  assert.ok(S.act(p1, 'raise', q.pot), '3-bet');
+  const p2 = S.h.toAct;
+  const L2 = legal(S.s, p2);
+  const q2 = Object.fromEntries(quickBets(L2, S.h.blinds[1]).map((x) => [x.id, x.to]));
+  assert.equal(q2.bb, null, 'dopo un rilancio a 450, «2× buio» è troppo poco');
+  assert.equal(q2.pot, 3 * L2.pot);
+  assert.equal(betKind(L2, 450 - L2.mine), 'call', 'fiches pari alla puntata da pareggiare: è una chiamata');
+  assert.equal(betKind(L2, L2.minTo - L2.mine - 5), 'small');
+  assert.ok(S.act(p2, 'allin'), 'all-in');
+  assert.equal(S.h.moves[p2].move, 'allin');
+  assert.equal(S.h.current, 10000);
+  const p3 = S.h.toAct;
+  const L3 = legal(S.s, p3);
+  assert.equal(L3.canRaise, false, 'davanti a un all-in grande come il mio stack si può solo chiamare');
+  assert.deepEqual(quickBets(L3, 100), []);
+  assert.equal(betKind(L3, L3.toCall), 'allin');
+  assert.ok(S.act(p3, 'allin'), 'chiamare tutto col tasto all-in');
+  assert.equal(S.h.moves[p3].move, 'allin');
+  // dopo il flop: si punta, «2× buio» = 200
+  const post = { canRaise: true, current: 0, mine: 0, minTo: 100, maxTo: 5000, pot: 600, isBet: true };
+  assert.deepEqual(quickBets(post, 100).map((x) => x.to), [200, 1800, 5000]);
+  assert.deepEqual([50, 100, 200].map((x) => betKind(post, x)), ['small', 'bet', 'bet']);
+  // poche fiches: ogni rilancio è un all-in
+  const short = { canRaise: true, current: 100, mine: 0, minTo: 200, maxTo: 150, pot: 150, isBet: false };
+  assert.deepEqual(quickBets(short, 100).map((x) => x.to), [150, 150, 150]);
+  assert.deepEqual([100, 120, 150].map((x) => betKind(short, x)), ['call', 'small', 'allin']);
+  // il buio grande che ha già 100 davanti: le fiches si aggiungono a quelle
+  const bbL = { canRaise: true, current: 300, mine: 100, minTo: 500, maxTo: 9900, pot: 450, isBet: false };
+  assert.deepEqual([200, 300, 400].map((x) => betKind(bbL, x)), ['call', 'small', 'raise']);
+}
+
+/* ───────── chi deve a chi: casi a mano ───────── */
+{
+  const P = (paid, prize, place, buys = 1) => ({ name: '', paid, prize, place, buys });
+  const T = (players, extra = {}) => ({ tid: 'tX', title: 'Prova', status: 'done', endAt: SETTLE_FROM + 1000, verified: true, players, pool: Object.values(players).reduce((t, p) => t + p.paid, 0), ...extra });
+  // l'esempio di Thomas: in cinque a 10€, vince il terzo seduto → gli altri quattro gli mandano 10€ a testa
+  const five = T({ a: P(10, 0, 2), b: P(10, 0, 3), c: P(10, 50, 1), d: P(10, 0, 4), e: P(10, 0, 5) });
+  const st5 = settleTable(five);
+  assert.deepEqual(st5.transfers.map((x) => [x.from, x.to, x.amount]), [['a', 'c', 10], ['b', 'c', 10], ['d', 'c', 10], ['e', 'c', 10]]);
+  assert.deepEqual([sideOf(st5, 'c').net, sideOf(st5, 'c').prize, sideOf(st5, 'c').get.length], [40, 50, 4], 'chi vince: +40€, gliene mandano quattro');
+  assert.deepEqual(sideOf(st5, 'e').owe.map((x) => [x.to, x.amount]), [['c', 10]], 'chi perde: 10€ al vincitore');
+  assert.deepEqual(sideOf(st5, 'e').get, []);
+  assert.equal(sideOf(st5, 'zz'), null, 'chi guardava non c’entra');
+  assert.deepEqual(st5.people.map((p) => p.pid), ['c', 'a', 'b', 'd', 'e'], 'in ordine di arrivo');
+  assert.equal(st5.pool, 50);
+  checkSettle(st5, 'vince tutto');
+  // stesso conto qualunque sia l'ordine dei giocatori nel riassunto
+  assert.deepEqual(settleTable({ ...five, players: Object.fromEntries(Object.entries(five.players).reverse()) }), st5);
+  // 70/30 in cinque: 35€ (+25) e 15€ (+5), tre devono 10€: uno divide tra primo e secondo
+  const st73 = settleTable(T({ a: P(10, 35, 1), b: P(10, 15, 2), c: P(10, 0, 3), d: P(10, 0, 4), e: P(10, 0, 5) }));
+  checkSettle(st73, '70/30 in cinque');
+  assert.equal(st73.transfers.length, 4);
+  // prima le coppie esatte: chi deve 4 paga da solo chi deve ricevere 4 (3 pagamenti invece di 4)
+  const ex = settleTable(T({ a: P(0, 6, 1), b: P(0, 4, 2), c: P(4, 0, 3), d: P(3, 0, 4), e: P(3, 0, 5) }));
+  checkSettle(ex, 'coppie esatte');
+  assert.equal(ex.transfers.length, 3);
+  assert.deepEqual(ex.transfers.filter((x) => x.to === 'b').map((x) => [x.from, x.amount]), [['c', 4]]);
+  // rebuy: chi è rientrato due volte deve 30€
+  const rb = settleTable(T({ a: P(10, 60, 1), b: P(30, 0, 2, 3), c: P(10, 0, 3), d: P(10, 0, 4) }));
+  checkSettle(rb, 'rebuy');
+  assert.deepEqual(sideOf(rb, 'b').owe.map((x) => [x.to, x.amount]), [['a', 30]]);
+  // centesimi: 12,50€ in tre col 70/30 → 26,25€ e 11,25€
+  const cc = settleTable(T({ a: P(12.5, 26.25, 1), b: P(12.5, 11.25, 2), c: P(12.5, 0, 3) }));
+  checkSettle(cc, 'centesimi');
+  assert.deepEqual(cc.transfers.map((x) => [x.from, x.to, x.amount]), [['b', 'a', 1.25], ['c', 'a', 12.5]]);
+  // chi va in pari non manda e non riceve niente
+  const even = settleTable(T({ a: P(10, 20, 1), b: P(10, 10, 2), c: P(10, 0, 3) }));
+  assert.deepEqual(sideOf(even, 'b').owe.concat(sideOf(even, 'b').get), []);
+  // conti che non tornano (riassunto rovinato): si vede
+  assert.equal(settleTable(T({ a: P(10, 25, 1), b: P(10, 0, 2) })).balanced, false);
+  // solo tavoli finiti, a soldi, dopo l'aggiornamento
+  assert.equal(settleTable({ ...five, status: 'running' }), null);
+  assert.equal(settleTable(null), null);
+  assert.equal(hasSettle({ ...five, pool: 0 }), false, 'tavolo gratis');
+  assert.equal(hasSettle({ ...five, status: 'cancelled' }), false);
+  assert.equal(hasSettle({ ...five, endAt: SETTLE_FROM - 1 }), false);
+  // la lista della scheda Poker: verificati, recenti, i più nuovi prima
+  const now = SETTLE_FROM + 40 * 86400000;
+  const list = settleList(
+    [
+      { ...five, tid: 'old', endAt: now - (SETTLE_DAYS + 1) * 86400000 },
+      { ...five, tid: 'new', endAt: now - 1000 },
+      { ...five, tid: 'mid', endAt: now - 86400000 },
+      { ...five, tid: 'nover', verified: false },
+      { ...five, tid: 'free', pool: 0 },
+      { ...five, tid: 'open', status: 'open' },
+    ],
+    now,
+  );
+  assert.deepEqual(list.map((x) => x.tid), ['new', 'mid']);
+  assert.equal(list[0].transfers[0].key, payKey('new', 'a', 'c'));
+  assert.ok(isPaid({ [payKey('new', 'a', 'c')]: { ok: true } }, payKey('new', 'a', 'c')));
+  assert.ok(!isPaid({ [payKey('new', 'a', 'c')]: { ok: false } }, payKey('new', 'a', 'c')));
+  assert.ok(!isPaid({}, payKey('new', 'a', 'c')));
+}
+
+/* ───────── chi deve a chi: segni "pagato" su Supabase ───────── */
+{
+  assert.equal(paidId('r1', payKey('t9', 'a', 'b')), 'r1~pagato~t9~a~b');
+  assert.deepEqual(cleanMark({ ok: true, by: 'a', at: 5, amount: 10, x: 1 }), { ok: true, by: 'a', at: 5 });
+  assert.equal(cleanMark({ ok: 'si' }), null);
+  assert.equal(cleanMark(null), null);
+  assert.deepEqual(cleanMark({ ok: false, by: 3 }), { ok: false, by: null, at: 0 });
+
+  const cfg = { url: 'https://x.supabase.co', key: 'sb_publishable_k', room: 'r"1\\' }; // anche un codice stanza strano
+  const server = new Map();
+  const calls = [];
+  let fail = false;
+  let gate = null; // per tenere ferma una lettura
+  const unquote = (s) => s.slice(1, -1).replace(/\\(["\\])/g, '$1');
+  globalThis.fetch = async (url, opts = {}) => {
+    calls.push({ url, opts });
+    if (opts.method === 'POST') {
+      if (fail) return { ok: false, status: 500 };
+      const b = JSON.parse(opts.body);
+      server.set(b.id, b.data);
+      return { ok: true, status: 201 };
+    }
+    const m = /\?id=in\.\((.*)\)&select=id,data$/.exec(url);
+    assert.ok(m, url);
+    const ids = m[1].split(',').map((x) => unquote(decodeURIComponent(x)));
+    const rows = ids.filter((id) => server.has(id)).map((id) => ({ id, data: server.get(id) }));
+    if (gate) await gate;
+    return { ok: true, json: async () => [...rows, { id: 'altro~pagato~t9~a~b', data: { ok: true } }] };
+  };
+  // scrittura: upsert sulla riga del passaggio
+  await writeMark(cfg, payKey('t9', 'a', 'b'), { ok: true, by: 'a', at: 1, amount: 10 });
+  assert.equal(calls[0].url, 'https://x.supabase.co/rest/v1/rooms?on_conflict=id');
+  assert.equal(calls[0].opts.headers.Prefer, 'resolution=merge-duplicates,return=minimal');
+  assert.equal(JSON.parse(calls[0].opts.body).id, 'r"1\\~pagato~t9~a~b');
+  // lettura: a blocchi di READ_CHUNK, solo le righe del gruppo
+  const keys = Array.from({ length: READ_CHUNK + 5 }, (_, i) => payKey('t9', `p${i}`, 'w'));
+  server.set(paidId(cfg.room, keys[READ_CHUNK + 2]), { ok: false, by: 'w', at: 2 });
+  calls.length = 0;
+  const got = await readMarks(cfg, [payKey('t9', 'a', 'b'), ...keys]);
+  assert.equal(calls.length, 2, 'due richieste');
+  assert.deepEqual(got, { [payKey('t9', 'a', 'b')]: { ok: true, by: 'a', at: 1 }, [keys[READ_CHUNK + 2]]: { ok: false, by: 'w', at: 2 } });
+  // lo store: il segno si vede subito, poi resta
+  const snap = marksSnapshot;
+  const k1 = payKey('t9', 'c', 'd');
+  await refreshMarks(cfg, [k1]);
+  assert.deepEqual([snap().known[k1], snap().marks[k1]], [true, undefined], 'letto: nessuno ha ancora pagato');
+  const p = markPaid(cfg, k1, true, 'c', 10);
+  assert.deepEqual([snap().marks[k1].ok, snap().marks[k1].saving], [true, true], 'si vede subito');
+  await p;
+  assert.deepEqual(snap().marks[k1], { ok: true, by: 'c', at: snap().marks[k1].at });
+  assert.deepEqual(server.get(paidId(cfg.room, k1)), { ok: true, by: 'c', at: snap().marks[k1].at, amount: 10 });
+  // una lettura partita prima del segno non lo cancella
+  let open;
+  gate = new Promise((r) => (open = r));
+  server.delete(paidId(cfg.room, k1)); // la lettura vede il server di prima
+  const stale = refreshMarks(cfg, [k1]);
+  await new Promise((r) => setTimeout(r, 5));
+  await markPaid(cfg, k1, true, 'd', 10);
+  open();
+  gate = null;
+  await stale;
+  assert.equal(snap().marks[k1].by, 'd', 'la lettura vecchia non vince');
+  // se Supabase dice di no, il segno torna com'era e l'errore arriva a chi ha toccato
+  fail = true;
+  await assert.rejects(() => markPaid(cfg, k1, false, 'd', 10), /Supabase 500/);
+  assert.deepEqual([snap().marks[k1].ok, snap().marks[k1].by, snap().marks[k1].saving], [true, 'd', undefined], 'tornato com’era');
+  fail = false;
+  // il segno tolto da un altro telefono (ok: false) arriva alla lettura dopo
+  server.set(paidId(cfg.room, k1), { ok: false, by: 'c', at: 9 });
+  await new Promise((r) => setTimeout(r, 2));
+  await refreshMarks(cfg, [k1]);
+  assert.deepEqual(snap().marks[k1], { ok: false, by: 'c', at: 9 });
+  // Supabase giù: si ricorda l'errore e si tengono i segni già letti
+  const ok = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false, status: 503 });
+  await refreshMarks(cfg, [k1]);
+  assert.deepEqual([snap().error, snap().marks[k1].by], ['Supabase 503', 'c']);
+  globalThis.fetch = ok;
+  await refreshMarks(cfg, [k1]);
+  assert.equal(snap().error, null);
+  delete globalThis.fetch;
 }
 
 /* ───────── tavolo: posti, uscite prima del via, annullamento ───────── */
@@ -503,6 +733,7 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
 {
   let games = 0;
   let hands = 0;
+  let settled = 0;
   for (let g = 0; g < Number(process.env.POKER_GAMES || 120); g++) {
     const r = rng(1000 + g);
     const n = 2 + Math.floor(r() * 8);
@@ -553,9 +784,15 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
     const sum = S.s.money.reduce((t, m) => t + m.amount, 0);
     assert.ok(Math.abs(sum) < 0.001, 'gli euro si pareggiano');
     assert.equal(stable(replay(S.log, 't')), stable(S.s), 'rileggere il registro dà lo stesso stato');
+    // chi deve a chi: il conto torna sempre, con al massimo un pagamento in meno dei giocatori coinvolti
+    const summary = summarize(S.s);
+    const conto = settleTable(summary);
+    checkSettle(conto, `partita ${g}`);
+    assert.deepEqual(settleTable({ ...summary, players: Object.fromEntries(Object.entries(summary.players).reverse()) }).transfers, conto.transfers, 'stesso conto su tutti i telefoni');
+    settled += conto.transfers.length;
     games++;
   }
-  console.log(`   ${games} partite a caso, ${hands} mani: tutto torna`);
+  console.log(`   ${games} partite a caso, ${hands} mani, ${settled} pagamenti a fine partita: tutto torna`);
 }
 
 console.log('✅ poker: tutti i test passati');

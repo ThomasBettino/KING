@@ -166,6 +166,16 @@ const FX = {
     tone(c, { f: 990, t: 0.12, d: 0.2, type: 'sine', v: 0.2 });
   },
   win: (c) => [523, 659, 784, 1047].forEach((f, i) => tone(c, { f, t: i * 0.09, d: 0.25, type: 'triangle', v: 0.16 })),
+  /** All-in: una valanga di fiches spinte in mezzo e poi il colpo di scena (dun dun DUNNN) */
+  allin: (c) => {
+    for (let i = 0; i < 12; i++) tone(c, { f: 2100 + Math.random() * 1500, f2: 1800 + Math.random() * 700, t: i * 0.032 + Math.random() * 0.012, d: 0.05, type: 'triangle', v: 0.09 });
+    noise(c, { d: 0.4, v: 0.1, hp: 2500, lp: 9000 });
+    tone(c, { f: 147, t: 0.5, d: 0.2, type: 'sawtooth', v: 0.24 });
+    tone(c, { f: 147, t: 0.76, d: 0.2, type: 'sawtooth', v: 0.24 });
+    tone(c, { f: 110, f2: 98, t: 1.02, d: 1.2, type: 'sawtooth', v: 0.3 });
+    tone(c, { f: 220, f2: 196, t: 1.02, d: 1.2, type: 'square', v: 0.05 });
+    noise(c, { t: 1.02, d: 1, v: 0.2, lp: 450 });
+  },
   /** chat del tavolo: arriva un messaggio */
   msg: (c) => {
     tone(c, { f: 740, f2: 1180, d: 0.09, type: 'sine', v: 0.16 });

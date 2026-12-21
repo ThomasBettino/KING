@@ -13,6 +13,7 @@ import { MEDAL } from './format.js';
 import { usePresence, presenceOf } from '../../lib/presence.js';
 import { OnlineStrip, OnlineSheet } from '../Online.jsx';
 import { BarSheet, DrinkArt } from '../Drinks.jsx';
+import { SettleSection } from './Settle.jsx';
 
 const ago = (ms) => {
   const m = Math.max(0, Math.round((Date.now() - ms) / 60000));
@@ -100,6 +101,8 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
       ))}
 
       <OnlineStrip onAll={() => setOnline(true)} />
+
+      <SettleSection tables={tables} me={me} who={who} onOpen={onOpen} />
 
       <div className="card">
         <div className="mb-3 flex items-center justify-between">

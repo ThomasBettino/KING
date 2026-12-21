@@ -6,8 +6,10 @@
 
 export const SEAT_W = 80; // un posto: avatar + targhetta col nome
 export const SEAT_H = 96; // etichetta della mossa + avatar + targhetta
-export const CHIP_W = 62; // fiches puntate (pillola con l'importo)
-export const CHIP_H = 22;
+export const CHIP_W = 90; // fiches puntate a grandezza piena (pila di fiches + importo)
+export const CHIP_H = 31;
+const CHIP_FULL_UP_TO = 4; // fino a 4 persone al tavolo le fiches puntate restano a grandezza piena
+const CHIP_STEP = 0.1; // poi si rimpiccioliscono del 10% per ogni persona in più (mai sotto il 70%)
 export const DRINK = 44; // la mia bibita sul tavolo
 const GAP = 3; // spazio tra le carte in tavola
 const POT_H = 32; // scritta del piatto sopra le carte (riga + margine)
@@ -49,6 +51,10 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
   const sc = Math.max(0.7, Math.min(1, H / 520, W / 370)); // posti più piccoli sugli schermi bassi
   const sw = SEAT_W * sc;
   const sh = SEAT_H * sc;
+  // le fiches puntate: grandi quando c'è spazio, più piccole sugli schermi bassi o col tavolo pieno
+  const chipScale = Math.max(0.7, Math.min(sc, 1 - Math.max(0, k - CHIP_FULL_UP_TO) * CHIP_STEP));
+  const chipW = Math.round(CHIP_W * chipScale);
+  const chipH = Math.round(CHIP_H * chipScale);
   const cx = W / 2;
   const cy = H / 2;
 
@@ -95,26 +101,26 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
   // dove vanno le fiches puntate: verso il centro, fuori dal posto, dalle carte e dagli altri posti
   const chips = [];
   const fits = (c) => {
-    const bx = box(c.x, c.y, CHIP_W, CHIP_H);
+    const bx = box(c.x, c.y, chipW, chipH);
     if (bx.x1 < 2 || bx.x2 > W - 2 || bx.y1 < 0 || bx.y2 > H) return false;
     if (onZone(bx)) return false;
-    if (chips.some((o) => o && overlap(bx, box(o.x, o.y, CHIP_W, CHIP_H)))) return false;
+    if (chips.some((o) => o && overlap(bx, box(o.x, o.y, chipW, chipH)))) return false;
     return seatBox.every((sb, j) => !shown[j] || !overlap(bx, sb));
   };
   const area = (a, b) => Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)) * Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
   const badness = (c) => {
-    const bx = box(c.x, c.y, CHIP_W, CHIP_H);
+    const bx = box(c.x, c.y, chipW, chipH);
     const clip = { x1: 2, x2: W - 2, y1: 0, y2: H };
     return (
-      CHIP_W * CHIP_H - area(bx, clip) +
+      chipW * chipH - area(bx, clip) +
       zones.reduce((t, z) => t + 2 * area(bx, z), 0) +
       seatBox.reduce((t, sb, j) => t + (shown[j] ? area(bx, sb) : 0), 0) +
-      chips.reduce((t, o) => t + (o ? area(bx, box(o.x, o.y, CHIP_W, CHIP_H)) : 0), 0)
+      chips.reduce((t, o) => t + (o ? area(bx, box(o.x, o.y, chipW, chipH)) : 0), 0)
     );
   };
   seats.forEach((S, i) => {
     if (!shown[i]) {
-      chips[i] = { x: cx, y: Math.round(H - 14 - CHIP_H / 2) }; // la mia puntata: davanti a me, sopra il pannello
+      chips[i] = { x: cx, y: Math.round(H - 14 - chipH / 2) }; // la mia puntata: davanti a me, sopra il pannello
       return;
     }
     const dx = cx - S.x;
@@ -122,18 +128,22 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
     const len = Math.hypot(dx, dy) || 1;
     const ux = dx / len;
     const uy = dy / len;
-    const ox = (sw + CHIP_W) / 2 + 4;
-    const oy = (sh + CHIP_H) / 2 + 4;
+    const ox = (sw + chipW) / 2 + 4;
+    const oy = (sh + chipH) / 2 + 4;
     const L = Math.min(Math.abs(ux) > 1e-6 ? ox / Math.abs(ux) : Infinity, Math.abs(uy) > 1e-6 ? oy / Math.abs(uy) : Infinity);
     const sx = Math.sign(dx) || 1;
     const sy = Math.sign(dy) || 1;
     const cands = [
       { x: S.x + L * ux, y: S.y + L * uy }, // verso il centro del tavolo
-      { x: S.x + sx * ox, y: S.y + sy * (sh / 2 - CHIP_H / 2) }, // di fianco, dalla parte delle carte
+      { x: S.x + sx * ox, y: S.y + sy * (sh / 2 - chipH / 2) }, // di fianco, dalla parte delle carte
       { x: S.x + sx * ox, y: S.y }, // di fianco
       { x: S.x, y: S.y + sy * oy }, // sopra o sotto
-      { x: S.x + sx * ox, y: S.y - sy * (sh / 2 - CHIP_H / 2) },
-    ].map((c) => ({ x: Math.round(c.x), y: Math.round(c.y) }));
+      { x: S.x + sx * ox, y: S.y - sy * (sh / 2 - chipH / 2) },
+    ].map((c) => ({
+      // dentro lo schermo anche col tavolo stretto
+      x: Math.round(Math.min(W - chipW / 2 - 2, Math.max(chipW / 2 + 2, c.x))),
+      y: Math.round(Math.min(H - chipH / 2, Math.max(chipH / 2, c.y))),
+    }));
     chips[i] = cands.find(fits) || cands.reduce((best, c) => (badness(c) < badness(best) ? c : best));
   });
 
@@ -163,8 +173,8 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
       !onZone(bx) &&
       !overlap(bx, banner) &&
       seatBox.every((sb, j) => !shown[j] || !overlap(bx, sb)) &&
-      chips.every((c) => !overlap(bx, box(c.x, c.y, CHIP_W, CHIP_H)));
-    for (let dx = CHIP_W / 2 + 6 + size / 2; dx < W / 2 && !myDrink; dx += 6) {
+      chips.every((c) => !overlap(bx, box(c.x, c.y, chipW, chipH)));
+    for (let dx = chipW / 2 + 6 + size / 2; dx < W / 2 && !myDrink; dx += 6) {
       for (const side of [-1, 1]) {
         const x = Math.round(cx + side * dx);
         const fits = (y) => {
@@ -184,5 +194,5 @@ export function tableLayout(W, H, k, { spectator = false } = {}) {
     }
   }
 
-  return { W, H, sc, sw, sh, felt, card, boardW, boardY, potW, zones, onZone, seats, shown, seatBox, chips, myDrink, bannerTop: bTop, bannerW, markY: Math.round(boardY + (H - boardY) * 0.5) };
+  return { W, H, sc, sw, sh, chipScale, chipW, chipH, felt, card, boardW, boardY, potW, zones, onZone, seats, shown, seatBox, chips, myDrink, bannerTop: bTop, bannerW, markY: Math.round(boardY + (H - boardY) * 0.5) };
 }
