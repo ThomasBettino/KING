@@ -55,7 +55,9 @@ export default function CreateTable({ onClose, onCreated }) {
     try {
       const tid = newTid();
       const { hash } = await keyFor(tid);
-      const rules = { title: title.trim() || `Tavolo di ${name}`, entry: fee, seats, chips: START_CHIPS, levelMin: sp.min, turnSec: turn, payout, rebuy };
+      // "fammi vedere" solo se lo script SQL del gruppo accetta le mosse nuove (versione 2)
+      const serverV = await P.version(cfg).then(Number, () => 1);
+      const rules = { title: title.trim() || `Tavolo di ${name}`, entry: fee, seats, chips: START_CHIPS, levelMin: sp.min, turnSec: turn, payout, rebuy, askShow: serverV >= 2 };
       await P.create(cfg, tid, { pid: me, name, hash, cfg: rules });
       try {
         await P.join(cfg, tid, 1, me, name, hash);

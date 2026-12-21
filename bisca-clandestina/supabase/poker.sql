@@ -88,10 +88,43 @@ language sql stable security definer set search_path = public as $$
   where l.tid = p_tid and l.seq = p_dseq and l.kind = 'deal' and t.pid = p_pid
 $$;
 
+-- un mazzo mescolato "da manuale": Fisher–Yates (dall'ultima carta alla seconda, ognuna si scambia con una
+-- scelta a caso tra quelle rimaste, lei compresa), come pescare una carta alla volta da un mazzo vero.
+-- I numeri casuali sono quelli sicuri del server (gen_random_uuid usa il generatore crittografico):
+-- 32 bit alla volta, e quelli che cadrebbero nella coda corta si scartano e si ripescano, così ogni
+-- carta ha esattamente la stessa probabilità. Risultato: ognuno dei 52! ordini possibili è ugualmente probabile.
+create or replace function public.poker__shuffle() returns text[]
+language plpgsql volatile set search_path = public as $$
+declare
+  v_deck text[];
+  i int;
+  j int;
+  r bigint;
+  lim bigint;
+  t text;
+begin
+  select array_agg(rk || st order by si, ri) into v_deck
+  from unnest(array['2','3','4','5','6','7','8','9','T','J','Q','K','A']) with ordinality as a(rk, ri),
+       unnest(array['s','h','d','c']) with ordinality as b(st, si);
+  for i in reverse 52..2 loop
+    lim := 4294967296 - (4294967296 % i); -- il più grande multiplo di i che sta in 32 bit
+    loop
+      r := ('x' || left(replace(gen_random_uuid()::text, '-', ''), 8))::bit(32)::bigint; -- i primi 32 bit sono tutti casuali
+      exit when r < lim;
+    end loop;
+    j := (r % i)::int + 1;
+    t := v_deck[i];
+    v_deck[i] := v_deck[j];
+    v_deck[j] := t;
+  end loop;
+  return v_deck;
+end $$;
+
 -- ───────────── funzioni per l'app ─────────────
 
+-- 2: mazzo mescolato con Fisher–Yates (poker__shuffle) e mosse "ask" / "pass" (chiedi di mostrare le carte)
 create or replace function public.poker_version() returns int
-language sql immutable as $$ select 1 $$;
+language sql immutable as $$ select 2 $$;
 
 create or replace function public.poker_now() returns timestamptz
 language sql stable as $$ select now() $$;
@@ -130,7 +163,7 @@ declare
   v_kind text := p_action->>'type';
   v_pid text;
 begin
-  if v_kind is null or v_kind not in ('act', 'leave', 'start', 'cancel', 'back', 'away', 'rebuy', 'norebuy') then
+  if v_kind is null or v_kind not in ('act', 'leave', 'start', 'cancel', 'back', 'away', 'rebuy', 'norebuy', 'ask', 'pass') then
     raise exception 'mossa non valida';
   end if;
   v_pid := poker__who(p_tid, p_secret);
@@ -165,9 +198,7 @@ begin
   ) then
     raise exception 'giocatore non seduto';
   end if;
-  select array_agg(r || s order by gen_random_uuid()) into v_deck
-  from unnest(array['2','3','4','5','6','7','8','9','T','J','Q','K','A']) r,
-       unnest(array['s','h','d','c']) s;
+  v_deck := poker__shuffle();
   v_res := poker__put(p_tid, p_seq, 'deal', jsonb_build_object('hand', p_hand, 'pids', to_jsonb(p_pids)));
   insert into poker_deck (tid, dseq, deck) values (p_tid, p_seq, v_deck);
   return v_res;
@@ -262,6 +293,7 @@ revoke all on function public.poker__hash(text) from public, anon, authenticated
 revoke all on function public.poker__who(text, text) from public, anon, authenticated;
 revoke all on function public.poker__put(text, int, text, jsonb) from public, anon, authenticated;
 revoke all on function public.poker__slot(text, int, text) from public, anon, authenticated;
+revoke all on function public.poker__shuffle() from public, anon, authenticated;
 grant execute on function
   public.poker_version(), public.poker_now(),
   public.poker_create(text, text, jsonb), public.poker_join(text, int, text, text, text),

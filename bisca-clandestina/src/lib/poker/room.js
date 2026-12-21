@@ -13,7 +13,8 @@ const LS = 'bisca.v1.pokerRoom';
 const OVERLAP = 60000; // riscarica l'ultimo minuto: le righe possono arrivare un attimo fuori ordine
 const FINAL = ['done', 'cancelled'];
 
-const blank = (room = null) => ({ room, rows: [], verified: {}, lastAt: 0, setup: 'unknown', error: null, tables: [], loaded: false });
+const blank = (room = null) => ({ room, rows: [], verified: {}, lastAt: 0, setup: 'unknown', serverV: null, error: null, tables: [], loaded: false });
+let versionChecked = false; // la versione dello script SQL si rilegge a ogni apertura dell'app
 const toMs = (at) => (typeof at === 'number' ? at : Date.parse(at));
 
 let st = load();
@@ -65,10 +66,14 @@ export function refreshRoom(cfg) {
   if (inflight) return inflight;
   inflight = (async () => {
     try {
-      if (st.room !== cfg.room) set(blank(cfg.room)); // altro gruppo: si riparte da zero
-      if (st.setup !== 'ok') {
-        await P.version(cfg);
-        set({ setup: 'ok' });
+      if (st.room !== cfg.room) {
+        set(blank(cfg.room)); // altro gruppo: si riparte da zero
+        versionChecked = false;
+      }
+      if (st.setup !== 'ok' || !versionChecked) {
+        const v = await P.version(cfg);
+        versionChecked = true;
+        set({ setup: 'ok', serverV: Number(v) || 1 });
       }
       const rows = await fetchMarkers(cfg, st.lastAt ? st.lastAt - OVERLAP : null);
       const done = new Set(Object.keys(st.verified));
@@ -140,8 +145,12 @@ export function usePokerRoom(cfg, { poll = 0 } = {}) {
   return on && snap.room === cfg.room ? snap : { ...blank(cfg.room), setup: on ? 'unknown' : 'off' };
 }
 
+/** Lo script SQL del server ha le novità del tavolo (mescolata da manuale, "fammi vedere") */
+export const SERVER_V = 2;
+
 /** Dopo aver eseguito lo script SQL: ricontrolla subito */
 export function recheckSetup(cfg) {
+  versionChecked = false;
   set({ setup: 'unknown', error: null });
   return refreshRoom(cfg);
 }

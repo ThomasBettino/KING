@@ -2,7 +2,7 @@
 // In fondo: centinaia di partite a caso giocate da "bot" per controllare che fiches ed euro tornino sempre.
 import assert from 'node:assert/strict';
 import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js';
-import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, REBUY_MS, LEVELS } from '../src/lib/poker/engine.js';
+import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T } from '../src/lib/poker/engine.js';
 import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
 import { settleTable, settleState, settleList, sideOf, hasSettle, isPaid, payKey, paidId, cleanMark, readMarks, writeMark, refreshMarks, markPaid, marksSnapshot, SETTLE_FROM, SETTLE_DAYS, READ_CHUNK } from '../src/lib/poker/settle.js';
 import { CHIP_VALUES, chipBreakdown, quickBets, betKind } from '../src/lib/poker/bets.js';
@@ -695,6 +695,109 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   delete globalThis.fetch;
 }
 
+/* ───────── «fammi vedere!»: dopo una mano vinta senza showdown (tavoli nuovi) ───────── */
+{
+  // i primi due lasciano: vince il terzo
+  const fold2 = (S) => {
+    S.act(S.h.toAct, 'fold');
+    S.act(S.h.toAct, 'fold');
+    const w = Object.keys(S.s.last.won)[0];
+    return [w, S.s.last.pids.filter((p) => p !== w)];
+  };
+  const table = (seed, cfg = { askShow: true }) => new Sim(seed).setup({ players: ['a', 'b', 'c'], cfg }).run();
+  const showOwn = (S, pid, dt) => S.push({ type: 'show', own: true, dseq: S.s.last.dseq, cards: { [pid]: S.hole(S.s.last.dseq, pid) } }, dt);
+
+  // tavolo vecchio (senza askShow): come prima, e le mosse nuove non valgono
+  {
+    const S = table(41, {});
+    const [, [l1]] = fold2(S);
+    assert.equal(readCfg({}).askShow, false);
+    assert.equal(askWindow(S.s), null);
+    assert.equal(nextSys(S.s, S.now).at, S.s.lastEndAt + T.afterFold);
+    assert.ok(!S.push({ type: 'ask', pid: l1 }));
+    assert.ok(!S.push({ type: 'pass', pid: l1 }));
+  }
+  // nessuno fa niente: si riparte dopo 40 secondi
+  {
+    const S = table(42);
+    const [w] = fold2(S);
+    const W = askWindow(S.s);
+    assert.deepEqual([W.winner, W.asks, W.passed, W.showAt, W.noshow], [w, [], [], null, null]);
+    assert.equal(W.next, S.s.lastEndAt + ASK_MS);
+    assert.deepEqual([nextSys(S.s, S.now).kind, nextSys(S.s, S.now).at], ['deal', S.s.lastEndAt + ASK_MS]);
+  }
+  // chi ha perso chiede, chi ha vinto le mostra: 10 secondi per guardarle (meno se tutti passano)
+  {
+    const S = table(43);
+    const [w, [l1, l2]] = fold2(S);
+    assert.ok(!S.push({ type: 'ask', pid: w }), 'chi ha vinto non chiede a sé stesso');
+    assert.ok(S.push({ type: 'ask', pid: l1 }));
+    assert.ok(!S.push({ type: 'ask', pid: l1 }), 'una volta sola');
+    assert.ok(S.push({ type: 'pass', pid: l2 }));
+    assert.ok(!S.push({ type: 'pass', pid: l2 }), 'una volta sola');
+    assert.equal(askWindow(S.s).next, S.s.lastEndAt + ASK_MS, 'si aspetta la risposta a chi ha chiesto');
+    assert.ok(showOwn(S, w, 2000));
+    const showAt = S.now;
+    assert.deepEqual(S.s.last.shown[w], S.hole(S.s.last.dseq, w));
+    assert.deepEqual([askWindow(S.s).showAt, askWindow(S.s).next], [showAt, showAt + LOOK_MS]);
+    assert.ok(!S.push({ type: 'ask', pid: l2 }), 'le ha già mostrate');
+    assert.ok(S.push({ type: 'pass', pid: l1 }));
+    assert.equal(askWindow(S.s).next, showAt + LOOK_MS, 'manca chi ha vinto');
+    assert.ok(S.push({ type: 'pass', pid: w }), 'dopo averle mostrate, chi ha vinto passa come gli altri');
+    assert.equal(askWindow(S.s).next, Math.max(S.s.lastEndAt + T.afterFold, S.now + 300, showAt + 1500));
+    S.run();
+    assert.equal(S.h?.n, 2, 'nuova mano');
+    assert.equal(askWindow(S.s), null);
+    assert.ok(!S.push({ type: 'pass', pid: l1 }), 'a mano in corso non si passa');
+  }
+  // chi ha vinto non le mostra (o passa): si riparte subito
+  {
+    const S = table(44);
+    const [w, [l1, l2]] = fold2(S);
+    assert.ok(S.push({ type: 'ask', pid: l1 }, 5000));
+    assert.ok(S.push({ type: 'pass', pid: w }, 3000));
+    assert.deepEqual([askWindow(S.s).noshow, askWindow(S.s).next], [S.now, S.now + NOSHOW_MS]);
+    assert.ok(!S.push({ type: 'ask', pid: l2 }), 'ha già deciso');
+    assert.ok(!S.push({ type: 'pass', pid: w }), 'già fatto');
+  }
+  // tutti quelli che hanno perso passano: subito (ma mai prima della pausa di sempre)
+  {
+    const S = table(45);
+    const [, [l1, l2]] = fold2(S);
+    assert.ok(S.push({ type: 'pass', pid: l1 }, 100));
+    assert.equal(askWindow(S.s).next, S.s.lastEndAt + ASK_MS, 'manca uno');
+    assert.ok(S.push({ type: 'pass', pid: l2 }, 100));
+    assert.equal(askWindow(S.s).next, S.s.lastEndAt + T.afterFold);
+  }
+  // chi è via non si aspetta, e a chi ha vinto ma è via non si chiede
+  {
+    const S = table(46);
+    const [w, [l1, l2]] = fold2(S);
+    assert.ok(S.push({ type: 'away', pid: l2 }));
+    assert.ok(S.push({ type: 'pass', pid: l1 }, 4000));
+    assert.equal(askWindow(S.s).next, S.now + 300);
+    const S2 = table(47);
+    const [w2, [m1]] = fold2(S2);
+    assert.ok(S2.push({ type: 'away', pid: w2 }));
+    assert.ok(!S2.push({ type: 'ask', pid: m1 }), 'chi ha vinto non c’è');
+    assert.ok(w && w2);
+  }
+  // tempo scaduto per chiedere
+  {
+    const S = table(48);
+    const [, [l1]] = fold2(S);
+    assert.ok(!S.push({ type: 'ask', pid: l1 }, ASK_MS + 10), 'tempo scaduto');
+  }
+  // chi non era in mano non chiede e non passa
+  {
+    const S = new Sim(49).setup({ players: ['a', 'b', 'c'], cfg: { askShow: true } }).run();
+    const [, [l1]] = fold2(S);
+    assert.ok(!S.push({ type: 'ask', pid: 'zz' }));
+    assert.ok(!S.push({ type: 'pass', pid: 'zz' }));
+    assert.ok(S.push({ type: 'ask', pid: l1 }));
+  }
+}
+
 /* ───────── tavolo: posti, uscite prima del via, annullamento ───────── */
 {
   const S = new Sim(12);
@@ -731,17 +834,43 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.deepEqual(S.h.blinds, LEVELS[1]);
 }
 
+/** Tra una mano e l'altra (tavoli con askShow) i bot a volte chiedono, mostrano o passano: sempre mosse valide */
+function botWindow(S, r) {
+  const W = askWindow(S.s);
+  if (!W || r() < 0.4) return false;
+  const losers = W.pids.filter((p) => p !== W.winner && !S.s.ps.find((x) => x.pid === p).out);
+  const x = r();
+  if (x < 0.3 && !W.showAt && !W.noshow && !W.winnerAway && S.now + 1000 < W.askEnd) {
+    const l = losers.find((p) => !W.asks.includes(p));
+    if (l) {
+      S.ask++;
+      return S.push({ type: 'ask', pid: l }, 1000);
+    }
+  }
+  if (x < 0.5 && !W.showAt) {
+    const d = S.s.last.dseq;
+    S.shows++;
+    return S.push({ type: 'show', own: true, dseq: d, cards: { [W.winner]: S.hole(d, W.winner) } }, 1000);
+  }
+  const p = [...losers, W.winner].find((q) => !W.passed.includes(q) && !(q === W.winner && W.noshow && !W.showAt));
+  if (!p) return false;
+  S.passes++;
+  return S.push({ type: 'pass', pid: p }, 1000);
+}
+
 /* ───────── partite a caso: le fiches e gli euro tornano sempre ───────── */
 {
   let games = 0;
   let hands = 0;
   let settled = 0;
+  let windowMoves = 0;
   for (let g = 0; g < Number(process.env.POKER_GAMES || 120); g++) {
     const r = rng(1000 + g);
     const n = 2 + Math.floor(r() * 8);
     const players = Array.from({ length: n }, (_, i) => `p${i}`);
     const rebuy = r() < 0.4 ? 2 : 0;
-    const S = new Sim(5000 + g).setup({ players, cfg: { levelMin: 2, rebuy, payout: ['all', 'two', 'three'][g % 3], entry: [5, 10, 12.5][g % 3] }, r: Math.floor(r() * 100) });
+    const S = new Sim(5000 + g).setup({ players, cfg: { levelMin: 2, rebuy, payout: ['all', 'two', 'three'][g % 3], entry: [5, 10, 12.5][g % 3], askShow: g % 2 === 0 }, r: Math.floor(r() * 100) });
+    S.ask = S.shows = S.passes = 0;
     let steps = 0;
     while (S.s.status === 'running') {
       assert.ok(++steps < 30000, `partita ${g} infinita`);
@@ -765,7 +894,7 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
           S.act(pid, L.isBet ? 'bet' : 'raise', to);
         }
         if (h.phase === 'bet' && S.s.ps.find((p) => p.pid === pid)?.away && r() < 0.5) S.push({ type: 'back', pid });
-      } else {
+      } else if (!botWindow(S, r)) {
         S.sys({ timeouts: true });
       }
       assert.equal(S.s.bad.length, before, `mossa rifiutata: ${JSON.stringify(S.s.bad.at(-1))} (partita ${g})`);
@@ -792,9 +921,11 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
     checkSettle(conto, `partita ${g}`);
     assert.deepEqual(settleTable({ ...summary, players: Object.fromEntries(Object.entries(summary.players).reverse()) }).transfers, conto.transfers, 'stesso conto su tutti i telefoni');
     settled += conto.transfers.length;
+    windowMoves += S.ask + S.shows + S.passes;
     games++;
   }
-  console.log(`   ${games} partite a caso, ${hands} mani, ${settled} pagamenti a fine partita: tutto torna`);
+  assert.ok(windowMoves > 50, 'i bot hanno chiesto, mostrato e passato');
+  console.log(`   ${games} partite a caso, ${hands} mani, ${windowMoves} richieste/mostre/passa tra le mani, ${settled} pagamenti a fine partita: tutto torna`);
 }
 
 console.log('✅ poker: tutti i test passati');
