@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { uid, now } from './util.js';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { uid, now, randomEmoji } from './util.js';
 import { core, mergeStates } from './merge.js';
 import { syncEnabled, parseInvite, inviteLink, inviteHash } from './remote.js';
 import { isStandalone } from './platform.js';
@@ -7,6 +7,8 @@ import { syncRound } from './syncer.js';
 import { demoState } from './demo.js';
 import { computeStats, livePlayers, liveNights } from './stats.js';
 import { rsvpEntry, tornEntry, untornEntry } from './tickets.js';
+import { subscribeAuth, authSnapshot, sessionFor, signIn, signUp, signOut, tokenMaybeExpired } from './auth.js';
+import { accessStatus, AUTH_V, cachedServerV, fetchServerV, cachedMember, rememberMember, groupStatus, claimPlayer } from './access.js';
 
 const LS_DATA = 'bisca.v1.data';
 const LS_ME = 'bisca.v1.me';
@@ -78,8 +80,8 @@ export function StoreProvider({ children }) {
     return {
       /** extra: campi in più, es. { photo } con la foto profilo */
       addPlayer(name, emoji = '🃏', extra = {}) {
-        const id = uid();
-        mutate((s) => s.players.push({ id, name: name.trim(), emoji, ...extra, t: t() }));
+        const id = extra.id || uid();
+        mutate((s) => s.players.push({ ...extra, id, name: name.trim(), emoji, t: t() }));
         return id;
       },
       updatePlayer(id, patch) {
@@ -184,6 +186,86 @@ export function StoreProvider({ children }) {
     };
   }, [mutate]);
 
+  /* ---------- accesso: account e "questo sono io" (script SQL versione 3) ---------- */
+  const enabled = syncEnabled(cfg);
+  useSyncExternalStore(subscribeAuth, authSnapshot);
+  const session = sessionFor(cfg);
+  const userId = session?.user?.id || null;
+  const [serverV, setServerV] = useState(() => cachedServerV(cfg));
+  const [member, setMember] = useState(() => cachedMember(cfg, session)); // undefined = non ancora chiesto
+  const [group, setGroup] = useState(null); // giocatori e nomi già presi, per "Chi sei?"
+  const [accessErr, setAccessErr] = useState(null);
+  const status = accessStatus({ enabled, serverV, session, member });
+  const cfgRefAccess = useRef(cfg);
+  cfgRefAccess.current = cfg;
+
+  const checkVersion = useCallback(async () => {
+    const c = cfgRefAccess.current;
+    if (!syncEnabled(c)) return;
+    try {
+      setServerV(await fetchServerV(c));
+      setAccessErr(null);
+    } catch (e) {
+      setAccessErr(String(e.message || e));
+    }
+  }, []);
+  const checkGroup = useCallback(async () => {
+    const c = cfgRefAccess.current;
+    const sess = sessionFor(c);
+    if (!syncEnabled(c) || !sess) return;
+    try {
+      const j = await groupStatus(c);
+      setGroup(j);
+      setMember(j.me ? { pid: j.me } : null);
+      rememberMember(c, sess, j.me || null);
+      setAccessErr(null);
+    } catch (e) {
+      if (e.code === 'auth') tokenMaybeExpired();
+      setAccessErr(String(e.message || e));
+    }
+  }, []);
+  // gruppo o account cambiati: si riparte da quello che il telefono ricorda, poi si chiede al server
+  useEffect(() => {
+    setServerV(cachedServerV(cfg));
+    setGroup(null);
+    if (!enabled) return undefined;
+    checkVersion();
+    const onVis = () => document.visibilityState === 'visible' && checkVersion();
+    document.addEventListener('visibilitychange', onVis);
+    return () => document.removeEventListener('visibilitychange', onVis);
+  }, [enabled, cfg.url, cfg.key, cfg.room, checkVersion]);
+  useEffect(() => {
+    setMember(cachedMember(cfg, sessionFor(cfg)));
+    if (enabled && serverV >= AUTH_V && userId) checkGroup();
+  }, [enabled, serverV, userId, cfg.url, cfg.room, checkGroup]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const access = {
+    status,
+    serverV,
+    email: session?.user?.email || '',
+    group,
+    error: accessErr,
+    retry: () => (serverV >= AUTH_V && session ? checkGroup() : checkVersion()),
+    login: (email, password) => signIn(cfg, email, password),
+    register: (email, password) => signUp(cfg, email, password),
+    async logout() {
+      rememberMember(cfg, session, null);
+      setMember(undefined); // l'app si chiude e dice "offline" col token ancora valido...
+      setGroup(null);
+      await new Promise((r) => setTimeout(r, 60));
+      await signOut(); // ...poi si esce davvero
+    },
+    /** "questo sono io": un giocatore che c'è già, oppure uno nuovo (isNew) col nome scelto */
+    async claim(pid, name, isNew = false) {
+      const j = await claimPlayer(cfg, pid, name);
+      if (isNew && j.me === pid) api.addPlayer(name, randomEmoji(), { id: pid });
+      setMember({ pid: j.me });
+      rememberMember(cfg, session, j.me);
+      return j.me;
+    },
+  };
+  const canSync = enabled && (status === 'open' || status === 'ok');
+
   /* ---------- sincronizzazione ---------- */
   const busy = useRef(false);
   const again = useRef(false);
@@ -191,9 +273,14 @@ export function StoreProvider({ children }) {
   const cfgRef = useRef(cfg);
   cfgRef.current = cfg;
 
+  const canSyncRef = useRef(canSync);
+  canSyncRef.current = canSync;
+  const recheckRef = useRef(null);
+  recheckRef.current = () => (serverV >= AUTH_V ? checkGroup() : checkVersion());
+
   const syncNow = useCallback(async () => {
     const c = cfgRef.current;
-    if (!syncEnabled(c)) return;
+    if (!syncEnabled(c) || !canSyncRef.current) return;
     if (busy.current) {
       again.current = true;
       return;
@@ -206,7 +293,10 @@ export function StoreProvider({ children }) {
       if (res.localChanged) setData((prev) => ({ ...prev, ...mergeStates(prev, res.remote) }));
       setSync({ status: 'ok', last: Date.now(), error: null });
     } catch (e) {
-      setSync({ status: 'error', last: null, error: String(e.message || e) });
+      const msg = String(e.message || e);
+      setSync({ status: 'error', last: null, error: msg });
+      // il server ora vuole l'account (script aggiornato) o il token è scaduto: si ricontrolla l'accesso
+      if (/Supabase 40[13]|JWT|permission denied/i.test(msg)) recheckRef.current?.();
     } finally {
       busy.current = false;
       if (again.current) {
@@ -215,8 +305,6 @@ export function StoreProvider({ children }) {
       }
     }
   }, []);
-
-  const enabled = syncEnabled(cfg);
 
   // L'invito resta nell'indirizzo (#join=...): sull'iPhone l'icona sulla Home ha una memoria
   // separata da Safari e così, aggiungendo l'app alla Home, si porta dietro il collegamento.
@@ -228,7 +316,7 @@ export function StoreProvider({ children }) {
   }, [enabled, cfg.url, cfg.key, cfg.room]);
 
   useEffect(() => {
-    if (!enabled) {
+    if (!canSync) {
       setSync({ status: 'off', last: null, error: null });
       return;
     }
@@ -240,14 +328,14 @@ export function StoreProvider({ children }) {
       clearInterval(iv);
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, [enabled, cfg.url, cfg.key, cfg.room, syncNow]);
+  }, [canSync, cfg.url, cfg.key, cfg.room, syncNow]);
 
   // push (debounced) dopo ogni modifica locale
   useEffect(() => {
-    if (!enabled) return;
+    if (!canSync) return;
     const h = setTimeout(syncNow, 700);
     return () => clearTimeout(h);
-  }, [data, enabled, syncNow]);
+  }, [data, canSync, syncNow]);
 
   /* ---------- selettori ---------- */
   const view = useMemo(() => {
@@ -258,11 +346,13 @@ export function StoreProvider({ children }) {
     return { players, nights, next, stats: computeStats(data) };
   }, [data]);
 
+  const locked = status === 'ok'; // con l'account il tuo giocatore è quello legato all'account
   const value = {
     ...view,
     raw: data,
-    me: view.players.find((p) => p.id === me) ? me : null,
-    setMe,
+    me: locked ? member.pid : view.players.find((p) => p.id === me) ? me : null,
+    setMe: locked ? () => {} : setMe,
+    access,
     cfg,
     setCfg,
     sync,

@@ -1,14 +1,19 @@
 // Sincronizzazione opzionale con Supabase via REST (nessuna dipendenza).
+import { authToken, tokenMaybeExpired } from './auth.js';
 // Tabella: public.rooms (id text pk, data jsonb, updated_at timestamptz) - vedi supabase/schema.sql
 
 // Le chiavi "anon" legacy sono JWT (eyJ...) e vanno anche in Authorization;
 // le nuove chiavi "sb_publishable_..." vanno solo nell'header apikey.
-export const headers = (cfg, extra = {}) => ({
-  apikey: cfg.key,
-  ...(cfg.key.startsWith('eyJ') ? { Authorization: `Bearer ${cfg.key}` } : {}),
-  'Content-Type': 'application/json',
-  ...extra,
-});
+// Con un account (vedi auth.js) in Authorization va il token dell'account: così il server sa chi sei.
+export const headers = (cfg, extra = {}) => {
+  const tok = authToken(cfg);
+  return {
+    apikey: cfg.key,
+    ...(tok ? { Authorization: `Bearer ${tok}` } : cfg.key.startsWith('eyJ') ? { Authorization: `Bearer ${cfg.key}` } : {}),
+    'Content-Type': 'application/json',
+    ...extra,
+  };
+};
 // Accetta anche URL incollati senza https:// o con /rest/v1 in fondo
 export const base = (cfg) => {
   const u = cfg.url.trim().replace(/\/+$/, '').replace(/\/rest\/v1$/, '');
@@ -26,6 +31,7 @@ async function call(url, opts) {
     throw new Error("Non riesco a raggiungere Supabase: controlla l'URL del progetto e la connessione.");
   }
   if (r.ok) return r;
+  if (r.status === 401) tokenMaybeExpired(); // token scaduto mentre il telefono dormiva: si rinnova
   const body = (await r.text()).slice(0, 160);
   if (r.status === 404 || /PGRST205|does not exist/.test(body)) throw new Error(`Tabella "rooms" non trovata: esegui lo script SQL nel progetto. (${r.status})`);
   if (/Invalid API key|No API key/i.test(body)) throw new Error(`Chiave non valida: ricopia la chiave pubblica del progetto. (${r.status})`);

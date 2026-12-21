@@ -73,7 +73,8 @@ const Scene = () => (
 );
 
 export default function App() {
-  const { me, sync, syncEnabled, syncNow, playerById, next, cfg, players } = useStore();
+  const { me, sync, syncEnabled, syncNow, playerById, next, cfg, players, access } = useStore();
+  const locked = access.status === 'ok'; // con l'account: il tuo giocatore lo decide il server
   // chi è online: un battito ogni 30 secondi finché l'app è aperta (vedi lib/presence.js)
   usePresenceEngine(cfg, me, players.map((p) => p.id));
   const [online, setOnline] = useState(false);
@@ -89,7 +90,10 @@ export default function App() {
   const [gufa, setGufa] = useState(null);
   const [whoAmI, setWhoAmI] = useState(false);
   // al primo avvio: registrazione (nome + foto); a chi è registrato senza foto la chiediamo una volta
-  const [onboard, setOnboard] = useState(() => onboardingNeeded({ mePlayer: me ? playerById(me) : null, askedPhoto: !!lsGet(LS_ASKED_PHOTO) }));
+  const [onboard, setOnboard] = useState(() => {
+    const need = onboardingNeeded({ mePlayer: me ? playerById(me) : null, askedPhoto: !!lsGet(LS_ASKED_PHOTO) });
+    return locked && need === 'register' ? null : need; // con l'account il nome si è già scelto entrando
+  });
   // poi la guida, che si apre da sola la prima volta su ogni telefono...
   const [tutorial, setTutorial] = useState(() => !lsGet(LS_TUTORIAL));
   // ...poi, a ogni aggiornamento, il pop-up con le novità non ancora viste
@@ -149,6 +153,12 @@ export default function App() {
   }, []);
 
   useEffect(() => localStorage.setItem('bisca.v1.tab', tab), [tab]);
+
+  // con l'account, appena arriva il tuo giocatore (telefono nuovo: dopo la prima sincronizzazione) chiediamo la foto se manca
+  const mePlayerNow = me ? playerById(me) : null;
+  useEffect(() => {
+    if (locked && mePlayerNow && !mePlayerNow.photo && !lsGet(LS_ASKED_PHOTO) && !onboard) setOnboard('photo');
+  }, [locked, !!mePlayerNow, mePlayerNow?.photo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // qualcuno ha appena strappato il biglietto: lo vedono tutti quelli con l'app aperta
   useEffect(() => {

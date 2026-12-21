@@ -8,6 +8,10 @@
   Script SQL: se lo cambi, alza `poker_version()` in `supabase/poker.sql` e `SERVER_V` in `src/lib/poker/room.js` (chi ha lo script vecchio vede il riquadro per aggiornarlo).
   Le regole nuove che hanno bisogno dello script nuovo valgono solo per i tavoli creati dopo (es. `cfg.askShow`, «fammi vedere»): i tavoli vecchi si rigiocano identici.
   Regali in euro a tutto il gruppo ("dai 20€ a tutti"): `GIFTS` in `src/lib/poker/ledger.js`, una riga per regalo (id nuovo, data); non togliere quelli già dati.
+- Account (script SQL versione 3): `src/lib/auth.js` (email e password con Supabase Auth via REST, sessione e rinnovo del token), `src/lib/access.js`
+  (versione dello script, «chi sei» nel gruppo), `src/components/Account.jsx` (Accedi / Registrati, «Chi sei?»), tabella `members` (gruppo, giocatore, account).
+  Sul server non fidarti mai del giocatore mandato dal telefono: le funzioni lo prendono dall'account (`bisca__me`, `poker__me`) e le regole RLS di `rooms`
+  (`bisca__can_read` / `bisca__can_write`) fanno scrivere le righe personali solo col proprio nome. Se aggiungi un tipo di riga in `rooms`, pensa a chi può scriverla.
 - Chi è online e il Bar: `src/lib/presence.js` (battito ogni 30 s, bibite in `DRINKS`), disegni in `src/components/Drinks.jsx`, liste in `src/components/Online.jsx`.
   Le righe di presenza stanno nella stessa tabella `rooms` delle serate (id `<gruppo>~presenza~<giocatore>`): la sync delle serate deve continuare a leggere solo `id=eq.<gruppo>`.
 - Chat del tavolo: `src/lib/chat.js` (righe `<gruppo>~chat~<tavolo>~<msg>` in `rooms`, audio dei vocali a parte in `~voce~`), `src/lib/voice.js` (microfono,

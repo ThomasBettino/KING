@@ -56,6 +56,17 @@ Texas Hold'em **No Limit**, torneo *sit & go*, giocato ognuno dal suo telefono. 
 
 **Come funziona chi deve a chi** (`src/lib/poker/settle.js`): il conto si calcola sul telefono dal riassunto verificato del tavolo (quanto ha messo e vinto ognuno), uguale su tutti i telefoni. I segni «pagato» sono righe della tabella `rooms`, una per pagamento: id `<codice gruppo>~pagato~<tavolo>~<chi paga>~<chi riceve>`, dati `{ ok, by, at, amount }`; se due persone segnano insieme non si cancellano a vicenda. Si leggono solo quelle delle partite a schermo (ogni 6 secondi a fine partita, ogni 10 nella scheda Poker). **Anche qui niente SQL in più.**
 
+## Account (email e password)
+
+Con lo script `supabase/poker.sql` alla **versione 3** ognuno entra nel gruppo col suo account (Supabase Auth, email e password) e la prima volta sceglie **chi è**: il giocatore resta legato all'account (tabella `members`, uno a uno dentro ogni gruppo) e nessun altro può prenderlo.
+Su ogni telefono nuovo l'app chiede di entrare; poi resta dentro finché non si esce dal profilo (il token si rinnova da solo).
+
+- **Cosa protegge**: il server prende il tuo giocatore dall'account, non da quello che dice il telefono. Nessuno può sedersi ai tavoli, giocare (neanche con una chiave del tavolo rubata), cambiare telefono al posto tuo, scrivere la tua presenza o la tua chat, o segnare pagamenti tra altri. Chi non è del gruppo non legge niente (`rooms` e `poker_log` hanno le regole RLS solo per chi è del gruppo).
+- **Cosa resta come prima**: dentro il gruppo tutti vedono serate, classifica e saldi, e le serate si modificano come sempre.
+- **Attivazione** (chi ha creato il progetto, una volta): rieseguire `supabase/poker.sql` (l'app lo spiega nel riquadro «Aggiorna il gruppo su Supabase») e in **Authentication → Sign In / Providers → Email** spegnere **«Confirm email»**: le email di Supabase senza un SMTP proprio arrivano solo a chi gestisce il progetto, quindi gli amici resterebbero bloccati. Finché lo script non è aggiornato l'app funziona come prima.
+- **Password dimenticata o nome preso per sbaglio**: in **Authentication → Users** si cancella quell'account; il suo giocatore torna libero (partite e saldo restano) e la persona si registra di nuovo e lo riprende.
+- **Gruppo nuovo**: chi lo crea entra, tocca «Sono nuovo» (diventa il primo giocatore) e poi il gruppo si salva.
+
 ## Chi è online
 
 In alto, sotto «I Ludopatici», il **pallino verde** con quanti del gruppo hanno l'app aperta adesso («2 online adesso»); toccandolo si apre **Chi è online** (prima chi c'è, poi gli altri con «visto 5 min fa»). Il pallino c'è anche sulle faccine ai tavoli di poker e nella sala d'attesa, e la scheda Poker ha la riga **Online adesso**.
