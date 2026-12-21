@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { BookOpen, Plus, Play, Eye, Crown, Loader2, CloudOff, Martini } from 'lucide-react';
 import { useStore } from '../../lib/store.jsx';
-import { usePokerRoom, recheckSetup } from '../../lib/poker/room.js';
+import { usePokerRoom, recheckSetup, SERVER_V } from '../../lib/poker/room.js';
 import { onlineStandings } from '../../lib/poker/ledger.js';
 import { eur, timeShort, dateShort } from '../../lib/util.js';
 import { Avatar } from '../ui.jsx';
@@ -23,6 +23,22 @@ const ago = (ms) => {
   return h < 24 ? `${h} ${h === 1 ? 'ora' : 'ore'} fa` : dateShort(ms);
 };
 
+/** Lo script SQL del gruppo è vecchio: un riquadro che spiega come aggiornarlo (si apre toccandolo) */
+function UpdateBanner({ cfg, onRetry, checking }) {
+  const [open, setOpen] = useState(false);
+  if (open) return <PokerSetup cfg={cfg} onRetry={onRetry} checking={checking} mode="update" />;
+  return (
+    <button className="card flex w-full items-center gap-3 !border-accent-400/50 text-left" onClick={() => setOpen(true)}>
+      <span className="text-3xl" aria-hidden="true">🔀</span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-extrabold">Aggiorna il poker su Supabase</span>
+        <span className="block text-xs leading-snug text-stone-400">Per il mazzo mescolato da manuale e «Chiedi di mostrare le carte». Un minuto, una volta sola.</span>
+      </span>
+      <span className="btn-accent btn-sm shrink-0">Come si fa</span>
+    </button>
+  );
+}
+
 /** Scheda Poker: tavoli aperti e in corso, saldo, classifica online */
 export default function Poker({ onOpen, onNeedMe, onSettings }) {
   const { cfg, me, syncEnabled, playerById } = useStore();
@@ -35,6 +51,11 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
   const [online, setOnline] = useState(false);
   const pres = usePresence();
   const myDrink = me ? presenceOf(pres, me).drink : null;
+  const retry = async () => {
+    setChecking(true);
+    await recheckSetup(cfg);
+    setChecking(false);
+  };
 
   if (!syncEnabled) {
     return (
@@ -46,14 +67,7 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
       </div>
     );
   }
-  if (room.setup === 'missing') {
-    const retry = async () => {
-      setChecking(true);
-      await recheckSetup(cfg);
-      setChecking(false);
-    };
-    return <PokerSetup cfg={cfg} onRetry={retry} checking={checking} />;
-  }
+  if (room.setup === 'missing') return <PokerSetup cfg={cfg} onRetry={retry} checking={checking} />;
   if (!room.loaded && !room.tables.length) {
     return (
       <div className="flex flex-col items-center gap-3 py-16 text-stone-400">
@@ -87,6 +101,8 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
       </div>
 
       {room.error && <p className="rounded-2xl bg-hot-500/10 px-3 py-2 text-xs font-bold text-hot-400">📡 {room.error}</p>}
+
+      {room.serverV != null && room.serverV < SERVER_V && <UpdateBanner cfg={cfg} onRetry={retry} checking={checking} />}
 
       {mineLive.map((t) => (
         <button key={t.tid} onClick={() => onOpen(t.tid)} className="card flex w-full items-center gap-3 !border-accent-400/60 text-left shadow-[0_0_30px_-8px] shadow-accent-500/50">

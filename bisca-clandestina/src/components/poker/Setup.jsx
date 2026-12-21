@@ -14,8 +14,12 @@ const Step = ({ n, children }) => (
   </li>
 );
 
-/** Il poker online va attivato una volta: si incolla poker.sql nel SQL Editor di Supabase */
-export default function PokerSetup({ cfg, onRetry, checking }) {
+/**
+ * Il poker online va attivato una volta: si incolla poker.sql nel SQL Editor di Supabase.
+ * mode "update": lo script c'è ma è vecchio (stessi passaggi, si rifà senza perdere le partite).
+ */
+export default function PokerSetup({ cfg, onRetry, checking, mode = 'setup' }) {
+  const upd = mode === 'update';
   const [sql, setSql] = useState('');
   const [copied, setCopied] = useState(false);
   useEffect(() => {
@@ -41,12 +45,19 @@ export default function PokerSetup({ cfg, onRetry, checking }) {
 
   return (
     <div className="card">
-      <div className="text-4xl">🧰</div>
-      <h2 className="mt-1 font-display text-2xl uppercase tracking-wide">Attiva il poker online</h2>
-      <p className="mt-1 text-sm text-stone-400">
-        Si fa <b className="text-stone-200">una volta sola</b>, e la deve fare chi ha creato il progetto Supabase del gruppo (quello che ha fatto la sincronizzazione). Ci vuole un minuto.
-        Non tocca serate e classifica: aggiunge solo i tavoli del poker.
-      </p>
+      <div className="text-4xl">{upd ? '🔀' : '🧰'}</div>
+      <h2 className="mt-1 font-display text-2xl uppercase tracking-wide">{upd ? 'Aggiorna il poker' : 'Attiva il poker online'}</h2>
+      {upd ? (
+        <p className="mt-1 text-sm text-stone-400">
+          C’è uno script nuovo per i tavoli: il mazzo mescolato con l’algoritmo da manuale e il tasto <b className="text-stone-200">«Chiedi di mostrare le carte»</b>.
+          Si fa <b className="text-stone-200">una volta sola</b>, la deve fare chi ha creato il progetto Supabase del gruppo. Le partite già giocate e i saldi restano come sono.
+        </p>
+      ) : (
+        <p className="mt-1 text-sm text-stone-400">
+          Si fa <b className="text-stone-200">una volta sola</b>, e la deve fare chi ha creato il progetto Supabase del gruppo (quello che ha fatto la sincronizzazione). Ci vuole un minuto.
+          Non tocca serate e classifica: aggiunge solo i tavoli del poker.
+        </p>
+      )}
       <ol className="mt-4 space-y-3.5">
         <Step n={1}>
           Copia lo script:

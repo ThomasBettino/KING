@@ -4,7 +4,7 @@ import { useStore } from '../../lib/store.jsx';
 import { TableClient } from '../../lib/poker/client.js';
 import { usePokerRoom } from '../../lib/poker/room.js';
 import { ledger } from '../../lib/poker/ledger.js';
-import { legal, levelInfo, buildPots, prizeTable, pool, nextSys, PAYOUTS, SPEEDS, REBUY_MS, T } from '../../lib/poker/engine.js';
+import { legal, levelInfo, buildPots, prizeTable, pool, nextSys, askWindow, PAYOUTS, SPEEDS, REBUY_MS, T } from '../../lib/poker/engine.js';
 import { bestHand } from '../../lib/poker/cards.js';
 import { inviteLink } from '../../lib/remote.js';
 import { play, buzz, unlockAudio } from '../../lib/sounds.js';
@@ -254,6 +254,19 @@ function useTableEvents(c, me, nameOf, toast, now) {
           toast(`🔥 ${who} va all-in!`);
         }
       } else if (f.type === 'act' || f.type === 'timeout') play(f.move === 'fold' ? 'fold' : f.move === 'check' || f.move === 'timeout' ? 'knock' : 'chip');
+      else if (f.type === 'ask') {
+        const w = s.last ? Object.keys(s.last.won || {})[0] : null;
+        if (w === me) {
+          toast(`🙏 ${who} vuole vedere le tue carte!`);
+          play('turn');
+          buzz(80);
+        } else if (f.pid !== me) toast(`🙏 ${who} chiede a ${nameOf(w)} di mostrare le carte`);
+      } else if (f.type === 'show' && f.own) {
+        if (f.pid !== me) play('card'); // niente avviso: coprirebbe le carte appena scoperte
+      } else if (f.type === 'pass') {
+        const L = s.last;
+        if (L && f.pid !== me && Object.keys(L.won || {})[0] === f.pid && L.noshow === f.at) toast(`🙈 ${who} non mostra le carte`);
+      }
       else if (f.type === 'join' && f.pid !== me) toast(`🪑 ${who} si siede`);
       else if (f.type === 'leave' && f.pid !== me) toast(`🚶 ${who} si alza`);
       else if (f.type === 'rebuy') toast(f.pid === me ? '🔁 Rientri in gioco: fiches piene!' : `🔁 ${who} rientra con un rebuy`);
@@ -546,9 +559,14 @@ function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, w
             <Ring on={acting} frac={frac} win={winners.has(p.pid)}>
               <Avatar p={playerOf(p.pid)} size={44} className={folded || p.out || p.bust ? 'opacity-40 grayscale' : ''} />
             </Ring>
-            {(inHand && !folded) || shown ? (
+            {shown ? (
+              // carte scoperte (showdown o mostrate): grandi, sopra la faccina
+              <span data-shown={p.pid} className="absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgb(0_0_0/0.6)]">
+                <HoleMini cards={shown} size={SHOWN_CARD} dim={folded} hi={[...winCards]} />
+              </span>
+            ) : inHand && !folded ? (
               <span className="absolute -bottom-1 left-[58%]">
-                <HoleMini cards={shown} dim={folded} hi={[...winCards]} />
+                <HoleMini cards={null} />
               </span>
             ) : null}
             {isBtn && <Dealer className="absolute -right-2 top-0" />}
@@ -589,6 +607,9 @@ const Ring = ({ on, frac, win, children }) => (
 
 /* ───────────── la mia parte: carte, fiches, bottoni ───────────── */
 
+const MY_CARD = [70, 98]; // le mie carte, ben leggibili
+const SHOWN_CARD = [38, 53]; // le carte scoperte degli altri, sul tavolo (sopra la faccina)
+
 function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
   const h = s.hand;
   const L = !h ? s.last : null;
@@ -620,6 +641,7 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
   const due = !h && s.status === 'running' ? nextSys(s, now) : null;
   const myCards = hole || (inHand ? [null, null] : null);
   const canShow = lastHand && hole && L && !L.void && !(L.shown && L.shown[me]) && s.status === 'running';
+  const askW = !h && s.status === 'running' ? askWindow(s) : null; // tavoli nuovi: mano vinta senza showdown
 
   return (
     <div className="safe-b relative z-30 rounded-t-[28px] border-t border-white/10 bg-ink-900/95 px-3 pt-2.5 shadow-[0_-18px_40px_-12px_rgb(0_0_0/0.8)] backdrop-blur">
@@ -642,7 +664,7 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
         <div className="relative flex shrink-0">
           {myCards ? (
             myCards.map((x, i) => (
-              <PlayingCard key={`${dseq}-${i}-${x}`} c={x} size="lg" deal dim={folded} hi={!!x && winCards.includes(x)} className={i ? '-ml-3 rotate-[5deg]' : '-rotate-[5deg]'} style={{ animationDelay: `${i * 120}ms` }} />
+              <PlayingCard key={`${dseq}-${i}-${x}`} c={x} size={MY_CARD} deal dim={folded} hi={!!x && winCards.includes(x)} className={i ? 'ml-1 rotate-[2deg]' : '-rotate-[2deg]'} style={{ animationDelay: `${i * 120}ms` }} />
             ))
           ) : (
             <span className="relative">
@@ -675,10 +697,94 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
         ) : Lg ? (
           // una scelta nuova (mano, giro o puntata da pareggiare diversi) riparte da zero: niente fiches rimaste lì
           <MyTurn key={`${h.n}:${h.street}:${h.current}`} L={Lg} h={h} p={p} busy={!!c.busy} act={act} />
+        ) : askW ? (
+          <ShowAsk W={askW} s={s} me={me} now={now} nameOf={nameOf} c={c} run={run} canShow={canShow} />
         ) : (
           <Waiting s={s} h={h} now={now} me={me} nameOf={nameOf} due={due} canShow={canShow} onShow={() => run(() => c.showMine())} busy={!!c.busy} />
         )}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Mano vinta senza showdown (tavoli nuovi): chi ha perso chiede di mostrare le carte, chi ha vinto le mostra
+ * (10 secondi per guardarle) o no (si riparte subito). C'è sempre «Passa alla mano successiva».
+ */
+function ShowAsk({ W, s, me, now, nameOf, c, run, canShow }) {
+  const busy = !!c.busy;
+  const iWon = me === W.winner;
+  const inHand = W.pids.includes(me) && !s.ps.find((p) => p.pid === me)?.out;
+  const passed = W.passed.includes(me);
+  const asked = W.asks.includes(me);
+  const wName = nameOf(W.winner);
+  const list = (pids) => {
+    const n = pids.map(nameOf);
+    return n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n[n.length - 1]}` : n[0];
+  };
+  const others = W.asks.filter((pid) => pid !== me);
+  const send = (type) => run(() => c.send({ type }));
+  const show = () => run(() => c.showMine());
+  const big = 'flex-1 !px-2 !py-2.5 text-[13px] leading-tight';
+  const passBtn = (
+    <button key="pass" className={`btn-ghost ${big}`} disabled={busy} onClick={() => send('pass')}>
+      ⏭ Passa alla mano successiva
+    </button>
+  );
+  let text;
+  const buttons = [];
+  if (W.showAt) {
+    text = iWon ? '👀 Hai mostrato le tue carte' : `👀 ${wName} mostra le carte`;
+    if (inHand && !passed) buttons.push(passBtn);
+    else if (inHand) text += ': aspetto gli altri';
+  } else if (W.noshow) {
+    text = iWon ? '🙈 Non le hai mostrate' : `🙈 ${wName} non le mostra`;
+  } else if (iWon) {
+    text = W.asks.length ? `🙏 ${list(W.asks)} ${W.asks.length > 1 ? 'vogliono' : 'vuole'} vedere le tue carte!` : 'Hai vinto senza mostrare le carte';
+    buttons.push(
+      <button key="show" className={`btn-accent ${big}`} disabled={busy} onClick={show}>
+        👀 Mostra le carte
+      </button>,
+    );
+    buttons.push(
+      W.asks.length ? (
+        <button key="no" className={`btn-ghost ${big}`} disabled={busy} onClick={() => send('pass')}>
+          🙈 No, prossima mano
+        </button>
+      ) : (
+        passBtn
+      ),
+    );
+  } else if (inHand) {
+    if (passed) text = '✓ Pronto: aspetto gli altri';
+    else if (asked) text = `🙏 Hai chiesto a ${wName} di mostrarle…`;
+    else if (others.length) text = `🙏 ${list(others)} ${others.length > 1 ? 'hanno' : 'ha'} chiesto a ${wName} di mostrarle`;
+    else text = `${wName} ha vinto senza mostrare le carte`;
+    if (!asked && !passed && !W.winnerAway && now < W.askEnd) {
+      buttons.push(
+        <button key="ask" className={`btn-accent ${big}`} disabled={busy} onClick={() => send('ask')}>
+          🙏 Chiedi di mostrare le carte
+        </button>,
+      );
+    }
+    if (!passed) buttons.push(passBtn);
+  } else {
+    text = W.asks.length ? `🙏 ${list(W.asks)} ${W.asks.length > 1 ? 'hanno' : 'ha'} chiesto a ${wName} di mostrare le carte` : `${wName} ha vinto senza mostrare le carte`;
+  }
+  return (
+    <div>
+      <div className="flex items-center justify-center gap-2 py-1">
+        <p className="min-w-0 text-center text-sm font-bold leading-snug text-stone-300">
+          {text}
+          <span className="whitespace-nowrap font-semibold tabular-nums text-stone-500"> · {W.next > now ? `prossima mano tra ${clock(W.next - now)}` : 'si mescola…'}</span>
+        </p>
+        {canShow && !iWon && (
+          <button className="btn-ghost btn-sm shrink-0 !px-2.5" disabled={busy} onClick={show}>
+            <Eye size={14} /> Mostra le mie
+          </button>
+        )}
+      </div>
+      {buttons.length > 0 && <div className="mt-1.5 flex gap-2">{buttons}</div>}
     </div>
   );
 }

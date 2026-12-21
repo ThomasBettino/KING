@@ -3,7 +3,7 @@
 // scrive la mossa di servizio. Lo fanno tutti i telefoni al tavolo, a turno e con un po' di ritardo
 // diverso per ognuno: entra solo la prima (le altre trovano il numero già preso e lasciano perdere).
 
-import { apply, initState, nextSys, endPayload } from './engine.js';
+import { apply, initState, nextSys, endPayload, askWindow } from './engine.js';
 import { P, PokerError, fetchLog, clockOffset, keyFor, localKeys } from './api.js';
 
 const POLL_MS = 1200;
@@ -260,13 +260,15 @@ export class TableClient {
     return k;
   }
 
-  /** mossa firmata: act, leave, start, cancel, back, away, rebuy, norebuy */
+  /** mossa firmata: act, leave, start, cancel, back, away, rebuy, norebuy, ask, pass */
   async send(action) {
     const secret = this.secret();
     const valid =
       action.type === 'act'
         ? (s) => s.hand && s.hand.n === action.hand && s.hand.phase === 'bet' && s.hand.toAct === this.me
-        : () => true;
+        : action.type === 'ask' || action.type === 'pass'
+          ? (s) => !!askWindow(s) // la mano nuova è già partita: non serve più
+          : () => true;
     try {
       return await this.write(action.type, (seq) => P.act(this.cfg, this.tid, seq, secret, action), valid);
     } catch (e) {

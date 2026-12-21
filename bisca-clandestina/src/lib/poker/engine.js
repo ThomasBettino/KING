@@ -26,6 +26,10 @@ export const PAYOUTS = [
   { id: 'three', label: '60 / 30 / 10', shares: [0.6, 0.3, 0.1] },
 ];
 export const REBUY_MS = 30000; // tempo per decidere se rientrare
+// Tavoli nuovi (cfg.askShow): dopo una mano vinta senza showdown si può chiedere a chi ha vinto di mostrare le carte
+export const ASK_MS = 40000; // tempo per chiedere (poi si riparte comunque)
+export const LOOK_MS = 10000; // carte mostrate: tempo per guardarle
+export const NOSHOW_MS = 1000; // "non le mostro": si riparte quasi subito
 // pause (ora del server) prima delle mosse automatiche
 export const T = { first: 2500, board: 1000, runout: 1800, show: 700, afterFold: 2600, afterShow: 5500, away: 1500, end: 2500 };
 
@@ -49,6 +53,7 @@ export function readCfg(c = {}) {
     payout: payout.id,
     shares: payout.shares,
     rebuy: clampInt(c.rebuy, 0, 10, 0), // per quanti livelli si può rientrare (0 = mai)
+    askShow: c.askShow === true, // tavoli nuovi: si può chiedere di mostrare le carte (finestra di ASK_MS)
   };
 }
 
@@ -113,6 +118,7 @@ function feedItem(a, at, seq, s) {
   const it = { seq, at, type: a.type, pid: a.pid || null };
   if (a.type === 'act' || a.type === 'timeout') Object.assign(it, { move: a.move || 'timeout', to: a.to ?? null, hand: a.hand ?? null });
   if (a.type === 'board') Object.assign(it, { n: a.n });
+  if (a.type === 'show' && a.own) Object.assign(it, { own: true, pid: Object.keys(a.cards || {})[0] || null });
   return it;
 }
 
@@ -174,6 +180,8 @@ function step(s, a, at, seq) {
     case 'timeout': return timeout(s, a, at);
     case 'board': return board(s, a, at, seq);
     case 'show': return show(s, a, at, seq);
+    case 'ask': return ask(s, a, at);
+    case 'pass': return pass(s, a, at);
     case 'back':
     case 'away': {
       const p = player(s, a.pid);
@@ -462,6 +470,8 @@ function show(s, a, at) {
     if (s.last && s.last.dseq === a.dseq && s.last.pids.includes(pid)) {
       s.last.shown = { ...s.last.shown, [pid]: cards[pid] };
       s.last.own = [...(s.last.own || []), pid];
+      const g = askOpen(s);
+      if (g && g.winner === pid && !g.L.showAt) g.L.showAt = at;
       return true;
     }
     if (s.hand && s.hand.dseq === a.dseq) return voidHand(s, s.hand, at, 'carte mostrate a mano in corso');
@@ -486,6 +496,86 @@ function voidHand(s, h, at, why) {
   s.last = { n: h.n, dseq: h.dseq, pids: h.pids, board: h.board, shown: {}, pots: [], void: why, at };
   endHand(s, h, at, 'fold');
   return true;
+}
+
+/* ───────────── "fammi vedere!" tra una mano e l'altra (tavoli con askShow) ───────────── */
+
+/** La mano appena vinta senza showdown, finché si può ancora chiedere di mostrare: { L, winner } */
+function askOpen(s) {
+  const L = s.last;
+  if (!s.cfg?.askShow || s.status !== 'running' || s.hand || !L || !L.fold || L.void || L.n !== s.handNo) return null;
+  const winner = Object.keys(L.won || {})[0];
+  return winner ? { L, winner } : null;
+}
+
+/** Chi ha perso chiede a chi ha vinto di mostrare le carte */
+function ask(s, a, at) {
+  const g = askOpen(s);
+  if (!g) return 'niente da chiedere';
+  const { L, winner } = g;
+  if (a.pid === winner || !L.pids.includes(a.pid) || player(s, a.pid)?.out) return 'non eri in questa mano';
+  if (player(s, winner)?.away) return 'chi ha vinto non c’è';
+  if (L.showAt || L.noshow) return 'ha già deciso';
+  if (at >= s.lastEndAt + ASK_MS) return 'tempo scaduto';
+  if ((L.asks || []).includes(a.pid)) return 'già chiesto';
+  L.asks = [...(L.asks || []), a.pid];
+  return true;
+}
+
+/** "Passa alla mano successiva". Per chi ha vinto, prima di mostrarle, vuol dire "non le mostro" */
+function pass(s, a, at) {
+  const g = askOpen(s);
+  if (!g) return 'niente da aspettare';
+  const { L, winner } = g;
+  const p = player(s, a.pid);
+  if (!p || p.out || !L.pids.includes(a.pid)) return 'non eri in questa mano';
+  if (a.pid === winner && !L.showAt) {
+    if (L.noshow) return 'già fatto';
+    L.noshow = at;
+    return true;
+  }
+  if ((L.passed || []).includes(a.pid)) return 'già fatto';
+  L.passed = [...(L.passed || []), a.pid];
+  L.passAt = at;
+  return true;
+}
+
+/**
+ * Quando parte la prossima mano dopo una mano vinta senza showdown (tavoli con askShow):
+ * - chi ha vinto le mostra: LOOK_MS per guardarle (meno, se tutti quelli in mano hanno passato);
+ * - chi ha vinto non le mostra (o passa): subito;
+ * - tutti gli altri hanno passato e nessuno aspetta una risposta: subito;
+ * - altrimenti alla fine della finestra (ASK_MS). Mai prima della pausa di sempre (T.afterFold).
+ */
+function askUntil(s, g) {
+  const { L, winner } = g;
+  const t0 = s.lastEndAt;
+  const min = t0 + T.afterFold;
+  const here = s.ps.filter((p) => L.pids.includes(p.pid) && !p.out && !p.away);
+  const passed = new Set(L.passed || []);
+  if (L.showAt) return here.every((p) => passed.has(p.pid)) ? Math.max(min, (L.passAt || 0) + 300, L.showAt + 1500) : L.showAt + LOOK_MS;
+  if (L.noshow) return Math.max(min, L.noshow + NOSHOW_MS);
+  const asking = !player(s, winner)?.away && (L.asks || []).some((pid) => !passed.has(pid));
+  if (!asking && here.every((p) => p.pid === winner || passed.has(p.pid))) return Math.max(min, (L.passAt || t0) + 300);
+  return t0 + ASK_MS;
+}
+
+/** Per l'app: la finestra "fammi vedere" dopo una mano vinta senza showdown (null se non c'è) */
+export function askWindow(s) {
+  const g = askOpen(s);
+  if (!g) return null;
+  const { L, winner } = g;
+  return {
+    winner,
+    winnerAway: !!player(s, winner)?.away,
+    pids: L.pids,
+    asks: L.asks || [],
+    passed: L.passed || [],
+    showAt: L.showAt || null,
+    noshow: L.noshow || null,
+    askEnd: s.lastEndAt + ASK_MS,
+    next: askUntil(s, g),
+  };
 }
 
 function winByFold(s, h, pid, at) {
@@ -646,7 +736,8 @@ export function nextSys(s, now) {
   if (!h) {
     const waiting = s.ps.filter((p) => !p.out && p.bust && !p.bust.declined && now < p.bust.at + REBUY_MS);
     if (waiting.length) return { kind: 'wait', at: Math.max(...waiting.map((p) => p.bust.at + REBUY_MS)) };
-    const pause = s.lastEndAt ? s.lastEndAt + (s.lastEndKind === 'show' ? T.afterShow : T.afterFold) : s.startAt + T.first;
+    const g = askOpen(s);
+    const pause = g ? askUntil(s, g) : s.lastEndAt ? s.lastEndAt + (s.lastEndKind === 'show' ? T.afterShow : T.afterFold) : s.startAt + T.first;
     const parts = contenders(s);
     if (parts.length < 2) return { kind: 'end', at: (s.lastEndAt || s.startAt) + T.end };
     return { kind: 'deal', at: pause, hand: s.handNo + 1, pids: parts.map((p) => p.pid) };

@@ -17,6 +17,15 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 14,
+    title: 'Fammi vedere!',
+    items: [
+      { icon: '🃏', title: 'Carte più grandi', text: 'Le tue carte sono più grandi e non si coprono più; quelle degli avversari, quando si scoprono, si leggono bene sul tavolo.' },
+      { icon: '🙏', title: 'Chiedi di mostrare le carte', text: 'Nei tavoli nuovi, quando una mano finisce senza showdown, hai 40 secondi per chiedere a chi ha vinto di mostrare le carte: sceglie lui se farle vedere (10 secondi per guardarle) o no, e si riparte. C’è sempre «Passa alla mano successiva».', action: 'poker' },
+      { icon: '🔀', title: 'Mescolata da manuale', text: 'Il mazzo si mescola con l’algoritmo da manuale (Fisher–Yates) e numeri casuali sicuri: ogni ordine delle 52 carte è ugualmente probabile. Chi ha creato il gruppo su Supabase deve aggiornare il poker una volta: le istruzioni sono nella scheda Poker.' },
+    ],
+  },
+  {
     v: 13,
     title: 'Raise!',
     items: [{ icon: '🃏', title: 'Il tasto si chiama Raise', text: 'Al tavolo il tasto veloce «2× buio» ora si chiama «Raise»: punta il doppio del buio grande e, se qualcuno ha già rilanciato di più, fa il rilancio minimo.' }],

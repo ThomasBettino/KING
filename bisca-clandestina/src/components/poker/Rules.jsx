@@ -106,9 +106,17 @@ export default function Rules({ onClose }) {
         </p>
       </Sec>
 
+      <Sec title="Fammi vedere!">
+        <p>
+          Se una mano finisce senza showdown (tutti hanno lasciato), chi era in mano ha <b>40 secondi</b> per toccare «Chiedi di mostrare le carte».
+          Chi ha vinto sceglie: le mostra (restano scoperte <b>10 secondi</b>) oppure no, e si riparte subito.
+          C’è sempre «Passa alla mano successiva»: quando l’hanno toccato tutti, la mano nuova parte senza aspettare.
+        </p>
+      </Sec>
+
       <Sec title="Niente trucchi">
         <p>
-          Le carte le mescola il server e ognuno vede solo le sue. Le carte in tavola e quelle dello showdown escono solo quando è il momento: se qualcuno prova a scoprirle prima, la mano viene annullata
+          Il mazzo lo mescola il server con l’algoritmo da manuale (Fisher–Yates, con numeri casuali sicuri): ogni ordine delle 52 carte ha la stessa probabilità. Ognuno vede solo le sue carte. Le carte in tavola e quelle dello showdown escono solo quando è il momento: se qualcuno prova a scoprirle prima, la mano viene annullata
           (fiches restituite) e lo vedono tutti.
         </p>
       </Sec>

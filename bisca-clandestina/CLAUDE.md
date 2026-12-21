@@ -5,6 +5,8 @@
 - Poker online: `src/lib/poker/` (motore deterministico che rigioca il registro delle mosse, chiamate a Supabase, lobby e saldo),
   `src/components/poker/` (schermate), `supabase/poker.sql` (tabelle e funzioni: chi ha il progetto Supabase lo esegue una volta).
   Se cambi le regole in `engine.js`, i tavoli già giocati vengono rigiocati con le regole nuove: non cambiare il significato delle mosse esistenti.
+  Script SQL: se lo cambi, alza `poker_version()` in `supabase/poker.sql` e `SERVER_V` in `src/lib/poker/room.js` (chi ha lo script vecchio vede il riquadro per aggiornarlo).
+  Le regole nuove che hanno bisogno dello script nuovo valgono solo per i tavoli creati dopo (es. `cfg.askShow`, «fammi vedere»): i tavoli vecchi si rigiocano identici.
   Regali in euro a tutto il gruppo ("dai 20€ a tutti"): `GIFTS` in `src/lib/poker/ledger.js`, una riga per regalo (id nuovo, data); non togliere quelli già dati.
 - Chi è online e il Bar: `src/lib/presence.js` (battito ogni 30 s, bibite in `DRINKS`), disegni in `src/components/Drinks.jsx`, liste in `src/components/Online.jsx`.
   Le righe di presenza stanno nella stessa tabella `rooms` delle serate (id `<gruppo>~presenza~<giocatore>`): la sync delle serate deve continuare a leggere solo `id=eq.<gruppo>`.
