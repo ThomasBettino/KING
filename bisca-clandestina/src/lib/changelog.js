@@ -17,6 +17,15 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 12,
+    title: 'Chi deve a chi e le fiches',
+    items: [
+      { icon: '💸', title: 'Chi deve a chi', text: 'A fine partita a soldi chi ha vinto vede quanto ha vinto e chi gli deve mandare quanto; chi ha perso vede chi ha vinto e quanto gli deve mandare. I soldi ve li passate voi, poi toccate «Li ho mandati» o «Ricevuti»: i conti aperti restano nella scheda Poker.', action: 'poker' },
+      { icon: '🪙', title: 'Si punta con le fiches', text: 'Niente più barra: premi Punta o Rilancia e metti le fiches da 5, 10, 50, 100, 500 e 1000, ognuna col suo colore. Puntate e piatto sul tavolo ora si vedono in grande.' },
+      { icon: '🔥', title: 'Tasti veloci', text: '«2× buio» punta il doppio del buio grande, «3-bet» tre volte il piatto, «All-in» tutto quello che hai, con l’effetto sonoro per tutto il tavolo.' },
+    ],
+  },
+  {
     v: 11,
     title: 'La chat del tavolo',
     items: [

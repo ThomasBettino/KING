@@ -11,6 +11,10 @@
 - Chat del tavolo: `src/lib/chat.js` (righe `<gruppo>~chat~<tavolo>~<msg>` in `rooms`, audio dei vocali a parte in `~voce~`), `src/lib/voice.js` (microfono,
   codec IMA ADPCM a 16 kHz, riproduzione con un solo `<audio>`), `src/components/poker/Chat.jsx`. La tabella `rooms` non permette di cancellare:
   l'audio vecchio si svuota con un PATCH (`dropOldVoices`). Non usare MediaRecorder: iPhone e Android registrano in formati che l'altro non sempre suona.
+- Chi deve a chi: `src/lib/poker/settle.js` (conto a fine partita, righe `<gruppo>~pagato~<tavolo>~<chi paga>~<chi riceve>` in `rooms`), `src/components/poker/Settle.jsx`.
+  Non cambiare l'algoritmo di `settleTable`: i segni «pagato» sono legati alle coppie chi paga → chi riceve. Vale per i tavoli finiti dopo `SETTLE_FROM`.
+- Puntate al tavolo: fiches e tasti veloci in `src/lib/poker/bets.js` (solo interfaccia: partono le solite mosse bet/raise/call/allin), disegni in `Cards.jsx`.
+  Le pile di fiches sul panno occupano `CHIP_W`×`CHIP_H` in `layout.js` (rimpicciolite col tavolo pieno): se le ingrandisci, ricontrolla che non coprano posti e carte.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.
 
