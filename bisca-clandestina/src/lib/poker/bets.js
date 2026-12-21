@@ -17,7 +17,8 @@ export function chipBreakdown(amount) {
 }
 
 /**
- * Le puntate veloci: due volte il buio grande, il "3-bet" (tre volte il piatto) e l'all-in.
+ * Le puntate veloci: «Raise» (due volte il buio grande, o il rilancio minimo se qualcuno ha già rilanciato di più),
+ * il "3-bet" (tre volte il piatto) e l'all-in.
  * to: a quanto arriva la mia puntata (null se quel tasto ora non si può usare). Se non ho abbastanza fiches è all-in.
  * L: legal() del motore, bigBlind: il buio grande della mano.
  */
@@ -25,7 +26,7 @@ export function quickBets(L, bigBlind) {
   if (!L || !L.canRaise) return [];
   const ok = (v) => (v >= L.maxTo ? L.maxTo : v >= L.minTo ? v : null);
   return [
-    { id: 'bb', title: '2× buio', sub: '', to: ok(2 * bigBlind) },
+    { id: 'raise', title: 'Raise', sub: '', to: ok(Math.max(2 * bigBlind, L.minTo)) },
     { id: 'pot', title: '3-bet', sub: '3× piatto', to: ok(Math.max(3 * L.pot, L.minTo)) },
     { id: 'allin', title: 'All-in 🔥', sub: '', to: L.maxTo },
   ];
