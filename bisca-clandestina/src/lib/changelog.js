@@ -17,6 +17,14 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 15,
+    title: 'Ognuno il suo account',
+    items: [
+      { icon: '🔐', title: 'Email e password', text: 'Appena chi gestisce il gruppo aggiorna Supabase, su ogni telefono si entra con email e password. Su quel telefono resti dentro finché non esci (dal tuo profilo).' },
+      { icon: '🙋', title: 'Il tuo nome è solo tuo', text: 'La prima volta scegli chi sei: il nome resta legato al tuo account. Nessun altro può più sedersi al tavolo, pagare o scrivere in chat col tuo nome, e chi non è del gruppo non vede niente. Partite, serate e saldi restano.' },
+    ],
+  },
+  {
     v: 14,
     title: 'Fammi vedere!',
     items: [

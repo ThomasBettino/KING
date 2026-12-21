@@ -31,8 +31,8 @@ function UpdateBanner({ cfg, onRetry, checking }) {
     <button className="card flex w-full items-center gap-3 !border-accent-400/50 text-left" onClick={() => setOpen(true)}>
       <span className="text-3xl" aria-hidden="true">🔀</span>
       <span className="min-w-0 flex-1">
-        <span className="block font-extrabold">Aggiorna il poker su Supabase</span>
-        <span className="block text-xs leading-snug text-stone-400">Per il mazzo mescolato da manuale e «Chiedi di mostrare le carte». Un minuto, una volta sola.</span>
+        <span className="block font-extrabold">Aggiorna il gruppo su Supabase</span>
+        <span className="block text-xs leading-snug text-stone-400">Account con email e password: nessuno gioca o paga più col tuo nome. Un minuto, una volta sola.</span>
       </span>
       <span className="btn-accent btn-sm shrink-0">Come si fa</span>
     </button>

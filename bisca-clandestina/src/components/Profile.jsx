@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Camera, ImagePlus, Trash2, Users, X, Check } from 'lucide-react';
+import { Camera, ImagePlus, Trash2, Users, X, Check, LogOut } from 'lucide-react';
 import Modal from './Modal.jsx';
 import PhotoCropper from './PhotoCropper.jsx';
 import { Avatar } from './ui.jsx';
@@ -16,7 +16,8 @@ import PokerBalance from './poker/Balance.jsx';
  * - "Il tuo profilo": cambi o togli la foto, l'emoji e il nome.
  */
 export default function Profile({ onClose }) {
-  const { players, me, setMe, addPlayer, updatePlayer, playerById } = useStore();
+  const { players, me, setMe, addPlayer, updatePlayer, playerById, access } = useStore();
+  const locked = access?.status === 'ok'; // con l'account il giocatore è quello legato all'account: non si cambia
   const mePlayer = me ? playerById(me) : null;
   const [mode, setMode] = useState(mePlayer ? 'me' : 'pick');
   const [welcome, setWelcome] = useState('');
@@ -67,9 +68,11 @@ export default function Profile({ onClose }) {
 
   return (
     <>
-      <Modal title={showMe ? 'Il tuo profilo' : 'Chi sei?'} onClose={onClose}>
+      <Modal title={showMe || locked ? 'Il tuo profilo' : 'Chi sei?'} onClose={onClose}>
         {showMe ? (
           <MeView key={mePlayer.id} p={mePlayer} welcome={welcome} onPhoto={() => choosePhoto('me')} onSwitch={() => { setWelcome(''); setMode('pick'); }} onClose={onClose} />
+        ) : locked ? (
+          <p className="py-6 text-center text-sm text-stone-400">Carico il tuo profilo… (serve la connessione la prima volta)</p>
         ) : (
           <div>
             {sorted.length > 0 && (
@@ -152,7 +155,13 @@ function PhotoSlot({ photo, onPick, onClear }) {
 }
 
 function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
-  const { players, updatePlayer, raw, playerById, cfg, syncEnabled } = useStore();
+  const { players, updatePlayer, raw, playerById, cfg, syncEnabled, access } = useStore();
+  const locked = access?.status === 'ok';
+  const logout = () => {
+    if (!confirm(`Esci dall’account ${access.email}? Per rientrare su questo telefono servono email e password.`)) return;
+    onClose();
+    access.logout();
+  };
   const tickets = ticketsOf(raw, p.id);
   const room = usePokerRoom(cfg);
   const [draft, setDraft] = useState(p.name);
@@ -248,11 +257,19 @@ function MeView({ p, welcome, onPhoto, onSwitch, onClose }) {
         {err && <p className="mt-1 text-xs font-bold text-hot-400">{err}</p>}
       </div>
 
-      <p className="mt-4 text-center text-xs text-stone-500">Foto e nome li vede tutto il gruppo.</p>
+      <p className="mt-4 text-center text-xs text-stone-500">
+        Foto e nome li vede tutto il gruppo.{locked && <> Sei entrato come <b className="text-stone-400">{access.email}</b>.</>}
+      </p>
       <div className="mt-3 flex gap-2">
-        <button type="button" className="btn-ghost min-w-0 flex-1 !px-3" onClick={onSwitch}>
-          <Users size={16} className="shrink-0" /> <span className="truncate">Non sei tu?</span>
-        </button>
+        {locked ? (
+          <button type="button" className="btn-ghost min-w-0 flex-1 !px-3" onClick={logout}>
+            <LogOut size={16} className="shrink-0" /> <span className="truncate">Esci</span>
+          </button>
+        ) : (
+          <button type="button" className="btn-ghost min-w-0 flex-1 !px-3" onClick={onSwitch}>
+            <Users size={16} className="shrink-0" /> <span className="truncate">Non sei tu?</span>
+          </button>
+        )}
         <button type="button" className="btn-ok flex-1" onClick={() => saveName() && onClose()}>
           <Check size={16} /> Fatto
         </button>

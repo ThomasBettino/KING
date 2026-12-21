@@ -660,4 +660,111 @@ assert.ok(!sameName('Marco', 'Marco B'));
   delete globalThis.document;
   delete globalThis.localStorage;
 }
+
+// --- account: email e password (Supabase Auth), token nelle richieste, stato d'accesso ---
+{
+  const A = await import('../src/lib/auth.js');
+  const X = await import('../src/lib/access.js');
+  const R = await import('../src/lib/remote.js');
+  // errori di Supabase Auth → messaggi chiari (formato nuovo e vecchio)
+  const E = (status, j) => A.authError(status, j).code;
+  assert.equal(E(400, { code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' }), 'credentials');
+  assert.equal(E(400, { error: 'invalid_grant', error_description: 'Invalid login credentials' }), 'credentials');
+  assert.equal(E(422, { code: 422, error_code: 'user_already_exists', msg: 'User already registered' }), 'exists');
+  assert.equal(E(422, { error_code: 'weak_password', msg: 'Password should be at least 6 characters.' }), 'weak');
+  assert.equal(E(400, { error_code: 'email_not_confirmed', msg: 'Email not confirmed' }), 'confirm');
+  assert.equal(E(400, { error_code: 'validation_failed', msg: 'Unable to validate email address: invalid format' }), 'email');
+  assert.equal(E(429, { error_code: 'over_request_rate_limit' }), 'rate');
+  assert.equal(E(422, { error_code: 'signup_disabled', msg: 'Signups not allowed for this instance' }), 'closed');
+  assert.equal(E(400, { error_code: 'refresh_token_not_found', msg: 'Invalid Refresh Token' }), 'expired');
+  assert.match(A.authError(500, { msg: 'boh' }).message, /500: boh/);
+  assert.equal(A.projectBase('abc.supabase.co/rest/v1/'), 'https://abc.supabase.co');
+
+  // stato d'accesso
+  const S = (o) => X.accessStatus({ enabled: true, serverV: 3, session: { user: { id: 'u' } }, member: { pid: 't' }, ...o });
+  assert.deepEqual(
+    [S({ enabled: false }), S({ serverV: null }), S({ serverV: 2 }), S({ session: null }), S({ member: undefined }), S({ member: null }), S({})],
+    ['local', 'checking', 'open', 'login', 'checking', 'claim', 'ok'],
+  );
+
+  // finto Supabase: Auth + versione dello script + stato del gruppo
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => (store[k] = String(v)), removeItem: (k) => delete store[k] };
+  const cfg = { url: 'https://x.supabase.co', key: 'sb_publishable_k', room: 'r1' };
+  const calls = [];
+  let n = 0;
+  const users = { 'thomas@prova.it': 'segreto' };
+  globalThis.fetch = async (url, opts = {}) => {
+    calls.push({ url, opts });
+    const body = opts.body ? JSON.parse(opts.body) : {};
+    const ok = (j, status = 200) => ({ ok: true, status, json: async () => j });
+    const ko = (status, j) => ({ ok: false, status, json: async () => j });
+    const session = (email) => ok({ access_token: `tok${++n}`, refresh_token: `ref${n}`, expires_in: 3600, token_type: 'bearer', user: { id: 'uid-1', email } });
+    if (url.endsWith('/auth/v1/signup')) return users[body.email] ? ko(422, { error_code: 'user_already_exists', msg: 'User already registered' }) : ((users[body.email] = body.password), session(body.email));
+    if (url.endsWith('/auth/v1/token?grant_type=password')) return users[body.email] === body.password ? session(body.email) : ko(400, { error_code: 'invalid_credentials', msg: 'Invalid login credentials' });
+    if (url.endsWith('/auth/v1/token?grant_type=refresh_token')) return body.refresh_token === `ref${n}` ? session('thomas@prova.it') : ko(400, { error_code: 'refresh_token_not_found' });
+    if (url.endsWith('/auth/v1/logout')) return { ok: true, status: 204, json: async () => ({}) };
+    if (url.endsWith('/rpc/poker_version')) return ok(3);
+    if (url.endsWith('/rpc/bisca_status')) return ok({ me: null, exists: true, claimed: ['m'], players: [{ id: 't', name: 'Thomas' }] });
+    if (url.endsWith('/rpc/bisca_claim')) return ok({ me: body.p_pid });
+    return ko(404, {});
+  };
+  // senza account: la chiave pubblica e basta
+  assert.equal(R.headers(cfg).Authorization, undefined);
+  assert.equal(R.headers({ ...cfg, key: 'eyJhbGciOi' }).Authorization, 'Bearer eyJhbGciOi');
+  assert.equal(await X.fetchServerV(cfg), 3);
+  assert.equal(X.cachedServerV(cfg), 3, 'ricordata per la prossima apertura');
+  // password corta, password sbagliata, account già esistente
+  await assert.rejects(() => A.signUp(cfg, 'nuovo@prova.it', '123'), (e) => e.code === 'weak');
+  await assert.rejects(() => A.signIn(cfg, 'thomas@prova.it', 'sbagliata'), (e) => e.code === 'credentials');
+  await assert.rejects(() => A.signUp(cfg, 'Thomas@Prova.it ', 'altra123'), (e) => e.code === 'exists', 'email ripulita (minuscole, spazi)');
+  assert.equal(A.sessionFor(cfg), null);
+  // entra: la sessione resta sul telefono e va nelle richieste
+  const s1 = await A.signIn(cfg, 'thomas@prova.it', 'segreto');
+  assert.equal(s1.user.email, 'thomas@prova.it');
+  assert.equal(JSON.parse(store['bisca.v1.auth']).access_token, s1.access_token);
+  assert.equal(R.headers(cfg).Authorization, `Bearer ${s1.access_token}`);
+  assert.equal(R.headers(cfg).apikey, cfg.key);
+  assert.equal(A.authToken({ ...cfg, url: 'https://altro.supabase.co' }), null, 'un altro progetto non vede la sessione');
+  // il gruppo: chi sono e "questo sono io"
+  const st = await X.groupStatus(cfg);
+  assert.deepEqual([st.me, st.claimed], [null, ['m']]);
+  const claimCall = calls.filter((c) => c.url.endsWith('/rpc/bisca_claim'));
+  assert.equal(claimCall.length, 0);
+  assert.deepEqual(await X.claimPlayer(cfg, 't', 'Thomas'), { me: 't' });
+  const last = calls.at(-1);
+  assert.deepEqual(JSON.parse(last.opts.body), { p_room: 'r1', p_pid: 't', p_name: 'Thomas' });
+  assert.equal(last.opts.headers.Authorization, `Bearer ${s1.access_token}`);
+  X.rememberMember(cfg, A.sessionFor(cfg), 't');
+  assert.deepEqual(X.cachedMember(cfg, A.sessionFor(cfg)), { pid: 't' });
+  assert.equal(X.cachedMember({ ...cfg, room: 'r2' }, A.sessionFor(cfg)), undefined, 'altro gruppo: da chiedere');
+  // rinnovo del token: uno alla volta
+  const [a, b] = await Promise.all([A.refreshSession(), A.refreshSession()]);
+  assert.equal(a, b);
+  assert.notEqual(A.sessionFor(cfg).access_token, s1.access_token);
+  assert.equal(calls.filter((c) => c.url.includes('grant_type=refresh_token')).length, 1);
+  // refresh token non più valido: si esce
+  store['bisca.v1.auth'] = JSON.stringify({ ...JSON.parse(store['bisca.v1.auth']) });
+  n += 5;
+  await assert.rejects(() => A.refreshSession(), (e) => e.code === 'expired');
+  assert.equal(A.sessionFor(cfg), null);
+  assert.equal(store['bisca.v1.auth'], undefined);
+  // registrazione nuova ed uscita
+  const s2 = await A.signUp(cfg, 'marco@prova.it', 'pippo123');
+  assert.equal(s2.user.email, 'marco@prova.it');
+  await A.signOut();
+  assert.equal(A.sessionFor(cfg), null);
+  assert.ok(calls.at(-1).url.endsWith('/auth/v1/logout'));
+  assert.equal(calls.at(-1).opts.headers.Authorization, `Bearer ${s2.access_token}`);
+  // registrazione con conferma email accesa: niente sessione, messaggio chiaro
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ id: 'u2', email: 'luca@prova.it', confirmation_sent_at: 'x' }) });
+  await assert.rejects(() => A.signUp(cfg, 'luca@prova.it', 'pippo123'), (e) => e.code === 'confirm' && /Confirm email/.test(e.message));
+  // rete assente
+  globalThis.fetch = async () => {
+    throw new TypeError('Failed to fetch');
+  };
+  await assert.rejects(() => A.signIn(cfg, 'thomas@prova.it', 'segreto'), (e) => e.code === 'net');
+  delete globalThis.fetch;
+  delete globalThis.localStorage;
+}
 console.log('✅ tutti i test passati');

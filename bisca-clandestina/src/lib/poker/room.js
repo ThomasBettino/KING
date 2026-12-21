@@ -145,8 +145,8 @@ export function usePokerRoom(cfg, { poll = 0 } = {}) {
   return on && snap.room === cfg.room ? snap : { ...blank(cfg.room), setup: on ? 'unknown' : 'off' };
 }
 
-/** Lo script SQL del server ha le novità del tavolo (mescolata da manuale, "fammi vedere") */
-export const SERVER_V = 2;
+/** Versione dello script SQL che l'app si aspetta (3: account con email e password, mescolata da manuale, "fammi vedere") */
+export const SERVER_V = 3;
 
 /** Dopo aver eseguito lo script SQL: ricontrolla subito */
 export function recheckSetup(cfg) {

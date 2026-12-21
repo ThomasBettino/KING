@@ -2,10 +2,9 @@ import { useEffect, useState } from 'react';
 import { ClipboardCopy, Check, ExternalLink, RefreshCw } from 'lucide-react';
 
 /** URL dell'editor SQL del progetto Supabase (dal suo indirizzo https://<ref>.supabase.co) */
-const sqlEditorUrl = (url) => {
-  const m = /^(?:https?:\/\/)?([a-z0-9-]+)\.supabase\.(?:co|in)/i.exec((url || '').trim());
-  return m ? `https://supabase.com/dashboard/project/${m[1]}/sql/new` : 'https://supabase.com/dashboard/projects';
-};
+const projectRef = (url) => /^(?:https?:\/\/)?([a-z0-9-]+)\.supabase\.(?:co|in)/i.exec((url || '').trim())?.[1] || null;
+const sqlEditorUrl = (url) => (projectRef(url) ? `https://supabase.com/dashboard/project/${projectRef(url)}/sql/new` : 'https://supabase.com/dashboard/projects');
+const authUrl = (url) => (projectRef(url) ? `https://supabase.com/dashboard/project/${projectRef(url)}/auth/providers` : 'https://supabase.com/dashboard/projects');
 
 const Step = ({ n, children }) => (
   <li className="flex gap-3">
@@ -49,8 +48,9 @@ export default function PokerSetup({ cfg, onRetry, checking, mode = 'setup' }) {
       <h2 className="mt-1 font-display text-2xl uppercase tracking-wide">{upd ? 'Aggiorna il poker' : 'Attiva il poker online'}</h2>
       {upd ? (
         <p className="mt-1 text-sm text-stone-400">
-          C’è uno script nuovo per i tavoli: il mazzo mescolato con l’algoritmo da manuale e il tasto <b className="text-stone-200">«Chiedi di mostrare le carte»</b>.
-          Si fa <b className="text-stone-200">una volta sola</b>, la deve fare chi ha creato il progetto Supabase del gruppo. Le partite già giocate e i saldi restano come sono.
+          C’è uno script nuovo: <b className="text-stone-200">ognuno entra con email e password</b> e nessuno può più giocare, pagare o scrivere col nome di un altro.
+          Ci sono anche il mazzo mescolato da manuale e «Chiedi di mostrare le carte». Si fa <b className="text-stone-200">una volta sola</b>, la deve fare chi ha creato il progetto Supabase del gruppo.
+          Partite, serate e saldi restano come sono; dopo, tutti entrano con un account e scelgono il loro nome.
         </p>
       ) : (
         <p className="mt-1 text-sm text-stone-400">
@@ -75,6 +75,12 @@ export default function PokerSetup({ cfg, onRetry, checking, mode = 'setup' }) {
           Incolla tutto nel riquadro e premi <b>Run</b> (in basso a destra). Deve comparire <b>«Success. No rows returned»</b>.
         </Step>
         <Step n={4}>
+          Così gli amici si registrano senza aspettare email (Supabase le manda solo a chi gestisce il progetto): in <b>Authentication → Sign In / Providers → Email</b> spegni <b>«Confirm email»</b> e salva.
+          <a className="btn-ghost btn-sm mt-1.5 flex w-max" href={authUrl(cfg.url)} target="_blank" rel="noreferrer">
+            <ExternalLink size={14} /> Apri le impostazioni di Auth
+          </a>
+        </Step>
+        <Step n={5}>
           Torna qui e tocca:
           <button className="btn-ok btn-sm mt-1.5 flex" onClick={onRetry} disabled={checking}>
             <RefreshCw size={14} className={checking ? 'animate-spin' : ''} /> Fatto, controlla
