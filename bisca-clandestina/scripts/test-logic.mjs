@@ -759,11 +759,25 @@ assert.ok(!sameName('Marco', 'Marco B'));
   // registrazione con conferma email accesa: niente sessione, messaggio chiaro
   globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ id: 'u2', email: 'luca@prova.it', confirmation_sent_at: 'x' }) });
   await assert.rejects(() => A.signUp(cfg, 'luca@prova.it', 'pippo123'), (e) => e.code === 'confirm' && /Confirm email/.test(e.message));
+  // impostazioni pubbliche di Supabase Auth: conferma via email accesa o spenta, registrazioni chiuse
+  const seen = [];
+  globalThis.fetch = async (url, opts = {}) => {
+    seen.push([url, opts.method]);
+    return { ok: true, status: 200, json: async () => ({ external: { email: true }, disable_signup: false, mailer_autoconfirm: false }) };
+  };
+  assert.deepEqual(await A.authSettings(cfg), { confirm: true, closed: false });
+  assert.deepEqual(seen.at(-1), ['https://x.supabase.co/auth/v1/settings', 'GET']);
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ disable_signup: true, mailer_autoconfirm: true }) });
+  assert.deepEqual(await A.authSettings(cfg), { confirm: false, closed: true });
+  globalThis.fetch = async () => ({ ok: false, status: 500, json: async () => ({}) });
+  assert.equal(await A.authSettings(cfg), null, 'non si sa: niente avviso');
+  assert.match(A.authError(400, { error_code: 'email_not_confirmed', msg: 'Email not confirmed' }).message, /Authentication → Users/);
   // rete assente
   globalThis.fetch = async () => {
     throw new TypeError('Failed to fetch');
   };
   await assert.rejects(() => A.signIn(cfg, 'thomas@prova.it', 'segreto'), (e) => e.code === 'net');
+  assert.equal(await A.authSettings(cfg), null);
   delete globalThis.fetch;
   delete globalThis.localStorage;
 }

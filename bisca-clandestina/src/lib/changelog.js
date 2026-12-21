@@ -17,6 +17,11 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 16,
+    title: 'Accesso più chiaro',
+    items: [{ icon: '🧭', title: 'Se qualcosa blocca la registrazione', text: 'Se su Supabase è ancora accesa la conferma via email, la schermata d’accesso lo dice subito e spiega a chi gestisce il gruppo cosa spegnere. Chi era rimasto bloccato trova i passi per sistemare.' }],
+  },
+  {
     v: 15,
     title: 'Ognuno il suo account',
     items: [

@@ -28,7 +28,7 @@ export function authError(status, j = {}) {
   if (has(/invalid_credentials|invalid login credentials/i) || (code === 'invalid_grant' && /credentials/i.test(msg))) return new AuthError('credentials', 'Email o password sbagliate.');
   if (has(/user_already_exists|email_exists|already registered|already been registered/i)) return new AuthError('exists', 'Con questa email c’è già un account: entra con «Accedi».');
   if (has(/weak_password|password should be|password is too short/i)) return new AuthError('weak', `Password troppo corta: almeno ${MIN_PASSWORD} caratteri.`);
-  if (has(/email_not_confirmed|email not confirmed/i)) return new AuthError('confirm', 'Supabase vuole che confermi l’email: chi gestisce il gruppo può spegnere la conferma (vedi la guida nella scheda Poker) o confermarti a mano.');
+  if (has(/email_not_confirmed|email not confirmed/i)) return new AuthError('confirm', CONFIRM_HELP);
   if (has(/email_address_invalid|invalid format|validate email|email_address_not_authorized/i)) return new AuthError('email', 'Email non valida: controlla di averla scritta bene.');
   if (status === 429 || has(/rate_limit|too many/i)) return new AuthError('rate', 'Troppi tentativi: aspetta un minuto e riprova.');
   if (has(/signup_disabled|signups not allowed/i)) return new AuthError('closed', 'Le registrazioni sono chiuse: chiedi a chi gestisce il gruppo.');
@@ -114,12 +114,29 @@ async function gotrue(cfg, path, { method = 'POST', body, token } = {}) {
 
 const cleanEmail = (e) => String(e || '').trim().toLowerCase();
 
+/**
+ * Le impostazioni pubbliche di Supabase Auth: { confirm } vero se chi si registra deve confermare l'email
+ * («Confirm email» acceso), { closed } vero se le registrazioni sono chiuse. null se non si riesce a chiedere.
+ */
+export async function authSettings(cfg) {
+  try {
+    const j = await gotrue(cfg, 'settings', { method: 'GET' });
+    return { confirm: j.mailer_autoconfirm === false, closed: j.disable_signup === true };
+  } catch {
+    return null;
+  }
+}
+
+/** Cosa fare quando un account è rimasto da confermare (la conferma era accesa quando si è registrato) */
+export const CONFIRM_HELP =
+  'L’account è stato creato ma resta da confermare. Chi gestisce il gruppo su Supabase: spegne «Confirm email» (Authentication → Sign In / Providers → Email), poi cancella questo account in Authentication → Users; tu ti registri di nuovo con «Sono nuovo». Se invece ti arriva l’email di Supabase, tocca il link e poi entra con «Ho un account».';
+
 /** Nuovo account. Se Supabase chiede la conferma via email non c'è ancora una sessione: lo diciamo chiaro. */
 export async function signUp(cfg, email, password) {
   if (String(password || '').length < MIN_PASSWORD) throw new AuthError('weak', `Password troppo corta: almeno ${MIN_PASSWORD} caratteri.`);
   const j = await gotrue(cfg, 'signup', { body: { email: cleanEmail(email), password } });
   if (j.access_token) return setSession(cfg, j);
-  throw new AuthError('confirm', 'Account creato, ma Supabase vuole la conferma via email. Chi gestisce il gruppo deve spegnere «Confirm email» (la guida è nella scheda Poker), poi entra con «Accedi».');
+  throw new AuthError('confirm', CONFIRM_HELP);
 }
 
 export async function signIn(cfg, email, password) {
