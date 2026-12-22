@@ -9,7 +9,7 @@ import PokerSetup from './Setup.jsx';
 import PokerBalance from './Balance.jsx';
 import CreateTable from './CreateTable.jsx';
 import Rules from './Rules.jsx';
-import { MEDAL } from './format.js';
+import { MEDAL, chipsShort } from './format.js';
 import { usePresence, presenceOf } from '../../lib/presence.js';
 import { OnlineStrip, OnlineSheet } from '../Online.jsx';
 import { BarSheet, DrinkArt } from '../Drinks.jsx';
@@ -146,7 +146,7 @@ export default function Poker({ onOpen, onNeedMe, onSettings }) {
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-extrabold">{t.title}</div>
                       <div className="text-xs text-stone-400">
-                        {t.byName} · {ago(t.createdAt)} · {ids.length}/{t.cfg.seats} seduti
+                        {t.byName} · {ago(t.createdAt)} · {ids.length}/{t.cfg.seats} seduti · {chipsShort(t.cfg.chips)} fiches
                       </div>
                       <div className="mt-1.5 flex -space-x-2">
                         {ids.slice(0, 7).map((pid) => (

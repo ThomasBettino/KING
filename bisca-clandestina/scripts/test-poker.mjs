@@ -2,7 +2,7 @@
 // In fondo: centinaia di partite a caso giocate da "bot" per controllare che fiches ed euro tornino sempre.
 import assert from 'node:assert/strict';
 import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js';
-import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T, START_CHIPS, OLD_START_CHIPS } from '../src/lib/poker/engine.js';
+import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T, START_CHIPS, OLD_START_CHIPS, START_CHOICES, cleanStartChips } from '../src/lib/poker/engine.js';
 import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
 import { settleTable, settleState, settleList, sideOf, hasSettle, isPaid, payKey, paidId, cleanMark, readMarks, writeMark, refreshMarks, markPaid, marksSnapshot, SETTLE_FROM, SETTLE_DAYS, READ_CHUNK } from '../src/lib/poker/settle.js';
 import { CHIP_VALUES, chipBreakdown, pileChips, quickBets, betKind } from '../src/lib/poker/bets.js';
@@ -371,6 +371,21 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.equal(sumChips(S.s), 4 * 5000);
   // lo stesso registro rigiocato dà lo stesso tavolo
   assert.deepEqual(replay(S.log, 't').ps.map((p) => p.chips), S.s.ps.map((p) => p.chips));
+  // chi apre il tavolo sceglie le fiches: le scelte veloci, o un numero scritto a mano (a multipli di 100)
+  assert.deepEqual(START_CHOICES, [2000, 5000, 10000, 20000]);
+  assert.ok(START_CHOICES.includes(START_CHIPS), 'quella di partenza è tra le scelte');
+  assert.equal(cleanStartChips('7500'), 7500);
+  assert.equal(cleanStartChips('7.500'), 7500, 'col punto delle migliaia');
+  assert.equal(cleanStartChips('7550'), 7600, 'a multipli di 100');
+  assert.equal(cleanStartChips('300'), 1000, 'almeno 1.000');
+  assert.equal(cleanStartChips('5000000'), 1000000, 'al massimo 1.000.000');
+  assert.equal(cleanStartChips(''), null);
+  assert.equal(cleanStartChips('0'), null);
+  assert.equal(cleanStartChips('ciao'), null);
+  for (const n of [2000, 7500, 20000]) {
+    const T2 = new Sim(40 + n).setup({ players: ['a', 'b'], cfg: { chips: n } });
+    assert.deepEqual(T2.s.ps.map((p) => p.chips), [n, n], `tutti partono da ${n}`);
+  }
 }
 
 /* ───────── carte scoperte fuori tempo: la mano non vale ───────── */

@@ -82,7 +82,7 @@ export default function Rules({ onClose }) {
 
       <Sec title="Il torneo">
         <p>
-          Ognuno paga l’<b>ingresso</b> deciso da chi apre il tavolo e riceve le stesse fiches. I <b>bui salgono</b> a ogni livello, così prima o poi qualcuno deve rischiare.
+          Ognuno paga l’<b>ingresso</b> deciso da chi apre il tavolo e riceve le stesse fiches (quante, lo sceglie chi apre il tavolo). I <b>bui salgono</b> a ogni livello, così prima o poi qualcuno deve rischiare.
           Chi resta senza fiches è fuori, a meno che il tavolo preveda il <b>rebuy</b>: nei primi livelli puoi rientrare pagando di nuovo l’ingresso (hai 30 secondi per decidere).
         </p>
         <p>Si va avanti finché uno solo ha tutte le fiches. Il <b>montepremi</b> (ingressi + rebuy) va ai primi, come scelto all’apertura: tutto al primo, 70/30 o 60/30/10.</p>

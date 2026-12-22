@@ -4,7 +4,7 @@ import { Stepper } from '../ui.jsx';
 import { useStore } from '../../lib/store.jsx';
 import { P, keyFor, newTid } from '../../lib/poker/api.js';
 import { refreshRoom } from '../../lib/poker/room.js';
-import { LEVELS, PAYOUTS, SPEEDS, START_CHIPS, TURNS } from '../../lib/poker/engine.js';
+import { LEVELS, PAYOUTS, SPEEDS, START_CHIPS, START_CHOICES, TURNS, cleanStartChips } from '../../lib/poker/engine.js';
 import { eur, num } from '../../lib/util.js';
 import { chips } from './format.js';
 
@@ -38,6 +38,8 @@ export default function CreateTable({ onClose, onCreated }) {
   const [entry, setEntry] = useState(10);
   const [custom, setCustom] = useState('');
   const [seats, setSeats] = useState(6);
+  const [stack, setStack] = useState(START_CHIPS); // fiches di partenza (una delle scelte veloci)
+  const [stackCustom, setStackCustom] = useState(''); // …o scritte a mano
   const [speed, setSpeed] = useState('normal');
   const [turn, setTurn] = useState(30);
   const [payout, setPayout] = useState('two');
@@ -46,6 +48,11 @@ export default function CreateTable({ onClose, onCreated }) {
   const [err, setErr] = useState('');
 
   const fee = custom !== '' ? Math.round(Math.min(1000, Math.max(0, num(custom))) * 100) / 100 : entry;
+  const typedChips = stackCustom !== '' ? cleanStartChips(stackCustom) : null; // il numero scritto a mano, sistemato
+  const adjusted = typedChips != null && typedChips !== Number(stackCustom.replace(/\./g, '')); // arrotondato o portato a 1.000
+  const startChips = typedChips || stack;
+  const bigBlinds = Math.floor(startChips / LEVELS[0][1]);
+  const length = bigBlinds <= 30 ? 'partita lampo' : bigBlinds <= 75 ? 'partita media' : bigBlinds <= 150 ? 'partita lunga' : 'partita lunghissima';
   const sp = SPEEDS.find((x) => x.id === speed);
   const shares = PAYOUTS.find((x) => x.id === payout).shares;
 
@@ -57,7 +64,7 @@ export default function CreateTable({ onClose, onCreated }) {
       const { hash } = await keyFor(tid);
       // "fammi vedere" solo se lo script SQL del gruppo accetta le mosse nuove (versione 2)
       const serverV = await P.version(cfg).then(Number, () => 1);
-      const rules = { title: title.trim() || `Tavolo di ${name}`, entry: fee, seats, chips: START_CHIPS, levelMin: sp.min, turnSec: turn, payout, rebuy, askShow: serverV >= 2 };
+      const rules = { title: title.trim() || `Tavolo di ${name}`, entry: fee, seats, chips: startChips, levelMin: sp.min, turnSec: turn, payout, rebuy, askShow: serverV >= 2 };
       await P.create(cfg, tid, { pid: me, name, hash, cfg: rules });
       try {
         await P.join(cfg, tid, 1, me, name, hash);
@@ -116,6 +123,39 @@ export default function CreateTable({ onClose, onCreated }) {
         </div>
 
         <div>
+          <div className="label">Fiches a testa</div>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Fiches a testa">
+            {START_CHOICES.map((v) => (
+              <button
+                key={v}
+                type="button"
+                onClick={() => {
+                  setStack(v);
+                  setStackCustom('');
+                }}
+                aria-pressed={stackCustom === '' && stack === v}
+                className={`rounded-full border px-3.5 py-2 text-sm font-extrabold tabular-nums transition ${stackCustom === '' && stack === v ? 'border-accent-400 bg-accent-500/20 text-accent-300' : 'border-white/10 bg-white/[0.05] text-stone-300'}`}
+              >
+                {v.toLocaleString('it-IT', { useGrouping: 'always' })}
+              </button>
+            ))}
+            <input
+              className="input !w-24 !rounded-full !py-2 text-center"
+              inputMode="numeric"
+              placeholder="Altro"
+              value={stackCustom}
+              onChange={(e) => setStackCustom(e.target.value.replace(/[^\d.]/g, '').slice(0, 9))}
+              aria-label="Altro numero di fiches"
+            />
+          </div>
+          <p className="mt-1.5 text-xs text-stone-500">
+            Più fiches, partita più lunga: sceglietele in base a quanti siete e a quanto tempo avete.
+            {stackCustom !== '' && !typedChips && <span className="text-hot-400"> Scrivi un numero (da 1.000 in su).</span>}
+            {adjusted && <span className="text-accent-300"> Diventano {typedChips.toLocaleString('it-IT', { useGrouping: 'always' })} (da 1.000 in su, a multipli di 100).</span>}
+          </p>
+        </div>
+
+        <div>
           <div className="label">I bui salgono</div>
           <Seg options={SPEEDS.map((x) => [x.id, `${x.label} · ${x.min}′`])} value={speed} onChange={setSpeed} />
         </div>
@@ -136,7 +176,7 @@ export default function CreateTable({ onClose, onCreated }) {
         </div>
 
         <div className="rounded-2xl border border-white/10 bg-black/25 p-3 text-xs leading-relaxed text-stone-300">
-          🃏 Ognuno parte con <b>{chips(START_CHIPS)} fiches</b>. Bui iniziali {LEVELS[0][0]}/{LEVELS[0][1]}, salgono ogni <b>{sp.min} minuti</b>.
+          🃏 Ognuno parte con <b>{startChips.toLocaleString('it-IT', { useGrouping: 'always' })} fiches</b> ({bigBlinds} grandi bui: {length}). Bui iniziali {LEVELS[0][0]}/{LEVELS[0][1]}, salgono ogni <b>{sp.min} minuti</b>.
           <br />
           💶 Con {seats} giocatori il montepremi è <b>{eur(fee * seats)}</b>
           {fee > 0 && <> ({shares.map((x) => `${Math.round(x * 100)}%`).join(' / ')})</>}.
