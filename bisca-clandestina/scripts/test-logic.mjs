@@ -818,4 +818,89 @@ assert.ok(!sameName('Marco', 'Marco B'));
   delete globalThis.fetch;
   delete globalThis.localStorage;
 }
+
+// --- chiamata del tavolo: righe, chi chiama chi, chi è ancora dentro, query del giro ---
+{
+  const C = await import('../src/lib/call.js');
+  const room = 'gruppo';
+  const tid = 'tab1';
+  // gli id: sotto "chat~" (il server controlla data.pid) ma fuori dalla chat del tavolo
+  assert.equal(C.rosterId(room, tid, 'p1'), 'gruppo~chat~!call~tab1~in~p1');
+  assert.equal(C.signalId(room, tid, 'p2', 'p1', 'm1'), 'gruppo~chat~!call~tab1~to~p2~p1~m1');
+  const { chatPrefix } = await import('../src/lib/chat.js');
+  assert.ok(!C.rosterId(room, tid, 'p1').startsWith(chatPrefix(room, tid)), 'la chat del tavolo non legge le righe della chiamata');
+  assert.ok(C.callBase(room, tid).startsWith(`${room}~chat~`), 'per il server sono righe di chat: solo col proprio nome');
+
+  // chi è in chiamata: il pid dell'id deve essere chi ha scritto la riga
+  const row = (pid, data) => ({ id: C.rosterId(room, tid, pid), data: { pid, ...data } });
+  const e1 = C.cleanEntry(row('p1', { name: 'Thomas', sid: 's1', since: 100, at: 200, n: 3, mute: 1 }), room, tid);
+  assert.deepEqual(e1, { pid: 'p1', name: 'Thomas', sid: 's1', since: 100, at: 200, n: 3, mute: true });
+  assert.equal(C.cleanEntry({ id: C.rosterId(room, tid, 'p2'), data: { pid: 'p1', sid: 's1' } }, room, tid), null, 'scritta da p1 col nome di p2');
+  assert.equal(C.cleanEntry({ id: C.rosterId(room, 'altro', 'p1'), data: { pid: 'p1', sid: 's1' } }, room, tid), null, 'altro tavolo');
+  assert.equal(C.cleanEntry({ id: C.rosterId(room, tid, 'p1'), data: null }, room, tid), null);
+  assert.deepEqual(C.cleanEntry(row('p1', { name: 'x'.repeat(99), sid: 7, since: 'a', at: null }), room, tid), { pid: 'p1', name: 'x'.repeat(40), sid: '', since: 0, at: 0, n: 0, mute: false });
+
+  // offerte e risposte: solo per me, col pid vero di chi le manda
+  const sig = (to, from, data, at = '2026-12-22T10:00:00.123456+00:00') => ({ id: C.signalId(room, tid, to, from, 'mm'), updated_at: at, data: { pid: from, to, sid: 'sa', rsid: 'sb', att: 1, k: 'o', sdp: 'v=0', ...data } });
+  const s1 = C.cleanSignal(sig('me', 'p1'), room, tid, 'me');
+  assert.deepEqual(s1, { id: C.signalId(room, tid, 'me', 'p1', 'mm'), from: 'p1', k: 'o', sid: 'sa', rsid: 'sb', att: 1, sdp: 'v=0', t: Date.UTC(2026, 11, 22, 10, 0, 0, 123) });
+  assert.equal(C.cleanSignal(sig('me', 'p1', { pid: 'p9' }), room, tid, 'me'), null, 'scritta da p9 col nome di p1');
+  assert.equal(C.cleanSignal(sig('me', 'p1', { to: 'altro' }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('altro', 'p1'), room, tid, 'me'), null, 'non è per me');
+  assert.equal(C.cleanSignal(sig('me', 'me', { pid: 'me' }), room, tid, 'me'), null, 'a me stesso no');
+  assert.equal(C.cleanSignal(sig('me', 'p1', { k: 'x' }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('me', 'p1', { sdp: '' }), room, tid, 'me'), null, 'offerta svuotata dalla pulizia');
+  assert.equal(C.cleanSignal(sig('me', 'p1', { sdp: 'x'.repeat(30001) }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('me', 'p1', { att: 0 }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('me', 'p1', { att: 1.5 }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('me', 'p1', { rsid: '' }), room, tid, 'me'), null);
+  assert.equal(C.cleanSignal({ id: C.signalPrefix(room, tid, 'me') + 'senza-msg', data: { pid: 'senza-msg', to: 'me', sid: 'a', rsid: 'b', att: 1, k: 'o', sdp: 'v' } }, room, tid, 'me'), null);
+  assert.equal(C.cleanSignal(sig('me', 'p1', { k: 'a' }), room, tid, 'me').k, 'a');
+  // un pid con "~" dentro resta intero (il messaggio è l'ultimo pezzo)
+  assert.equal(C.cleanSignal({ id: C.signalId(room, tid, 'me', 'a~b', 'mm'), updated_at: 'x', data: { pid: 'a~b', to: 'me', sid: 'a', rsid: 'b', att: 2, k: 'a', sdp: 'v' } }, room, tid, 'me').from, 'a~b');
+
+  // chi chiama chi: chi è entrato dopo, uguale visto dai due lati
+  const A = { since: 100, sid: 'a' };
+  const B = { since: 200, sid: 'b' };
+  assert.equal(C.offers(B, A), true);
+  assert.equal(C.offers(A, B), false);
+  const A2 = { since: 100, sid: 'z' };
+  assert.equal(C.offers(A2, A), true, 'stessa ora: decide il sid');
+  assert.equal(C.offers(A, A2), false);
+
+  // chi è ancora dentro: battiti visti cambiare, mai fidarsi del futuro
+  const E = (pid, sid, at, n, since = 0) => ({ pid, name: pid, sid, since, at, n, mute: false });
+  let seen = C.observeBeats({}, [E('a', 's', 1000, 1), E('b', 's', 900000, 1), E('c', 's', -50000, 1)], 10000);
+  assert.deepEqual(seen, { a: { sid: 's', n: 1, seenAt: 1000 }, b: { sid: 's', n: 1, seenAt: 10000 }, c: { sid: 's', n: 1, seenAt: -50000 } });
+  assert.deepEqual(C.liveEntries([E('a', 's', 1000, 1, 5), E('b', 's', 900000, 1, 3), E('c', 's', -50000, 1, 1)], seen, 10000).map((e) => e.pid), ['b', 'a'], 'c è un fantasma; in ordine di entrata');
+  // a batte di nuovo (n cambia): visto non prima del controllo precedente, anche se il suo orologio dice altro
+  seen = C.observeBeats(seen, [E('a', 's', 500, 2), E('b', 's', 900000, 1)], 40000, 10000);
+  assert.equal(seen.a.seenAt, 10000);
+  assert.equal(seen.b.seenAt, 10000, 'b non batte più: resta com’era');
+  assert.equal(seen.c, undefined);
+  assert.deepEqual(C.liveEntries([E('a', 's', 500, 2), E('b', 's', 900000, 1)], seen, 40000).map((e) => e.pid), ['a', 'b']);
+  assert.deepEqual(C.liveEntries([E('a', 's', 500, 2), E('b', 's', 900000, 1)], seen, 10000 + C.LIVE_MS).map((e) => e.pid), [], 'nessun battito da LIVE_MS: fuori');
+  // chi esce (sid vuoto) non è dentro, e chi rientra con un sid nuovo conta da capo
+  seen = C.observeBeats(seen, [E('a', '', 41000, 3)], 41000, 40000);
+  assert.deepEqual(C.liveEntries([E('a', '', 41000, 3)], seen, 41000), []);
+  seen = C.observeBeats(seen, [E('a', 's2', 41000, 1)], 42000, 41000);
+  assert.deepEqual(seen.a, { sid: 's2', n: 1, seenAt: 41000 });
+
+  // la query del giro: chi c'è e le offerte per me dopo since, in una richiesta sola
+  const q = decodeURIComponent(C.callQuery(room, tid, 'me', Date.UTC(2026, 0, 2, 3, 4, 5)));
+  assert.equal(q, 'or=(id.like."gruppo~chat~!call~tab1~in~*",and(id.like."gruppo~chat~!call~tab1~to~me~*",updated_at.gt."2026-01-02T03:04:05.000Z"))&select=id,data,updated_at&order=updated_at.asc&limit=300');
+  assert.equal(decodeURIComponent(C.callQuery(room, tid, 'me', 0)), 'or=(id.like."gruppo~chat~!call~tab1~in~*",id.like."gruppo~chat~!call~tab1~to~me~*")&select=id,data,updated_at&order=updated_at.asc&limit=300');
+  assert.equal(decodeURIComponent(C.callQuery(room, tid, null)), 'id=like.gruppo~chat~!call~tab1~in~*&select=id,data&limit=100');
+  // caratteri strani nel codice del gruppo: tra virgolette, con \ davanti a " e \ (provato anche contro PostgREST vero)
+  assert.equal(decodeURIComponent(C.callQuery('a"b\\c,d', tid, null)), 'id=like.a"b\\\\c,d~chat~!call~tab1~in~*&select=id,data&limit=100');
+  assert.ok(decodeURIComponent(C.callQuery('a"b\\c,d', tid, 'me')).startsWith('or=(id.like."a\\"b\\\\\\\\c,d~chat~!call~tab1~in~*"'));
+  assert.ok(!/[\s"]/.test(C.callQuery('a"b c(d),e', tid, 'me', 5)), 'spazi e virgolette codificati per l’URL');
+  assert.equal(C.callKey({ url: 'abc.supabase.co/rest/v1/', room: 'r' }), 'https://abc.supabase.co|r');
+  assert.match(C.newSid(), /^[a-z0-9]{12,}$/);
+
+  // fuori dal browser: niente chiamate, e lo stato iniziale è spento
+  assert.equal(C.callSupported(), false);
+  assert.equal(C.callSnapshot().status, 'off');
+  assert.deepEqual(C.callSnapshot().peers, []);
+}
 console.log('✅ tutti i test passati');

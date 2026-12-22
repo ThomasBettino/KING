@@ -181,6 +181,23 @@ const FX = {
     tone(c, { f: 740, f2: 1180, d: 0.09, type: 'sine', v: 0.16 });
     tone(c, { f: 1180, t: 0.08, d: 0.16, type: 'sine', v: 0.11 });
   },
+  /** chiamata del tavolo: qualcuno la apre (due squilli leggeri) */
+  ring: (c) => {
+    [0, 0.42].forEach((t) => {
+      tone(c, { f: 880, t, d: 0.16, type: 'sine', v: 0.13, vib: 18 });
+      tone(c, { f: 1320, t: t + 0.01, d: 0.14, type: 'sine', v: 0.06 });
+    });
+  },
+  /** chiamata: entra qualcuno (o entro io) */
+  callin: (c) => {
+    tone(c, { f: 587, d: 0.13, type: 'sine', v: 0.15 });
+    tone(c, { f: 880, t: 0.12, d: 0.2, type: 'sine', v: 0.15 });
+  },
+  /** chiamata: esce qualcuno (o riattacco io) */
+  callout: (c) => {
+    tone(c, { f: 880, d: 0.13, type: 'sine', v: 0.13 });
+    tone(c, { f: 523, t: 0.12, d: 0.24, type: 'sine', v: 0.13 });
+  },
   /** il Bar: due bicchieri che fanno cin cin */
   clink: (c) => {
     [0, 0.17].forEach((t, i) => {

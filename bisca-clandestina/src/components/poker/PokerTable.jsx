@@ -20,6 +20,8 @@ import { Dot } from '../Online.jsx';
 import { useTableChat, unreadOf } from '../../lib/chat.js';
 import { voiceClock } from '../../lib/voice.js';
 import { ChatButton, ChatSheet } from './Chat.jsx';
+import { useCall, useCallRoster } from '../../lib/call.js';
+import { CallButton, CallSheet, MicToggle, VoiceMark, TalkRing, callAt, useCallToasts } from './Call.jsx';
 import { settleState } from '../../lib/poker/settle.js';
 import { quickBets, betKind } from '../../lib/poker/bets.js';
 import { TableSettle } from './Settle.jsx';
@@ -61,6 +63,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   const [rules, setRules] = useState(false);
   const [bar, setBar] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [callOpen, setCallOpen] = useState(false);
   const [toasts, setToasts] = useState([]);
   // chi è online e cosa beve (al tavolo si controlla spesso)
   const pres = usePresence(6000);
@@ -88,7 +91,22 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
   const chat = useTableChat(cfg, tid, syncEnabled && c.loaded && s.status !== 'none');
   const unread = chatOpen ? 0 : unreadOf(chat.msgs, me, chat.readAt);
 
+  // la chiamata del tavolo: chi c'è dentro, e se ci sono anch'io (la chiamata vive anche fuori dal tavolo)
+  const callOn = syncEnabled && c.loaded && s.status !== 'none';
+  const roster = useCallRoster(cfg, tid, callOn);
+  const callNow = useCall();
+  const { here: inCall, joining: callJoining, elsewhere: callElsewhere } = callAt(callNow, cfg, tid);
+  const voiceOf = (pid) => {
+    if (inCall) {
+      const p = callNow.peers.find((x) => x.pid === pid);
+      return p ? { talking: p.talking, mute: p.mute } : null;
+    }
+    const e = roster.list.find((x) => x.pid === pid);
+    return e ? { talking: false, mute: e.mute } : null;
+  };
+
   useTableEvents(c, me, nameOf, toast, now);
+  useCallToasts({ call: callNow, roster, here: inCall, me, nameOf, toast, onOpen: () => setCallOpen(true) });
   useDrinkToasts(s, me, pres, nameOf, toast);
   useChatToasts(chat, me, chatOpen, (pid, m) => (pid === me ? 'Tu' : playerById(pid)?.name || m.name || nameOf(pid)), toast, () => setChatOpen(true));
 
@@ -120,6 +138,7 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
           <div className="truncate font-display text-xl uppercase leading-tight tracking-wide">{cfgT?.title || 'Tavolo'}</div>
           <div className="truncate text-[11px] font-bold text-stone-400">{sub}</div>
         </div>
+        {callOn && <CallButton roster={roster} here={inCall} joining={callJoining} elsewhere={callElsewhere} onClick={() => setCallOpen(true)} />}
         {c.loaded && s.status !== 'none' && <ChatButton unread={unread} onClick={() => setChatOpen(true)} />}
         <button onClick={() => setBar(true)} className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.06] min-[375px]:h-10 min-[375px]:w-10" aria-label="Bar: ordina da bere" title="Bar">
           {myDrink ? <DrinkArt id={myDrink.id} size={28} /> : <Martini size={18} />}
@@ -175,9 +194,9 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
       ) : (
         <>
           <div className="relative min-h-0 flex-1">
-            <Felt s={s} c={c} me={me} now={now} playerOf={playerOf} nameOf={nameOf} presOf={presOf} myDrink={myDrink} onBar={() => setBar(true)} />
+            <Felt s={s} c={c} me={me} now={now} playerOf={playerOf} nameOf={nameOf} presOf={presOf} myDrink={myDrink} onBar={() => setBar(true)} voiceOf={voiceOf} />
           </div>
-          <MyPanel s={s} c={c} me={me} now={now} seated={seated} playerOf={playerOf} nameOf={nameOf} run={run} />
+          <MyPanel s={s} c={c} me={me} now={now} seated={seated} playerOf={playerOf} nameOf={nameOf} run={run} call={inCall ? callNow : null} />
           {s.status === 'done' && <GameOver s={s} me={me} playerOf={playerOf} onClose={onClose} />}
         </>
       )}
@@ -197,6 +216,23 @@ export default function PokerTable({ tid, onClose, onNeedMe }) {
       )}
       {rules && <Rules onClose={() => setRules(false)} />}
       {chatOpen && <ChatSheet chat={chat} me={me} playerOf={playerOf} nameOf={nameOf} onClose={() => setChatOpen(false)} onNeedMe={() => { setChatOpen(false); onNeedMe(); }} />}
+      {callOpen && callOn && (
+        <CallSheet
+          cfg={cfg}
+          tid={tid}
+          title={cfgT?.title || 'Tavolo'}
+          roster={roster}
+          me={me}
+          myName={me ? playerOf(me).name : ''}
+          playerOf={playerOf}
+          nameOf={(pid) => (pid === me ? 'Tu' : playerById(pid)?.name || s.ps.find((p) => p.pid === pid)?.name || '')}
+          onClose={() => setCallOpen(false)}
+          onNeedMe={() => {
+            setCallOpen(false);
+            onNeedMe();
+          }}
+        />
+      )}
       {bar && (
         <BarSheet
           onClose={() => setBar(false)}
@@ -394,7 +430,7 @@ const Dealer = ({ className = '' }) => (
   </span>
 );
 
-function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar }) {
+function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar, voiceOf }) {
   const [ref, size] = useSize();
   const h = s.hand;
   const L = !h ? s.last : null; // tra una mano e l'altra si vede com'è andata
@@ -496,6 +532,7 @@ function Felt({ s, c, me, now, playerOf, nameOf, presOf, myDrink, onBar }) {
                 nameOf={nameOf}
                 winners={winners}
                 winCards={winCards}
+                voice={voiceOf(p.pid)}
               />
             );
           })}
@@ -522,7 +559,7 @@ function HandResult({ L, nameOf }) {
   return <div className="animate-pop rounded-2xl bg-black/45 px-3 py-1.5 text-center">{lines}</div>;
 }
 
-function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, winners, winCards }) {
+function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, winners, winCards, voice }) {
   const h = s.hand;
   const L = !h ? s.last : null;
   const inHand = h && h.pids.includes(p.pid);
@@ -559,6 +596,7 @@ function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, w
             <Ring on={acting} frac={frac} win={winners.has(p.pid)}>
               <Avatar p={playerOf(p.pid)} size={44} className={folded || p.out || p.bust ? 'opacity-40 grayscale' : ''} />
             </Ring>
+            <TalkRing on={!!voice?.talking} inset={-2} />
             {shown ? (
               // carte scoperte (showdown o mostrate): grandi, sopra la faccina
               <span data-shown={p.pid} className="absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_4px_6px_rgb(0_0_0/0.6)]">
@@ -579,7 +617,10 @@ function SeatOnFelt({ p, pr, xy, chip, cs, mine, sc, s, now, playerOf, nameOf, w
             {won > 0 && <span className="absolute -top-5 left-1/2 -translate-x-1/2 animate-float-up whitespace-nowrap font-display text-lg text-ok-300 drop-shadow">+{chipsShort(won)}</span>}
           </div>
           <div className="z-10 -mt-1 w-full rounded-lg bg-ink-900/90 px-1 py-0.5 text-center ring-1 ring-white/10">
-            <div className="truncate text-[11px] font-bold leading-tight">{nameOf(p.pid)}</div>
+            <div className="truncate text-[11px] font-bold leading-tight">
+              <VoiceMark v={voice} />
+              {nameOf(p.pid)}
+            </div>
             <div className={`text-[13px] font-extrabold tabular-nums leading-tight ${allin ? 'text-hot-400' : 'text-accent-300'}`}>
               {p.out ? `${p.place}°` : p.bust ? 'a secco' : allin ? 'ALL-IN' : chipsShort(p.chips)}
             </div>
@@ -610,7 +651,7 @@ const Ring = ({ on, frac, win, children }) => (
 const MY_CARD = [70, 98]; // le mie carte, ben leggibili
 const SHOWN_CARD = [38, 53]; // le carte scoperte degli altri, sul tavolo (sopra la faccina)
 
-function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
+function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run, call }) {
   const h = s.hand;
   const L = !h ? s.last : null;
   const p = seated;
@@ -630,9 +671,12 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
 
   if (!p) {
     return (
-      <div className="safe-b relative z-20 border-t border-white/10 bg-ink-900/90 px-4 pt-3 text-center backdrop-blur">
-        <p className="text-sm font-bold text-stone-300">👀 Stai guardando la partita</p>
-        <p className="text-xs text-stone-500">Ti siedi al prossimo tavolo: le carte degli altri le vedi solo allo showdown.</p>
+      <div className="safe-b relative z-20 flex items-center gap-3 border-t border-white/10 bg-ink-900/90 px-4 pt-3 backdrop-blur">
+        <div className="min-w-0 flex-1 text-center">
+          <p className="text-sm font-bold text-stone-300">👀 Stai guardando la partita</p>
+          <p className="text-xs text-stone-500">Ti siedi al prossimo tavolo: le carte degli altri le vedi solo allo showdown.</p>
+        </div>
+        {call && <MicToggle call={call} size={38} />}
       </div>
     );
   }
@@ -678,6 +722,7 @@ function MyPanel({ s, c, me, now, seated, playerOf, nameOf, run }) {
             <span className="flex min-w-0 items-center gap-1.5 self-center">
               <span className="truncate text-sm font-extrabold">{playerOf(me).name}</span>
               {isBtn && <Dealer />}
+              {call && <MicToggle call={call} size={28} />}
             </span>
             <span className={`font-display text-2xl tabular-nums leading-none ${p.out ? 'text-stone-500' : 'text-accent-300'}`}>{p.out ? `${p.place}°` : chips(p.chips)}</span>
           </div>

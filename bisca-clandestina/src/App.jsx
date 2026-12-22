@@ -25,6 +25,8 @@ import { inviteDue, newArrivals, arrivals, arrivalKey } from './lib/tickets.js';
 import { CHANGELOG, LATEST, unseenSince } from './lib/changelog.js';
 import { newerBuildAvailable } from './lib/update.js';
 import { Avatar } from './components/ui.jsx';
+import { useCall, leaveCall, callKey } from './lib/call.js';
+import { CallBar } from './components/poker/Call.jsx';
 
 const TABS = [
   { id: 'home', label: 'Serata', icon: CalendarDays },
@@ -74,6 +76,13 @@ const Scene = () => (
 
 export default function App() {
   const { me, sync, syncEnabled, syncNow, playerById, next, cfg, players, access } = useStore();
+  // la chiamata del tavolo resta accesa anche fuori dal tavolo; si chiude se cambio gruppo o giocatore, o se esco
+  const callNow = useCall();
+  useEffect(() => {
+    if (callNow.status === 'off') return;
+    if (!syncEnabled || callNow.key !== callKey(cfg) || (callNow.me && callNow.me.pid !== me)) leaveCall();
+  }, [syncEnabled, cfg.url, cfg.room, me, callNow.status]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => leaveCall(), []);
   const locked = access.status === 'ok'; // con l'account: il tuo giocatore lo decide il server
   // chi è online: un battito ogni 30 secondi finché l'app è aperta (vedi lib/presence.js)
   usePresenceEngine(cfg, me, players.map((p) => p.id));
@@ -200,6 +209,9 @@ export default function App() {
     setTicketSeen(next.id);
   };
   const overlay = onboard || tutorial || news?.list || install || whoAmI || settings || results || gufa || pokerTid || online || bar;
+  // fuori dal tavolo: la barra verde della chiamata sopra le schede (gli avvisi salgono sopra di lei)
+  const callBar = !pokerTid && callNow.status !== 'off';
+  const toastBottom = `calc(max(env(safe-area-inset-bottom), 14px) + ${callBar ? '9.4rem' : '5.5rem'})`;
   const showInvite = !overlay && inviteDue({ next, me, seen: ticketSeen });
   const arrivedPlayers = (arrived?.ids || []).map((id) => playerById(id)).filter(Boolean);
 
@@ -239,7 +251,7 @@ export default function App() {
           </div>
         </header>
 
-        <main className="flex-1 px-4 pb-36 pt-2">
+        <main className={`flex-1 px-4 pt-2 ${callBar ? 'pb-52' : 'pb-36'}`}>
           {tab === 'home' && <NextNight onResults={() => setResults({})} onNeedMe={() => setWhoAmI(true)} onHelp={() => setTutorial(true)} onInstall={() => setInstall(true)} />}
           {tab === 'rank' && <Standings onGufa={setGufa} onResults={() => setResults({})} onEditNight={(night) => setResults({ night })} />}
           {tab === 'poker' && <Poker onOpen={setPokerTid} onNeedMe={() => setWhoAmI(true)} onSettings={() => setSettings(true)} />}
@@ -270,6 +282,7 @@ export default function App() {
       </div>
 
       {pokerTid && !onboard && !tutorial && <PokerTable tid={pokerTid} onClose={() => setPokerTid(null)} onNeedMe={() => setWhoAmI(true)} />}
+      {!pokerTid && <CallBar onOpen={() => callNow.tid && setPokerTid(callNow.tid)} bottom="calc(max(env(safe-area-inset-bottom), 14px) + 5.2rem)" />}
       {results && <ResultForm night={results.night} onClose={() => setResults(null)} />}
       {settings && (
         <Settings
@@ -295,7 +308,7 @@ export default function App() {
           key={arrived.k}
           role="status"
           className="pointer-events-none fixed inset-x-4 z-[45] mx-auto flex max-w-sm animate-toast-in items-center gap-3 rounded-2xl border border-ok-400/50 bg-ink-900/95 p-3 shadow-2xl shadow-black/60 backdrop-blur"
-          style={{ bottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 5.5rem)' }}
+          style={{ bottom: toastBottom }}
         >
           <Avatar p={arrivedPlayers[0]} size={38} />
           <span className="min-w-0 flex-1 text-sm leading-snug">
@@ -313,7 +326,7 @@ export default function App() {
             setPokerNews(null);
           }}
           className="fixed inset-x-4 z-[45] mx-auto flex max-w-sm animate-toast-in items-center gap-3 rounded-2xl border border-accent-400/50 bg-ink-900/95 p-3 text-left shadow-2xl shadow-black/60 backdrop-blur"
-          style={{ bottom: 'calc(max(env(safe-area-inset-bottom), 14px) + 5.5rem)' }}
+          style={{ bottom: toastBottom }}
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-accent-400 to-accent-600 text-xl text-accent-on">♠</span>
           <span className="min-w-0 flex-1 text-sm leading-snug">

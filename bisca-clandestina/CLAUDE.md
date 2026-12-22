@@ -17,6 +17,11 @@
 - Chat del tavolo: `src/lib/chat.js` (righe `<gruppo>~chat~<tavolo>~<msg>` in `rooms`, audio dei vocali a parte in `~voce~`), `src/lib/voice.js` (microfono,
   codec IMA ADPCM a 16 kHz, riproduzione con un solo `<audio>`), `src/components/poker/Chat.jsx`. La tabella `rooms` non permette di cancellare:
   l'audio vecchio si svuota con un PATCH (`dropOldVoices`). Non usare MediaRecorder: iPhone e Android registrano in formati che l'altro non sempre suona.
+- Chiamata del tavolo (telefonata dal vivo): `src/lib/call.js` (WebRTC, ognuno collegato con ognuno; una chiamata alla volta, vive anche fuori dal tavolo),
+  `src/components/poker/Call.jsx` (tasto 📞, foglio, microfono accanto al nome, barra verde in `App.jsx`). Righe in `rooms` sotto `<gruppo>~chat~!call~<tavolo>~`
+  (`in~<pid>` = sono in chiamata, `to~<a>~<da>~<msg>` = offerta/risposta): stanno sotto `chat~` perché il server v3 controlla `data.pid` = chi scrive,
+  e chi legge scarta le righe col pid dell'id diverso da `data.pid` (`cleanEntry`/`cleanSignal`). "!call" non è mai un id di tavolo: `readChat` non le vede.
+  Solo STUN pubblici, niente TURN (per provare altri server: localStorage `bisca.v1.ice`, un array di RTCIceServer). In chiamata la chat non registra vocali.
 - Chi deve a chi: `src/lib/poker/settle.js` (conto a fine partita, righe `<gruppo>~pagato~<tavolo>~<chi paga>~<chi riceve>` in `rooms`), `src/components/poker/Settle.jsx`.
   Non cambiare l'algoritmo di `settleTable`: i segni «pagato» sono legati alle coppie chi paga → chi riceve. Vale per i tavoli finiti dopo `SETTLE_FROM`.
 - Puntate al tavolo: fiches e tasti veloci in `src/lib/poker/bets.js` (solo interfaccia: partono le solite mosse bet/raise/call/allin), disegni in `Cards.jsx`.
