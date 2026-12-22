@@ -38,7 +38,7 @@ export const PAYOUTS = [
 export const REBUY_MS = 30000; // tempo per decidere se rientrare
 // Tavoli nuovi (cfg.askShow): dopo una mano vinta senza showdown si può chiedere a chi ha vinto di mostrare le carte
 export const ASK_MS = 40000; // tempo per chiedere (poi si riparte comunque)
-export const LOOK_MS = 10000; // carte mostrate: tempo per guardarle
+export const LOOK_MS = 2000; // carte mostrate: 2 secondi per guardarle, poi la mano nuova parte da sola
 export const NOSHOW_MS = 1000; // "non le mostro": si riparte quasi subito
 // pause (ora del server) prima delle mosse automatiche
 export const T = { first: 2500, board: 1000, runout: 1800, show: 700, afterFold: 2600, afterShow: 5500, away: 1500, end: 2500 };
@@ -552,7 +552,7 @@ function pass(s, a, at) {
 
 /**
  * Quando parte la prossima mano dopo una mano vinta senza showdown (tavoli con askShow):
- * - chi ha vinto le mostra: LOOK_MS per guardarle (meno, se tutti quelli in mano hanno passato);
+ * - chi ha vinto le mostra: LOOK_MS per guardarle, poi si riparte (niente "passa": il tempo è già corto);
  * - chi ha vinto non le mostra (o passa): subito;
  * - tutti gli altri hanno passato e nessuno aspetta una risposta: subito;
  * - altrimenti alla fine della finestra (ASK_MS). Mai prima della pausa di sempre (T.afterFold).
@@ -563,7 +563,7 @@ function askUntil(s, g) {
   const min = t0 + T.afterFold;
   const here = s.ps.filter((p) => L.pids.includes(p.pid) && !p.out && !p.away);
   const passed = new Set(L.passed || []);
-  if (L.showAt) return here.every((p) => passed.has(p.pid)) ? Math.max(min, (L.passAt || 0) + 300, L.showAt + 1500) : L.showAt + LOOK_MS;
+  if (L.showAt) return Math.max(min, L.showAt + LOOK_MS);
   if (L.noshow) return Math.max(min, L.noshow + NOSHOW_MS);
   const asking = !player(s, winner)?.away && (L.asks || []).some((pid) => !passed.has(pid));
   if (!asking && here.every((p) => p.pid === winner || passed.has(p.pid))) return Math.max(min, (L.passAt || t0) + 300);

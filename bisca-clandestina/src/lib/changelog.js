@@ -17,6 +17,13 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 23,
+    title: 'Fammi vedere, ma veloce',
+    items: [
+      { icon: '👀', title: 'Carte mostrate: 2 secondi', text: 'Quando chi ha vinto mostra le carte che avevate chiesto di vedere, restano scoperte 2 secondi e poi la mano nuova parte da sola: niente più «Passa alla mano successiva» in quel momento.', action: 'poker' },
+    ],
+  },
+  {
     v: 22,
     title: 'Le fiches le scegliete voi',
     items: [
