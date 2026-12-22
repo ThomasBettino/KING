@@ -11,6 +11,13 @@ import { bestHand, validCard } from './cards.js';
 export const START_CHIPS = 5000;
 /** Tavoli senza cfg.chips nelle regole: si scrive da sempre, ma se ce ne fosse uno si rigioca con le fiches di allora */
 export const OLD_START_CHIPS = 10000;
+/** Le fiches di partenza che si scelgono con un tocco quando si apre un tavolo (si può scrivere anche un altro numero) */
+export const START_CHOICES = [2000, 5000, 10000, 20000];
+/** Le fiches di partenza scritte a mano: a multipli di 100 (la fiche più piccola), tra 1.000 e 1.000.000; null se non è un numero */
+export function cleanStartChips(v) {
+  const n = Math.round(Number(String(v).replace(/[.\s]/g, '').replace(',', '.')) / 100) * 100;
+  return Number.isFinite(n) && n > 0 ? Math.min(1000000, Math.max(1000, n)) : null;
+}
 /** Bui per livello [piccolo, grande] */
 export const LEVELS = [
   [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [400, 800], [500, 1000],

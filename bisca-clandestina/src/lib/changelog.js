@@ -17,6 +17,13 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 22,
+    title: 'Le fiches le scegliete voi',
+    items: [
+      { icon: '🎚️', title: 'Con quante fiches si parte', text: 'Quando apri un tavolo scegli le fiches a testa: 2.000, 5.000, 10.000, 20.000 o il numero che volete. Più fiches, partita più lunga: decidete in base a quanti siete e a quanto tempo avete. Nella lista dei tavoli si vede con quante si parte.', action: 'poker' },
+    ],
+  },
+  {
     v: 21,
     title: 'Fiches nuove',
     items: [
