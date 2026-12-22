@@ -109,8 +109,8 @@ export default function Rules({ onClose }) {
       <Sec title="Fammi vedere!">
         <p>
           Se una mano finisce senza showdown (tutti hanno lasciato), chi era in mano ha <b>40 secondi</b> per toccare «Chiedi di mostrare le carte».
-          Chi ha vinto sceglie: le mostra (restano scoperte <b>10 secondi</b>) oppure no, e si riparte subito.
-          C’è sempre «Passa alla mano successiva»: quando l’hanno toccato tutti, la mano nuova parte senza aspettare.
+          Chi ha vinto sceglie: le mostra (restano scoperte <b>2 secondi</b>, poi la mano nuova parte da sola) oppure no, e si riparte subito.
+          Finché non le ha mostrate c’è «Passa alla mano successiva»: quando l’hanno toccato tutti, la mano nuova parte senza aspettare.
         </p>
       </Sec>
 

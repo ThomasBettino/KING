@@ -779,9 +779,8 @@ function ShowAsk({ W, s, me, now, nameOf, c, run, canShow }) {
   let text;
   const buttons = [];
   if (W.showAt) {
+    // carte mostrate: si guardano 2 secondi e la mano nuova parte da sola (niente "passa")
     text = iWon ? '👀 Hai mostrato le tue carte' : `👀 ${wName} mostra le carte`;
-    if (inHand && !passed) buttons.push(passBtn);
-    else if (inHand) text += ': aspetto gli altri';
   } else if (W.noshow) {
     text = iWon ? '🙈 Non le hai mostrate' : `🙈 ${wName} non le mostra`;
   } else if (iWon) {

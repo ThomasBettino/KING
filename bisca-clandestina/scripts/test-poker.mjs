@@ -774,7 +774,7 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
     assert.equal(W.next, S.s.lastEndAt + ASK_MS);
     assert.deepEqual([nextSys(S.s, S.now).kind, nextSys(S.s, S.now).at], ['deal', S.s.lastEndAt + ASK_MS]);
   }
-  // chi ha perso chiede, chi ha vinto le mostra: 10 secondi per guardarle (meno se tutti passano)
+  // chi ha perso chiede, chi ha vinto le mostra: 2 secondi per guardarle e si riparte da sola
   {
     const S = table(43);
     const [w, [l1, l2]] = fold2(S);
@@ -787,12 +787,15 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
     assert.ok(showOwn(S, w, 2000));
     const showAt = S.now;
     assert.deepEqual(S.s.last.shown[w], S.hole(S.s.last.dseq, w));
-    assert.deepEqual([askWindow(S.s).showAt, askWindow(S.s).next], [showAt, showAt + LOOK_MS]);
+    assert.equal(LOOK_MS, 2000);
+    const look = Math.max(S.s.lastEndAt + T.afterFold, showAt + LOOK_MS);
+    assert.deepEqual([askWindow(S.s).showAt, askWindow(S.s).next], [showAt, look]);
+    assert.deepEqual([nextSys(S.s, S.now).kind, nextSys(S.s, S.now).at], ['deal', look], 'la mano nuova parte da sola dopo 2 secondi');
     assert.ok(!S.push({ type: 'ask', pid: l2 }), 'le ha già mostrate');
-    assert.ok(S.push({ type: 'pass', pid: l1 }));
-    assert.equal(askWindow(S.s).next, showAt + LOOK_MS, 'manca chi ha vinto');
-    assert.ok(S.push({ type: 'pass', pid: w }), 'dopo averle mostrate, chi ha vinto passa come gli altri');
-    assert.equal(askWindow(S.s).next, Math.max(S.s.lastEndAt + T.afterFold, S.now + 300, showAt + 1500));
+    // un "passa" di un'app vecchia vale ancora, ma non cambia niente
+    assert.ok(S.push({ type: 'pass', pid: l1 }, 100));
+    assert.ok(S.push({ type: 'pass', pid: w }, 100), 'dopo averle mostrate, chi ha vinto passa come gli altri');
+    assert.equal(askWindow(S.s).next, look);
     S.run();
     assert.equal(S.h?.n, 2, 'nuova mano');
     assert.equal(askWindow(S.s), null);
