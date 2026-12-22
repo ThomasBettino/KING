@@ -888,8 +888,8 @@ assert.ok(!sameName('Marco', 'Marco B'));
 
   // la query del giro: chi c'è e le offerte per me dopo since, in una richiesta sola
   const q = decodeURIComponent(C.callQuery(room, tid, 'me', Date.UTC(2026, 0, 2, 3, 4, 5)));
-  assert.equal(q, 'or=(id.like."gruppo~chat~!call~tab1~in~*",and(id.like."gruppo~chat~!call~tab1~to~me~*",updated_at.gt."2026-01-02T03:04:05.000Z"))&select=id,data,updated_at&order=updated_at.asc&limit=300');
-  assert.equal(decodeURIComponent(C.callQuery(room, tid, 'me', 0)), 'or=(id.like."gruppo~chat~!call~tab1~in~*",id.like."gruppo~chat~!call~tab1~to~me~*")&select=id,data,updated_at&order=updated_at.asc&limit=300');
+  assert.equal(q, 'or=(id.like."gruppo~chat~!call~tab1~in~*",and(id.like."gruppo~chat~!call~tab1~to~me~*",updated_at.gt."2026-01-02T03:04:05.000Z"),id.eq."gruppo~turn")&select=id,data,updated_at&order=updated_at.asc&limit=300');
+  assert.equal(decodeURIComponent(C.callQuery(room, tid, 'me', 0)), 'or=(id.like."gruppo~chat~!call~tab1~in~*",id.like."gruppo~chat~!call~tab1~to~me~*",id.eq."gruppo~turn")&select=id,data,updated_at&order=updated_at.asc&limit=300');
   assert.equal(decodeURIComponent(C.callQuery(room, tid, null)), 'id=like.gruppo~chat~!call~tab1~in~*&select=id,data&limit=100');
   // caratteri strani nel codice del gruppo: tra virgolette, con \ davanti a " e \ (provato anche contro PostgREST vero)
   assert.equal(decodeURIComponent(C.callQuery('a"b\\c,d', tid, null)), 'id=like.a"b\\\\c,d~chat~!call~tab1~in~*&select=id,data&limit=100');
@@ -897,6 +897,59 @@ assert.ok(!sameName('Marco', 'Marco B'));
   assert.ok(!/[\s"]/.test(C.callQuery('a"b c(d),e', tid, 'me', 5)), 'spazi e virgolette codificati per l’URL');
   assert.equal(C.callKey({ url: 'abc.supabase.co/rest/v1/', room: 'r' }), 'https://abc.supabase.co|r');
   assert.match(C.newSid(), /^[a-z0-9]{12,}$/);
+
+  // il server di appoggio (TURN): scritto a mano, incollato dal sito, ripulito dal server
+  assert.equal(C.turnId('gruppo'), 'gruppo~turn');
+  assert.deepEqual(C.parseTurnInput({ server: ' relay1.expressturn.com:3478 ', username: ' ef123 ', password: 'segreto ' }), [
+    { urls: ['turn:relay1.expressturn.com:3478?transport=udp', 'turn:relay1.expressturn.com:3478?transport=tcp'], username: 'ef123', credential: 'segreto' },
+  ]);
+  assert.deepEqual(C.parseTurnInput({ server: 'turn.esempio.it', username: 'u', password: 'p' })[0].urls, ['turn:turn.esempio.it:3478?transport=udp', 'turn:turn.esempio.it:3478?transport=tcp'], 'senza porta: 3478');
+  assert.deepEqual(C.parseTurnInput({ server: 'a.it:80, turns:a.it:443?transport=tcp\nturn:a.it:53?transport=udp', username: 'u', password: 'p' })[0].urls, ['turn:a.it:80?transport=udp', 'turn:a.it:80?transport=tcp', 'turns:a.it:443?transport=tcp'], 'più indirizzi; la porta 53 si salta');
+  const metered = `const peerConfiguration = {
+    iceServers: [
+      { urls: "stun:stun.relay.metered.ca:80" },
+      { urls: "turn:global.relay.metered.ca:80", username: "abc123", credential: "xyz789" },
+      { urls: "turn:global.relay.metered.ca:80?transport=tcp", username: "abc123", credential: "xyz789" },
+      { urls: "turns:global.relay.metered.ca:443?transport=tcp", username: "abc123", credential: "xyz789" },
+    ],
+  };`;
+  const mt = C.parseTurnInput({ server: metered });
+  assert.equal(mt.length, 3);
+  assert.deepEqual(mt[0], { urls: ['turn:global.relay.metered.ca:80'], username: 'abc123', credential: 'xyz789' });
+  const json = JSON.stringify({ iceServers: [{ urls: ['turn:x.it:3478?transport=udp', 'turn:x.it:53?transport=udp'], username: 'a', credential: 'b' }] });
+  assert.deepEqual(C.parseTurnInput({ server: json }), [{ urls: ['turn:x.it:3478?transport=udp'], username: 'a', credential: 'b' }], 'JSON incollato, senza la porta 53');
+  assert.throws(() => C.parseTurnInput({ server: '', username: 'u', password: 'p' }), /indirizzo del server/);
+  assert.throws(() => C.parseTurnInput({ server: 'relay.it:3478', username: '', password: 'p' }), /utente e password/);
+  assert.throws(() => C.parseTurnInput({ server: 'relay.it:99999', username: 'u', password: 'p' }), /Non capisco/);
+  assert.deepEqual(C.parseTurnInput({ server: 'TURN server: relay1.expressturn.com:3478', username: 'u', password: 'p' })[0].urls, ['turn:relay1.expressturn.com:3478?transport=udp', 'turn:relay1.expressturn.com:3478?transport=tcp'], 'le parole intorno si saltano');
+  assert.throws(() => C.parseTurnInput({ server: 'relay.it:53', username: 'u', password: 'p' }), /porta 53/);
+  assert.throws(() => C.parseTurnInput({ server: 'ciao come va', username: 'u', password: 'p' }), /Non capisco/);
+  assert.throws(() => C.parseTurnInput({ server: '{ urls: "stun:solo.stun:3478" }' }), /Nel testo incollato/);
+  assert.throws(() => C.parseTurnInput({ server: 'turn:a.it:53', username: 'u', password: 'p' }), /porta 53/);
+  // dal server: solo indirizzi turn buoni, al massimo 6, con utente e password
+  assert.equal(C.cleanTurn(null), null);
+  assert.equal(C.cleanTurn({ servers: 'no' }), null);
+  assert.deepEqual(C.cleanTurn({ servers: [], by: 't', name: 'Thomas', at: 5 }), { servers: [], by: 't', name: 'Thomas', at: 5 });
+  const many = Array.from({ length: 9 }, (_, i) => `turn:h${i}.it:3478`);
+  assert.equal(C.cleanTurn({ servers: [{ urls: many, username: 'u', credential: 'p' }] }).servers[0].urls.length, 6);
+  assert.deepEqual(C.cleanTurn({ servers: [{ urls: 'turn:a.it:3478', username: 'u', credential: 'p' }, { urls: ['javascript:alert(1)', 'turn:b.it:3478'], username: 'u' }, { urls: ['turn:c.it:1'], username: 'u', credential: 'p' }] }).servers, [
+    { urls: ['turn:a.it:3478'], username: 'u', credential: 'p' },
+    { urls: ['turn:c.it:1'], username: 'u', credential: 'p' },
+  ]);
+  assert.equal(C.turnHost(C.cleanTurn({ servers: [{ urls: ['turns:relay1.expressturn.com:443?transport=tcp'], username: 'u', credential: 'p' }] })), 'relay1.expressturn.com');
+  assert.equal(C.turnHost(null), '');
+  // i server per WebRTC: gli STUN di sempre più quello del gruppo
+  assert.deepEqual(C.iceFor(null), C.ICE_DEFAULT);
+  const tt = { servers: [{ urls: ['turn:a.it:3478'], username: 'u', credential: 'p' }] };
+  assert.deepEqual(C.iceFor(tt, []), tt.servers);
+  assert.equal(C.iceFor(tt).length, C.ICE_DEFAULT.length + 1);
+  // le strade di un telefono, dalla sua descrizione
+  const sdp = ['v=0', 'a=candidate:1 1 udp 2122260223 192.168.1.20 54321 typ host generation 0', 'a=candidate:2 1 udp 1686052607 93.40.1.2 54321 typ srflx raddr 192.168.1.20 rport 54321', 'a=candidate:3 1 udp 2122260223 4b1c2d3e-aaaa.local 6000 typ host', 'a=candidate:4 1 udp 41885439 1.2.3.4 50000 typ relay raddr 0.0.0.0 rport 0'].join('\r\n');
+  assert.deepEqual(C.sdpRoutes(sdp), { host: true, mdns: true, srflx: true, relay: true });
+  assert.deepEqual(C.sdpRoutes('v=0\r\na=candidate:3 1 udp 2122260223 4b1c.local 6000 typ host'), { host: false, mdns: true, srflx: false, relay: false });
+  assert.equal(C.routesText(C.sdpRoutes(sdp)), 'casa, casa (nascosta), internet, server');
+  assert.equal(C.routesText(C.sdpRoutes('')), 'nessuna');
+  assert.equal(C.routesText(null), '?');
 
   // fuori dal browser: niente chiamate, e lo stato iniziale è spento
   assert.equal(C.callSupported(), false);

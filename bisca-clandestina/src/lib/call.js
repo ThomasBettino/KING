@@ -13,8 +13,13 @@
 //
 // Chi entra dopo chiama chi c'è già (manda l'offerta, l'altro risponde): lo decidono tutti e due allo stesso modo,
 // senza parlarsi (vedi offers). Le offerte aspettano tutti i candidati ICE (niente trickle): un'offerta e una
-// risposta bastano per collegarsi. Server STUN pubblici, nessun TURN: con certe reti mobili molto chiuse due
-// telefoni possono non riuscire a collegarsi (l'interfaccia lo dice).
+// risposta bastano per collegarsi.
+//
+// La strada: diretta quando si può (server STUN pubblici per sapere da che indirizzo si esce). Quando due telefoni
+// non riescono a parlarsi direttamente (ripetitori Wi-Fi, dati mobili, reti che isolano i dispositivi) la voce passa
+// dal "server di appoggio" (TURN) del gruppo, se qualcuno l'ha impostato: riga "<gruppo>~turn",
+// data { servers: [{ urls, username, credential }], by, name, at }, la leggono solo quelli del gruppo.
+// La voce resta cifrata da telefono a telefono (DTLS-SRTP): il server la passa senza poterla ascoltare.
 
 import { useEffect, useSyncExternalStore } from 'react';
 import { base, headers } from './remote.js';
@@ -30,8 +35,10 @@ const POLL_FAST = 1000; // mentre ci si collega
 const POLL_SLOW = 2500; // tutti collegati
 const POLL_WATCH = 6000; // fuori dalla chiamata: chi c'è dentro
 const GATHER_MS = 2500; // attesa massima dei candidati ICE prima di mandare l'offerta
+const GATHER_RELAY_MS = 5000; // col server di appoggio: si aspetta anche il suo indirizzo
+const TURN_URLS_MAX = 6;
 const ANSWER_MS = 15000; // offerta senza risposta: si riprova
-const CONNECT_MS = 20000; // risposta arrivata ma niente collegamento: si riprova
+const CONNECT_MS = 12000; // risposta arrivata ma niente collegamento: si riprova (di solito ci vogliono 1-3 secondi)
 const DISCONNECT_MS = 8000; // collegamento caduto da tanto così: si riprova
 const RETRY_MS = [0, 4000, 12000, 30000]; // attese tra un tentativo e l'altro
 const SIG_OVERLAP = 4000; // si rilegge un po' indietro: righe entrate quasi insieme
@@ -41,7 +48,7 @@ const TALK_HOLD = 700; // e resta "parla" ancora per così
 const SAMPLE_MS = 300;
 
 /** Server STUN pubblici (per sapere da che indirizzo esco). Si possono cambiare per prova in localStorage "bisca.v1.ice". */
-const ICE_DEFAULT = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }];
+export const ICE_DEFAULT = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }];
 
 /* ───────────── logica pura (testata in scripts/test-logic.mjs) ───────────── */
 
@@ -55,6 +62,101 @@ export const newSid = () => `${Date.now().toString(36)}${Math.random().toString(
 
 const str = (s, n) => (typeof s === 'string' ? s.slice(0, n) : '');
 const num = (x) => (Number.isFinite(x) ? x : 0);
+
+/* il server di appoggio (TURN) del gruppo */
+
+export const turnId = (room) => `${room}~turn`;
+// indirizzi turn:/turns: buoni; via la porta 53 (i browser la aspettano a vuoto)
+const goodTurnUrl = (u) => typeof u === 'string' && /^turns?:[^\s"'<>]{3,200}$/i.test(u) && !/:53(\?|$)/.test(u);
+
+/** La riga del server di appoggio letta dal server: { servers, by, name, at } (servers vuoto = tolto; null se non valida) */
+export function cleanTurn(d) {
+  if (!d || typeof d !== 'object' || !Array.isArray(d.servers)) return null;
+  const servers = [];
+  let left = TURN_URLS_MAX;
+  for (const x of d.servers.slice(0, 4)) {
+    if (!x || typeof x !== 'object' || typeof x.username !== 'string' || typeof x.credential !== 'string') continue;
+    const urls = (Array.isArray(x.urls) ? x.urls : [x.urls]).filter(goodTurnUrl).slice(0, left);
+    if (!urls.length) continue;
+    left -= urls.length;
+    servers.push({ urls, username: x.username.slice(0, 200), credential: x.credential.slice(0, 200) });
+  }
+  return { servers, by: str(d.by, 64), name: str(d.name, 40), at: num(d.at) };
+}
+
+/**
+ * I dati del server di appoggio scritti nel modulo: l'indirizzo ("host:porta", anche più d'uno, o indirizzi turn:/turns:),
+ * utente e password. Nel primo campo si può incollare anche tutto il pezzo "iceServers" copiato dal sito del servizio
+ * (JSON o JavaScript): utente e password si prendono da lì. Ritorna [{ urls, username, credential }] o lancia un errore da mostrare.
+ */
+export function parseTurnInput({ server = '', username = '', password = '' } = {}) {
+  const text = String(server).trim();
+  const user = String(username).trim();
+  const pass = String(password).trim();
+  if (/urls/.test(text) && /[{]/.test(text)) {
+    const out = [];
+    for (const block of text.match(/\{[^{}]*\}/g) || []) {
+      const urls = [...block.matchAll(/(turns?:[^"'\s,\]]+)/gi)].map((m) => m[1]).filter(goodTurnUrl);
+      const u = /username["']?\s*:\s*["']([^"']+)["']/.exec(block);
+      const p = /credential["']?\s*:\s*["']([^"']+)["']/.exec(block);
+      if (urls.length && u && p) out.push({ urls, username: u[1], credential: p[1] });
+    }
+    const t = cleanTurn({ servers: out });
+    if (!t.servers.length) throw new Error('Nel testo incollato non trovo indirizzi turn: con utente (username) e password (credential).');
+    return t.servers;
+  }
+  if (!text) throw new Error('Scrivi l’indirizzo del server (tipo relay1.expressturn.com:3478).');
+  if (!user || !pass) throw new Error('Servono anche utente e password del server.');
+  // si prendono gli indirizzi buoni e si saltano le altre parole (es. "TURN server: relay1.expressturn.com:3478")
+  const urls = [];
+  const parts = text.split(/[\s,;]+/).filter(Boolean);
+  let port53 = false;
+  for (const part of parts) {
+    if (/^turns?:/i.test(part)) {
+      if (/:53(\?|$)/.test(part)) port53 = true; // la porta 53 i telefoni non la usano: si salta
+      else if (goodTurnUrl(part)) urls.push(part);
+      continue;
+    }
+    const m = /^(?:[a-z]+:\/\/)?([a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+)(?::(\d{1,5}))?\/?$/i.exec(part); // un nome col punto o un IP
+    if (!m || (m[2] && (+m[2] < 1 || +m[2] > 65535))) continue;
+    if (m[2] === '53') {
+      port53 = true;
+      continue;
+    }
+    const host = m[1];
+    const port = m[2] || '3478';
+    urls.push(`turn:${host}:${port}?transport=udp`, `turn:${host}:${port}?transport=tcp`);
+  }
+  if (!urls.length && port53) throw new Error('Questo indirizzo non va bene: la porta 53 i telefoni non la usano, mettine un’altra (tipo 3478).');
+  if (!urls.length) throw new Error(`Non capisco l’indirizzo «${parts[0].slice(0, 60)}»: scrivilo tipo relay1.expressturn.com:3478.`);
+  return cleanTurn({ servers: [{ urls: [...new Set(urls)], username: user, credential: pass }] }).servers;
+}
+
+/** Il nome del server di appoggio da mostrare (es. relay1.expressturn.com) */
+export const turnHost = (turn) => {
+  const u = turn && turn.servers && turn.servers[0] && turn.servers[0].urls[0];
+  const m = u && /^turns?:([^:?]+)/i.exec(u);
+  return m ? m[1] : '';
+};
+
+/** I server da dare a WebRTC: gli STUN di sempre (o quelli di prova in localStorage) più il server di appoggio del gruppo */
+export function iceFor(turn, base = ICE_DEFAULT) {
+  return [...base, ...(turn && Array.isArray(turn.servers) ? turn.servers : [])];
+}
+
+/** Che strade ha un lato del collegamento, dalle righe a=candidate di una descrizione SDP: { host, mdns, srflx, relay } */
+export function sdpRoutes(sdp) {
+  const out = { host: false, mdns: false, srflx: false, relay: false };
+  for (const m of String(sdp || '').matchAll(/^a=candidate:\S+ \d+ \S+ \d+ (\S+) \d+ typ (host|srflx|prflx|relay)/gm)) {
+    if (m[2] === 'host') out[/\.local$/i.test(m[1]) ? 'mdns' : 'host'] = true;
+    else out[m[2] === 'relay' ? 'relay' : 'srflx'] = true;
+  }
+  return out;
+}
+
+/** Le strade in parole (per capire perché due telefoni non si collegano): "casa, internet, server" */
+export const routesText = (r) =>
+  r ? [r.host && 'casa', r.mdns && 'casa (nascosta)', r.srflx && 'internet', r.relay && 'server'].filter(Boolean).join(', ') || 'nessuna' : '?';
 
 /** Una riga "sono in chiamata" letta dal server: { pid, name, sid, since, at, n, mute } (null se non è valida o è falsa) */
 export function cleanEntry(row, room, tid) {
@@ -118,7 +220,9 @@ export function callQuery(room, tid, me, since = 0) {
   const roster = `id.like.${quoted(likePattern(rosterPrefix(room, tid)))}`;
   let sig = `id.like.${quoted(likePattern(signalPrefix(room, tid, me)))}`;
   if (since > 0) sig = `and(${sig},updated_at.gt.${quoted(new Date(since).toISOString())})`;
-  return `or=${encodeURIComponent(`(${roster},${sig})`)}&select=id,data,updated_at&order=updated_at.asc&limit=300`;
+  // e il server di appoggio del gruppo: se qualcuno lo imposta durante la chiamata, vale subito
+  const turn = `id.eq.${quoted(turnId(room))}`;
+  return `or=${encodeURIComponent(`(${roster},${sig},${turn})`)}&select=id,data,updated_at&order=updated_at.asc&limit=300`;
 }
 
 /* ───────────── chiamate a Supabase ───────────── */
@@ -160,6 +264,72 @@ export async function writeSignal(cfg, tid, data) {
   }
 }
 
+/** Il server di appoggio del gruppo (null se nessuno l'ha mai impostato) */
+export async function readTurn(cfg) {
+  const rows = await get(cfg, `id=eq.${encodeURIComponent(turnId(cfg.room))}&select=data`);
+  return rows[0] ? cleanTurn(rows[0].data) : null;
+}
+
+/** Imposta (o toglie, con servers vuoto) il server di appoggio per tutto il gruppo. who: { pid, name } */
+export async function saveTurn(cfg, servers, who) {
+  const data = { servers, by: who.pid, name: str(who.name, 40), at: serverNow() };
+  const r = await fetch(`${base(cfg)}/rest/v1/rooms?on_conflict=id`, {
+    method: 'POST',
+    headers: headers(cfg, { Prefer: 'resolution=merge-duplicates,return=minimal' }),
+    body: JSON.stringify({ id: turnId(cfg.room), data }),
+  });
+  if (!r.ok) {
+    if (r.status === 401) tokenMaybeExpired();
+    throw new Error(`Supabase ${r.status}`);
+  }
+  const t = cleanTurn(data);
+  if (call && call.cfg.room === cfg.room && call.key === callKey(cfg)) applyTurn(call, t);
+  return t;
+}
+
+/**
+ * Prova il server di appoggio da questo telefono (niente microfono): chiede un indirizzo al server e aspetta
+ * che arrivi. { ok: true } oppure { ok: false, why: 'timeout' (non risponde) | 'refused' (non accetta i dati) | 'error' }
+ */
+export function testTurn(servers, ms = 8000) {
+  return new Promise((resolve) => {
+    let pc;
+    try {
+      pc = new RTCPeerConnection({ iceServers: servers, iceTransportPolicy: 'relay' });
+    } catch {
+      resolve({ ok: false, why: 'error' });
+      return;
+    }
+    let done = false;
+    const finish = (r) => {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      try {
+        pc.close();
+      } catch {
+        /* già chiuso */
+      }
+      resolve(r);
+    };
+    const t = setTimeout(() => finish({ ok: false, why: 'timeout' }), ms);
+    let refused = false; // il server ha risposto "utente o password sbagliati"
+    pc.onicecandidate = (e) => {
+      if (e.candidate && isRelay(e.candidate)) finish({ ok: true });
+    };
+    pc.onicecandidateerror = (e) => {
+      if (e && (e.errorCode === 401 || e.errorCode === 403 || e.errorCode === 431)) refused = true;
+    };
+    pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && finish({ ok: false, why: refused ? 'refused' : 'timeout' });
+    pc.createDataChannel('prova');
+    pc.createOffer()
+      .then((o) => pc.setLocalDescription(o))
+      .catch(() => finish({ ok: false, why: 'error' }));
+  });
+}
+
+const isRelay = (c) => c.type === 'relay' || / typ relay /.test(c.candidate || '');
+
 /** L'ora dell'ultima offerta o risposta per me a quel tavolo (0 se non ce ne sono): da lì in poi si leggono le nuove */
 export async function lastSignalAt(cfg, tid, me) {
   const rows = await get(cfg, `id=like.${encodeURIComponent(likePattern(signalPrefix(cfg.room, tid, me)))}&select=updated_at&order=updated_at.desc&limit=1`);
@@ -193,7 +363,8 @@ const blankState = (rosters = {}) => ({
   needTap: false, // il telefono non fa partire l'audio da solo: serve un tocco
   micOff: false, // il microfono si è spento (un'altra app, una telefonata…)
   net: false, // non riesco a parlare con Supabase (chi è già collegato si sente lo stesso)
-  peers: [], // [{ pid, name, state: 'connecting' | 'connected' | 'failed', talking, mute }]
+  relay: false, // c'è il server di appoggio del gruppo
+  peers: [], // [{ pid, name, state: 'connecting' | 'connected' | 'failed', talking, mute, route: 'direct' | 'relay' | null, why }]
   rosters, // { "<gruppo>|<tavolo>": { list: [{ pid, name, mute, since }], ready } }
 });
 let st = blankState();
@@ -221,7 +392,8 @@ function setRoster(k, list) {
 export const callSupported = () =>
   typeof window !== 'undefined' && typeof window.RTCPeerConnection === 'function' && !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
 
-function iceServers() {
+/** Gli STUN da usare: quelli di sempre, o quelli di prova in localStorage "bisca.v1.ice" */
+function stunBase() {
   try {
     const x = JSON.parse(localStorage.getItem('bisca.v1.ice'));
     if (Array.isArray(x)) return x;
@@ -229,6 +401,19 @@ function iceServers() {
     /* quelli di sempre */
   }
   return ICE_DEFAULT;
+}
+
+/** Il server di appoggio del gruppo per la chiamata in corso (anche cambiato a chiamata iniziata) */
+function applyTurn(c, turn) {
+  const sig = JSON.stringify(turn ? turn.servers : []);
+  if (sig === c.turnSig) return;
+  const changed = c.turnSig != null;
+  c.turnSig = sig;
+  c.ice = iceFor(turn, stunBase());
+  c.relay = !!(turn && turn.servers.length);
+  // chi non è ancora collegato riprova subito con la strada nuova (tocca a chi manda l'offerta)
+  if (changed) for (const p of c.peers.values()) if (p.role === 'offer' && p.phase !== 'connected') startOffer(c, p);
+  if (st.relay !== c.relay) set({ relay: c.relay });
 }
 
 /* ───────────── il motore: la chiamata in corso ───────────── */
@@ -270,8 +455,9 @@ export async function joinCall(cfg, tid, who, { title = '' } = {}) {
   if (joining !== token) return abort(null); // ha riattaccato mentre il telefono chiedeva il microfono
   let rows;
   let cursor;
+  let turn;
   try {
-    [rows, cursor] = await Promise.all([get(cfg, callQuery(cfg.room, tid, null)), lastSignalAt(cfg, tid, who.pid)]);
+    [rows, cursor, turn] = await Promise.all([get(cfg, callQuery(cfg.room, tid, null)), lastSignalAt(cfg, tid, who.pid), readTurn(cfg).catch(() => null)]);
   } catch {
     abort('Non riesco a collegarmi: controlla la connessione e riprova.');
     return;
@@ -311,8 +497,12 @@ export async function joinCall(cfg, tid, who, { title = '' } = {}) {
     fails: 0,
     closed: false,
     tick: 0,
+    ice: null,
+    relay: false,
+    turnSig: null,
   };
   call = c;
+  applyTurn(c, turn);
   syncPeers(c, now); // a chi c'è già l'offerta parte subito (chi entra dopo chiama)
   watchTrack(c);
   if (typeof window !== 'undefined') window.addEventListener('pagehide', onPageHide);
@@ -456,6 +646,10 @@ function absorb(c, rows) {
   const entries = [];
   const sigs = [];
   for (const r of rows) {
+    if (r && r.id === turnId(room)) {
+      applyTurn(c, cleanTurn(r.data));
+      continue;
+    }
     const e = cleanEntry(r, room, c.tid);
     if (e) entries.push(e);
     else {
@@ -522,6 +716,9 @@ function syncPeers(c, now) {
       audio: null,
       talkAt: 0,
       talking: false,
+      route: null, // 'direct' | 'relay': da dove passa la voce, una volta collegati
+      mine: null, // le mie strade per questo collegamento (sdpRoutes)
+      theirs: null, // e le sue
     };
     c.peers.set(e.pid, p);
     c.fast = Date.now() + 15000;
@@ -537,11 +734,16 @@ function syncPeers(c, now) {
 function setPhase(p, phase) {
   p.phase = phase;
   p.phaseAt = Date.now();
-  if (phase !== 'connected') p.disc = 0;
+  if (phase !== 'connected') {
+    p.disc = 0;
+    p.route = null;
+  }
 }
 
 function makePc(c, p) {
-  const pc = new RTCPeerConnection({ iceServers: iceServers(), bundlePolicy: 'max-bundle', rtcpMuxPolicy: 'require' });
+  const pc = new RTCPeerConnection({ iceServers: c.ice || stunBase(), bundlePolicy: 'max-bundle', rtcpMuxPolicy: 'require' });
+  p.mine = null;
+  p.theirs = null;
   for (const t of c.stream.getAudioTracks()) pc.addTrack(t, c.stream);
   pc.ontrack = (ev) => {
     if (alive(c, p, pc)) attachAudio(c, p, (ev.streams && ev.streams[0]) || new MediaStream([ev.track]));
@@ -581,18 +783,28 @@ function dropPeer(c, p) {
   if (c.peers.get(p.pid) === p) c.peers.delete(p.pid);
 }
 
-/** Aspetta i candidati ICE (al massimo ms): l'offerta parte con tutti dentro */
-function gathered(pc, ms) {
+/**
+ * Aspetta i candidati ICE: l'offerta parte con tutti dentro. Senza server di appoggio al massimo GATHER_MS;
+ * con il server si aspetta il suo indirizzo (poi ancora un attimo), al massimo GATHER_RELAY_MS.
+ */
+function gathered(pc, relay) {
   if (pc.iceGatheringState === 'complete') return Promise.resolve();
   return new Promise((res) => {
+    let soon = null;
     const done = () => {
       clearTimeout(t);
+      clearTimeout(soon);
       pc.removeEventListener('icegatheringstatechange', on);
+      pc.removeEventListener('icecandidate', cand);
       res();
     };
     const on = () => pc.iceGatheringState === 'complete' && done();
-    const t = setTimeout(done, ms);
+    const cand = (e) => {
+      if (relay && !soon && e.candidate && isRelay(e.candidate)) soon = setTimeout(done, 400);
+    };
+    const t = setTimeout(done, relay ? GATHER_RELAY_MS : GATHER_MS);
     pc.addEventListener('icegatheringstatechange', on);
+    pc.addEventListener('icecandidate', cand);
   });
 }
 
@@ -605,8 +817,9 @@ async function startOffer(c, p) {
   setPhase(p, 'offer');
   try {
     await pc.setLocalDescription(await pc.createOffer());
-    await gathered(pc, GATHER_MS);
+    await gathered(pc, c.relay);
     if (!alive(c, p, pc)) return;
+    p.mine = sdpRoutes(pc.localDescription.sdp);
     await writeSignal(c.cfg, c.tid, { pid: c.me.pid, to: p.pid, sid: c.sid, rsid: p.sid, att, k: 'o', sdp: pc.localDescription.sdp });
     if (!alive(c, p, pc) || p.phase !== 'offer') return;
     setPhase(p, 'sent');
@@ -623,10 +836,12 @@ async function answer(c, p, s) {
   p.pc = pc;
   setPhase(p, 'answer');
   try {
+    p.theirs = sdpRoutes(s.sdp);
     await pc.setRemoteDescription({ type: 'offer', sdp: s.sdp });
     await pc.setLocalDescription(await pc.createAnswer());
-    await gathered(pc, GATHER_MS);
+    await gathered(pc, c.relay);
     if (!alive(c, p, pc)) return;
+    p.mine = sdpRoutes(pc.localDescription.sdp);
     await writeSignal(c.cfg, c.tid, { pid: c.me.pid, to: p.pid, sid: c.sid, rsid: p.sid, att: s.att, k: 'a', sdp: pc.localDescription.sdp });
     if (alive(c, p, pc) && p.phase === 'answer') setPhase(p, 'connecting');
   } catch {
@@ -648,6 +863,7 @@ function onSignal(c, s) {
   } else {
     const pc = p.pc;
     if (p.role !== 'offer' || s.att !== p.att || !pc || pc.signalingState !== 'have-local-offer') return;
+    p.theirs = sdpRoutes(s.sdp);
     pc.setRemoteDescription({ type: 'answer', sdp: s.sdp })
       .then(() => {
         if (alive(c, p, pc) && p.phase !== 'connected') setPhase(p, 'connecting');
@@ -668,12 +884,42 @@ function onPcState(c, p, pc) {
   if (!alive(c, p, pc)) return;
   const cs = linkState(pc);
   if (cs === 'connected') {
-    if (p.phase !== 'connected') setPhase(p, 'connected');
+    if (p.phase !== 'connected') {
+      setPhase(p, 'connected');
+      findRoute(c, p, pc);
+    }
     p.fails = 0;
     p.disc = 0;
   } else if (cs === 'failed') fail(c, p);
   else if (cs === 'disconnected' && p.phase === 'connected' && !p.disc) p.disc = Date.now();
   publish(c);
+}
+
+/** Da dove passa la voce: diretta o dal server di appoggio (la coppia di candidati scelta da ICE) */
+async function findRoute(c, p, pc) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const rep = await pc.getStats();
+      let pair = null;
+      rep.forEach((x) => {
+        if (x.type === 'transport' && x.selectedCandidatePairId) pair = rep.get(x.selectedCandidatePairId) || pair;
+      });
+      if (!pair) rep.forEach((x) => {
+        if (x.type === 'candidate-pair' && x.state === 'succeeded' && (x.nominated || x.selected) && !pair) pair = x;
+      });
+      const local = pair && rep.get(pair.localCandidateId);
+      const remote = pair && rep.get(pair.remoteCandidateId);
+      if (local) {
+        if (!alive(c, p, pc)) return;
+        p.route = local.candidateType === 'relay' || (remote && remote.candidateType === 'relay') ? 'relay' : 'direct';
+        publish(c);
+        return;
+      }
+    } catch {
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 700));
+  }
 }
 
 /** Collegamento non riuscito: chi offre riprova (sempre più piano), chi risponde aspetta l'offerta nuova */
@@ -831,14 +1077,21 @@ function sample(c) {
 
 function peerState(p) {
   if (p.phase === 'connected') return p.disc ? 'connecting' : 'connected';
-  if (p.phase === 'failed' && p.fails >= 2) return 'failed';
-  return 'connecting';
+  return p.fails >= 1 ? 'failed' : 'connecting'; // non ce l'ha fatta almeno una volta: si dice, intanto si riprova
 }
 
 function publish(c) {
   if (call !== c) return;
   const sorted = [...c.peers.values()].sort((a, b) => a.since - b.since || (a.pid < b.pid ? -1 : 1));
-  const peers = sorted.map((p) => ({ pid: p.pid, name: p.name, state: peerState(p), talking: p.talking, mute: p.mute }));
+  const peers = sorted.map((p) => ({
+    pid: p.pid,
+    name: p.name,
+    state: peerState(p),
+    talking: p.talking,
+    mute: p.mute,
+    route: p.phase === 'connected' ? p.route : null,
+    why: p.fails ? { mine: routesText(p.mine), theirs: routesText(p.theirs) } : null,
+  }));
   // chi vede il tavolo vede in chiamata me e quelli con cui sono collegato (o mi sto collegando)
   const list = [{ pid: c.me.pid, name: c.me.name, mute: c.mute, since: c.since }, ...sorted.map((p) => ({ pid: p.pid, name: p.name, mute: p.mute, since: p.since }))];
   const k = `${c.key}|${c.tid}`;

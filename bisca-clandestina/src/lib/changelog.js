@@ -17,6 +17,15 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 19,
+    title: 'Server di appoggio',
+    items: [
+      { icon: '🛟', title: 'Se la chiamata resta su «mi collego…»', text: 'Vuol dire che i due telefoni non trovano una strada diretta (ripetitori Wi-Fi, dati del telefono, reti che isolano i dispositivi, anche nella stessa casa). Ora la chiamata lo dice dopo pochi secondi e propone il server di appoggio.' },
+      { icon: '🔧', title: 'Si attiva una volta per tutti', text: 'Dalla chiamata tocca «Server di appoggio»: crei un account gratis su expressturn.com, copi server, utente e password e tocchi «Salva e prova». Da lì la voce passa dal server quando serve, per tutto il gruppo, e resta cifrata da telefono a telefono.' },
+      { icon: '🧭', title: 'Da dove passa la voce', text: 'Accanto a ogni persona in chiamata vedi «diretto» o «via server».' },
+    ],
+  },
+  {
     v: 18,
     title: 'Telefonata al tavolo',
     items: [
