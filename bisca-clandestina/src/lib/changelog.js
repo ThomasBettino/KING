@@ -17,6 +17,13 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 21,
+    title: 'Fiches nuove',
+    items: [
+      { icon: '🎰', title: 'Le fiches come le vostre', text: 'Al tavolo le fiches sono quelle della vostra leggenda: bianca 100, rossa 500, blu 1.000, verde 5.000, nera 10.000. Per puntare tocchi quelle (una più grande di quello che ti resta mette tutto), sul panno le pile hanno gli stessi colori.', action: 'poker' },
+    ],
+  },
+  {
     v: 20,
     title: 'Si parte da 5.000',
     items: [

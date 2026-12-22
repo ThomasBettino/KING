@@ -5,7 +5,7 @@ import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js
 import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T, START_CHIPS, OLD_START_CHIPS } from '../src/lib/poker/engine.js';
 import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
 import { settleTable, settleState, settleList, sideOf, hasSettle, isPaid, payKey, paidId, cleanMark, readMarks, writeMark, refreshMarks, markPaid, marksSnapshot, SETTLE_FROM, SETTLE_DAYS, READ_CHUNK } from '../src/lib/poker/settle.js';
-import { CHIP_VALUES, chipBreakdown, quickBets, betKind } from '../src/lib/poker/bets.js';
+import { CHIP_VALUES, chipBreakdown, pileChips, quickBets, betKind } from '../src/lib/poker/bets.js';
 import { stable } from '../src/lib/util.js';
 
 /** Chi deve a chi: ognuno manda o riceve esattamente quanto ha perso o vinto, con pochi pagamenti */
@@ -524,11 +524,20 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
 
 /* ───────── puntate dal pannello: fiches, Raise, 3-bet (3× piatto), all-in ───────── */
 {
-  assert.deepEqual(CHIP_VALUES, [1000, 500, 100, 50, 10, 5]);
-  assert.deepEqual(chipBreakdown(2765), [{ value: 1000, n: 2 }, { value: 500, n: 1 }, { value: 100, n: 2 }, { value: 50, n: 1 }, { value: 10, n: 1 }, { value: 5, n: 1 }]);
-  assert.deepEqual(chipBreakdown(75), [{ value: 50, n: 1 }, { value: 10, n: 2 }, { value: 5, n: 1 }]);
+  // le fiches della leggenda del gruppo: bianca 100, rossa 500, blu 1.000, verde 5.000, nera 10.000
+  assert.deepEqual(CHIP_VALUES, [10000, 5000, 1000, 500, 100]);
+  assert.deepEqual(chipBreakdown(27600), [{ value: 10000, n: 2 }, { value: 5000, n: 1 }, { value: 1000, n: 2 }, { value: 500, n: 1 }, { value: 100, n: 1 }]);
+  assert.deepEqual(chipBreakdown(4950), [{ value: 1000, n: 4 }, { value: 500, n: 1 }, { value: 100, n: 4 }], 'sotto le 100 non ci sono fiches');
+  assert.deepEqual(chipBreakdown(75), []);
   assert.deepEqual(chipBreakdown(0), []);
   assert.deepEqual(chipBreakdown(-3), []);
+  // da disegnare: quello che avanza sotto le 100 è una bianca in più
+  assert.deepEqual(pileChips(50), [{ value: 100, n: 1 }], 'il piccolo buio si vede');
+  assert.deepEqual(pileChips(150), [{ value: 100, n: 2 }]);
+  assert.deepEqual(pileChips(4950), [{ value: 1000, n: 4 }, { value: 500, n: 1 }, { value: 100, n: 5 }]);
+  assert.deepEqual(pileChips(5050), [{ value: 5000, n: 1 }, { value: 100, n: 1 }]);
+  assert.deepEqual(pileChips(600), [{ value: 500, n: 1 }, { value: 100, n: 1 }], 'importi tondi: le fiches giuste');
+  assert.deepEqual(pileChips(0), []);
   // al via, in tre: bui 50/100, tocca a chi è dopo il buio grande
   const S = new Sim(21).setup({ players: ['a', 'b', 'c'] }).run();
   const p1 = S.h.toAct;

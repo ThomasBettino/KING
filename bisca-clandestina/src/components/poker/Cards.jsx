@@ -1,6 +1,6 @@
 import { SUIT_SYMBOL, rankLabel, isRed } from '../../lib/poker/cards.js';
 import { chipsShort } from './format.js';
-import { CHIP_VALUES, chipBreakdown } from '../../lib/poker/bets.js';
+import { CHIP_VALUES, pileChips } from '../../lib/poker/bets.js';
 
 const SIZES = {
   xs: [22, 31],
@@ -56,28 +56,30 @@ export function HoleMini({ cards, size = 'xs', dim = false, hi = [] }) {
 
 export { CHIP_VALUES };
 
-/** I colori delle fiches, come quelle vere */
+/** Le fiches del gruppo, come quelle vere: bianca (coi bordi blu) 100, rossa 500, blu 1.000, verde 5.000, nera 10.000 */
+const WHITE = 'rgb(255 255 255 / 0.9)';
 const CHIP_LOOK = {
-  1000: { bg: '#f2c230', rim: '#8f6c00', ink: '#3a2a00' }, // gialla
-  500: { bg: '#8b45d6', rim: '#4b1f80', ink: '#ffffff' }, // viola
-  100: { bg: '#25252d', rim: '#000000', ink: '#ffffff' }, // nera
-  50: { bg: '#18a058', rim: '#0b5f33', ink: '#ffffff' }, // verde
-  10: { bg: '#2f6fed', rim: '#173f99', ink: '#ffffff' }, // blu
-  5: { bg: '#e0322f', rim: '#861815', ink: '#ffffff' }, // rossa
+  10000: { bg: '#1c1c23', rim: '#000000', spot: '#ffffff', ring: WHITE, ink: '#ffffff' }, // nera
+  5000: { bg: '#169a4b', rim: '#0a5a2b', spot: '#ffffff', ring: WHITE, ink: '#ffffff' }, // verde
+  1000: { bg: '#1f55d8', rim: '#0f2f86', spot: '#ffffff', ring: WHITE, ink: '#ffffff' }, // blu
+  500: { bg: '#dc2b2b', rim: '#7c1111', spot: '#ffffff', ring: WHITE, ink: '#ffffff' }, // rossa
+  100: { bg: '#f4f4f0', rim: '#7d879b', spot: '#1f4fc4', ring: '#1f4fc4', ink: '#12204a' }, // bianca coi bordi blu
 };
+/** Il valore scritto sulla fiche: 10.000 diventa 10K */
+const chipText = (v) => (v >= 10000 ? `${Math.round(v / 1000)}K` : String(v));
 
-/** Una fiche vista dall'alto: bordo a spicchi bianchi e il valore in mezzo. size: pixel o '100%' */
+/** Una fiche vista dall'alto: bordo a spicchi, cerchio tratteggiato e il valore in mezzo. size: pixel o '100%' */
 export function Chip({ value, size = 40, label = true, className = '', style }) {
-  const k = CHIP_LOOK[value] || CHIP_LOOK[5];
-  const txt = String(value);
+  const k = CHIP_LOOK[value] || CHIP_LOOK[100];
+  const txt = chipText(value);
   return (
-    <svg viewBox="0 0 40 40" width={size} height={size} className={`shrink-0 ${className}`} style={style} aria-hidden="true">
+    <svg viewBox="0 0 40 40" width={size} height={size} className={`shrink-0 ${className}`} style={style} aria-hidden="true" data-chip={value}>
       <circle cx="20" cy="20" r="19.3" fill={k.bg} />
-      {[0, 60, 120, 180, 240, 300].map((a) => (
-        <rect key={a} x="16.5" y="0.7" width="7" height="6.6" rx="1.3" fill="#fff" transform={`rotate(${a} 20 20)`} />
+      {[0, 45, 90, 135, 180, 225, 270, 315].map((a) => (
+        <rect key={a} x="17" y="0.7" width="6" height="6.4" rx="1.2" fill={k.spot} transform={`rotate(${a} 20 20)`} />
       ))}
       <circle cx="20" cy="20" r="19.3" fill="none" stroke={k.rim} strokeWidth="1.1" />
-      <circle cx="20" cy="20" r="12.8" fill={k.bg} stroke="rgb(255 255 255 / 0.85)" strokeWidth="1.3" strokeDasharray="2.4 1.8" />
+      <circle cx="20" cy="20" r="12.8" fill={k.bg} stroke={k.ring} strokeWidth="1.3" strokeDasharray="2.4 1.8" />
       {label && (
         <text x="20" y="20.6" textAnchor="middle" dominantBaseline="central" fontSize={txt.length > 3 ? 8.8 : txt.length > 2 ? 10.2 : 12} fontWeight="900" fill={k.ink} fontFamily="ui-sans-serif, system-ui, sans-serif">
           {txt}
@@ -89,7 +91,7 @@ export function Chip({ value, size = 40, label = true, className = '', style }) 
 
 /** Una pila di fiches vere (le colonne dei tagli più grandi) */
 export function ChipPile({ amount, size = 18, cols = 2, per = 4 }) {
-  const list = chipBreakdown(amount).slice(0, cols);
+  const list = pileChips(amount).slice(0, cols);
   const step = Math.max(2, Math.round(size * 0.17));
   const tall = Math.max(0, ...list.map((c) => Math.min(c.n, per))) - 1;
   return (
