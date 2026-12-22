@@ -28,6 +28,8 @@
 - Chi deve a chi: `src/lib/poker/settle.js` (conto a fine partita, righe `<gruppo>~pagato~<tavolo>~<chi paga>~<chi riceve>` in `rooms`), `src/components/poker/Settle.jsx`.
   Non cambiare l'algoritmo di `settleTable`: i segni «pagato» sono legati alle coppie chi paga → chi riceve. Vale per i tavoli finiti dopo `SETTLE_FROM`.
 - Puntate al tavolo: fiches e tasti veloci in `src/lib/poker/bets.js` (solo interfaccia: partono le solite mosse bet/raise/call/allin), disegni in `Cards.jsx`.
+  Le fiches seguono la leggenda del gruppo (`CHIP_VALUES`: 10.000 nera, 5.000 verde, 1.000 blu, 500 rossa, 100 bianca coi bordi blu); sotto le 100 non ci sono
+  fiches, quindi le pile si disegnano con `pileChips` (il resto diventa una bianca in più: l'importo esatto è sempre scritto accanto).
   Le pile di fiches sul panno occupano `CHIP_W`×`CHIP_H` in `layout.js` (rimpicciolite col tavolo pieno): se le ingrandisci, ricontrolla che non coprano posti e carte.
 - Deploy: merge su `master` → GitHub Actions (`.github/workflows/deploy-pages.yml` nella radice del repo) pubblica su GitHub Pages.
 - Testi dell'interfaccia in italiano, tono goliardico.

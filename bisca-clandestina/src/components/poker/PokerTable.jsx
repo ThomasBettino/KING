@@ -918,13 +918,13 @@ function MyTurn({ L, h, p, busy, act }) {
     <div>
       {open && (
         <div className="mb-2 flex animate-pop items-center justify-between" role="group" aria-label="Fiches">
-          {CHIP_VALUES.map((v) => (
+          {[...CHIP_VALUES].reverse().map((v) => (
             <button
               key={v}
               className="h-11 w-11 rounded-full transition active:scale-90 disabled:opacity-30 min-[375px]:h-12 min-[375px]:w-12"
               disabled={busy || to >= L.maxTo}
               onClick={() => add(v)}
-              aria-label={`Metti una fiche da ${v}`}
+              aria-label={`Metti una fiche da ${chips(v)}`}
             >
               <Chip value={v} size="100%" className="drop-shadow-[0_3px_3px_rgb(0_0_0/0.5)]" />
             </button>

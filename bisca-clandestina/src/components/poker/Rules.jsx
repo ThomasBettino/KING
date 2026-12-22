@@ -54,7 +54,7 @@ export default function Rules({ onClose }) {
           <li><b className="text-stone-100">All-in</b>: dentro tutto. Se gli altri hanno più fiches di te, vinci al massimo quanto hai messo (il resto va in un piatto laterale).</li>
         </ul>
         <p className="text-xs text-stone-400">
-          Per puntare tocca <b>Punta</b> o <b>Rilancia</b> e metti le fiches: 1000 gialla, 500 viola, 100 nera, 50 verde, 10 blu, 5 rossa. Oppure i tasti veloci: <b>Raise</b> (il doppio del buio grande, o il rilancio minimo se qualcuno ha già rilanciato di più),
+          Per puntare tocca <b>Punta</b> o <b>Rilancia</b> e metti le fiches: bianca 100, rossa 500, blu 1.000, verde 5.000, nera 10.000 (se ne tocchi una più grande di quello che ti resta, metti tutto). Oppure i tasti veloci: <b>Raise</b> (il doppio del buio grande, o il rilancio minimo se qualcuno ha già rilanciato di più),
           <b> 3-bet</b> (tre volte il piatto) e <b>All-in</b>.
         </p>
       </Sec>

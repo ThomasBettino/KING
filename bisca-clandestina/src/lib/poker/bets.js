@@ -1,10 +1,14 @@
 // Le puntate dal pannello del tavolo: fiches toccate e tasti veloci. Solo interfaccia: le mosse che partono
 // sono quelle di sempre (bet, raise, call, allin) e le controlla il motore (engine.js).
 
-/** I tagli delle fiches, dal più grande (i colori sono in components/poker/Cards.jsx) */
-export const CHIP_VALUES = [1000, 500, 100, 50, 10, 5];
+/**
+ * I tagli delle fiches, dal più grande, come quelle vere del gruppo (i disegni sono in components/poker/Cards.jsx):
+ * nera 10.000, verde 5.000, blu 1.000, rossa 500, bianca 100.
+ */
+export const CHIP_VALUES = [10000, 5000, 1000, 500, 100];
+export const SMALL_CHIP = CHIP_VALUES[CHIP_VALUES.length - 1];
 
-/** Quante fiches di ogni taglio fanno un importo, dalla più grande: [{ value, n }] */
+/** Quante fiches di ogni taglio fanno un importo, dalla più grande: [{ value, n }] (sotto le 100 non ci sono fiches) */
 export function chipBreakdown(amount) {
   let left = Math.max(0, Math.floor(Number(amount) || 0));
   const out = [];
@@ -14,6 +18,21 @@ export function chipBreakdown(amount) {
     left -= n * value;
   }
   return out;
+}
+
+/**
+ * Le fiches da disegnare per un importo: come chipBreakdown, ma quello che avanza sotto la fiche più piccola
+ * (il piccolo buio da 50, un 75…) diventa una bianca in più. L'importo esatto è sempre scritto accanto.
+ */
+export function pileChips(amount) {
+  const a = Math.max(0, Math.floor(Number(amount) || 0));
+  const list = chipBreakdown(a);
+  if (a % SMALL_CHIP) {
+    const last = list[list.length - 1];
+    if (last && last.value === SMALL_CHIP) last.n += 1;
+    else list.push({ value: SMALL_CHIP, n: 1 });
+  }
+  return list;
 }
 
 /**
