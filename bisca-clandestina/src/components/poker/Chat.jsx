@@ -16,6 +16,7 @@ import {
   voiceClock,
 } from '../../lib/voice.js';
 import { buzz } from '../../lib/sounds.js';
+import { callSnapshot } from '../../lib/call.js';
 import { Avatar } from '../ui.jsx';
 
 /** Il tasto della chat in alto al tavolo, con i messaggi non letti */
@@ -285,6 +286,11 @@ function Composer({ me, name, onSent }) {
     setErr('');
     if (!micSupported()) {
       setErr('Da qui non si possono registrare vocali: apri l’app da Safari o Chrome.');
+      return;
+    }
+    // in chiamata il microfono è già acceso (e su iPhone un secondo microfono spegnerebbe la chiamata)
+    if (callSnapshot().status !== 'off') {
+      setErr('Sei in chiamata: parla e basta, ti sentono già tutti! 📞');
       return;
     }
     stopVoice();

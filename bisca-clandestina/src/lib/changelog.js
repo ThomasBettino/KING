@@ -17,6 +17,15 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 18,
+    title: 'Telefonata al tavolo',
+    items: [
+      { icon: '📞', title: 'La chiamata del tavolo', text: 'Al tavolo da poker, in alto, c’è il telefono: tocca «Apri la chiamata» ed è come una telefonata di gruppo. Chi è allo stesso tavolo entra, parla e sente tutti, e intanto si gioca. Il telefono diventa verde col numero di chi è dentro.', action: 'poker' },
+      { icon: '🎤', title: 'Muto e riattacca', text: 'Accanto al tuo nome c’è il microfono: un tocco e sei in muto. Chi parla si illumina di verde al tavolo, chi è in chiamata ha le cuffie accanto al nome. Se esci dal tavolo la chiamata resta accesa: la barra verde ti riporta dentro o ti fa riattaccare.' },
+      { icon: '🎧', title: 'Per sentirsi bene', text: 'Con le cuffie niente eco, e col Wi-Fi va meglio. Su iPhone tieni l’app aperta: in secondo piano il microfono si ferma. Se con qualcuno non si collega, è colpa della rete del telefono: l’app riprova da sola.' },
+    ],
+  },
+  {
     v: 17,
     title: 'Esci solo da qui',
     items: [{ icon: '🚪', title: 'Esci solo da questo telefono', text: '«Esci» ora chiude l’accesso solo sul telefono che hai in mano: gli altri tuoi telefoni restano dentro. E se il tuo account viene cancellato, l’app ti riporta all’accesso e ti dice come rientrare.' }],
