@@ -7,7 +7,10 @@
 
 import { bestHand, validCard } from './cards.js';
 
-export const START_CHIPS = 10000;
+/** Le fiches con cui si parte nei tavoli nuovi: finiscono nelle regole del tavolo (cfg.chips), così i tavoli già aperti restano come sono */
+export const START_CHIPS = 5000;
+/** Tavoli senza cfg.chips nelle regole: si scrive da sempre, ma se ce ne fosse uno si rigioca con le fiches di allora */
+export const OLD_START_CHIPS = 10000;
 /** Bui per livello [piccolo, grande] */
 export const LEVELS = [
   [50, 100], [75, 150], [100, 200], [150, 300], [200, 400], [300, 600], [400, 800], [500, 1000],
@@ -47,7 +50,7 @@ export function readCfg(c = {}) {
     title: String(c.title || '').trim().slice(0, 40) || 'Tavolo',
     entry: round2(Math.min(1000, Math.max(0, Number(c.entry) || 0))),
     seats: clampInt(c.seats, 2, 9, 6),
-    chips: clampInt(c.chips, 1000, 1000000, START_CHIPS),
+    chips: clampInt(c.chips, 1000, 1000000, OLD_START_CHIPS),
     levelMin: clampInt(c.levelMin, 2, 30, 8),
     turnSec: clampInt(c.turnSec, 10, 120, 30),
     payout: payout.id,

@@ -2,7 +2,7 @@
 // In fondo: centinaia di partite a caso giocate da "bot" per controllare che fiches ed euro tornino sempre.
 import assert from 'node:assert/strict';
 import { bestHand, score5, fullDeck, validCard } from '../src/lib/poker/cards.js';
-import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T } from '../src/lib/poker/engine.js';
+import { apply, replay, initState, nextSys, legal, buildPots, potTotal, prizeTable, endPayload, summarize, readCfg, askWindow, REBUY_MS, LEVELS, ASK_MS, LOOK_MS, NOSHOW_MS, T, START_CHIPS, OLD_START_CHIPS } from '../src/lib/poker/engine.js';
 import { summarizeRoom, ledger, onlineStandings, MARKER_KINDS, GIFTS } from '../src/lib/poker/ledger.js';
 import { settleTable, settleState, settleList, sideOf, hasSettle, isPaid, payKey, paidId, cleanMark, readMarks, writeMark, refreshMarks, markPaid, marksSnapshot, SETTLE_FROM, SETTLE_DAYS, READ_CHUNK } from '../src/lib/poker/settle.js';
 import { CHIP_VALUES, chipBreakdown, quickBets, betKind } from '../src/lib/poker/bets.js';
@@ -347,6 +347,30 @@ for (const [aTo, bTo, reopen] of [[350, 420, false], [400, 520, true]]) {
   assert.ok(S.push({ type: 'timeout', pid: 'a', hand: 2 }, 10));
   assert.ok(S.push({ type: 'back', pid: 'a' }));
   assert.equal(S.s.ps.find((p) => p.pid === 'a').away, false);
+}
+
+/* ───────── fiches di partenza: 5.000 nei tavoli nuovi, quelli vecchi restano come sono ───────── */
+{
+  assert.equal(START_CHIPS, 5000);
+  assert.equal(readCfg({}).chips, OLD_START_CHIPS, 'tavolo senza cfg.chips: come allora (10.000)');
+  assert.equal(OLD_START_CHIPS, 10000);
+  assert.equal(readCfg({ chips: START_CHIPS }).chips, 5000);
+  assert.equal(readCfg({ chips: 10000 }).chips, 10000, 'i tavoli vecchi hanno 10.000 nelle regole');
+  // un tavolo nuovo: tutti a 5.000, e chi rientra col rebuy riparte da 5.000
+  const S = new Sim(31).setup({ players: ['a', 'b', 'c'], cfg: { chips: START_CHIPS, rebuy: 2 } });
+  assert.deepEqual(S.s.ps.map((p) => p.chips), [5000, 5000, 5000]);
+  S.rig = { holes: { a: ['2c', '7d'], b: ['Ah', 'Ad'], c: ['3c', '8d'] }, board: ['Kc', 'Ks', '9h', '4d', '5s'] };
+  S.run();
+  assert.equal(legal(S.s, S.h.toAct).maxTo, 5000, 'si può puntare al massimo quello che si ha');
+  assert.ok(S.act('a', 'allin') && S.act('b', 'call') && S.act('c', 'fold'));
+  S.run();
+  const a = () => S.s.ps.find((p) => p.pid === 'a');
+  assert.equal(a().chips, 0);
+  assert.ok(S.push({ type: 'rebuy', pid: 'a' }, 1000));
+  assert.deepEqual([a().chips, a().buys], [5000, 2]);
+  assert.equal(sumChips(S.s), 4 * 5000);
+  // lo stesso registro rigiocato dà lo stesso tavolo
+  assert.deepEqual(replay(S.log, 't').ps.map((p) => p.chips), S.s.ps.map((p) => p.chips));
 }
 
 /* ───────── carte scoperte fuori tempo: la mano non vale ───────── */
@@ -869,7 +893,8 @@ function botWindow(S, r) {
     const n = 2 + Math.floor(r() * 8);
     const players = Array.from({ length: n }, (_, i) => `p${i}`);
     const rebuy = r() < 0.4 ? 2 : 0;
-    const S = new Sim(5000 + g).setup({ players, cfg: { levelMin: 2, rebuy, payout: ['all', 'two', 'three'][g % 3], entry: [5, 10, 12.5][g % 3], askShow: g % 2 === 0 }, r: Math.floor(r() * 100) });
+    const chips = g % 3 === 1 ? { chips: START_CHIPS } : {}; // un terzo coi tavoli nuovi (5.000), gli altri come i tavoli vecchi
+    const S = new Sim(5000 + g).setup({ players, cfg: { levelMin: 2, rebuy, payout: ['all', 'two', 'three'][g % 3], entry: [5, 10, 12.5][g % 3], askShow: g % 2 === 0, ...chips }, r: Math.floor(r() * 100) });
     S.ask = S.shows = S.passes = 0;
     let steps = 0;
     while (S.s.status === 'running') {
@@ -899,7 +924,7 @@ function botWindow(S, r) {
       }
       assert.equal(S.s.bad.length, before, `mossa rifiutata: ${JSON.stringify(S.s.bad.at(-1))} (partita ${g})`);
       const buys = S.s.ps.reduce((t, p) => t + p.buys, 0);
-      assert.equal(sumChips(S.s), buys * 10000, `fiches che non tornano (partita ${g})`);
+      assert.equal(sumChips(S.s), buys * S.s.cfg.chips, `fiches che non tornano (partita ${g})`);
       assert.ok(S.s.ps.every((p) => p.chips >= 0));
       if (S.s.hand?.phase === 'bet') {
         const t = S.s.hand.toAct;
