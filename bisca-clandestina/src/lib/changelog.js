@@ -17,6 +17,13 @@ export const ACTIONS = {
 
 export const CHANGELOG = [
   {
+    v: 20,
+    title: 'Si parte da 5.000',
+    items: [
+      { icon: '🪙', title: 'Si parte con 5.000 fiches', text: 'Nei tavoli nuovi ognuno parte con 5.000 fiches invece di 10.000, e anche il rebuy ridà 5.000. I bui partono sempre da 50/100: si arriva prima al sodo. I tavoli già aperti restano come sono.', action: 'poker' },
+    ],
+  },
+  {
     v: 19,
     title: 'Server di appoggio',
     items: [
