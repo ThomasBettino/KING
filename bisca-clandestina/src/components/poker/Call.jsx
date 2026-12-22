@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import { Phone, PhoneOff, Mic, MicOff, X, Loader2, Volume2, Headphones } from 'lucide-react';
-import { useCall, joinCall, leaveCall, setMute, resumeAudio, clearCallNotice, callKey, CALL_MAX } from '../../lib/call.js';
+import { useEffect, useRef, useState } from 'react';
+import { Phone, PhoneOff, Mic, MicOff, X, Loader2, Volume2, Headphones, LifeBuoy, ChevronLeft, Eye, EyeOff } from 'lucide-react';
+import { useCall, joinCall, leaveCall, setMute, resumeAudio, clearCallNotice, callKey, CALL_MAX, readTurn, saveTurn, testTurn, parseTurnInput, turnHost } from '../../lib/call.js';
 import { unlockAudio, play, buzz } from '../../lib/sounds.js';
 import { Avatar } from '../ui.jsx';
 
@@ -80,12 +80,14 @@ export const TalkRing = ({ on, inset = -3 }) => (
   />
 );
 
-const stateText = { connected: 'in linea', connecting: 'mi collego…', failed: 'non si collega 😕' };
+const stateText = { connected: 'in linea', connecting: 'mi collego…', failed: 'non si collega · riprovo' };
+const routeText = { direct: ' · diretto', relay: ' · via server' };
 
 /** La chiamata del tavolo: chi c'è, entra, muto, riattacca */
 export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameOf, onClose, onNeedMe }) {
   const call = useCall();
   const { here, joining, elsewhere } = callAt(call, cfg, tid);
+  const [view, setView] = useState('call'); // 'call' | 'turn' (server di appoggio)
   const close = useRef(onClose);
   close.current = onClose;
   useEffect(() => {
@@ -123,7 +125,9 @@ export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameO
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
-          {here ? (
+          {view === 'turn' ? (
+            <TurnSetup cfg={cfg} me={me} myName={myName} onBack={() => setView('call')} />
+          ) : here ? (
             <>
               <p className={`text-sm font-bold ${call.net ? 'text-hot-400' : 'text-ok-300'}`}>
                 {call.net ? '📡 Connessione persa: riprovo da solo… (chi è già in linea si sente lo stesso)' : `🟢 In chiamata · ${1 + call.peers.length} ${call.peers.length ? 'persone' : 'persona'}`}
@@ -157,9 +161,10 @@ export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameO
                     </span>
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-sm">{nameOf(p.pid) || p.name}</b>
-                      <span className={`text-xs font-bold ${p.state === 'failed' ? 'text-hot-400' : p.state === 'connected' ? 'text-ok-300' : 'text-stone-400'}`}>
-                        {p.state === 'connecting' && <Loader2 size={11} className="-mt-px mr-1 inline animate-spin" />}
+                      <span className={`text-xs font-bold ${p.state === 'failed' ? 'text-hot-400' : p.state === 'connected' ? 'text-ok-300' : 'text-stone-400'}`} data-route={p.route || ''}>
+                        {p.state !== 'connected' && <Loader2 size={11} className="-mt-px mr-1 inline animate-spin" />}
                         {stateText[p.state]}
+                        {p.state === 'connected' && p.route ? routeText[p.route] : ''}
                       </span>
                     </span>
                     {p.mute && <MicOff size={18} className="shrink-0 text-hot-400" aria-label="in muto" />}
@@ -168,9 +173,30 @@ export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameO
               </ul>
               {!call.peers.length && <p className="mt-3 text-center text-sm text-stone-400">Per ora ci sei solo tu: appena entra qualcuno vi sentite. Intanto chiamali su WhatsApp! 😄</p>}
               {failed.length > 0 && (
-                <p className="mt-3 rounded-2xl bg-hot-500/10 p-3 text-xs leading-snug text-stone-300">
-                  😕 Con {listNames(failed.map((p) => nameOf(p.pid) || p.name))} la chiamata non si collega: succede con certe reti del telefono. Provate col Wi-Fi: intanto riprovo da solo.
-                </p>
+                <div className="mt-3 rounded-2xl bg-hot-500/10 p-3 text-xs leading-snug text-stone-300" data-failbox="">
+                  {call.relay ? (
+                    <p>
+                      😕 Con {listNames(failed.map((p) => nameOf(p.pid) || p.name))} non si collega neanche passando dal server di appoggio: controllate la connessione, o che i dati del server siano giusti. Intanto riprovo da solo.
+                    </p>
+                  ) : (
+                    <>
+                      <p>
+                        😕 Con {listNames(failed.map((p) => nameOf(p.pid) || p.name))} la voce non trova una strada diretta. Succede con i ripetitori Wi-Fi, i dati del telefono o le reti che isolano i dispositivi (anche nella stessa casa).
+                        La soluzione è il <b>server di appoggio</b>: gratis, si imposta una volta e vale per tutto il gruppo.
+                      </p>
+                      <button className="btn-accent btn-sm mt-2 w-full" onClick={() => setView('turn')}>
+                        <LifeBuoy size={15} /> Attiva il server di appoggio
+                      </button>
+                    </>
+                  )}
+                  {failed.map((p) =>
+                    p.why ? (
+                      <p key={p.pid} className="mt-1.5 text-[10px] text-stone-500">
+                        Strade · tu: {p.why.mine} · {nameOf(p.pid) || p.name}: {p.why.theirs}
+                      </p>
+                    ) : null,
+                  )}
+                </div>
               )}
             </>
           ) : (
@@ -207,7 +233,7 @@ export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameO
           )}
         </div>
 
-        <div className="shrink-0 border-t border-white/10 px-5 pb-3 pt-3">
+        <div className={`shrink-0 border-t border-white/10 px-5 pb-3 pt-3 ${view === 'turn' ? 'hidden' : ''}`}>
           {here ? (
             <div className="flex gap-2">
               <button className={`flex-1 ${call.mute ? 'btn-accent' : 'btn-ghost'}`} onClick={() => { unlockAudio(); resumeAudio(); setMute(!call.mute); buzz(15); }}>
@@ -232,8 +258,184 @@ export function CallSheet({ cfg, tid, title, roster, me, myName, playerOf, nameO
             </button>
           )}
           {here && <p className="mt-2 text-center text-[11px] leading-snug text-stone-500">🎧 Con le cuffie niente eco. Su iPhone tieni l’app aperta: in secondo piano il microfono si ferma.</p>}
+          <button onClick={() => setView('turn')} className="mx-auto mt-1.5 flex items-center gap-1.5 text-[11px] font-bold text-stone-400 underline-offset-2 hover:underline">
+            <LifeBuoy size={13} /> Server di appoggio{here ? (call.relay ? ': attivo' : ': spento') : ''}
+          </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+const TURN_WHY = {
+  timeout: 'Il server non risponde: controlla l’indirizzo (e che la rete non lo blocchi).',
+  refused: 'Il server non accetta utente e password: ricopiali (occhio agli spazi).',
+  error: 'Questo telefono non riesce a provarlo: riprova da Safari o Chrome.',
+};
+
+/** Il server di appoggio (TURN) del gruppo: quando due telefoni non si trovano, la voce passa da lì */
+function TurnSetup({ cfg, me, myName, onBack }) {
+  const [cur, setCur] = useState(undefined); // undefined = carico, null = mai impostato
+  const [edit, setEdit] = useState(false);
+  const [server, setServer] = useState('');
+  const [user, setUser] = useState('');
+  const [pass, setPass] = useState('');
+  const [show, setShow] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState(null); // { ok: true | false | null, text }
+  useEffect(() => {
+    let on = true;
+    readTurn(cfg).then(
+      (t) => on && setCur(t),
+      () => on && setCur(null),
+    );
+    return () => {
+      on = false;
+    };
+  }, [cfg.url, cfg.room]); // eslint-disable-line react-hooks/exhaustive-deps
+  const active = !!(cur && cur.servers.length);
+  const who = { pid: me, name: myName };
+
+  const save = async () => {
+    if (!me) {
+      setMsg({ ok: false, text: 'Prima dimmi chi sei (dal profilo).' });
+      return;
+    }
+    let servers;
+    try {
+      servers = parseTurnInput({ server, username: user, password: pass });
+    } catch (e) {
+      setMsg({ ok: false, text: e.message });
+      return;
+    }
+    setBusy(true);
+    setMsg({ ok: null, text: 'Provo il server…' });
+    const r = await testTurn(servers);
+    if (!r.ok) {
+      setMsg({ ok: false, text: TURN_WHY[r.why] || TURN_WHY.error });
+      setBusy(false);
+      return;
+    }
+    try {
+      setCur(await saveTurn(cfg, servers, who));
+      setEdit(false);
+      setServer('');
+      setUser('');
+      setPass('');
+      setMsg({ ok: true, text: '✅ Funziona! Da ora, quando due telefoni non si trovano, la voce passa da qui.' });
+    } catch {
+      setMsg({ ok: false, text: 'Non riesco a salvarlo: controlla la connessione e riprova.' });
+    }
+    setBusy(false);
+  };
+  const check = async () => {
+    setBusy(true);
+    setMsg({ ok: null, text: 'Provo il server…' });
+    const r = await testTurn(cur.servers);
+    setMsg(r.ok ? { ok: true, text: '✅ Il server risponde.' } : { ok: false, text: TURN_WHY[r.why] || TURN_WHY.error });
+    setBusy(false);
+  };
+  const remove = async () => {
+    if (!window.confirm('Togliere il server di appoggio per tutto il gruppo?')) return;
+    setBusy(true);
+    try {
+      setCur(await saveTurn(cfg, [], who));
+      setMsg({ ok: true, text: 'Tolto: le chiamate provano solo la strada diretta.' });
+    } catch {
+      setMsg({ ok: false, text: 'Non riesco a toglierlo: riprova.' });
+    }
+    setBusy(false);
+  };
+
+  return (
+    <div data-turn="">
+      <button onClick={onBack} className="mb-1 inline-flex items-center gap-1 text-sm font-bold text-stone-400">
+        <ChevronLeft size={16} /> Torna alla chiamata
+      </button>
+      <h3 className="flex items-center gap-2 font-display text-xl uppercase tracking-wide">
+        <LifeBuoy size={20} className="text-accent-300" /> Server di appoggio
+      </h3>
+      <p className="mt-1 text-sm leading-snug text-stone-400">
+        Se due telefoni restano su «mi collego…» non trovano una strada diretta (ripetitori Wi-Fi, dati del telefono, reti che isolano i dispositivi): allora la voce passa da un server di appoggio. Si imposta una volta e vale per tutto il gruppo. La voce resta cifrata da telefono a telefono: il server la passa senza poterla ascoltare.
+      </p>
+
+      {cur === undefined ? (
+        <p className="mt-3 flex items-center gap-2 text-sm text-stone-400">
+          <Loader2 size={16} className="animate-spin" /> Guardo se c’è già…
+        </p>
+      ) : active && !edit ? (
+        <div className="mt-3 rounded-2xl border border-ok-400/40 bg-ok-500/10 p-3">
+          <p className="text-sm font-bold text-ok-300">🟢 Attivo: {turnHost(cur)}</p>
+          <p className="text-xs text-stone-400">
+            Impostato da {cur.name || 'qualcuno del gruppo'}
+            {cur.at ? ` il ${new Date(cur.at).toLocaleDateString('it-IT', { day: 'numeric', month: 'short' })}` : ''}
+          </p>
+          <div className="mt-2.5 flex flex-wrap gap-2">
+            <button className="btn-ghost btn-sm" onClick={check} disabled={busy}>
+              Prova
+            </button>
+            <button className="btn-ghost btn-sm" onClick={() => setEdit(true)} disabled={busy}>
+              Cambia
+            </button>
+            <button className="btn-ghost btn-sm text-hot-400" onClick={remove} disabled={busy}>
+              Togli
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-snug text-stone-300">
+            <li>
+              Vai su{' '}
+              <a href="https://www.expressturn.com/" target="_blank" rel="noreferrer" className="font-bold text-accent-300 underline">
+                expressturn.com
+              </a>{' '}
+              e crea un account gratis (il piano gratuito dà 1 TB al mese: centinaia di ore di chiamate).
+            </li>
+            <li>
+              Nella tua pagina trovi il <b>server</b> (tipo relay1.expressturn.com:3478), l’<b>utente</b> e la <b>password</b>: copiali qui sotto.
+            </li>
+            <li>
+              Tocca <b>Salva e prova</b>: l’app controlla che funzioni.
+            </li>
+          </ol>
+          <label className="label mt-3" htmlFor="turn-server">
+            Server
+          </label>
+          <textarea id="turn-server" className="input min-h-[3rem] resize-none py-2.5 text-sm" rows={1} value={server} onChange={(e) => setServer(e.target.value)} placeholder="relay1.expressturn.com:3478" autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+          <label className="label mt-2.5" htmlFor="turn-user">
+            Utente
+          </label>
+          <input id="turn-user" className="input py-2.5 text-sm" value={user} onChange={(e) => setUser(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" />
+          <label className="label mt-2.5" htmlFor="turn-pass">
+            Password
+          </label>
+          <span className="relative block">
+            <input id="turn-pass" className="input py-2.5 pr-11 text-sm" type={show ? 'text' : 'password'} value={pass} onChange={(e) => setPass(e.target.value)} autoCapitalize="none" autoCorrect="off" spellCheck={false} autoComplete="off" />
+            <button type="button" onClick={() => setShow(!show)} className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400" aria-label={show ? 'Nascondi la password' : 'Mostra la password'}>
+              {show ? <EyeOff size={17} /> : <Eye size={17} />}
+            </button>
+          </span>
+          <div className="mt-3 flex gap-2">
+            {edit && (
+              <button className="btn-ghost flex-1" onClick={() => setEdit(false)} disabled={busy}>
+                Annulla
+              </button>
+            )}
+            <button className="btn-ok flex-[2]" onClick={save} disabled={busy}>
+              {busy ? <Loader2 size={17} className="animate-spin" /> : <LifeBuoy size={17} />} Salva e prova
+            </button>
+          </div>
+          <p className="mt-2 text-[11px] leading-snug text-stone-500">
+            Va bene anche un altro servizio TURN (per esempio Metered): nel campo Server puoi incollare tutto il pezzo «iceServers» che ti dà il sito. Utente e password li vede solo chi è del gruppo.
+          </p>
+        </>
+      )}
+      {msg && (
+        <p className={`mt-3 rounded-2xl p-3 text-sm font-bold leading-snug ${msg.ok === false ? 'bg-hot-500/15 text-hot-400' : msg.ok ? 'bg-ok-500/15 text-ok-300' : 'bg-white/[0.05] text-stone-300'}`} role="status">
+          {msg.text}
+        </p>
+      )}
     </div>
   );
 }
@@ -344,7 +546,7 @@ export function useCallToasts({ call, roster, here, me, nameOf, toast, onOpen })
     for (const p of call.peers) {
       if (p.state === 'failed' && !failed.current.has(p.pid)) {
         failed.current.add(p.pid);
-        toast(`😕 Con ${nameOf(p.pid)} la chiamata non si collega: riprovo`, 'bad', onOpen);
+        toast(call.relay ? `😕 Con ${nameOf(p.pid)} la chiamata non si collega: riprovo` : `😕 Con ${nameOf(p.pid)} la voce non trova la strada: tocca qui`, 'bad', onOpen);
       } else if (p.state === 'connected') failed.current.delete(p.pid);
     }
   }, [psig]); // eslint-disable-line react-hooks/exhaustive-deps

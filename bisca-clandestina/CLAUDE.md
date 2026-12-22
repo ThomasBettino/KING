@@ -21,7 +21,10 @@
   `src/components/poker/Call.jsx` (tasto 📞, foglio, microfono accanto al nome, barra verde in `App.jsx`). Righe in `rooms` sotto `<gruppo>~chat~!call~<tavolo>~`
   (`in~<pid>` = sono in chiamata, `to~<a>~<da>~<msg>` = offerta/risposta): stanno sotto `chat~` perché il server v3 controlla `data.pid` = chi scrive,
   e chi legge scarta le righe col pid dell'id diverso da `data.pid` (`cleanEntry`/`cleanSignal`). "!call" non è mai un id di tavolo: `readChat` non le vede.
-  Solo STUN pubblici, niente TURN (per provare altri server: localStorage `bisca.v1.ice`, un array di RTCIceServer). In chiamata la chat non registra vocali.
+  STUN pubblici più il «server di appoggio» TURN del gruppo, se impostato: riga `<gruppo>~turn` (`{ servers: [{ urls, username, credential }] }`, la scrive
+  chiunque del gruppo dal foglio della chiamata dopo `testTurn`; arriva anche a chiamata iniziata perché la query del giro la legge). `parseTurnInput` accetta
+  host:porta, indirizzi turn:/turns: o il pezzo «iceServers» incollato; la porta 53 si scarta. Per provare altri STUN: localStorage `bisca.v1.ice`.
+  In chiamata la chat non registra vocali.
 - Chi deve a chi: `src/lib/poker/settle.js` (conto a fine partita, righe `<gruppo>~pagato~<tavolo>~<chi paga>~<chi riceve>` in `rooms`), `src/components/poker/Settle.jsx`.
   Non cambiare l'algoritmo di `settleTable`: i segni «pagato» sono legati alle coppie chi paga → chi riceve. Vale per i tavoli finiti dopo `SETTLE_FROM`.
 - Puntate al tavolo: fiches e tasti veloci in `src/lib/poker/bets.js` (solo interfaccia: partono le solite mosse bet/raise/call/allin), disegni in `Cards.jsx`.
