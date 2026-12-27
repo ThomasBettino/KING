@@ -15,7 +15,7 @@ Bio:
 | Segnale dal mercato | Come lo usa il format |
 |---|---|
 | Invii in DM molto citati come segnale di ranking | ogni caso ha un «colpevole» a cui mandarlo |
-| Tempo di visione e replay | 9 secondi circa, accusa → difesa → voto |
+| Tempo di visione e replay | 15 secondi circa con voce, accusa → difesa → voto |
 | Reel = più portata, soprattutto su account piccoli | un Reel al giorno |
 | Caroselli = più salvataggi | «Codice penale» e «mandati» |
 | Contenuti non originali esclusi dai consigliati | casi scritti da noi, grafica nostra |
@@ -34,7 +34,7 @@ Gli studi si contraddicono sulla portata Reel contro caroselli: decidono i nostr
 ## Ritmo
 - 1 Reel al giorno (un caso), 1 carosello a settimana al posto del Reel, 2-4 storie al giorno.
 - Quando disponibili, Trial Reel per provare due aperture dello stesso caso su chi non ci segue.
-- Audio: i video sono muti. Aggiungere in app un suono del momento, con licenza adatta al tipo di account.
+- Audio: voce narrante sintetica (Kokoro, open source) e colpi di martelletto originali. Il primo video e la voce vanno approvati prima di pubblicare.
 - Hashtag: 3, mai più di 5.
 - Orari: 13:00 / 19:00 / 21:30 a rotazione per due settimane, poi il migliore.
 

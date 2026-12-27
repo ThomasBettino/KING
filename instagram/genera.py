@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Genera Reel, caroselli, storie e avatar del Tribunale delle Piccole Cose da contenuti.json (serve Pillow + ffmpeg)."""
 import json
+import math
+import random
 import subprocess
+import wave
+from array import array
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -12,6 +16,45 @@ FONT = QUI / "fonts"
 NOTTE, CREMA, LIME, CORALLO = "#14121F", "#F7F3E9", "#C8F545", "#FF6B4A"
 TEMI = [(NOTTE, CREMA, LIME), (LIME, NOTTE, NOTTE), (CORALLO, NOTTE, NOTTE), (CREMA, NOTTE, CORALLO)]
 FPS = 30
+SR = 24000  # frequenza della voce
+
+
+def martelletto():
+    """Due colpi di martelletto sintetizzati (nessun file con diritti)."""
+    rnd = random.Random(1)
+    out = array("h", bytes(2 * int(SR * 0.42)))
+    for inizio, forza in ((0.0, 1.0), (0.2, 0.75)):
+        base = int(inizio * SR)
+        for i in range(int(SR * 0.18)):
+            t = i / SR
+            v = math.sin(2 * math.pi * 190 * t) * math.exp(-t * 28) + rnd.uniform(-1, 1) * math.exp(-t * 160) * 0.7
+            out[base + i] = max(-32767, min(32767, int(v * forza * 15000)))
+    return out
+
+
+def traccia(r):
+    """Con la voce in media/voce/<id>/ allunga le scene e crea la traccia audio; senza, video muto."""
+    clip = [OUT / "voce" / r["id"] / f"{i}.wav" for i in range(len(r["scene"]))]
+    durate = [s[2] for s in r["scene"]]
+    if not all(c.exists() for c in clip):
+        return durate, None
+    colpo, audio = martelletto(), array("h")
+    for i, c in enumerate(clip):
+        with wave.open(str(c)) as w:
+            assert w.getframerate() == SR and w.getnchannels() == 1
+            voce = array("h", w.readframes(w.getnframes()))
+        prima = colpo if i in (0, len(clip) - 1) else array("h", bytes(2 * int(SR * 0.08)))
+        pezzo = prima + voce
+        durate[i] = math.ceil((len(pezzo) / SR + (0.9 if i == len(clip) - 1 else 0.15)) * FPS) / FPS
+        pezzo.extend(array("h", bytes(2 * (round(durate[i] * SR) - len(pezzo)))))
+        audio += pezzo
+    dove = OUT / "voce" / r["id"] / "traccia.wav"
+    with wave.open(str(dove), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes(audio.tobytes())
+    return durate, dove
 
 
 def font(nome, px):
@@ -101,14 +144,17 @@ def storia(s, i):
 def reel(r):
     (OUT / "reel").mkdir(parents=True, exist_ok=True)
     out = OUT / "reel" / f"{r['id']}.mp4"
+    durate, suono = traccia(r)
+    ingresso = ["-i", str(suono)] if suono else ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "1080x1920",
-           "-r", str(FPS), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-shortest",
+           "-r", str(FPS), "-i", "-", *ingresso, "-shortest", "-ar", "48000",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-c:a", "aac",
            "-movflags", "+faststart", str(out)]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    totale = sum(s[2] for s in r["scene"])
+    totale = sum(durate)
     passato = 0.0
-    for i, (titolo, sotto, durata) in enumerate(r["scene"]):
+    for i, (titolo, sotto, _) in enumerate(r["scene"]):
+        durata = durate[i]
         sfondo, testo, accento = TEMI[i % len(TEMI)]
         piano = Image.new("RGB", (1080, 1920), sfondo)
         # margini: in alto e in basso l'interfaccia di Instagram copre il video
