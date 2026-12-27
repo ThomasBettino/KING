@@ -1,0 +1,62 @@
+{
+ "reel": [
+  {"id": "R1-caso-ultima-fetta", "scene": [
+   ["CASO N. 1\nHa preso\nl'ultima fetta\nsenza chiedere.", "", 2.3],
+   ["L'ACCUSA", "«Eravamo in quattro.\nTutti la guardavano.»", 2.2],
+   ["LA DIFESA", "«Si stava\nraffreddando.»", 2.0],
+   ["Colpevole\no innocente?", "Scrivi C oppure I.", 2.2]],
+   "caption": "La corte è riunita. Scrivi C (colpevole) o I (innocente) e la tua pena. Manda il caso al solito sospettato.\n\n#amici #coinquilini #quiz"},
+  {"id": "R2-caso-arrivo", "scene": [
+   ["CASO N. 2\nHa scritto\n«sto arrivando»\ndal divano.", "", 2.3],
+   ["L'ACCUSA", "«Ho aspettato\n40 minuti.»", 2.0],
+   ["LA DIFESA", "«Mentalmente\nero già per strada.»", 2.2],
+   ["Colpevole\no innocente?", "Tagga l'imputato.", 2.2]],
+   "caption": "Conosci l'imputato? Mandagli il mandato di comparizione. Verdetto nei commenti: C o I.\n\n#amici #ritardatari #quiz"},
+  {"id": "R3-caso-serie", "scene": [
+   ["CASO N. 3\nHa guardato\nla puntata\nsenza di te.", "", 2.3],
+   ["L'ACCUSA", "«Era la\nNOSTRA serie.»", 2.0],
+   ["LA DIFESA", "«Ti sei\naddormentato.»", 2.0],
+   ["Colpevole\no innocente?", "Manda al tuo complice.", 2.2]],
+   "caption": "Tradimento o legittima difesa? C o I, con motivazione.\n\n#coppia #serietv #quiz"},
+  {"id": "R4-caso-vocale", "scene": [
+   ["CASO N. 4\nUn vocale\ndi 6 minuti\nper dire «ok».", "", 2.3],
+   ["L'ACCUSA", "«L'ho ascoltato\nin 2x. Due volte.»", 2.2],
+   ["LA DIFESA", "«C'era del\ncontesto.»", 2.0],
+   ["Colpevole\no innocente?", "Che pena gli daresti?", 2.2]],
+   "caption": "Proponi la pena nei commenti: la più votata entra nel Codice.\n\n#whatsapp #amici #quiz"},
+  {"id": "R5-caso-conto", "scene": [
+   ["CASO N. 5\n«Dividiamo\nin parti uguali»\n(ha preso l'aragosta).", "", 2.5],
+   ["L'ACCUSA", "«Io ho bevuto\nsolo acqua.»", 2.0],
+   ["LA DIFESA", "«Fare i conti\nrovina la serata.»", 2.2],
+   ["Colpevole\no innocente?", "Il caso più diviso\nva in appello.", 2.3]],
+   "caption": "Si divide alla romana anche con l'aragosta? Manda al tavolo del sabato e litigate qui sotto.\n\n#cena #amici #quiz"}
+ ],
+ "caroselli": [
+  {"id": "C1-codice-amicizia", "slide": [
+   ["Codice penale\ndell'amicizia", "7 reati. Quanti ne hai commessi? Scorri."],
+   ["Art. 1\nSparizione", "Rispondere dopo tre giorni con «scusa, non avevo visto»."],
+   ["Art. 2\nFinto arrivo", "Dichiararsi in strada mentre si è ancora in accappatoio."],
+   ["Art. 3\nSpoiler", "Anche «non ti dico niente, ma preparati» è reato."],
+   ["Art. 4\nPiano fantasma", "Proporre «organizziamo!» e non organizzare mai."],
+   ["Art. 5\nFurto di patatine", "Aggravato se avevi detto «io non le voglio»."],
+   ["Art. 6\nFoto egoista", "Pubblicare quella dove sei venuto bene solo tu."],
+   ["Art. 7\nIl pacco", "Annullare un'ora prima. Ergastolo sociale."],
+   ["Quanti reati?", "Scrivi il numero. Poi manda il post a chi ne ha fatti sette."]],
+   "caption": "Confessa: quanti su 7? Salva il Codice, servirà alla prossima lite.\n\n#amicizia #amici #quiz"},
+  {"id": "C2-mandati", "slide": [
+   ["Mandati di\ncomparizione", "Scegli quello giusto e mandalo all'imputato."],
+   ["Per chi è\nsempre in ritardo", "Sei convocato. Presentati alle 20, cioè alle 19."],
+   ["Per chi non\nrisponde", "Sei convocato. Basta un segno di vita."],
+   ["Per chi ruba\ndal tuo piatto", "Sei convocato. Porta le mie patatine."],
+   ["Per chi deve\nancora un caffè", "Sei convocato. Con gli interessi."],
+   ["L'imputato\nha 24 ore", "Manda lo screenshot della slide. La difesa parli ora."]],
+   "caption": "A chi mandi il mandato oggi?\n\n#amici #amicizia #quiz"}
+ ],
+ "storie": [
+  {"id": "S1", "titolo": "Udienza aperta:\nchi chiede il conto\nseparato ha\nragione?", "sticker": "sondaggio Ragione / Torto"},
+  {"id": "S2", "titolo": "Denuncia\nun amico.\n(Senza nomi.)", "sticker": "box domande"},
+  {"id": "S3", "titolo": "Quanto è grave\nnon mettere\nil rotolo nuovo?", "sticker": "cursore"},
+  {"id": "S4", "titolo": "Latte prima\no dopo\ni cereali?", "sticker": "quiz Prima / Dopo"},
+  {"id": "S5", "titolo": "Domani\nesce la\nsentenza.", "sticker": "promemoria"}
+ ]
+}
