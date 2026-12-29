@@ -411,6 +411,12 @@ class Render(ToneSandbox):
                 meta = factory.build(change or c.load_scripts()[sid], "B", use_stock=False)
             self.assertIn(said, factory.describe(meta))
 
+    def test_una_voce_lenta_fa_scattare_l_avviso_sull_apertura(self):
+        with mock.patch.object(Tone, "pace", 4.0), mock.patch.object(factory, "encode", self.fake_encode):
+            slow = factory.build(c.load_scripts()["QR-006"], "B", use_stock=False)
+        self.assertTrue(slow["publishable"], "è un avviso, non un blocco")
+        self.assertRegex(factory.describe(slow), r"Attenzione: apertura di \d,\d s, massimo 3,4")
+
     @staticmethod
     def fake_encode(make, args, total, fps, audio, out):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s=1080x1920:r=30:d={total:.2f}", "-i", str(audio), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)], check=True)

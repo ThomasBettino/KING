@@ -19,6 +19,7 @@ from pipelines import common as c
 
 DURATION_RANGE = {"QR": (18, 36), "SM": (18, 34), "CR": (18, 38)}
 MAX_HOOK_S = 3.4
+SPARE_S = 0.15  # quanto la voce vera può scostarsi dal previsto prima che valga la pena dirlo
 MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
 PAYOFF_RANGE = (0.55, 0.92)
@@ -189,7 +190,7 @@ def test_problems(script: dict, hook: str, rule: dict, beats: list | None = None
     """Perché un video non applica la modifica in prova: rule è il campo del registro che la descrive.
 
     Senza beats valgono i tempi previsti dal testo, con beats quelli del video montato, con un po' di tolleranza."""
-    spare, out = 0.15 if beats else 0.0, []
+    spare, out = SPARE_S if beats else 0.0, []
     beats, name = beats or c.timeline(script, hook), rule.get("part")
     mine, total = [b for b in beats if b["role"] == name], beats[-1]["end"]
     low, high = rule.get("times", (0, len(mine)))

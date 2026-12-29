@@ -190,6 +190,8 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
         scenes.cover(script, hook).save(tmp / "cover.jpg", quality=92, subsampling=0)
         (tmp / "captions.srt").write_text(captions.srt(beats), encoding="utf-8")
         checks = qa.check(tmp / "video.mp4", script["format"], loudness)
+        if beats[0]["end"] > validate.MAX_HOOK_S + validate.SPARE_S:
+            checks["warnings"].append(f"apertura di {c.num_it(beats[0]['end'], 1)} s, massimo {c.num_it(validate.MAX_HOOK_S, 1)}")
 
         blockers = list(checks["errors"])
         if voice_info["draft"]:
@@ -255,6 +257,8 @@ def describe(meta: dict) -> str:
     state = "pubblicabile" if meta["publishable"] else "NON pubblicabile: " + "; ".join(meta["blockers"])
     if meta["test"]:
         state += f", prova {meta['test']['id']} " + (f"NON applicata: {'; '.join(meta['test']['problems'])}" if meta["test"]["problems"] else "applicata")
+    if f["warnings"]:
+        state += ". Attenzione: " + "; ".join(f["warnings"])
     return (
         f"{meta['video_id']}: {f['width']}x{f['height']} {f['fps']:g} fps, {f['duration_s']} s, {f['size_bytes'] / 1e6:.1f} MB, "
         f"{meta['loudness']['lufs']} LUFS, inquadratura più lunga {meta['longest_shot_s']} s, voce {meta['voice']['engine']}, {state}"

@@ -10,8 +10,7 @@
       "publish_at": "2027-01-01T12:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
-        "video da produrre"
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
       ],
       "attempts": 0,
       "next_try": null,
@@ -31,8 +30,7 @@
       "publish_at": "2027-01-01T13:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
-        "video da produrre"
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
       ],
       "attempts": 0,
       "next_try": null,
@@ -52,8 +50,7 @@
       "publish_at": "2027-01-01T13:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
-        "video da produrre"
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
       ],
       "attempts": 0,
       "next_try": null,
@@ -73,8 +70,7 @@
       "publish_at": "2027-01-01T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
-        "video da produrre"
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
       ],
       "attempts": 0,
       "next_try": null,
@@ -98,10 +94,8 @@
       "content_id": "QR-001",
       "hook": "C",
       "publish_at": "2027-01-01T17:30:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -129,6 +123,11 @@
           "at": "2026-12-29T14:56:48+01:00",
           "from": "ready",
           "to": "draft"
+        },
+        {
+          "at": "2026-12-29T15:33:43+01:00",
+          "from": "draft",
+          "to": "ready"
         }
       ]
     },
@@ -171,10 +170,8 @@
       "content_id": "QR-001",
       "hook": "A",
       "publish_at": "2027-01-01T19:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -202,6 +199,11 @@
           "at": "2026-12-29T14:56:48+01:00",
           "from": "ready",
           "to": "draft"
+        },
+        {
+          "at": "2026-12-29T15:33:43+01:00",
+          "from": "draft",
+          "to": "ready"
         }
       ]
     },
@@ -212,10 +214,8 @@
       "content_id": "QR-001",
       "hook": "B",
       "publish_at": "2027-01-01T20:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -243,6 +243,11 @@
           "at": "2026-12-29T14:56:48+01:00",
           "from": "ready",
           "to": "draft"
+        },
+        {
+          "at": "2026-12-29T15:33:43+01:00",
+          "from": "draft",
+          "to": "ready"
         }
       ]
     },

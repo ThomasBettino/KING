@@ -42,7 +42,7 @@ La prima disponibile, in quest'ordine:
 
 Edge-TTS si può sentire con `--voce edge`, ma il video resta una bozza: Microsoft non dà un permesso d'uso commerciale.
 
-Se cambi voce, lancia una volta `python3 -m tools.calibrate --scrivi`: rimisura quanto durano le frasi, e il validatore torna a giudicare gli hook sui 3,4 secondi veri.
+Se passi a un'altra voce sintetica, lancia una volta `python3 -m tools.calibrate --scrivi`: rimisura quanto durano le frasi, e il validatore torna a giudicare gli hook sui 3,4 secondi veri. Con la tua voce non serve: il video prende i tempi dal file, e se un'apertura dura troppo il controllo finale lo dice.
 
 La voce registrata è la mossa che rende di più: il rischio principale di questo progetto è che una voce sintetica su una grafica sempre uguale venga saltata nel primo secondo.
 

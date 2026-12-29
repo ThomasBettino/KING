@@ -6,10 +6,11 @@
   "format": "QR",
   "niche": "soldi_lavoro",
   "title": "10.000 € fermi sul conto dal 2021",
-  "created_at": "2026-12-29T11:58:41+01:00",
-  "script_hash": "4c83a95b9bf10f52",
+  "created_at": "2026-12-29T15:35:54+01:00",
+  "script_hash": "6edc82ac24ffc288",
   "publishable": true,
   "blockers": [],
+  "test": null,
   "ai_generated": true,
   "cover_ms": 1400,
   "voice": {
@@ -31,8 +32,8 @@
     "file": "captions.srt"
   },
   "stock": null,
-  "longest_shot_s": 3.25,
-  "silence_removed_s": 1.4,
+  "longest_shot_s": 3.02,
+  "silence_removed_s": 0.88,
   "loudness": {
     "lufs": -14.0,
     "true_peak_db": -1.5
@@ -44,11 +45,11 @@
     "video_codec": "h264",
     "pixel_format": "yuv420p",
     "audio_codec": "aac",
-    "duration_s": 26.01,
-    "size_bytes": 8833035,
+    "duration_s": 24.41,
+    "size_bytes": 8405501,
     "longest_freeze_s": 0.0,
     "longest_silence_s": 0.0,
-    "sha256": "8e431b07b0bdf75d2725739dd49a36a5c166d7eaec145701ddf540264326a3b8",
+    "sha256": "5b3387c59fced25269b0a4eb4a283c0ffb50167c4bbff39785cdece15865427d",
     "ok": true,
     "errors": [],
     "warnings": []
@@ -57,357 +58,357 @@
     {
       "role": "hook",
       "start": 0.0,
-      "end": 3.12,
+      "end": 2.9,
       "voice": "10.000 euro fermi sul conto. Guarda quanto resta.",
       "words": [
         {
           "text": "10.000",
-          "start": 0.1,
-          "end": 0.55
+          "start": 0.13,
+          "end": 0.54
         },
         {
           "text": "euro",
-          "start": 0.57,
-          "end": 0.79
+          "start": 0.56,
+          "end": 0.76
         },
         {
           "text": "fermi",
-          "start": 0.83,
-          "end": 1.11
+          "start": 0.8,
+          "end": 1.05
         },
         {
           "text": "sul",
-          "start": 1.15,
-          "end": 1.28
+          "start": 1.09,
+          "end": 1.21
         },
         {
           "text": "conto.",
-          "start": 1.33,
-          "end": 1.71
+          "start": 1.25,
+          "end": 1.61
         },
         {
           "text": "Guarda",
-          "start": 1.78,
-          "end": 2.06
+          "start": 1.66,
+          "end": 1.92
         },
         {
           "text": "quanto",
-          "start": 2.08,
-          "end": 2.34
+          "start": 1.94,
+          "end": 2.18
         },
         {
           "text": "resta.",
-          "start": 2.38,
-          "end": 3.05
+          "start": 2.22,
+          "end": 2.83
         }
       ]
     },
     {
       "role": "setup",
-      "start": 3.12,
-      "end": 6.24,
+      "start": 2.9,
+      "end": 5.81,
       "voice": "Gennaio 2021. Li lasci lì e non li tocchi.",
       "words": [
         {
           "text": "Gennaio",
-          "start": 3.21,
-          "end": 3.67
+          "start": 2.99,
+          "end": 3.41
         },
         {
           "text": "2021.",
-          "start": 3.69,
-          "end": 4.55
+          "start": 3.43,
+          "end": 4.22
         },
         {
           "text": "Li",
-          "start": 4.65,
-          "end": 4.71
+          "start": 4.3,
+          "end": 4.36
         },
         {
           "text": "lasci",
-          "start": 4.74,
-          "end": 5.01
+          "start": 4.39,
+          "end": 4.64
         },
         {
           "text": "lì",
-          "start": 5.06,
-          "end": 5.19
+          "start": 4.68,
+          "end": 4.8
         },
         {
           "text": "e",
-          "start": 5.24,
-          "end": 5.29
+          "start": 4.84,
+          "end": 4.89
         },
         {
           "text": "non",
-          "start": 5.31,
-          "end": 5.42
+          "start": 4.91,
+          "end": 5.01
         },
         {
           "text": "li",
-          "start": 5.44,
-          "end": 5.53
+          "start": 5.03,
+          "end": 5.11
         },
         {
           "text": "tocchi.",
-          "start": 5.58,
-          "end": 6.17
+          "start": 5.16,
+          "end": 5.74
         }
       ]
     },
     {
       "role": "drop",
-      "start": 6.24,
-      "end": 8.26,
+      "start": 5.81,
+      "end": 7.71,
       "voice": "Primo anno: meno 311.",
       "words": [
         {
           "text": "Primo",
-          "start": 6.3,
-          "end": 6.54
+          "start": 5.89,
+          "end": 6.1
         },
         {
           "text": "anno:",
-          "start": 6.58,
-          "end": 6.84
+          "start": 6.14,
+          "end": 6.37
         },
         {
           "text": "meno",
-          "start": 6.88,
-          "end": 7.07
+          "start": 6.41,
+          "end": 6.59
         },
         {
           "text": "311.",
-          "start": 7.09,
-          "end": 8.19
+          "start": 6.61,
+          "end": 7.64
         }
       ]
     },
     {
       "role": "drop",
-      "start": 8.26,
-      "end": 10.83,
+      "start": 7.71,
+      "end": 10.24,
       "voice": "Secondo anno: meno 983.",
       "words": [
         {
           "text": "Secondo",
-          "start": 8.39,
-          "end": 8.75
+          "start": 7.83,
+          "end": 8.16
         },
         {
           "text": "anno:",
-          "start": 8.78,
-          "end": 9.07
+          "start": 8.19,
+          "end": 8.45
         },
         {
           "text": "meno",
-          "start": 9.14,
-          "end": 9.39
+          "start": 8.52,
+          "end": 8.74
         },
         {
           "text": "983.",
-          "start": 9.41,
-          "end": 10.76
+          "start": 8.77,
+          "end": 10.17
         }
       ]
     },
     {
       "role": "drop",
-      "start": 10.83,
-      "end": 12.7,
+      "start": 10.24,
+      "end": 11.98,
       "voice": "Poi si calma: meno 52.",
       "words": [
         {
           "text": "Poi",
-          "start": 10.9,
-          "end": 11.04
+          "start": 10.31,
+          "end": 10.44
         },
         {
           "text": "si",
-          "start": 11.08,
-          "end": 11.16
+          "start": 10.48,
+          "end": 10.55
         },
         {
           "text": "calma:",
-          "start": 11.2,
-          "end": 11.5
+          "start": 10.59,
+          "end": 10.87
         },
         {
           "text": "meno",
-          "start": 11.54,
-          "end": 11.7
+          "start": 10.91,
+          "end": 11.05
         },
         {
           "text": "52.",
-          "start": 11.72,
-          "end": 12.63
+          "start": 11.07,
+          "end": 11.91
         }
       ]
     },
     {
       "role": "drop",
-      "start": 12.7,
-      "end": 15.15,
+      "start": 11.98,
+      "end": 14.28,
       "voice": "Altri due anni: meno 185.",
       "words": [
         {
           "text": "Altri",
-          "start": 12.8,
-          "end": 13.09
+          "start": 12.11,
+          "end": 12.37
         },
         {
           "text": "due",
-          "start": 13.13,
-          "end": 13.28
+          "start": 12.41,
+          "end": 12.55
         },
         {
           "text": "anni:",
-          "start": 13.33,
-          "end": 13.61
+          "start": 12.59,
+          "end": 12.86
         },
         {
           "text": "meno",
-          "start": 13.68,
-          "end": 13.88
+          "start": 12.92,
+          "end": 13.1
         },
         {
           "text": "185.",
-          "start": 13.92,
-          "end": 15.08
+          "start": 13.14,
+          "end": 14.21
         }
       ]
     },
     {
       "role": "drop",
-      "start": 15.15,
-      "end": 17.93,
+      "start": 14.28,
+      "end": 16.96,
       "voice": "E nel 2026? Meno 404.",
       "words": [
         {
           "text": "E",
-          "start": 15.28,
-          "end": 15.33
+          "start": 14.41,
+          "end": 14.46
         },
         {
           "text": "nel",
-          "start": 15.35,
-          "end": 15.47
+          "start": 14.48,
+          "end": 14.58
         },
         {
           "text": "2026?",
-          "start": 15.51,
-          "end": 16.38
+          "start": 14.62,
+          "end": 15.42
         },
         {
           "text": "Meno",
-          "start": 16.45,
-          "end": 16.68
+          "start": 15.48,
+          "end": 15.69
         },
         {
           "text": "404.",
-          "start": 16.73,
-          "end": 17.86
+          "start": 15.73,
+          "end": 16.89
         }
       ]
     },
     {
       "role": "payoff",
-      "start": 17.93,
-      "end": 22.76,
+      "start": 16.96,
+      "end": 21.39,
       "voice": "Il saldo dice ancora 10.000. Ma vale 8.065.",
       "words": [
         {
           "text": "Il",
-          "start": 18.07,
-          "end": 18.16
+          "start": 17.07,
+          "end": 17.15
         },
         {
           "text": "saldo",
-          "start": 18.21,
-          "end": 18.49
+          "start": 17.2,
+          "end": 17.46
         },
         {
           "text": "dice",
-          "start": 18.54,
-          "end": 18.78
+          "start": 17.5,
+          "end": 17.72
         },
         {
           "text": "ancora",
-          "start": 18.8,
-          "end": 19.13
+          "start": 17.74,
+          "end": 18.04
         },
         {
           "text": "10.000.",
-          "start": 19.16,
-          "end": 20.01
+          "start": 18.06,
+          "end": 18.84
         },
         {
           "text": "Ma",
-          "start": 20.33,
-          "end": 20.43
+          "start": 19.14,
+          "end": 19.22
         },
         {
           "text": "vale",
-          "start": 20.47,
-          "end": 20.73
+          "start": 19.27,
+          "end": 19.5
         },
         {
           "text": "8.065.",
-          "start": 20.78,
-          "end": 22.24
+          "start": 19.55,
+          "end": 20.87
         }
       ]
     },
     {
       "role": "cta",
-      "start": 22.76,
-      "end": 26.01,
+      "start": 21.39,
+      "end": 24.41,
       "voice": "Qual è la cosa che oggi paghi il doppio?",
       "words": [
         {
           "text": "Qual",
-          "start": 22.84,
-          "end": 23.04
+          "start": 21.47,
+          "end": 21.64
         },
         {
           "text": "è",
-          "start": 23.06,
-          "end": 23.11
+          "start": 21.66,
+          "end": 21.71
         },
         {
           "text": "la",
-          "start": 23.11,
-          "end": 23.2
+          "start": 21.71,
+          "end": 21.79
         },
         {
           "text": "cosa",
-          "start": 23.25,
-          "end": 23.54
+          "start": 21.84,
+          "end": 22.1
         },
         {
           "text": "che",
-          "start": 23.58,
-          "end": 23.66
+          "start": 22.14,
+          "end": 22.21
         },
         {
           "text": "oggi",
-          "start": 23.7,
-          "end": 24.01
+          "start": 22.25,
+          "end": 22.53
         },
         {
           "text": "paghi",
-          "start": 24.06,
-          "end": 24.3
+          "start": 22.58,
+          "end": 22.8
         },
         {
           "text": "il",
-          "start": 24.32,
-          "end": 24.42
+          "start": 22.82,
+          "end": 22.9
         },
         {
           "text": "doppio?",
-          "start": 24.47,
-          "end": 25.19
+          "start": 22.95,
+          "end": 23.59
         }
       ]
     }
