@@ -53,19 +53,15 @@ def best_times(rows: list, plan: dict) -> list:
 
 def steps(queue: dict) -> list:
     """Quello che blocca le uscite e può fare solo una persona, in ordine di urgenza."""
-    out, scripts = [], c.load_scripts()
-    for platform in credentials.active_platforms():
-        missing = CONNECTORS[platform]().missing()
-        if missing:
-            out.append(f"{c.PLATFORM_NAMES[platform]}: mancano {', '.join(missing)}. I passi li dà «python3 -m pipelines.autoposter doctor»")
-    if not out and not scheduler.is_live():
+    late, scripts = launch.notice(), c.load_scripts()
+    out = [late] if late else []
+    missing = {p: CONNECTORS[p]().missing() for p in credentials.active_platforms()}
+    out += [f"{c.PLATFORM_NAMES[p]}: mancano {', '.join(keys)}. I passi li dà «python3 -m pipelines.autoposter doctor»" for p, keys in missing.items() if keys]
+    if not any(missing.values()) and not scheduler.is_live():
         out.append("Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env")
-    late = launch.notice()
-    if late:
-        out.append(late)
     drafts = {i["content_id"] for i in queue["items"].values() if i["status"] == "draft"}
     facts = [s for s in sorted(drafts) if s in scripts and validate.facts_pending(scripts[s])]
-    if facts:
+    if facts and not late:  # con la partenza spostata i prossimi a uscire sono altri
         out.append(f"Fonti da riaprire una volta prima dell'uscita: python3 -m pipelines.autoposter fatti {' '.join(facts)}")
     waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" for i in queue["items"].values())
     if waiting:

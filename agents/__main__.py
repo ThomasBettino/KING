@@ -23,7 +23,7 @@ from tools import projection
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m agents", description="Fa lavorare i sette agenti in ordine. Non pubblica niente.")
     ap.add_argument("--solo", help=f"agenti separati da virgola: {', '.join(a.id for a in cycle.ORDER)}")
-    ap.add_argument("--giorno", type=c.day_arg, default="", help="giorno della prova generale (AAAA-MM-GG, oggi o domani); senza, il primo in calendario")
+    ap.add_argument("--giorno", type=c.day_arg, help="giorno della prova generale (AAAA-MM-GG, oggi o domani); senza, il primo in calendario")
     ap.add_argument("--senza-video", action="store_true", help="non produce i video mancanti")
     ap.add_argument("--stato", action="store_true", help="mostra l'ultimo giro senza eseguire niente")
     args = ap.parse_args(argv)

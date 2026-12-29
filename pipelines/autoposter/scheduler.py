@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import sys
 import time
@@ -281,7 +282,9 @@ def show_state(queue: dict) -> str:
 
 def sheet(day: str, queue: dict, scripts: dict) -> str:
     """Foglio per pubblicare a mano: serve finché una piattaforma non ha le chiavi."""
-    out = [f"# {c.WEEKDAYS[c.parse_day(day).weekday()].capitalize()} {day}\n"]
+    date = c.parse_day(day)
+    out = [f"# {c.WEEKDAYS[date.weekday()].capitalize()} {c.date_it(date, True)}\n"]
+    unwritten = [i["content_id"] for i in queue["items"].values() if i["publish_at"][:10] == day and not post_queue.is_card(i) and i["content_id"] not in scripts]
     for item in queue["items"].values():
         script = scripts.get(item["content_id"])
         if item["publish_at"][:10] != day or not (script or post_queue.is_card(item)):
@@ -304,7 +307,22 @@ def sheet(day: str, queue: dict, scripts: dict) -> str:
             out.append(f"Primo commento, da fissare:\n{trigger.get('pinned_instagram', trigger['pinned']) if item['platform'] == 'instagram' else trigger['pinned']}")
             out.append(f"Dopo la pubblicazione: python3 -m pipelines.autoposter pubblicato {item['id']} LINK")
         out.append("")
+    if unwritten:
+        out.append(f"Ancora da scrivere: {', '.join(dict.fromkeys(unwritten))}. Che cosa serve è in growth/scripts/BRIEF.md\n")
+    elif len(out) == 1:
+        out.append("Niente in calendario.\n")
     return "\n".join(out)
+
+
+def day_sheet(day: str) -> str:
+    """Il foglio di un giorno qualsiasi, anche se nessun giro lo ha ancora messo in coda."""
+    queue, scripts = post_queue.load(), c.load_scripts()
+    with contextlib.suppress(post_queue.Locked), post_queue.Lock():  # mentre un altro giro lavora si legge la coda com'è
+        queue = post_queue.load()
+        post_queue.sync(queue, day)
+        post_queue.refresh(queue, scripts)
+        post_queue.save(queue)
+    return "\n\n".join(filter(None, [launch.notice(), sheet(day, queue, scripts)]))
 
 
 def cmd_facts(args) -> int:
@@ -353,7 +371,11 @@ def retry(item):
 def approve(day: str) -> int:
     with post_queue.Lock():
         queue, scripts = post_queue.load(), c.load_scripts()
+        post_queue.sync(queue)
         chosen = [i for i in queue["items"].values() if i["publish_at"][:10] == day]
+        if not chosen:
+            print(f"Nessun post in coda per {c.date_it(c.parse_day(day), prep='il')}: si approva fino a {post_queue.HORIZON_DAYS} giorni avanti")
+            return 1
         for item in chosen:
             item["approved"] = c.now().isoformat()
         post_queue.refresh(queue, scripts)
@@ -414,7 +436,7 @@ def main(argv=None) -> int:
             print(text)
             return 0 if ready else 1
         elif args.cmd == "foglio":
-            print("\n\n".join(filter(None, [launch.notice(), sheet(args.giorno or c.now().date().isoformat(), post_queue.load(), c.load_scripts())])))
+            print(day_sheet(args.giorno or c.now().date().isoformat()))
         elif args.cmd == "fatti":
             return cmd_facts(args)
         elif args.cmd == "approva":

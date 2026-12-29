@@ -81,7 +81,7 @@
     }
   ],
   "payoff": {
-    "voice": "Il codice civile dice che, se lo chiedi, il premio ti spetta: su 1.000 euro, 50.",
+    "voice": "Il codice civile dice che, se lo chiedi, il premio ti spetta: 50 euro su 1.000.",
     "screen": [
       "CODICE CIVILE, ART. 930",
       "SE LO CHIEDI: 50 €"

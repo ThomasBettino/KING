@@ -12,7 +12,7 @@ from datetime import timedelta
 
 from agents import scout, writer
 from agents.base import Agent, Context, Kpi, Result
-from pipelines import build_calendar, validate
+from pipelines import build_calendar, launch, validate
 from pipelines import common as c
 
 LEAD_DAYS = 2  # sotto, non c'è il tempo di scrivere, controllare e montare
@@ -270,7 +270,7 @@ def run(ctx: Context) -> Result:
     done.append(f"brief per {len(rows)} script in {c.rel(c.P.scripts / 'BRIEF.md')}")
     week = (c.now().date() + timedelta(days=7)).isoformat()
     urgent = [r["topic"]["id"] for r in rows if r["day"] <= week]
-    if urgent:
+    if urgent and not launch.overdue():
         human.append(f"Script che escono entro 7 giorni e non esistono ancora: {', '.join(urgent)}. Il brief è pronto in {c.rel(c.P.scripts / 'BRIEF.md')}")
     if not covered(c.now().date() + timedelta(days=AHEAD_DAYS)):
         human.append(f"Il calendario finisce {c.date_it(c.parse_day(c.calendar_days()[-1]['date']), prep='il')}: per andare avanti servono argomenti nuovi in {c.rel(c.P.backlog)}")

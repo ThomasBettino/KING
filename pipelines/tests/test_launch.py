@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from unittest import mock
 
 from agents import architect, distributor
+from agents.base import Context
 from pipelines import build_calendar, launch, mock_metrics, pages, validate
 from pipelines import common as c
 from pipelines.autoposter import credentials, post_queue, scheduler
@@ -126,14 +127,17 @@ class Launch(LiveSandbox):
     def test_in_prova_non_tocca_niente_e_avvisa(self):
         with mock.patch.dict("os.environ", {"DRY_RUN": "true"}):
             self.assertEqual((launch.notice(), distributor.steps(post_queue.load())), ("", ["Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env"]))
-            self.assertIn("[ok] Partenza: il giorno 1 è il 1° gennaio 2027", credentials.doctor()[0])
+            self.assertIn("[ok] Il giorno 1 è il 1° gennaio 2027", credentials.doctor()[0])
             self.at("2027-01-07T10:00:00")
             before = files()
             scheduler.tick(render=False, say=quiet)
             self.assertEqual(files(), before)
             self.assertIn("python3 -m pipelines.launch 2027-01-08", launch.notice())
-            self.assertIn(launch.notice(), distributor.steps(post_queue.load()))
-            self.assertIn(f"[!!] Partenza: {launch.notice()}", credentials.doctor()[0])
+            self.assertEqual(distributor.steps(post_queue.load()), [launch.notice(), "Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env"], "le scadenze del piano vecchio non servono")
+            self.at("2027-01-14T10:00:00")
+            self.assertEqual(architect.run(Context(say=quiet)).human, [], "gli script ci sono: è il piano che va spostato")
+            self.at("2027-01-07T10:00:00")
+            self.assertIn(f"[!!] {launch.notice()}", credentials.doctor()[0])
             out = io.StringIO()
             with contextlib.redirect_stdout(out):
                 scheduler.main(["foglio"])

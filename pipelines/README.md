@@ -131,4 +131,4 @@ Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`
 - **TikTok** non dà ai programmi né i commenti né il tempo guardato: si fanno a mano, [ecco come](../growth/analytics/README.md#tiktok-a-mano). Nelle bozze la didascalia non passa: si copia dal `foglio`.
 - **Storie Instagram:** gli adesivi interattivi non esistono nell'API. Il sondaggio si vota rispondendo alla storia, le idee si chiedono sotto l'ultimo Reel.
 - **Etichette dei commenti:** su 59 commenti mai visti prima ne ha riconosciuti 45. Non ha mai nascosto una critica, ma una volta non ha capito che una persona stava male: `da-leggere` va aperto ogni giorno.
-- **La voce Kokoro** è stata controllata da un riconoscitore vocale, che ha trascritto alla lettera 131 frasi su 148. Nessuna persona l'ha ancora ascoltata su tutti i video.
+- **La voce Kokoro** è stata controllata da un riconoscitore vocale, che ha trascritto alla lettera 240 frasi su 282 e capito tutte le cifre tranne una. Nessuna persona l'ha ancora ascoltata su tutti i video.

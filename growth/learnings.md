@@ -9,8 +9,8 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Giudicare un format su tre test, mai su un video: su TikTok l'1% dei video raccoglie il 67% delle views, quindi un flop singolo non dice niente e un colpo fortunato nemmeno. *(1.500 video pubblici, ricalcolati da noi)*
 - Costruire ogni video attorno a una persona a cui mandarlo: le condivisioni pesano il 40% del kill switch e la metà dei video pubblici su TikTok non arriva allo 0,2% delle views.
 - Scrivere la cifra già sul primo fotogramma, alta almeno 55 pixel: chi guarda senza audio capisce il tema prima della voce. *(controllato a ogni render)*
-- Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 148 frasi)*
-- Dire i numeri grandi in una frase tutta loro: «2.100» in mezzo a una battuta è stato capito «210».
+- Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 282 frasi)*
+- Dare aria alla cifra: «2.100 euro» a metà battuta è stato capito «210», «Altre 109» è diventato «19». Funziona a fine frase, o dopo una virgola.
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
 - Calcolare le durate sulla voce vera, mai a occhio: con la vecchia stima i video duravano 3 secondi in più e 23 aperture su 87 superavano i 3,4 secondi. *(286 frasi sintetizzate; ora l'errore è di un decimo di secondo a frase)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.

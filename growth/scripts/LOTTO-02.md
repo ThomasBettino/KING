@@ -10,10 +10,10 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 22,5 s |
 | [CR-005](#cr-005-il-figlio-di-28-anni-in-casa-deve-pagare) | Il figlio di 28 anni in casa: deve pagare? | Chi ha ragione? | 20,0 s |
 | [QR-014](#qr-014-il-divano-a-tasso-zero-quanto-lo-paghi) | Il divano a tasso zero: quanto lo paghi | Quanto resta | 20,9 s |
-| [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 20,7 s |
+| [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 20,6 s |
 | [SM-007](#sm-007-1000-matrimoni-quanti-reggono-dieci-anni) | 1.000 matrimoni: quanti reggono dieci anni | Su 1.000 | 23,0 s |
 | [CR-006](#cr-006-la-busta-agli-sposi-100--bastano) | La busta agli sposi: 100 € bastano? | Chi ha ragione? | 20,5 s |
-| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 21,2 s |
+| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 21,3 s |
 | [CR-007](#cr-007-500--prestati-a-un-amico) | 500 € prestati a un amico | Chi ha ragione? | 19,5 s |
 | [QR-010](#qr-010-2000--fatturati-quanti-sono-tuoi) | 2.000 € fatturati: quanti sono tuoi | Quanto resta | 21,6 s |
 | [QR-012](#qr-012-130--di-carrello-che-cosa-lasci-giù) | 130 € di carrello: che cosa lasci giù | Quanto resta | 20,6 s |
@@ -203,7 +203,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-011. 10 ore di straordinario: quanto resta
 
-«Quanto resta», 20,7 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-QR-2.
+«Quanto resta», 20,6 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -217,10 +217,10 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | 6,4-7,7 | calo | Contributi: 18. |  |
 | 7,7-9,2 | calo | L'Irpef ne prende 60. |  |
 | 9,2-11,3 | nota | Perché si somma in cima al tuo reddito. | SI SOMMA IN CIMA AL REDDITO |
-| 11,3-13,2 | calo | La detrazione che cala: 16. |  |
+| 11,3-13,2 | calo | La detrazione cala di 16. |  |
 | 13,2-14,8 | calo | Comune e regione: 4. |  |
 | 14,8-18,5 | finale | In tasca 102 euro su 200. Dieci euro l'ora. | IN TASCA: 102 € / 10 € L'ORA, NON 20 € |
-| 18,5-20,7 | domanda | Un'ora in più: quanto vuoi? | UN'ORA IN PIÙ: A QUANTO? |
+| 18,5-20,6 | domanda | Un'ora in più: quanto vuoi? | UN'ORA IN PIÙ: A QUANTO? |
 
 - **Loop.** Il capo si affaccia alla porta: «Ti fermi un'altra ora?».
 - **Commenti.** Un'ora in più: a quanto diresti di sì? (`STIMA_PERSONALE`). Primo commento: Conto senza figli e senza bonus. Su notte, festivi e turni c'è un'imposta ridotta al 15%: lì resta di più. Tu a quanto l'ora diresti di sì?
@@ -298,7 +298,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-008. 1.000 matricole: quante si laureano in tre anni
 
-«Su 1.000», 21,2 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-SM-2.
+«Su 1.000», 21,3 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -309,11 +309,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
 | 2,3-6,0 | premessa | In sei anni 264 hanno lasciato. Una su quattro. | 1 PUNTINO = 1 MATRICOLA / HANNO LASCIATO: 264 |
-| 6,0-9,2 | passaggio | Altre 109 dopo sei anni sono ancora iscritte. |  |
+| 6,0-9,2 | passaggio | Dopo sei anni, altre 109 sono ancora iscritte. |  |
 | 9,2-11,8 | nota | Le altre ce l'hanno fatta. Ma in quanto tempo? | LAUREA PRESA. IN QUANTO TEMPO? |
-| 11,8-14,1 | passaggio | In tre anni precisi: 362. |  |
-| 14,1-18,8 | finale | Poco più di una su tre. Altre 265 ci hanno messo di più. | IN 3 ANNI: 1 SU 3 / ALTRE 265: CI È VOLUTO DI PIÙ |
-| 18,8-21,2 | domanda | Tu sei in corso o fuori corso? | IN CORSO O FUORI CORSO? |
+| 11,8-14,2 | passaggio | In tre anni precisi: 362. |  |
+| 14,2-18,9 | finale | Poco più di una su tre. Altre 265 ci hanno messo di più. | IN 3 ANNI: 1 SU 3 / ALTRE 265: CI È VOLUTO DI PIÙ |
+| 18,9-21,3 | domanda | Tu sei in corso o fuori corso? | IN CORSO O FUORI CORSO? |
 
 - **Loop.** Primo giorno, aula piena: i mille puntini si riaccendono.
 - **Commenti.** Tu sei in corso o fuori corso? (`AUTO_COLLOCAZIONE`). Primo commento: «In tre anni» vuol dire entro la durata normale del corso. A te quanto ci è voluto, o quanto manca?

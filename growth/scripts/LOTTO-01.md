@@ -6,7 +6,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 |---|---|---|---|
 | [QR-001](#qr-001-10000--fermi-sul-conto-dal-2021) | 10.000 € fermi sul conto dal 2021 | Quanto resta | 24,6 s |
 | [SM-001](#sm-001-1000-iscritti-in-palestra-quanti-durano-un-anno) | 1.000 iscritti in palestra: quanti durano un anno | Su 1.000 | 19,4 s |
-| [CR-001](#cr-001-affitto-di-coppia-metà-e-metà-o-in-base-allo-stipendio) | Affitto di coppia: metà e metà o in base allo stipendio? | Chi ha ragione? | 28,7 s |
+| [CR-001](#cr-001-affitto-di-coppia-metà-e-metà-o-in-base-allo-stipendio) | Affitto di coppia: metà e metà o in base allo stipendio? | Chi ha ragione? | 28,4 s |
 | [SM-004](#sm-004-compleanni-uguali-1000-uffici-da-23-persone) | Compleanni uguali: 1.000 uffici da 23 persone | Su 1.000 | 27,8 s |
 | [CR-003](#cr-003-conto-alla-romana-18--mangiati-40--pagati) | Conto alla romana: 18 € mangiati, 40 € pagati | Chi ha ragione? | 26,9 s |
 | [QR-005](#qr-005-mutuo-da-200000--quanto-devi-ancora-dopo-10-anni) | Mutuo da 200.000 €: quanto devi ancora dopo 10 anni | Quanto resta | 25,2 s |
@@ -86,7 +86,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-001. Affitto di coppia: metà e metà o in base allo stipendio?
 
-«Chi ha ragione?», 28,7 secondi. Esce sabato 2 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-CR-1.
+«Chi ha ragione?», 28,4 secondi. Esce sabato 2 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-CR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -98,11 +98,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 |---|---|---|---|
 | 3,3-6,5 | la lite | Affitto: 1.000 euro. Giulia dice: 500 a testa. | GIULIA: 500 € A TESTA |
 | 6,5-8,6 | parla uno | Stessa casa, stesse stanze, stessa quota. | STESSA CASA, STESSA QUOTA |
-| 8,6-12,1 | parla l'altro | Sì, ma a te restano 2.100 euro. A me 800. | A TE RESTANO 2.100 €. A ME 800 |
-| 12,1-16,1 | il conto | In proporzione sarebbe: 667 lei, 333 lui. | IN PROPORZIONE: / 667 € LEI, 333 € LUI |
-| 16,1-20,3 | colpo di scena | Però la casa l'ha scelta lei. Lui ne aveva trovata una da 800. | LA CASA L'HA SCELTA LEI. / LUI NE VOLEVA UNA DA 800 € |
-| 20,3-25,6 | finale | Allora 400 a testa, e i 200 in più li mette lei. 600 e 400. | 400 € A TESTA / I 200 IN PIÙ A CHI LI HA VOLUTI / 600 € E 400 € |
-| 25,6-28,7 | domanda | Chi ha ragione? E voi come dividete? | CHI HA RAGIONE? |
+| 8,6-11,7 | parla l'altro | Sì, ma a te restano 2.100. A me 800. | A TE RESTANO 2.100 €. A ME 800 |
+| 11,7-15,8 | il conto | In proporzione sarebbe: 667 lei, 333 lui. | IN PROPORZIONE: / 667 € LEI, 333 € LUI |
+| 15,8-20,0 | colpo di scena | Però la casa l'ha scelta lei. Lui ne aveva trovata una da 800. | LA CASA L'HA SCELTA LEI. / LUI NE VOLEVA UNA DA 800 € |
+| 20,0-25,3 | finale | Allora 400 a testa, e i 200 in più li mette lei. 600 e 400. | 400 € A TESTA / I 200 IN PIÙ A CHI LI HA VOLUTI / 600 € E 400 € |
+| 25,3-28,4 | domanda | Chi ha ragione? E voi come dividete? | CHI HA RAGIONE? |
 
 - **Loop.** Le due carte si riaccendono mentre riparte la prima frase: la domanda resta aperta.
 - **Commenti.** Chi ha ragione? E voi come dividete? (`REGOLA_DI_CASA`). Primo commento: Terza regola: metà del necessario, e l'extra lo paga chi lo vuole. Dove non funziona?
@@ -310,7 +310,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | 6,2-8,7 | parla uno | Ho perso mezza giornata. Un grazie e basta? | MEZZA GIORNATA PERSA PER UN GRAZIE? |
 | 8,7-10,7 | parla l'altro | Era il tuo dovere, non un lavoro. | ERA IL TUO DOVERE |
 | 10,7-14,2 | colpo di scena | Però l'hai tenuto in casa tre settimane prima di chiamare. | L'HAI TENUTO IN CASA / TRE SETTIMANE |
-| 14,2-19,4 | finale | Il codice civile dice che, se lo chiedi, il premio ti spetta: su 1.000 euro, 50. | CODICE CIVILE, ART. 930 / SE LO CHIEDI: 50 € |
+| 14,2-19,4 | finale | Il codice civile dice che, se lo chiedi, il premio ti spetta: 50 euro su 1.000. | CODICE CIVILE, ART. 930 / SE LO CHIEDI: 50 € |
 | 19,4-21,2 | domanda | Tu li chiederesti? | TU LI CHIEDERESTI? |
 
 - **Loop.** Dal silenzio della domanda si torna al portafoglio per terra.

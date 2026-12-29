@@ -164,6 +164,27 @@ def with_credit(platforms: dict, clip: dict | None) -> dict:
     return out
 
 
+def papers(script: dict, hook: str, beats: list, clip: dict | None) -> dict:
+    """I metadati che non dipendono dalle immagini: testi per le piattaforme e prova della settimana."""
+    test = c.tests_by_content().get(script["id"], {})
+    return {
+        "title": script["title"],
+        "test": {"id": test["id"], "problems": validate.test_problems(script, hook, test["rule"], beats)} if "rule" in test else None,
+        "platforms": with_credit(script["platforms"], clip),
+    }
+
+
+def refresh_papers(script: dict, hook: str) -> bool:
+    """Una didascalia corretta dopo il montaggio: il video resta, si riscrivono i metadati. True se erano vecchi."""
+    path = folder(script["id"], hook) / "metadata.json"
+    meta = qa.load_metadata(path.parent)
+    fresh = papers(script, hook, meta["beats"], meta.get("stock"))
+    if all(meta.get(k) == v for k, v in fresh.items()):
+        return False
+    c.write_json(path, {**meta, **fresh})
+    return True
+
+
 def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True, fps: int = VIDEO["fps"], out_dir=None) -> dict:
     """Produce la cartella del video e restituisce i metadati."""
     report = validate.check_script(script)
@@ -197,7 +218,6 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
         if voice_info["draft"]:
             blockers.append(f"voce di prova ({voice_info['engine']}): rifare con Kokoro, ElevenLabs, OpenAI o voce registrata")
         cut_times = scenes.cuts(beats) + [total]
-        test = c.tests_by_content().get(script["id"], {})
         meta = {
             "schema_version": "2026.1",
             "video_id": vid,
@@ -205,12 +225,10 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
             "hook": hook,
             "format": script["format"],
             "niche": script["niche"],
-            "title": script["title"],
             "created_at": c.now().isoformat(),
             "script_hash": script_hash(script),
             "publishable": not blockers,
             "blockers": blockers,
-            "test": {"id": test["id"], "problems": validate.test_problems(script, hook, test["rule"], beats)} if "rule" in test else None,
             "ai_generated": voice_info["synthetic"],
             "cover_ms": int(min(COVER_AT, beats[0]["end"] - 0.1) * 1000),
             "voice": voice_info,
@@ -221,7 +239,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
             "loudness": loudness,
             "file": checks,
             "beats": [{"role": b["role"], "start": b["start"], "end": b["end"], "voice": b["voice"], "words": b["words"]} for b in beats],
-            "platforms": with_credit(script["platforms"], clip),
+            **papers(script, hook, beats, clip),
         }
         out_dir.mkdir(parents=True, exist_ok=True)
         for name in ("video.mp4", "cover.jpg", "captions.srt"):

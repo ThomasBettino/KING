@@ -14,7 +14,7 @@ from pipelines.autoposter import credentials, oauth, post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError
 from pipelines.tests.helpers import KEYS, LiveSandbox, Sandbox
-from pipelines.video_factory import voice
+from pipelines.video_factory import factory, voice
 
 
 def quiet(*args):
@@ -235,6 +235,21 @@ class Queue(Sandbox):
         c.write_json(c.P.media / "QR-001_A" / "metadata.json", meta)
         self.assertEqual(post_queue.reasons(item, c.load_scripts(), {"items": {}}), ["storia da produrre"])
 
+    def test_didascalia_corretta_dopo_il_montaggio(self):
+        clip = {"provider": "Pexels", "page": "https://example.org/1", "author": "Ada", "id": 1}
+        folder = self.ready_video("QR-001", "A", stock=clip)
+        video, script = (folder / "video.mp4").read_bytes(), c.load_scripts()["QR-001"]
+        script["platforms"]["youtube"]["title"] = "Titolo corretto"
+        script["platforms"]["instagram"]["caption"] = "Didascalia corretta."
+        c.write_json(c.P.scripts / "QR-001.json", script)
+        self.at("2027-01-01T08:00:00")
+        scheduler.tick(render=False, say=quiet)
+        meta = c.read_json(folder / "metadata.json")
+        self.assertEqual((meta["platforms"]["youtube"]["title"], (folder / "video.mp4").read_bytes()), ("Titolo corretto", video), "stesso video, testi nuovi")
+        self.assertEqual(meta["platforms"]["instagram"]["caption"], "Didascalia corretta.\n\nClip: Ada / Pexels", "la fonte della clip resta")
+        self.assertEqual({i["status"] for i in post_queue.load()["items"].values() if (i["content_id"], i["hook"], i["kind"]) == ("QR-001", "A", "feed")}, {"ready"})
+        self.assertFalse(factory.refresh_papers(script, "A"), "la seconda volta non c'è niente da riscrivere")
+
     def test_script_cambiato_video_da_rifare(self):
         self.ready_video("QR-001", "A")
         script = c.load_scripts()["QR-001"]
@@ -273,6 +288,23 @@ class Queue(Sandbox):
         for part in (scripts["SM-001"]["platforms"]["youtube"]["title"], scripts["QR-001"]["platforms"]["tiktok"]["caption"], "Adesivo sondaggio", "Primo commento, da fissare"):
             self.assertIn(part, text)
         self.assertIn("draft", scheduler.show_state(queue))
+
+    def test_foglio_e_approvazione_senza_nessun_giro_prima(self):
+        self.assertFalse(c.P.queue.exists())
+        text = scheduler.day_sheet("2027-01-10")
+        self.assertIn("# Domenica 10 gennaio 2027", text)
+        self.assertIn("pubblicato 2027-01-10_", text)
+        self.assertRegex(scheduler.day_sheet("2027-01-20"), r"Ancora da scrivere: \w\w-\d+, \w\w-\d+\. Che cosa serve")
+        self.assertIn("Niente in calendario", scheduler.day_sheet("2027-06-01"))
+        with post_queue.Lock():
+            self.assertIn("# Domenica 10 gennaio 2027", scheduler.day_sheet("2027-01-10"), "si legge anche mentre un altro giro lavora")
+        c.P.queue.unlink()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out), mock.patch.dict(os.environ, {"REQUIRE_APPROVAL": "true"}):
+            self.assertEqual((scheduler.main(["approva", "domani"]), scheduler.main(["approva", "2027-01-20"])), (0, 1))
+        self.assertIn("9 post del 2027-01-02 approvati", out.getvalue())
+        self.assertIn("Nessun post in coda per il 20 gennaio: si approva fino a 7 giorni avanti", out.getvalue())
+        self.assertTrue(all(i.get("approved") for i in post_queue.load()["items"].values() if i["publish_at"].startswith("2027-01-02")))
 
 
 class Keys(LiveSandbox):

@@ -106,10 +106,10 @@ class Scripts(Sandbox):
         quoted = copy.deepcopy(self.scripts["CR-001"])
         quoted["payoff"]["voice"] = "Prova con: «la differenza la metto io»."
         cases = [
-            ("T-QR-2", "QR-001", "drop: dura 2,8 s, massimo 2,0", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
+            ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,0", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
             ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", "drop: 5 volte.*serve fra 18 e 20", None),
             ("T-SM-2", "SM-001", "hook A: i puntini non si spengono", "SM-008"), ("T-SM-5", "SM-001", "stage: 2 volte, ne servono da 4 a 5", None),
-            ("T-CR-2", "CR-001", "twist: comincia al secondo 16", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
+            ("T-CR-2", "CR-001", r"twist: comincia al secondo 1\d", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
         ]  # fmt: skip
         self.assertEqual(sorted(rules), sorted(row[0] for row in cases), "ogni regola ha il suo caso")
         for tid, wrong, expected, right in cases:

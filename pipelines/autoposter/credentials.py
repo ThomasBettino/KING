@@ -164,7 +164,7 @@ def doctor(online: bool = False) -> tuple:
     from pipelines.video_factory import factory, voice
 
     late = launch.notice()
-    lines.append(f"[{'!!' if late else 'ok'}] Partenza: {late or 'il giorno 1 è ' + c.date_it(c.parse_day(c.day_one()), True, 'il')}")
+    lines.append(f"[!!] {late}" if late else f"[ok] Il giorno 1 è {c.date_it(c.parse_day(c.day_one()), True, 'il')}")
     tool = factory.missing_tool()
     lines.append(f"[{'NO' if tool else 'ok'}] Montaggio: {tool or 'ffmpeg'}")
     engines = [e for e in voice.candidates() if not e.draft]

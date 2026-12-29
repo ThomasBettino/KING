@@ -393,6 +393,7 @@ class Distributor(LiveSandbox):
         self.assertEqual(len(distributor.twins(post_queue.load())), 1)
 
     def test_che_cosa_manca(self):
+        self.at("2026-12-31T12:00:00")  # il giorno 1 deve ancora arrivare: per il ritardo c'è test_launch
         os.environ["DRY_RUN"] = "true"
         self.assertIn("DRY_RUN=false", distributor.steps(post_queue.load())[0])
         os.environ.pop("IG_USER_ID")
@@ -459,15 +460,18 @@ class Cycle(LiveSandbox):
             os.environ.pop(key, None)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
-            code = command.main(["--senza-video", "--giorno", "2027-01-02"])
+            code = command.main(["--senza-video"])  # com'è scritto nella guida: senza altre opzioni
         text = out.getvalue()
         self.assertEqual(code, 0, text)
+        self.assertIn("il 2027-01-02", text, "la prova generale è del primo giorno in calendario")
         self.assertLess(text.index("ScoutAgent"), text.index("ArchitectAgent"))
         self.assertLess(text.index("FactoryAgent"), text.index("CriticAgent"))
         for file in ("dashboard.html", "calcolatore.html"):
             self.assertTrue((self.root / "apps" / file).exists(), file)
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             command.main(["--solo", "sconosciuto"])
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(command.main(["--solo", "monetization", "--giorno", "domani"]), 0)
 
 
 class Phases(Sandbox):

@@ -169,6 +169,7 @@ def _script_reasons(item: dict, scripts: dict, queue: dict) -> list:
     if not factory.is_current(script, item["hook"]):
         out.append("video da produrre")
     elif item["kind"] == "feed":
+        factory.refresh_papers(script, item["hook"])
         meta = qa.load_metadata(factory.folder(item["content_id"], item["hook"]))
         out += meta["blockers"] + eligibility(item, script, meta, queue)
     return out

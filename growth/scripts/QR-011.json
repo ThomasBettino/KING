@@ -63,7 +63,7 @@
     },
     {
       "role": "drop",
-      "voice": "La detrazione che cala: 16.",
+      "voice": "La detrazione cala di 16.",
       "label": "DETRAZIONE CHE SCENDE",
       "amount": -16
     },
