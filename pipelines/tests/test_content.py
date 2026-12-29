@@ -114,8 +114,14 @@ class Calendar(Sandbox):
             self.assertEqual(len(seen), 9, fmt)
 
     def test_rigenerare_da_lo_stesso_calendario(self):
+        """Test, orari e hook escono uguali: l'Architetto cambia solo gli argomenti ancora da scrivere."""
         again = build_calendar.build("2027-01", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
-        self.assertEqual(again["days"], self.calendar["days"])
+
+        def frame(calendar):
+            free = ("content_id", "title")
+            return [[{k: v for k, v in s.items() if k not in free or s["status"] == "SCRIPTED"} for s in d["slots"]] for d in calendar["days"]]
+
+        self.assertEqual(frame(again), frame(self.calendar))
 
     def test_errori_trovati(self):
         def broken(change):

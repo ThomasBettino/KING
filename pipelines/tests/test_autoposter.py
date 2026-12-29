@@ -270,7 +270,7 @@ class Keys(LiveSandbox):
         text = (c.REPO_ROOT / ".env.example").read_text(encoding="utf-8")
         self.assertEqual(text, credentials.env_example(), "rigenerare: python3 -m pipelines.autoposter doctor --scrivi-esempio")
         values = dict(line.split("=", 1) for line in text.splitlines() if line and not line.startswith("#"))
-        self.assertEqual({k: v for k, v in values.items() if v}, {"DRY_RUN": "true", "AUTOPOST_PLATFORMS": "youtube,instagram,tiktok", "REQUIRE_APPROVAL": "false", "COMMUNITY_REPLIES": "auto", "TIKTOK_MODE": "inbox"})
+        self.assertEqual({k: v for k, v in values.items() if v}, {"DRY_RUN": "true", "AUTOPOST_PLATFORMS": "youtube,instagram,tiktok", "REQUIRE_APPROVAL": "false", "COMMUNITY_REPLIES": "auto", "TIKTOK_MODE": "inbox", "SCRIPTS_PER_DAY": "2"})
         self.assertEqual(set(values), set(KEYS))
 
     def test_doctor_dice_che_cosa_manca(self):

@@ -1,0 +1,13 @@
+{
+  "schema_version": "2026.1",
+  "note": "Che cosa guarda lo Scout, solo con API ufficiali e al massimo una volta al giorno. queries: ricerche su YouTube Shorts in Italia, una unità ciascuna sulle 100 al giorno. youtube_channels: nomi cercati una volta e poi ricordati per 30 giorni. instagram_accounts: nome utente esatto di account professionali pubblici, letti con Business Discovery.",
+  "days": 21,
+  "queries": {
+    "soldi_lavoro": ["quanto guadagna davvero", "stipendio netto", "costo della vita", "affitto o mutuo", "busta paga", "partita iva quanto resta"],
+    "statistica_sociale": ["su 100 persone", "probabilità", "statistica italiani", "quanti italiani"],
+    "dilemmi_soldi": ["chi ha ragione", "dividere il conto", "soldi in coppia", "discussione coinquilini"]
+  },
+  "youtube_channels": ["Mr. RIP", "Paolo Coletti", "Pietro Michelangeli", "Starting Finance", "The Bull Riccardo Spada"],
+  "instagram_accounts": [],
+  "music": {"region": "IT", "category": "10", "days": 60}
+}

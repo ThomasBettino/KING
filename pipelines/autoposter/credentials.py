@@ -102,11 +102,19 @@ GROUPS = [
         [Key("PEXELS_API_KEY", "pexels.com/api"), Key("PIXABAY_API_KEY", "pixabay.com/api/docs")],
     ),
     Group(
-        "risposte",
-        "Risposte ai commenti scritte da Claude (facoltative, a consumo)",
+        "radar",
+        "Radar sui concorrenti (facoltativo, gratuito)",
+        [Key("YOUTUBE_API_KEY", "Chiave API, diversa dal client OAuth: allo Scout basta per leggere dati pubblici. Senza, usa l'accesso YouTube qui sopra, se c'è.")],
+        ["console.cloud.google.com: nello stesso progetto, Credenziali, Crea credenziali, Chiave API. Limitala a «YouTube Data API v3»."],
+    ),
+    Group(
+        "claude",
+        "Claude: script nuovi e risposte ai commenti (facoltativo, a consumo)",
         [
-            Key("ANTHROPIC_MODEL", "Accende la funzione: ID del modello da usare. Vuota = frasi pronte degli script, gratis."),
+            Key("ANTHROPIC_MODEL", "Accende la funzione: ID del modello per ricerche e script. Vuota = brief da scrivere a mano e frasi pronte, gratis."),
+            Key("ANTHROPIC_MODEL_LIGHT", "Facoltativa: un modello più economico per le risposte ai commenti."),
             Key("ANTHROPIC_API_KEY", "Da platform.claude.com. Non serve se hai già fatto l'accesso con la CLI ant."),
+            Key("SCRIPTS_PER_DAY", "Script che l'Architetto può scrivere al giorno, compresi quelli non riusciti. 0 = nessuno.", "2"),
         ],
     ),
 ]
@@ -162,4 +170,7 @@ def doctor(online: bool = False) -> tuple:
         ready = False
     stock = [k for k in ("PEXELS_API_KEY", "PIXABAY_API_KEY") if os.environ.get(k)]
     lines.append(f"[{'ok' if stock else '--'}] Clip di sfondo: {', '.join(stock) if stock else 'nessuna chiave, si usa la grafica generata (va bene così)'}")
+    radar, model = os.environ.get("YOUTUBE_API_KEY"), os.environ.get("ANTHROPIC_MODEL")
+    lines.append(f"[{'ok' if radar else '--'}] Radar sui concorrenti: {'YOUTUBE_API_KEY' if radar else 'nessuna chiave, lo Scout legge solo eventi e commenti'}")
+    lines.append(f"[{'ok' if model else '--'}] Claude: {'scrive script e risposte' if model else 'spento, gli script nuovi si scrivono dal brief'}")
     return "\n".join(lines), ready

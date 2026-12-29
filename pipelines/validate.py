@@ -146,6 +146,19 @@ def _check_ending(script, rep):
         rep.error("manca il motivo di condivisione: shares_per_reach è la metrica del kill switch")
 
 
+def structure_problems(script: dict) -> list:
+    """Parti di troppo, mancanti o fuori tempo rispetto all'ossatura del format in growth/library/structures.json."""
+    shape = c.read_json(c.P.growth / "library" / "structures.json")["formats"][script["format"]]["beats"]
+    parts = [("hook", h) for h in script["hooks"].values()] + [(b["role"], b) for b in script["body"]] + [("payoff", script["payoff"]), ("cta", script["cta"])]
+    out = [f"{role}: parte che il format non prevede" for role, _ in parts if role not in {b["role"] for b in shape}]
+    for beat in shape:
+        mine, (low, high) = [p for role, p in parts if role == beat["role"]], beat["times"]
+        if beat["role"] != "hook" and not low <= len(mine) <= high:
+            out.append(f"{beat['role']}: {len(mine)} volte, ne servono da {low} a {high}")
+        out += [f"{beat['role']}: {p['dur']} s, il format ne prevede da {beat['seconds'][0]} a {beat['seconds'][1]}" for p in mine if not beat["seconds"][0] <= p["dur"] <= beat["seconds"][1]]
+    return out
+
+
 # --- numeri -----------------------------------------------------------------
 
 def _check_math(script, rep) -> set:
@@ -387,6 +400,8 @@ def check_script(script: dict) -> Report:
     _check_spoiler(script, rep)
     _check_policy(script, rep)
     _check_platforms(script, rep)
+    for text in structure_problems(script):
+        rep.warn(text)
     return rep
 
 

@@ -15,7 +15,7 @@ from datetime import timedelta
 
 import numpy as np
 
-from growth.analytics import compare_median, followers, import_metrics
+from growth.analytics import business, compare_median, followers, import_metrics
 from pipelines import common as c
 
 MONTHS, RUNS, SEED = 36, 2000, 20270101
@@ -122,9 +122,10 @@ def progress() -> dict:
     counted = [r for r in rows if r["follows"] is not None and r["views"]]
     if counted:
         out["follows_per_1000_views"] = round(1000 * sum(r["follows"] for r in counted) / sum(r["views"] for r in counted), 2)
-    month = [r for r in rows if c.parse_dt(r["published_at"]) >= moment - timedelta(days=30) and r["revenue_eur"] is not None]
-    if month:
-        out["revenue_30d"] = round(sum(r["revenue_eur"] for r in month), 2)
+    month = [r for r in rows if c.parse_dt(r["published_at"]) >= moment - timedelta(days=30)]
+    earned, by_post = business.totals(30), [r["revenue_eur"] for r in month if r["revenue_eur"] is not None]
+    if earned or by_post:  # il registro degli incassi vince sulle cifre attribuite ai singoli post
+        out["revenue_30d"] = earned["revenue_eur"] if earned else round(sum(by_post), 2)
         out["revenue_per_1000_views"] = round(1000 * out["revenue_30d"] / max(sum(r["views"] for r in month), 1), 2)
     return out
 

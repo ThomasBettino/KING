@@ -67,7 +67,7 @@ def state_path() -> Path:
 
 
 def load_state() -> dict:
-    empty = {"schema_version": "2026.1", "posts": {}, "voices": {}, "pending": [], "human": [], "day": {}}
+    empty = {"schema_version": "2026.1", "posts": {}, "voices": {}, "pending": [], "human": [], "speed": [], "day": {}}
     return {**empty, **c.read_json(state_path())} if state_path().exists() else empty
 
 
@@ -75,8 +75,13 @@ def save_state(state: dict) -> None:
     limit = (c.now() - timedelta(days=KEEP_DAYS)).isoformat()
     state["voices"] = dict(sorted(((k, v) for k, v in state["voices"].items() if v["at"] >= limit), key=lambda kv: kv[1]["at"])[-KEEP_VOICES:])
     state["posts"] = {k: v for k, v in state["posts"].items() if v["last_read"] >= limit}
-    state["human"] = state["human"][-200:]
+    state["human"], state["speed"] = state["human"][-200:], state["speed"][-500:]
     c.write_json(state_path(), state)
+
+
+def clock(state: dict, written: str) -> None:
+    """Minuti passati fra il commento e la nostra risposta: l'indicatore del CommunityAgent."""
+    state["speed"].append({"at": c.now().isoformat(), "minutes": round((c.now() - c.parse_dt(written)).total_seconds() / 60)})
 
 
 def tag(platform: str, comment_id: str) -> str:
@@ -191,13 +196,14 @@ def handle(post_id: str, platform: str, script: dict, comments: list, state: dic
                     connector.hide(d.comment["id"])
                 used["hide"] += d.action == "nascondi"
             elif d.action == "rispondi" and how == "revisione":
-                state["pending"].append({"platform": platform, "post": post_id, "comment_id": d.comment["id"], "comment": ideas.anonymise(d.comment["text"]), "reply": d.reply.text, "at": c.now().isoformat()})
+                state["pending"].append({"platform": platform, "post": post_id, "comment_id": d.comment["id"], "comment": ideas.anonymise(d.comment["text"]), "reply": d.reply.text, "written": d.comment["at"], "at": c.now().isoformat()})
                 d.action = "proposta"
             elif d.action == "rispondi":
                 if used["reply"] >= DAY_LIMIT[platform]["reply"]:
                     d.action = "dopo"
                 elif live:
                     connector.reply(d.comment["id"], d.reply.text)
+                    clock(state, d.comment["at"])
                     sleep(random.uniform(*PAUSE))
                 used["reply"] += d.action == "rispondi"
                 post["replies"] += d.action == "rispondi"
@@ -295,7 +301,7 @@ def run(texts: bool = False, say=print, sleep=time.sleep) -> dict:
 def run_mock(say=print, texts: bool = True) -> dict:
     """Stesso giro sui commenti finti: mostra testi e idee, non tocca né le piattaforme né gli script."""
     data = c.read_json(Path(__file__).with_name("mock_comments.json"))
-    state, scripts = {"posts": {}, "voices": {}, "pending": [], "human": [], "day": {}}, c.load_scripts()
+    state, scripts = {"posts": {}, "voices": {}, "pending": [], "human": [], "speed": [], "day": {}}, c.load_scripts()
     cities = load_cities(scripts)
     for post in data["posts"]:
         comments = [{"id": str(n), "text": t, "likes": likes, "replies": replies, "at": (c.now() - timedelta(minutes=9 * n)).isoformat(), "answered": False, "hidden": False} for n, (t, likes, replies) in enumerate(post["comments"])]
@@ -331,6 +337,7 @@ def approve(which: list, say=print, sleep=time.sleep) -> int:
             continue
         try:
             connectors[row["platform"]].reply(row["comment_id"], row["reply"])
+            clock(state, row.get("written", row["at"]))
             today(state, row["platform"])["reply"] += 1
             sent += 1
             sleep(random.uniform(*PAUSE))

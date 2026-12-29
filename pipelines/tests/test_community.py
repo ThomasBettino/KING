@@ -4,7 +4,6 @@ from __future__ import annotations
 import contextlib
 import importlib.util
 import io
-import json
 import os
 import re
 import unittest
@@ -16,7 +15,7 @@ from pipelines.autoposter import post_queue
 from pipelines.community import followups, ideas, llm, worker
 from pipelines.community.classify import LABELS, SPAM, classify, clean
 from pipelines.community.reply import Memory, choose
-from pipelines.tests.helpers import DROP, LiveSandbox, Sandbox
+from pipelines.tests.helpers import DROP, LiveSandbox, Sandbox, claude_says
 
 
 def quiet(*args, **kwargs):
@@ -331,8 +330,7 @@ class Claude(LiveSandbox):
         self.rows = [("E se guadagno 2.000?", "Con 2.000 te ne restano 738."), ("e il cane?", "")]
 
     def reply(self, texts, stop="end_turn"):
-        content = [{"type": "text", "text": json.dumps({"replies": [{"n": n, "text": t} for n, t in enumerate(texts)]})}]
-        self.api.on("POST", "/v1/messages", {"id": "m", "type": "message", "role": "assistant", "model": "x", "content": content, "stop_reason": stop, "stop_sequence": None, "usage": {"input_tokens": 1, "output_tokens": 1}})
+        self.api.on("POST", "/v1/messages", claude_says({"replies": [{"n": n, "text": t} for n, t in enumerate(texts)]}, stop))
         return llm.write_replies(self.script, self.rows, quiet, self.client)
 
     def test_richiesta_e_risposta(self):

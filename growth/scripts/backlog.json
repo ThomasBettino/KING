@@ -291,6 +291,22 @@
       }
     },
     {
+      "id": "QR-024",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "L'ISEE dimenticato",
+      "angle": "Due figli, un anno di assegno unico. Il contatore perde un mese alla volta la differenza fra l'importo pieno e il minimo. Payoff: quanto vale un modulo da mezz'ora.",
+      "hook_seed": "Due figli, ISEE scaduto. Guarda quanto perdi.",
+      "comment_question": "Tu quanto ci hai messo a farlo, fra CAF e SPID?",
+      "send_to": "chi ha figli e rimanda sempre l'ISEE",
+      "data_needed": "Importi INPS 2027 con ISEE e minimo senza ISEE, scadenza per recuperare gli arretrati (30 giugno)",
+      "poll": {
+        "question": "L'ISEE quest'anno?",
+        "a": "GIÀ FATTO",
+        "b": "ANCORA NO"
+      }
+    },
+    {
       "id": "SM-006",
       "format": "SM",
       "niche": "statistica_sociale",
@@ -579,6 +595,38 @@
       }
     },
     {
+      "id": "SM-024",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 canzoni di Sanremo",
+      "angle": "Ogni puntino è una canzone passata dal Festival. Si spengono quelle che non ascolta più nessuno: il payoff è quante sono sopravvissute.",
+      "hook_seed": "1.000 canzoni di Sanremo. Quante ne sai cantare?",
+      "comment_question": "Qual è l'ultima che sai a memoria?",
+      "send_to": "chi dice «io Sanremo non lo guardo»",
+      "data_needed": "Canzoni in gara dal 1951 (archivio Rai) e quante hanno una certificazione FIMI",
+      "poll": {
+        "question": "Sanremo?",
+        "a": "LO GUARDO",
+        "b": "LO EVITO"
+      }
+    },
+    {
+      "id": "SM-025",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 € a lui, quanti a lei",
+      "angle": "Prima la paga oraria, poi quella di un anno intero: la distanza cambia molto. Il payoff spiega da dove viene la differenza.",
+      "hook_seed": "1.000 euro a lui. E a lei?",
+      "comment_question": "Da voi chi dei due ha ridotto l'orario?",
+      "send_to": "una coppia che aspetta un figlio",
+      "data_needed": "Eurostat o Istat: differenza di retribuzione oraria e annua fra uomini e donne in Italia",
+      "poll": {
+        "question": "Stesso lavoro, stessa paga?",
+        "a": "DA ME SÌ",
+        "b": "DA ME NO"
+      }
+    },
+    {
       "id": "CR-005",
       "format": "CR",
       "niche": "dilemmi_soldi",
@@ -864,6 +912,22 @@
         "question": "Scontrino sbagliato?",
         "a": "LO DICO",
         "b": "ESCO"
+      }
+    },
+    {
+      "id": "CR-023",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "San Valentino: lei 120 €, lui zero",
+      "angle": "Lei gli regala una giacca da 120 €. Lui: «Non ci credo, a San Valentino». Colpo di scena: a Natale era stata lei a dire «quest'anno niente regali».",
+      "hook_seed": "Regalo da 120 euro. Lui: «Io non festeggio.»",
+      "comment_question": "Chi dei due doveva dirlo prima?",
+      "send_to": "chi dice «è solo una festa commerciale»",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "San Valentino?",
+        "a": "REGALO",
+        "b": "NIENTE"
       }
     }
   ]

@@ -1,0 +1,34 @@
+# Cosa abbiamo imparato
+
+Si legge prima di scrivere qualunque contenuto: l'Architetto copia le due liste qui sotto in ogni brief e si ferma se questo file manca.
+
+Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fondo lo riscrive il Critico a ogni ciclo, solo con dati veri.
+
+## Da ripetere
+
+- Giudicare un format su tre test, mai su un video: su TikTok l'1% dei video raccoglie il 67% delle views, quindi un flop singolo non dice niente e un colpo fortunato nemmeno. *(1.500 video pubblici, ricalcolati da noi)*
+- Costruire ogni video attorno a una persona a cui mandarlo: le condivisioni pesano il 40% del kill switch e la metà dei video pubblici su TikTok non arriva allo 0,2% delle views.
+- Scrivere la cifra già sul primo fotogramma, alta almeno 55 pixel: chi guarda senza audio capisce il tema prima della voce. *(controllato a ogni render)*
+- Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 148 frasi)*
+- Dire i numeri grandi in una frase tutta loro: «2.100» in mezzo a una battuta è stato capito «210».
+- Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
+- Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
+
+## Da non rifare
+
+- Gioco d'azzardo, lotterie e scommesse: hook fortissimi, ma TikTok li toglie dal Per te. Nicchia esclusa, biglietti della lotteria solo su Instagram e YouTube.
+- Chiedere «tagga un amico» o «commenta sì»: Meta lo declassa e il validatore lo blocca.
+- Mettere cifre o titoli sotto i comandi delle app: nella prima versione grafica quattro elementi finivano coperti. Ora `tools/safezone.py` ferma il render.
+- Allungare un video per riempire: nei dati pubblici la durata sposta poco le views, un secondo morto dopo il payoff costa completamento.
+- Svelare nell'hook o in didascalia il numero finale: toglie il motivo per restare.
+- Pubblicare lo stesso file su tre piattaforme: ognuna riceve un hook diverso e una didascalia scritta per lei.
+
+## Ancora da dimostrare
+
+- Che un contatore che scende trattenga più della media: è l'ipotesi di partenza dei primi tre test.
+- Che i dilemmi portino più commenti dei conti.
+- Che la voce sintetica non costi retention: nessuna persona l'ha ancora ascoltata su un campione vero.
+
+<!-- AUTO:verdetti -->
+Nessun dato vero ancora: il Critico scrive qui dopo i primi verdetti, 72 ore dopo l'ultimo post di ogni test.
+<!-- /AUTO:verdetti -->

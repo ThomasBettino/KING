@@ -1,0 +1,448 @@
+{
+  "schema_version": "2026.1",
+  "note": "Lo riscrive il Critico a ogni ciclo, solo con dati veri. strength: quanto l'apertura ferma lo scroll rispetto alla mediana della piattaforma, sopra 1 è meglio. Un pattern vince o perde dopo 15 post, una frase dopo 3. L'Architetto sceglie da qui gli hook dei prossimi script.",
+  "patterns": {
+    "NUMERO_SHOCK": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "ACCUSA_DIRETTA": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "SFIDA_CHIUSA": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "SMENTITA": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "CONTO_IN_CORSO": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "CONFLITTO_DIRETTO": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    "COMMENTO_IN_FACCIA": {
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    }
+  },
+  "lines": [
+    {
+      "script": "CR-001",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Lei 2.600, lui 1.300. Affitto a metà?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-001",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Se dividete l'affitto a metà, uno dei due ci rimette.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-001",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Affitto in coppia: metà e metà, o in base allo stipendio?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Ti regalano un biglietto da 5 euro. Vinci 5 milioni.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Me l'hai regalato tu: la vincita è mia.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Biglietto regalato, 5 milioni vinti: dividi o no?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002T",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Trovi 1.000 euro e li restituisci. Lui dice: grazie.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002T",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Se restituisci un portafoglio, ti devono dei soldi.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-002T",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Restituisci 1.000 euro: ti spetta una ricompensa?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-003",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Hai mangiato per 18 euro. Te ne chiedono 40.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-003",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Chi ti dice «dividiamo» ha preso la tagliata.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-003",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Conto alla romana: paghi 40 o paghi il tuo?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-004",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Stesso lavoro. Il tuo collega prende 300 euro in più.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-004",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Il tuo collega guadagna più di te e non te lo dice.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-004",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Scopri che prendi 300 euro in meno: parli o no?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-001",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "10.000 euro fermi sul conto. Guarda quanto resta.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-001",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Se hai soldi fermi sul conto, li stai perdendo.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-001",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "10.000 euro del 2021: quanto valgono oggi?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-002",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.000 euro per il tuo lavoro. Guarda quanti ne arrivano.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-002",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Il tuo stipendio vero non è quello che pensi.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-002",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Su 1.000 euro che costi, quanti ne prendi?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-003",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Meno 50 per cento. Guarda quanto sconto resta.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-003",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Da oggi quel meno 50 prova a fregarti.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-003",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Questo meno 50 è vero o è falso?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-004",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.500 euro al mese a Milano. Guarda quanto resta.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-004",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Con 1.500 euro a Milano non sei tu il problema.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-004",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Vivere a Milano con 1.500 euro: si può?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-005",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Mutuo da 200.000 euro. Guarda dopo dieci anni.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-005",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Hai un mutuo? All'inizio paghi soprattutto interessi.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-005",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Dopo dieci anni di mutuo, quanto devi ancora?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-001",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "Questi 1.000 si sono iscritti in palestra oggi.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-001",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "A marzo tu in palestra non ci vai più.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-001",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "1.000 iscritti in palestra: quanti durano un anno?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-002",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.000 italiani. Adesso alzo lo stipendio.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-002",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Pensi di guadagnare poco? Guarda dove sei.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-002",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Su 1.000 italiani, quanti guadagnano più di te?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-003",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.000 imprese aprono lo stesso anno. Guarda.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-003",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Vuoi metterti in proprio? Ti hanno detto una bugia.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-003",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Su 1.000 nuove imprese, quante arrivano a 5 anni?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-004",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.000 uffici da 23 persone. Stesso compleanno: quanti?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-004",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Sui compleanni il tuo istinto sbaglia.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-004",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "23 persone: due con lo stesso compleanno, sì o no?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-005",
+      "hook": "A",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "1.000 euro di benzina. Adesso spengo le tasse.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-005",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Il pieno non lo paghi al benzinaio.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "SM-005",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Su 1.000 euro di benzina, quanti sono tasse?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    }
+  ]
+}

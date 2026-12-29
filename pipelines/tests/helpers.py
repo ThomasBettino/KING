@@ -168,6 +168,22 @@ class FakeApi:
         self.server.server_close()
 
 
+def claude_says(answer, stop: str = "end_turn", container: str = "") -> tuple:
+    """Risposta in streaming di Claude. answer: dati (diventano un blocco di testo JSON) oppure la lista dei blocchi."""
+    blocks = answer if isinstance(answer, list) else [{"type": "text", "text": json.dumps(answer, ensure_ascii=False)}]
+    usage = {"input_tokens": 1, "output_tokens": 1}
+    events = [{"type": "message_start", "message": {"id": "m", "type": "message", "role": "assistant", "model": "x", "content": [], "stop_reason": None, "stop_sequence": None, "usage": usage}}]
+    for n, block in enumerate(blocks):
+        text = block["type"] == "text"
+        events.append({"type": "content_block_start", "index": n, "content_block": {**block, "text": ""} if text else block})
+        if text:
+            events.append({"type": "content_block_delta", "index": n, "delta": {"type": "text_delta", "text": block["text"]}})
+        events.append({"type": "content_block_stop", "index": n})
+    delta = {"stop_reason": stop, "stop_sequence": None, **({"container": {"id": container, "expires_at": "2027-01-01T00:00:00Z"}} if container else {})}
+    events += [{"type": "message_delta", "delta": delta, "usage": usage}, {"type": "message_stop"}]
+    return 200, "".join(f"event: {e['type']}\ndata: {json.dumps(e, ensure_ascii=False)}\n\n" for e in events).encode(), {"Content-Type": "text/event-stream"}
+
+
 class LiveSandbox(Sandbox):
     """Come Sandbox, con chiavi finte e i connettori puntati sul server locale."""
 
