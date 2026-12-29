@@ -1,0 +1,1098 @@
+{
+  "schema_version": "2026.1",
+  "items": {
+    "2027-01-01_tiktok_SM-001_A": {
+      "id": "2027-01-01_tiktok_SM-001_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "SM-001",
+      "hook": "A",
+      "publish_at": "2027-01-01T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-01_youtube_SM-001_C": {
+      "id": "2027-01-01_youtube_SM-001_C",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "SM-001",
+      "hook": "C",
+      "publish_at": "2027-01-01T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-01_instagram_SM-001_B": {
+      "id": "2027-01-01_instagram_SM-001_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "SM-001",
+      "hook": "B",
+      "publish_at": "2027-01-01T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-01_storia_teaser": {
+      "id": "2027-01-01_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-001",
+      "hook": "B",
+      "publish_at": "2027-01-01T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "SM-001",
+        "hook": "B"
+      }
+    },
+    "2027-01-01_youtube_QR-001_C": {
+      "id": "2027-01-01_youtube_QR-001_C",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "QR-001",
+      "hook": "C",
+      "publish_at": "2027-01-01T17:30:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2026-12-29T09:57:15+01:00",
+          "from": "draft",
+          "to": "ready"
+        },
+        {
+          "at": "2026-12-29T10:57:39+01:00",
+          "from": "ready",
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-29T11:07:30+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-01_storia_poll": {
+      "id": "2027-01-01_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-001",
+      "hook": "A",
+      "publish_at": "2027-01-01T18:00:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2026-12-29T00:55:10+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "QR-001",
+        "question": "I soldi sul conto?",
+        "a": "LI LASCIO LÌ",
+        "b": "LI USO"
+      }
+    },
+    "2027-01-01_tiktok_QR-001_A": {
+      "id": "2027-01-01_tiktok_QR-001_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "QR-001",
+      "hook": "A",
+      "publish_at": "2027-01-01T19:15:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2026-12-29T09:57:15+01:00",
+          "from": "draft",
+          "to": "ready"
+        },
+        {
+          "at": "2026-12-29T10:57:39+01:00",
+          "from": "ready",
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-29T11:07:30+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-01_instagram_QR-001_B": {
+      "id": "2027-01-01_instagram_QR-001_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "QR-001",
+      "hook": "B",
+      "publish_at": "2027-01-01T20:00:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2026-12-29T09:57:15+01:00",
+          "from": "draft",
+          "to": "ready"
+        },
+        {
+          "at": "2026-12-29T10:57:39+01:00",
+          "from": "ready",
+          "to": "draft"
+        },
+        {
+          "at": "2026-12-29T11:07:30+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-01_storia_question": {
+      "id": "2027-01-01_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-001",
+      "hook": "A",
+      "publish_at": "2027-01-01T21:15:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2026-12-29T00:57:13+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "SM-001",
+        "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+        "examples": [
+          "BASTA NON FARE LA BELLA VITA",
+          "L'AFFITTO SONO SOLDI BUTTATI",
+          "AI MIEI TEMPI"
+        ]
+      }
+    },
+    "2027-01-02_tiktok_CR-001_A": {
+      "id": "2027-01-02_tiktok_CR-001_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "CR-001",
+      "hook": "A",
+      "publish_at": "2027-01-02T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_youtube_CR-001_C": {
+      "id": "2027-01-02_youtube_CR-001_C",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "CR-001",
+      "hook": "C",
+      "publish_at": "2027-01-02T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_instagram_CR-001_B": {
+      "id": "2027-01-02_instagram_CR-001_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "CR-001",
+      "hook": "B",
+      "publish_at": "2027-01-02T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_storia_teaser": {
+      "id": "2027-01-02_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-001",
+      "hook": "B",
+      "publish_at": "2027-01-02T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre",
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "CR-001",
+        "hook": "B"
+      }
+    },
+    "2027-01-02_youtube_SM-004_A": {
+      "id": "2027-01-02_youtube_SM-004_A",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "SM-004",
+      "hook": "A",
+      "publish_at": "2027-01-02T17:30:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_storia_poll": {
+      "id": "2027-01-02_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-004",
+      "hook": "A",
+      "publish_at": "2027-01-02T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "SM-004",
+        "question": "Stesso compleanno in ufficio?",
+        "a": "SÌ, SUCCEDE",
+        "b": "IMPOSSIBILE"
+      }
+    },
+    "2027-01-02_tiktok_SM-004_B": {
+      "id": "2027-01-02_tiktok_SM-004_B",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "SM-004",
+      "hook": "B",
+      "publish_at": "2027-01-02T19:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_instagram_SM-004_C": {
+      "id": "2027-01-02_instagram_SM-004_C",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "SM-004",
+      "hook": "C",
+      "publish_at": "2027-01-02T20:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-02_storia_question": {
+      "id": "2027-01-02_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-001",
+      "hook": "A",
+      "publish_at": "2027-01-02T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "CR-001",
+        "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
+        "examples": [
+          "IL DENTISTA",
+          "IL CAMBIO GOMME",
+          "IL MATRIMONIO DEGLI ALTRI"
+        ]
+      }
+    },
+    "2027-01-03_tiktok_QR-005_B": {
+      "id": "2027-01-03_tiktok_QR-005_B",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "QR-005",
+      "hook": "B",
+      "publish_at": "2027-01-03T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_youtube_QR-005_A": {
+      "id": "2027-01-03_youtube_QR-005_A",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "QR-005",
+      "hook": "A",
+      "publish_at": "2027-01-03T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_instagram_QR-005_C": {
+      "id": "2027-01-03_instagram_QR-005_C",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "QR-005",
+      "hook": "C",
+      "publish_at": "2027-01-03T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_storia_teaser": {
+      "id": "2027-01-03_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-005",
+      "hook": "C",
+      "publish_at": "2027-01-03T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
+        "video da produrre",
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "QR-005",
+        "hook": "C"
+      }
+    },
+    "2027-01-03_youtube_CR-003_A": {
+      "id": "2027-01-03_youtube_CR-003_A",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "CR-003",
+      "hook": "A",
+      "publish_at": "2027-01-03T17:30:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_storia_poll": {
+      "id": "2027-01-03_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-003",
+      "hook": "A",
+      "publish_at": "2027-01-03T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "CR-003",
+        "question": "Conto alla romana?",
+        "a": "SÌ",
+        "b": "OGNUNO IL SUO"
+      }
+    },
+    "2027-01-03_tiktok_CR-003_B": {
+      "id": "2027-01-03_tiktok_CR-003_B",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "CR-003",
+      "hook": "B",
+      "publish_at": "2027-01-03T19:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_instagram_CR-003_C": {
+      "id": "2027-01-03_instagram_CR-003_C",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "CR-003",
+      "hook": "C",
+      "publish_at": "2027-01-03T20:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-03_storia_question": {
+      "id": "2027-01-03_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-005",
+      "hook": "A",
+      "publish_at": "2027-01-03T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "QR-005",
+        "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+        "examples": [
+          "IL GATTO, 2 ANNI",
+          "IL TRENO OGNI GIORNO",
+          "LA PIZZA DEL VENERDÌ"
+        ]
+      }
+    },
+    "2027-01-04_tiktok_QR-002_C": {
+      "id": "2027-01-04_tiktok_QR-002_C",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "QR-002",
+      "hook": "C",
+      "publish_at": "2027-01-04T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_youtube_QR-002_B": {
+      "id": "2027-01-04_youtube_QR-002_B",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "QR-002",
+      "hook": "B",
+      "publish_at": "2027-01-04T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_instagram_QR-002_A": {
+      "id": "2027-01-04_instagram_QR-002_A",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "QR-002",
+      "hook": "A",
+      "publish_at": "2027-01-04T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_storia_teaser": {
+      "id": "2027-01-04_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-002",
+      "hook": "A",
+      "publish_at": "2027-01-04T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
+        "video da produrre",
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "QR-002",
+        "hook": "A"
+      }
+    },
+    "2027-01-04_youtube_SM-002_B": {
+      "id": "2027-01-04_youtube_SM-002_B",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "SM-002",
+      "hook": "B",
+      "publish_at": "2027-01-04T17:30:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_storia_poll": {
+      "id": "2027-01-04_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-002",
+      "hook": "A",
+      "publish_at": "2027-01-04T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "SM-002",
+        "question": "Più di 50.000 € l'anno: quanti su 1.000?",
+        "a": "MENO DI 100",
+        "b": "PIÙ DI 100"
+      }
+    },
+    "2027-01-04_tiktok_SM-002_C": {
+      "id": "2027-01-04_tiktok_SM-002_C",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "SM-002",
+      "hook": "C",
+      "publish_at": "2027-01-04T19:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_instagram_SM-002_A": {
+      "id": "2027-01-04_instagram_SM-002_A",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "SM-002",
+      "hook": "A",
+      "publish_at": "2027-01-04T20:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-04_storia_question": {
+      "id": "2027-01-04_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-002",
+      "hook": "A",
+      "publish_at": "2027-01-04T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "QR-002",
+        "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
+        "examples": [
+          "BOLOGNA",
+          "NAPOLI",
+          "UN PAESE DI MONTAGNA"
+        ]
+      }
+    },
+    "2027-01-05_tiktok_QR-003_A": {
+      "id": "2027-01-05_tiktok_QR-003_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "QR-003",
+      "hook": "A",
+      "publish_at": "2027-01-05T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_youtube_QR-003_C": {
+      "id": "2027-01-05_youtube_QR-003_C",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "QR-003",
+      "hook": "C",
+      "publish_at": "2027-01-05T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_instagram_QR-003_B": {
+      "id": "2027-01-05_instagram_QR-003_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "QR-003",
+      "hook": "B",
+      "publish_at": "2027-01-05T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_storia_teaser": {
+      "id": "2027-01-05_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-003",
+      "hook": "B",
+      "publish_at": "2027-01-05T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre",
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "QR-003",
+        "hook": "B"
+      }
+    },
+    "2027-01-05_youtube_CR-002_B": {
+      "id": "2027-01-05_youtube_CR-002_B",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "CR-002",
+      "hook": "B",
+      "publish_at": "2027-01-05T17:30:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_storia_poll": {
+      "id": "2027-01-05_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-002",
+      "hook": "A",
+      "publish_at": "2027-01-05T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "CR-002",
+        "question": "Regali un biglietto e vince?",
+        "a": "DIVIDE",
+        "b": "È SUO"
+      }
+    },
+    "2027-01-05_tiktok_CR-002T_C": {
+      "id": "2027-01-05_tiktok_CR-002T_C",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "CR-002T",
+      "hook": "C",
+      "publish_at": "2027-01-05T19:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002T",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_instagram_CR-002_A": {
+      "id": "2027-01-05_instagram_CR-002_A",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "CR-002",
+      "hook": "A",
+      "publish_at": "2027-01-05T20:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-05_storia_question": {
+      "id": "2027-01-05_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-003",
+      "hook": "A",
+      "publish_at": "2027-01-05T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "QR-003",
+        "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
+        "examples": [
+          "IL CONTO DELLA CENA",
+          "IL REGALO DI GRUPPO",
+          "L'AUTO PRESTATA"
+        ]
+      }
+    }
+  }
+}
