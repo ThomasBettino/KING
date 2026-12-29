@@ -27,6 +27,7 @@ from pipelines.video_factory.qa import sha256
 RATE = 48000
 MAX_PAUSE, KEEP_PAUSE = AUDIO["max_pause_s"], AUDIO["keep_pause_s"]  # le pause interne più lunghe della prima si accorciano alla seconda
 TARGET_SPEED, MAX_TEMPO = AUDIO["syllables_per_s"], AUDIO["max_tempo"]  # sotto questa velocità la voce viene accelerata, fino al massimo
+REPLY_GAP = 0.12  # fra due battute di voci diverse
 
 
 @dataclass
@@ -489,6 +490,18 @@ def synth(engine: Engine, text: str, role: str) -> Speech:
     if not speech.words:
         speech.words, speech.timing = estimate_words(text, speech.samples), "stimati"
     return speech
+
+
+def join(parts: list) -> Speech:
+    """Più battute di fila, con un respiro in mezzo, come un'unica frase."""
+    if len(parts) == 1:
+        return parts[0]
+    pause, samples, words = np.zeros(int(REPLY_GAP * RATE), dtype=np.float32), [], []
+    for part in parts:
+        shift = sum(len(x) for x in samples) / RATE
+        words += [Word(w.text, w.start + shift, w.end + shift) for w in part.words]
+        samples += [part.samples, pause]
+    return Speech(np.concatenate(samples[:-1]), words, parts[-1].timing, sum(p.cut for p in parts))
 
 
 # --- voce registrata da una persona ---------------------------------------------

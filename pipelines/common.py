@@ -338,6 +338,16 @@ def residuo(capital: float, rate: float, years: float, months: float) -> float:
     return capital * grown - rata(capital, rate, years) * (grown - 1) / r
 
 
+def taeg(capital: float, fees: float, payment: float, months: float) -> float:
+    """Costo annuo di un prestito, spese comprese: il tasso che pareggia quanto si incassa e quanto si restituisce."""
+    low, high = 0.0, 1.0
+    for _ in range(80):
+        r = (low + high) / 2
+        paid = sum(payment / (1 + r) ** n for n in range(1, int(months) + 1))
+        low, high = (r, high) if paid > capital - fees else (low, r)
+    return (1 + low) ** 12 - 1
+
+
 def compleanno(n: float) -> float:
     """Probabilità che in n persone almeno due abbiano lo stesso compleanno."""
     p = 1.0
@@ -353,7 +363,7 @@ _BINARY = {
     ast.Div: operator.truediv,
     ast.Pow: operator.pow,
 }
-_CALLS = {"round": round, "min": min, "max": max, "rata": rata, "residuo": residuo, "compleanno": compleanno}
+_CALLS = {"round": round, "min": min, "max": max, "rata": rata, "residuo": residuo, "taeg": taeg, "compleanno": compleanno}
 
 
 def safe_eval(expr: str) -> float:

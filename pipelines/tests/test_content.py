@@ -56,6 +56,40 @@ class Scripts(Sandbox):
         for sid, change, expected in cases:
             self.assertRegex(self.broken(sid, change), expected)
 
+    def test_aperture_con_la_loro_immagine(self):
+        """SMENTITA, CONTO_IN_CORSO e CONFLITTO_DIRETTO disegnano ciò che la frase dice: se manca, il video non avrebbe senso."""
+        def hook(pattern, voice, screen):
+            return lambda s: s["hooks"].update(A={**s["hooks"]["A"], "pattern": pattern, "voice": voice, "screen": screen, "dur": 3.0})
+
+        drops = [-b["amount"] for b in self.scripts["QR-001"]["body"] if b["role"] == "drop"]
+        quarrel = ["«TOCCA A TE»", "«E PERCHÉ?»"]
+        cases = [
+            ("SM-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["UNO SU DUE", "NON È COSÌ"]), "frase fatta"),
+            ("SM-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"]), ""),
+            ("QR-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"]), "solo nel format SM"),
+            ("QR-001", hook("CONTO_IN_CORSO", f"Via {drops[0]} euro. Di già.", ["DI GIÀ"]), ""),
+            ("QR-001", hook("CONTO_IN_CORSO", "I tuoi soldi se ne vanno.", ["SE NE VANNO"]), "cali veri del conto"),
+            ("QR-001", hook("CONTO_IN_CORSO", " ".join(f"{d}." for d in drops), ["TUTTI"]), "mai tutti"),
+            ("CR-001", hook("CONFLITTO_DIRETTO", "«Tocca a te.» «E perché?»", quarrel), ""),
+            ("CR-001", hook("CONFLITTO_DIRETTO", "Lei dice: «Tocca a te.» «E perché?»", quarrel), "due battute"),
+            ("CR-001", hook("CONFLITTO_DIRETTO", "«Tocca a te. E perché?»", quarrel), "due battute"),
+        ]
+        for sid, change, expected in cases:
+            found = self.broken(sid, change)
+            self.assertRegex(found, expected) if expected else self.assertEqual(found, "", (sid, expected))
+
+    def test_puntini_gia_in_moto_nell_apertura(self):
+        """Con remain in ogni hook il primo passaggio è l'apertura stessa: basta un altro stage."""
+        script = copy.deepcopy(self.scripts["SM-001"])
+        stages = [b for b in script["body"] if b["role"] == "stage"]
+        script["body"] = [b for b in script["body"] if b["role"] != "stage" or b is stages[-1]]
+        self.assertIn("stage: 1 volte", " ".join(validate.structure_problems(script)))
+        for hook in script["hooks"].values():
+            hook["remain"] = script["body"][0]["remain"]
+        self.assertNotIn("stage", " ".join(validate.structure_problems(script)))
+        script["hooks"]["B"]["remain"] = script["data"]["end"] - 1
+        self.assertIn("puntini a", " ".join(validate.check_script(script).errors))
+
     def test_non_svela_il_finale(self):
         script = copy.deepcopy(self.scripts["QR-001"])
         script["platforms"]["tiktok"]["caption"] = f"Alla fine restano {c.num_it(script['data']['end'])} euro"
@@ -80,6 +114,8 @@ class Scripts(Sandbox):
     def test_calcoli_sicuri(self):
         self.assertAlmostEqual(c.safe_eval("compleanno(23)"), 0.507, places=3)
         self.assertAlmostEqual(c.safe_eval("rata(150000, 0.0367, 25)"), 765, delta=2)
+        self.assertAlmostEqual(c.safe_eval("taeg(1200, 20, 102, 12)"), 0.0703, places=4)
+        self.assertAlmostEqual(c.safe_eval("taeg(1000, 0, 100, 10)"), 0, places=6)
         for bad in ("__import__('os')", "(1).__class__", "open('x')", "round(1, ndigits=2)", "'a'*3"):
             with self.assertRaises((ValueError, SyntaxError), msg=bad):
                 c.safe_eval(bad)

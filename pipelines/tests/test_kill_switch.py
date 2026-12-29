@@ -81,6 +81,22 @@ class KillSwitch(Sandbox):
         self.assertGreaterEqual(len(list(c.P.reports.glob("postmortem_*.md"))), 3)
         self.assertEqual(self.run_switch().count("esce, entra"), 0, "la seconda passata non sposta altro")
 
+    def test_confronto_a_parita_di_apertura(self):
+        """Un'apertura nuova che va forte non deve far sembrare riuscita la modifica in prova."""
+        self.write_scripts()
+        old, new = ("NUMERO_SHOCK", "ACCUSA_DIRETTA", "SFIDA_CHIUSA"), ("SMENTITA", "NUMERO_SHOCK", "SFIDA_CHIUSA")
+        for sid, patterns in (("SM-001", old), ("SM-023", new)):
+            script = {**self.scripts[sid], "hooks": {k: {**self.scripts[sid]["hooks"][k], "pattern": p} for k, p in zip(c.HOOKS, patterns)}}
+            c.write_json(c.P.scripts / f"{sid}.json", script)
+        skipped = {"SMENTITA": 0.2, "NUMERO_SHOCK": 0.5, "SFIDA_CHIUSA": 0.5, "ACCUSA_DIRETTA": 0.5}
+        rows = [
+            {"content_id": sid, "hook": k, "platform": platform, "published_at": day, "eligibility_flags": [], "skip_rate_3s": skipped[p]}
+            for sid, patterns, day in (("SM-001", old, "2027-01-02"), ("SM-023", new, "2027-01-08")) for k, p in zip(c.HOOKS, patterns) for platform in c.PLATFORMS
+        ]  # fmt: skip
+        tests = {t["id"]: t for t in c.read_json(c.P.registry)["tests"]}
+        said = kill_switch.hypothesis_result(tests["T-SM-2"], tests, rows, None)
+        self.assertEqual(said, "smentita: 1,00 volte il riferimento, serviva al massimo 0,85, a parità di apertura (6 post fuori dal confronto)")
+
     def test_prova_non_scrive(self):
         self.feed("2027-01-19", SM=0.45)
         files = c.P.registry, c.P.calendar / "2027-01.json", c.P.backlog

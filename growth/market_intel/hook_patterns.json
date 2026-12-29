@@ -7,7 +7,8 @@
     "must_have_one_of": [
       "un numero",
       "la seconda persona",
-      "una domanda"
+      "una domanda",
+      "una battuta fra «»"
     ],
     "never": [
       "saluti o presentazioni",
@@ -63,46 +64,46 @@
     {
       "id": "SMENTITA",
       "variant": null,
-      "template": "Tutti dicono [frase fatta]. È falso.",
+      "template": "«[frase fatta].» [Smentita secca].",
       "mechanism": "Rompe una convinzione già pagata: si resta per capire dov'è l'errore.",
       "best_for": [
         "SM"
       ],
-      "first_frame": "La frase fatta tra virgolette, poi barrata entro 1 secondo.",
-      "example": "Dicono che nove imprese su dieci chiudono.",
+      "first_frame": "La frase fatta tra virgolette sulla prima riga, barrata in rosso entro 1 secondo. Sotto, la smentita.",
+      "example": "«Un matrimonio su 2 finisce.» Non è vero.",
       "fails_when": "La frase non è davvero diffusa.",
       "if_it_fails": "Usare parole prese dai commenti: comment_ideas.json."
     },
     {
       "id": "CONTO_IN_CORSO",
       "variant": null,
-      "template": "Si parte con il contatore già in movimento, nessuna premessa.",
+      "template": "Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole].",
       "mechanism": "Un'azione iniziata prima di te crea il dubbio di aver perso qualcosa.",
       "best_for": [
         "QR"
       ],
-      "first_frame": "Contatore a metà corsa.",
-      "example": "Meno 704. Meno 39. Meno 344. È il 3 del mese.",
-      "fails_when": "Non si capisce che cosa sta scendendo.",
+      "first_frame": "Il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.",
+      "example": "Meno 456. Meno 360. Era la tua tredicesima.",
+      "fails_when": "Non si capisce che cosa sta scendendo, oppure i cali ci sono tutti e si vede già il finale.",
       "if_it_fails": "Aggiungere una riga fissa con il soggetto."
     },
     {
       "id": "CONFLITTO_DIRETTO",
       "variant": null,
-      "template": "«[battuta di A]» / «[battuta di B]», senza narratore.",
+      "template": "«[battuta di A].» «[battuta di B].» Ognuno con la sua voce, senza narratore.",
       "mechanism": "Entrare a lite iniziata: si prende posizione prima di avere i fatti.",
       "best_for": [
         "CR"
       ],
-      "first_frame": "Due carte accese, la prima battuta in grande.",
-      "example": "«Lui l'ha chiesto. Tu no.»",
+      "first_frame": "Due carte accese, la prima battuta in grande. La seconda entra quando l'altro risponde.",
+      "example": "«E i miei 500 euro?» «Appena torno dalla neve.»",
       "fails_when": "Servono più di 2 secondi per capire chi parla.",
       "if_it_fails": "Scrivere i ruoli sulle carte: TU, IL CAPO."
     },
     {
       "id": "COMMENTO_IN_FACCIA",
       "variant": null,
-      "template": "Un commento reale, letto a voce, senza nome dell'autore.",
+      "template": "Un commento vero, letto a voce, senza nome dell'autore. Finché non ce ne sono, non si usa: un commento inventato non è una prova.",
       "mechanism": "Prova sociale di un litigio già in corso.",
       "best_for": [
         "CR",

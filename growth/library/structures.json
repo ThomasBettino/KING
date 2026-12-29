@@ -24,9 +24,9 @@
       "promise": "Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.",
       "video_seconds": [18, 34],
       "beats": [
-        {"role": "hook", "seconds": [1.8, 3.4], "times": [1, 1], "job": "Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina."},
+        {"role": "hook", "seconds": [1.8, 3.4], "times": [1, 1], "job": "Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain nell'hook i puntini si spengono dal primo fotogramma."},
         {"role": "setup", "seconds": [2.0, 3.8], "times": [1, 1], "job": "Che cos'è un puntino, oppure la frase fatta da smentire."},
-        {"role": "stage", "seconds": [1.6, 3.5], "times": [2, 5], "job": "Un passaggio, una cifra. I puntini vanno sempre nello stesso verso."},
+        {"role": "stage", "seconds": [1.6, 3.5], "times": [2, 5], "job": "Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno."},
         {"role": "note", "seconds": [1.6, 3.3], "times": [0, 2], "job": "Anticipa il pensiero di chi guarda e lo ribalta."},
         {"role": "payoff", "seconds": [3.2, 5.0], "times": [1, 1], "job": "Quanti restano, detto anche in parole semplici: quasi uno su due."},
         {"role": "cta", "seconds": [2.4, 3.8], "times": [1, 1], "job": "Tu dove ti saresti spento? Una soglia, mai un dato intimo."}

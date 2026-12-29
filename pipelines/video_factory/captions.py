@@ -17,7 +17,7 @@ def chunk_words(words: list, end: float) -> list:
     groups, current = [], []
     for word in words:
         size = sum(len(w.text) + 1 for w in current) + len(word.text)
-        if current and (len(current) >= MAX_WORDS or size > MAX_CHARS or re.search(r"[.!?:;]$", current[-1].text)):
+        if current and (len(current) >= MAX_WORDS or size > MAX_CHARS or re.search(r"[.!?:;]»?$", current[-1].text)):
             groups.append(current)
             current = []
         current.append(word)
@@ -35,7 +35,7 @@ def chunk_words(words: list, end: float) -> list:
 
 def clean(text: str) -> str:
     """A schermo restano le parole: via punti e virgole finali, maiuscolo."""
-    return re.sub(r"[.,;:]+$", "", text).strip("«»\"").upper() or text
+    return re.sub(r"[.,;:]+$", "", text.strip("«»\"")).strip("«»\"").upper() or text
 
 
 def _stamp(second: float) -> str:

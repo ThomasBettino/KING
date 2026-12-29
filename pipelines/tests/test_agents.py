@@ -152,6 +152,18 @@ class Architect(Sandbox):
         worn = Counter({p: 30 for p in book["patterns"] if p != "NUMERO_SHOCK"})
         self.assertNotIn("NUMERO_SHOCK", architect.choose_patterns("SM", worn), "una bocciata non torna solo perché è la meno usata")
 
+    def test_aperture_che_si_possono_scrivere(self):
+        """Ogni format ha tre aperture valide per il validatore, e senza commenti veri nessuna finge di leggerne uno."""
+        for fmt in c.FORMATS:
+            used = Counter()
+            for _ in range(6):
+                chosen = architect.choose_patterns(fmt, used)
+                self.assertEqual(len(set(chosen)), 3)
+                self.assertTrue(all(validate.ONLY_IN.get(p, fmt) == fmt for p in chosen), chosen)
+                self.assertNotIn("COMMENTO_IN_FACCIA", chosen)
+        c.write_json(c.P.comment_ideas, {"dataset": "REAL", "ideas": [{"text": "E il condominio?", "count": 7}]})
+        self.assertIn("COMMENTO_IN_FACCIA", architect.usable_patterns())
+
     def test_senza_memoria_non_si_crea_niente(self):
         (c.P.growth / "learnings.md").unlink()
         with self.assertRaises(FileNotFoundError):

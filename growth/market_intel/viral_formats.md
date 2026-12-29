@@ -52,9 +52,9 @@ Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
-| hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. |
+| hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain nell'hook i puntini si spengono dal primo fotogramma. |
 | premessa | 2,0-3,8 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. |
-| passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. |
+| passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
 | nota | 1,6-3,3 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
 | finale | 3,2-5,0 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
 | domanda | 2,4-3,8 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
@@ -87,9 +87,9 @@ Ogni video esce con tre aperture diverse, una per piattaforma, a rotazione. Cos�
 | `NUMERO_SHOCK` | Una quantità precisa apre un conto: il cervello vuole vedere il saldo. | 10.000 euro fermi sul conto. Guarda quanto resta. | La cifra è astratta (miliardi, percentuali di PIL) o non riguarda chi guarda. | Dimezzare la cifra e legarla a un mese di vita: 1.500 € invece di 18.000 € l'anno. |
 | `ACCUSA_DIRETTA` | Tocca l'identità: chi si sente chiamato in causa resta per difendersi, chi no resta per vedere l'altro. | Chi dice «dividiamo» ha sempre preso la tagliata. | Suona come una predica o generalizza su un gruppo debole. | Spostare l'accusa su un comportamento, mai su una categoria di persone. |
 | `SFIDA_CHIUSA` | Costringe a scegliere prima di avere la risposta: si resta per sapere se si aveva ragione. | 23 persone: due con lo stesso compleanno, sì o no? | La risposta è ovvia o la domanda è aperta. | Togliere l'opzione debole e metterne una che chi guarda sceglierebbe davvero. |
-| `SMENTITA` | Rompe una convinzione già pagata: si resta per capire dov'è l'errore. | Dicono che nove imprese su dieci chiudono. | La frase non è davvero diffusa. | Usare parole prese dai commenti: comment_ideas.json. |
-| `CONTO_IN_CORSO` | Un'azione iniziata prima di te crea il dubbio di aver perso qualcosa. | Meno 704. Meno 39. Meno 344. È il 3 del mese. | Non si capisce che cosa sta scendendo. | Aggiungere una riga fissa con il soggetto. |
-| `CONFLITTO_DIRETTO` | Entrare a lite iniziata: si prende posizione prima di avere i fatti. | «Lui l'ha chiesto. Tu no.» | Servono più di 2 secondi per capire chi parla. | Scrivere i ruoli sulle carte: TU, IL CAPO. |
+| `SMENTITA` | Rompe una convinzione già pagata: si resta per capire dov'è l'errore. | «Un matrimonio su 2 finisce.» Non è vero. | La frase non è davvero diffusa. | Usare parole prese dai commenti: comment_ideas.json. |
+| `CONTO_IN_CORSO` | Un'azione iniziata prima di te crea il dubbio di aver perso qualcosa. | Meno 456. Meno 360. Era la tua tredicesima. | Non si capisce che cosa sta scendendo, oppure i cali ci sono tutti e si vede già il finale. | Aggiungere una riga fissa con il soggetto. |
+| `CONFLITTO_DIRETTO` | Entrare a lite iniziata: si prende posizione prima di avere i fatti. | «E i miei 500 euro?» «Appena torno dalla neve.» | Servono più di 2 secondi per capire chi parla. | Scrivere i ruoli sulle carte: TU, IL CAPO. |
 | `COMMENTO_IN_FACCIA` | Prova sociale di un litigio già in corso. | «Con 1.500 euro a Milano ci vivi benissimo, basta non fare la bella vita.» | Il commento è un insulto o è riconoscibile chi l'ha scritto. | Usare il commento opposto più votato. |
 <!-- /AUTO:aperture -->
 

@@ -69,22 +69,39 @@ def verdict(test: dict, rows: list, thresholds: dict) -> dict:
     return {"status": status, "index": index, "platforms": platforms, "reason": f"indice {c.num_it(index, 2)}: KILL sotto {c.num_it(limits['fail_below'], 2)}, WIN da {c.num_it(limits['win_from'], 2)}"}
 
 
+def same_openings(test: dict, base: dict, rows: list) -> tuple:
+    """(post del test, post del riferimento, lasciati fuori): solo quelli con un tipo di apertura presente in tutti e due.
+
+    Le aperture cambiano da un lotto all'altro: senza questo filtro il confronto misurerebbe loro, non la modifica in prova."""
+    scripts = c.load_scripts()
+
+    def opening(row: dict) -> str:
+        return scripts.get(row["content_id"], {}).get("hooks", {}).get(row["hook"], {}).get("pattern", "")
+
+    groups = [[r for r in rows if r["content_id"][:2] == t["format"] and t["from"] <= r["published_at"][:10] <= t["to"] and not r["eligibility_flags"]] for t in (test, base)]
+    shared = {opening(r) for r in groups[0]} & {opening(r) for r in groups[1]}
+    kept = [[r for r in group if opening(r) in shared] for group in groups]
+    return *kept, sum(map(len, groups)) - sum(map(len, kept))
+
+
 def hypothesis_result(test: dict, tests: dict, rows: list, index: float | None) -> str:
     """L'ipotesi specifica del test (es. «hook più corti, meno scroll»), confrontata con il test di riferimento."""
-    check = test["check"]
+    check, left_out = test["check"], 0
     if check["versus"] == "account":
         ratio = index
     else:
-        base, ratios = tests[check["versus"]], []
+        *pair, left_out = same_openings(test, tests[check["versus"]], rows)
+        ratios = []
         for platform in c.PLATFORMS:
-            pair = [c.median(r[check["metric"]] for r in rows if r["platform"] == platform and r["content_id"][:2] == t["format"] and t["from"] <= r["published_at"][:10] <= t["to"] and not r["eligibility_flags"]) for t in (test, base)]
-            if pair[0] is not None and pair[1]:
-                ratios.append(pair[0] / pair[1])
+            now, before = (c.median(r[check["metric"]] for r in group if r["platform"] == platform) for group in pair)
+            if now is not None and before:
+                ratios.append(now / before)
         ratio = c.median(ratios)
     if ratio is None:
         return "non valutabile"
     held = ratio <= check["ratio"] if check["direction"] == "giù" else ratio >= check["ratio"]
-    return f"{'confermata' if held else 'smentita'}: {c.num_it(ratio, 2)} volte il riferimento, serviva {'al massimo' if check['direction'] == 'giù' else 'almeno'} {c.num_it(check['ratio'], 2)}"
+    fair = f", a parità di apertura ({left_out} post fuori dal confronto)" if left_out else ""
+    return f"{'confermata' if held else 'smentita'}: {c.num_it(ratio, 2)} volte il riferimento, serviva {'al massimo' if check['direction'] == 'giù' else 'almeno'} {c.num_it(check['ratio'], 2)}{fair}"
 
 
 def judge_all(registry: dict, rows: list, thresholds: dict) -> list:

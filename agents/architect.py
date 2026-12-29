@@ -159,9 +159,18 @@ def days_ready() -> int:
 
 # --- Hook Lab ----------------------------------------------------------------------------
 
+def usable_patterns() -> dict:
+    """Le aperture che si possono scrivere oggi. COMMENTO_IN_FACCIA legge un commento vero: finché non ce ne sono, resta fuori."""
+    book = {p["id"]: p for p in c.read_json(c.P.intel / "hook_patterns.json")["patterns"]}
+    ideas = c.read_json(c.P.comment_ideas) if c.P.comment_ideas.exists() else {}
+    if ideas.get("dataset") != "REAL" or not ideas.get("ideas"):
+        book.pop("COMMENTO_IN_FACCIA", None)
+    return book
+
+
 def choose_patterns(fmt: str, used: Counter) -> list:
     """Tre aperture diverse: le due che rendono di più e quella provata meno. `used` conta le scelte già fatte."""
-    book = {p["id"]: p for p in c.read_json(c.P.intel / "hook_patterns.json")["patterns"] if fmt in p["best_for"]}
+    book = {k: p for k, p in usable_patterns().items() if validate.ONLY_IN.get(k, fmt) == fmt}
     path = c.P.growth / "library" / "hooks.json"
     known = c.read_json(path)["patterns"] if path.exists() else {}
     total = sum(used[k] for k in book) + 1
@@ -172,12 +181,14 @@ def choose_patterns(fmt: str, used: Counter) -> list:
         shrunk = (posts * strength + 6) / (posts + 6)  # sei post immaginari nella media: tre colpi fortunati non bastano
         return shrunk + 0.15 * math.sqrt(math.log(total + 1) / (used[ident] + 1))
 
-    order, rejected = list(book), {k for k in book if known.get(k, {}).get("status") == "BOCCIATO"}  # tornano solo se non resta altro
-    best = sorted(book, key=lambda k: (k in rejected, -promise(k), order.index(k)))
-    rare = min((k for k in order if k not in best[:2]), key=lambda k: (k in rejected, used[k], order.index(k)), default=None)
-    chosen = best[:2] + ([rare] if rare else [])
-    if len(chosen) < 3:  # il format ha solo due aperture adatte
-        chosen.append("COMMENTO_IN_FACCIA" if "COMMENTO_IN_FACCIA" not in chosen else "SFIDA_CHIUSA")
+    def group(ident: str) -> tuple:
+        """Prima le aperture nate per questo format, poi quelle in prestito; le bocciate tornano solo se non resta altro."""
+        return known.get(ident, {}).get("status") == "BOCCIATO", fmt not in book[ident]["best_for"]
+
+    order = list(book)
+    best = sorted(book, key=lambda k: (group(k), -promise(k), order.index(k)))
+    rare = min((k for k in order if k not in best[:2]), key=lambda k: (group(k), used[k], order.index(k)))
+    chosen = [*best[:2], rare]
     used.update(chosen)
     return chosen
 

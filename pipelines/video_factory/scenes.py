@@ -20,6 +20,7 @@ from pipelines.video_factory.presets import RHYTHM, VIDEO, H, W, color, safe_are
 FPS = VIDEO["fps"]
 BROLL_ROLES = ("hook", "setup", "conflict")  # la clip sta sotto all'inizio, poi parla il grafico
 LONG_BEAT = RHYTHM["long_beat_s"]  # oltre, si aggiunge un taglio a metà: mai più di 4 s senza cambio
+STRIKE_AT = 0.55  # secondi prima di barrare la frase fatta: il tempo di leggerla
 SAFE = LEFT, TOP, RIGHT, BOTTOM = safe_area()
 CX = (LEFT + RIGHT) // 2
 WIDTH = RIGHT - LEFT
@@ -152,6 +153,26 @@ def cuts(beats: list) -> list:
     return out
 
 
+def race(hook: dict, steps: list, start: float) -> list:
+    """Apertura CONTO_IN_CORSO: [(secondo, prima, dopo)] per ogni calo nominato nell'hook, dalla parola che lo annuncia."""
+    out, amounts, value = [], [-s["amount"] for s in steps], start
+    if hook.get("pattern") != "CONTO_IN_CORSO":
+        return out
+    for i, word in enumerate(hook["words"]):
+        hit = next((n for n in c.numbers_in(word["text"]) if n in amounts), None)
+        if hit:
+            amounts.remove(hit)
+            out.append((hook["words"][max(i - 1, 0)]["start"], value, value - hit))
+            value -= hit
+    return out
+
+
+def reply_at(beat: dict) -> float | None:
+    """Apertura CONFLITTO_DIRETTO: il secondo in cui attacca la seconda battuta."""
+    words = beat["words"] if beat.get("pattern") == "CONFLITTO_DIRETTO" else []
+    return next((b["start"] for a, b in zip(words, words[1:]) if a["text"].endswith("»") and b["text"].startswith("«")), None)
+
+
 # --- renderer --------------------------------------------------------------------
 
 class Scene:
@@ -224,12 +245,13 @@ class Scene:
             draw.text((x + w / 2, CAPTION_Y), word["text"], font=face, fill=ACCENT if active else INK, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
             x += w + space
 
-    def _title(self, draw, lines, t: float, start: float, box, big: int = 190, instant: bool = False) -> None:
-        """Righe grandi che entrano una dopo l'altra. La prima è già ferma al fotogramma 0."""
+    def _title(self, draw, lines, t: float, start: float, box, big: int = 190, instant: bool = False, wait: float = 0.32, struck: float = 0.0) -> None:
+        """Righe grandi che entrano una dopo l'altra, a distanza di wait. La prima è già ferma al fotogramma 0.
+        struck: quanta parte della prima riga è già barrata, da 0 a 1."""
         x0, y0, x1, y1 = box
         slot = (y1 - y0) / len(lines)
         for i, line in enumerate(lines):
-            delay = 0 if (i == 0 and instant) else 0.10 + i * 0.32
+            delay = 0 if (i == 0 and instant) else 0.10 + i * wait
             k = 1.0 if (i == 0 and instant) else clamp((t - start - delay) / 0.16)
             if k <= 0:
                 continue
@@ -240,6 +262,10 @@ class Scene:
             y = y0 + slot * (i + 0.5) - step * (len(rows) - 1) / 2
             for row in rows:
                 draw.text(((x0 + x1) / 2, y), row, font=font("big", size), fill=color, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+                if struck and i == 0:
+                    half = font("big", size).getlength(row) / 2 + 12
+                    left, thick = (x0 + x1) / 2 - half, max(12, size // 9)
+                    draw.line((left, y + size * 0.07, left + 2 * half * struck, y + size * (0.07 - 0.10 * struck)), fill=LOSS, width=thick)
                 y += step
 
     def _finish(self, img: Image.Image, t: float) -> Image.Image:
@@ -292,17 +318,24 @@ class Scene:
             if b["role"] == "drop":
                 self.steps.append(b)
             value = b["to"]
-        rng = random.Random(self.script["id"])
-        self.falls = []  # (istante, cella, arrivo x, arrivo y, durata, rotazione)
+        self.race = race(self.beats[0], self.steps, data["start"])
         deep = min(50, self.PILE_H * self.NOTES_ROW / self.cells)
-        for s in self.steps:
-            gone = [i for i in range(self.cells) if self._left(i, s["from"]) > 0 and self._left(i, s["to"]) == 0][::-1]
-            for k, i in enumerate(gone or [max(int(self._units(s["to"])), 0)]):
-                layer, place = divmod(len(self.falls), self.NOTES_ROW)
-                x = (place * 5 % self.NOTES_ROW + 0.5) * W / self.NOTES_ROW + rng.uniform(-30, 30)
-                y = H - 56 - layer * deep + rng.uniform(-10, 10)
-                drop = y - self._spot(i)[1] - h / 2
-                self.falls.append((s["start"] + 0.12 + 0.55 * k / max(len(gone), 1), i, x, y, (420 + math.sqrt(420**2 + 6800 * drop)) / 3400, rng.uniform(-420, 420)))
+
+        def rain(steps: list, piled: bool) -> list:
+            """Una caduta per banconota persa: (istante, cella, arrivo x, arrivo y, durata, rotazione). Fanno mucchio o escono dallo schermo."""
+            rng, out = random.Random(self.script["id"]), []
+            for start, before, after in steps:
+                gone = [i for i in range(self.cells) if self._left(i, before) > 0 and self._left(i, after) == 0][::-1]
+                for k, i in enumerate(gone or [max(int(self._units(after)), 0)]):
+                    layer, place = divmod(len(out), self.NOTES_ROW)
+                    x = (place * 5 % self.NOTES_ROW + 0.5) * W / self.NOTES_ROW + rng.uniform(-30, 30)
+                    y = H - 56 - layer * deep + rng.uniform(-10, 10) if piled else H + 160
+                    drop = y - self._spot(i)[1] - h / 2
+                    out.append((start + 0.12 + 0.55 * k / max(len(gone), 1), i, x, y, (420 + math.sqrt(420**2 + 6800 * drop)) / 3400, rng.uniform(-420, 420)))
+            return out
+
+        self.falls = rain([(s["start"], s["from"], s["to"]) for s in self.steps], True)
+        self.early = rain([(at - 0.12, before, after) for at, before, after in self.race], False)
 
         def note(fill, line, zoom: float = 1.0) -> Image.Image:
             def paint(d, k):
@@ -338,19 +371,27 @@ class Scene:
 
     def _value(self, t: float) -> float:
         b = self.beat(t)
+        if self.race and b["index"] == 0:
+            return self.script["data"]["start"] + sum((after - before) * ease((t - at) / 0.55) for at, before, after in self.race)
+        if self.race and b["index"] == 1:  # il conto si riavvolge e riparte da capo
+            return b["to"] + (self.race[-1][2] - b["to"]) * (1 - ease((t - b["start"]) / 0.4))
         if b["role"] != "drop":
             return b["to"]
         return b["from"] + (b["to"] - b["from"]) * ease((t - b["start"] - 0.12) / 0.70)
 
     def _grid(self, img, t: float, b: dict) -> None:
         back = (t - (self.total - 0.55)) / 0.40  # loop: le banconote tornano al loro posto
-        released = {fall[1]: fall[0] for fall in self.falls}
+        racing = self.race and b["index"] == 0
+        before, after = (self.script["data"]["start"], self.race[-1][2]) if racing else (b["from"], b["to"])
+        if self.race and b["index"] == 1:
+            after = self._value(t)
+        released = {fall[1]: fall[0] for fall in (self.early if racing else self.falls)}
         w, h = self.note_size
         for i in range(self.cells):
             x, y = self._spot(i)
-            left = self._left(i, b["to"])
-            if released.get(i, -1) > t and b["role"] == "drop":
-                left = self._left(i, b["from"])
+            left = self._left(i, after)
+            if released.get(i, -1) > t and (racing or b["role"] == "drop"):
+                left = self._left(i, before)
             if back > 0 and i < self.cells * (0.2 + back * 1.1):
                 left = 1.0
             if left < 1:
@@ -364,9 +405,10 @@ class Scene:
 
     def _falling(self, img, t: float) -> None:
         back = clamp((t - (self.total - 0.55)) / 0.40)  # loop: il mucchio si svuota mentre la griglia si riempie
-        for n, (at, cell, end_x, end_y, length, spin) in enumerate(self.falls):
+        falls = self.early if t < self.beats[0]["end"] else self.falls
+        for n, (at, cell, end_x, end_y, length, spin) in enumerate(falls):
             age = t - at
-            if age < 0 or n >= len(self.falls) * (1 - back):
+            if age < 0 or n >= len(falls) * (1 - back):
                 continue
             if age >= length:
                 piece, x, y, seen = self.fallen[int(spin * length // 15) % 24], end_x, end_y, 1.0
@@ -388,7 +430,10 @@ class Scene:
             self._falling(img, t)
             return
         self._grid(img, t, b)
-        if b["role"] in ("hook", "payoff", "cta"):
+        if self.race and b["index"] == 0:
+            counter(draw, euro(round(self._value(t)), data["unit"]), CX, STAGE[0] + 84, 178, INK)
+            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0] + 182, RIGHT, self.grid_top - 12), 96, instant=True)
+        elif b["role"] in ("hook", "payoff", "cta"):
             self._title(draw, lines, t, b["start"] if b["role"] != "cta" else 0, (LEFT, STAGE[0], RIGHT, self.grid_top - 14), 230, instant=b["role"] == "hook")
         else:
             shake = 8 * math.sin(t * 70) * (1 - clamp((t - b["start"] - 0.12) / 0.5)) if b["role"] == "drop" else 0
@@ -441,10 +486,10 @@ class Scene:
             value = b["to"]
         self.fall = []  # (istante, puntino) in ordine: chi si spegne cade in fondo e forma uno strato
         for b in self.beats:
-            span = min(1.3, (b["end"] - b["start"]) * 0.6)
+            begin, span = self._change(b)
             for rank in range(b["from"] - 1, b["to"] - 1, -1):
                 done = (b["from"] - rank) / (b["from"] - b["to"])
-                self.fall.append((b["start"] + 0.2 + span * (1 - (1 - done) ** (1 / 3)), self.order[rank]))
+                self.fall.append((begin + span * (1 - (1 - done) ** (1 / 3)), self.order[rank]))
         shuffled = random.Random(self.script["id"])
         self.pile = []
         while len(self.pile) < len(self.fall):
@@ -459,6 +504,11 @@ class Scene:
                 ImageDraw.Draw(big).ellipse((88 - r * 8, 88 - r * 8, 88 + r * 8, 88 + r * 8), fill=255)
                 self.sprites[name, r] = (Image.new("RGB", (22, 22), fill), big.resize((22, 22), Image.LANCZOS))
 
+    @staticmethod
+    def _change(b: dict) -> tuple:
+        """Quando cominciano a cambiare i puntini di un beat e in quanto tempo. Nell'hook subito: è il primo movimento che si vede."""
+        return b["start"] + (0.2 if b["index"] else 0.0), min(1.3, (b["end"] - b["start"]) * 0.6)
+
     def _lit(self, t: float) -> float:
         b = self.beat(t)
         start, end = self.script["data"]["start"], self.script["data"]["end"]
@@ -467,8 +517,8 @@ class Scene:
             return end + (start - end) * ease(rewind)
         if b["from"] == b["to"]:
             return b["to"]
-        span = min(1.3, (b["end"] - b["start"]) * 0.6)
-        return b["from"] + (b["to"] - b["from"]) * ease((t - b["start"] - 0.2) / span)
+        begin, span = self._change(b)
+        return b["from"] + (b["to"] - b["from"]) * ease((t - begin) / span)
 
     def _pile(self, img, t: float, x0: float, lit: float) -> None:
         gone = self.script["data"]["start"] - lit  # nel riavvolgimento finale lo strato si svuota
@@ -488,7 +538,7 @@ class Scene:
 
     def _draw_sm(self, img, draw, t):
         b, lit = self.beat(t), self._lit(t)
-        before = self._lit(max(t - 0.14, 0)) if b["role"] != "hook" else lit
+        before = self._lit(max(t - 0.14, 0))
         final = b["role"] in ("payoff", "cta")
         x0 = CX - self.COLS * self.PITCH / 2
         for dot in range(1000):
@@ -510,7 +560,8 @@ class Scene:
 
         lines = b.get("screen", [])
         if b["role"] == "hook" or final:
-            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=b["role"] == "hook")
+            struck = ease((t - STRIKE_AT) / 0.3) if b.get("pattern") == "SMENTITA" else 0.0
+            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=b["role"] == "hook", struck=struck)
             return
         counter(draw, c.num_it(round(lit)), CX, STAGE[0] + 102, 196, INK)
         text, color = (b["label"], INK) if b.get("label") else (" ".join(lines), ACCENT)
@@ -537,13 +588,14 @@ class Scene:
         k = ease((t - b["start"]) / 0.24) if b["index"] else 1
         old, new = self.WIDE if self._wide(prev) else self.TALK, self.WIDE if self._wide(b) else self.TALK
         box = {name: tuple(int(p + (q - p) * k) for p, q in zip(old[name], new[name])) for name in new}
-        speaking = {"side_a": "a", "side_b": "b"}.get(b["role"])
+        speaking, answer = {"side_a": "a", "side_b": "b"}.get(b["role"]), reply_at(b)
+        voice = speaking or (answer and ("a" if t < answer else "b"))
         if not self._filmed(b):  # senza clip dietro, ogni persona ha metà schermo
             middle = (box["band"][0] + box["band"][1]) // 2
             for side, span in (("a", (0, middle)), ("b", (middle, H))):
                 draw.rectangle((0, span[0], W, span[1]), fill=self._field(b, side, speaking))
         for side in "ab":
-            self._card(img, draw, t, b, side, box[side], speaking)
+            self._card(img, draw, t, b, side, box[side], voice)
         y0, y1 = box["band"]
         fill, ink = {"twist": (ACCENT, (11, 11, 11)), "payoff": (INK, (11, 11, 11))}.get(b["role"], (SURFACE, INK))
         draw.rounded_rectangle((LEFT - 20, y0, RIGHT + 20, y1), 24, fill=fill)
@@ -552,7 +604,8 @@ class Scene:
         elif self._wide(b):
             self._band_lines(draw, b["screen"], t, b["start"], (y0 + 30, y1 - 30), ink)
         else:
-            self._title(draw, b["screen"], t, b["start"], (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=b["role"] == "hook")
+            wait = {"wait": answer - b["start"] - 0.10} if answer else {}
+            self._title(draw, b["screen"], t, b["start"], (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=b["role"] == "hook", **wait)
 
     def _filmed(self, b: dict) -> bool:
         return self.broll is not None and b["role"] in BROLL_ROLES

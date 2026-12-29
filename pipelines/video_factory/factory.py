@@ -13,6 +13,7 @@ import hashlib
 import json
 import multiprocessing
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -30,6 +31,7 @@ HOLD = RHYTHM["hold_s"]  # tempo in più per leggere
 MIN_BEAT = RHYTHM["min_beat_s"]
 COVER_AT = RHYTHM["cover_at_s"]  # tutte le righe dell'hook sono entrate
 VOICE_ROLE = {"side_a": "a", "side_b": "b"}
+QUOTE = re.compile(r"«[^»]+»")
 FORMAT_VERSION = 5  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
@@ -56,6 +58,16 @@ def script_hash(script: dict) -> str:
 
 # --- voce e tempi ----------------------------------------------------------------
 
+def turns(script: dict, beat: dict) -> list:
+    """[(frase, voce)] di un beat: una sola, tranne nell'apertura CONFLITTO_DIRETTO, che è un botta e risposta."""
+    cast = script.get("cast", {})
+    if beat["role"] in VOICE_ROLE:
+        return [(beat["voice"], cast[VOICE_ROLE[beat["role"]]].get("voice", "n"))]
+    if beat.get("pattern") == "CONFLITTO_DIRETTO":
+        return [(line, cast[side].get("voice", "n")) for side, line in zip("ab", QUOTE.findall(beat["voice"]))]
+    return [(beat["voice"], "n")]
+
+
 def speak(script: dict, hook: str, wanted: str):
     """Voce di tutti i beat con lo stesso motore; se uno si blocca si passa al successivo."""
     beats = c.timeline(script, hook)
@@ -68,11 +80,7 @@ def speak(script: dict, hook: str, wanted: str):
     errors = []
     for engine in voice.candidates(wanted):
         try:
-            said = []
-            for b in beats:
-                side = VOICE_ROLE.get(b["role"])
-                role = script["cast"][side].get("voice", "n") if side else "n"
-                said.append(voice.synth(engine, b["voice"], role))
+            said = [voice.join([voice.synth(engine, text, role) for text, role in turns(script, b)]) for b in beats]
             info = {"engine": engine.name, "synthetic": True, "draft": engine.draft, "licence": engine.licence, "voices": engine.voices}
             if errors:
                 info["skipped"] = errors

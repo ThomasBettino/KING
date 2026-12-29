@@ -45,7 +45,7 @@ Voce
 
 Hook
 - Tre hook, nell'ordine A, B, C, ognuno con il pattern assegnato. Al massimo 12 parole.
-- Ognuno ha un numero, una domanda o la seconda persona. Niente saluti, niente premesse, mai la cifra del payoff.
+- Ognuno ha un numero, una domanda, la seconda persona o una battuta fra «». Niente saluti, niente premesse, mai la cifra del payoff.
 
 Schermo
 - Righe in maiuscolo, al massimo 28 caratteri se si può, mai oltre 48, con le cifre scritte in numero. Una o due righe per parte, almeno due nel payoff.

@@ -200,6 +200,56 @@ class SafeZone(ToneSandbox):
                 self.assertEqual(scene._value(0), script["data"]["start"])
 
 
+class Openings(ToneSandbox):
+    """Le tre aperture con un'immagine tutta loro: ciò che si vede segue le parole."""
+
+    def scene(self, sid: str, pattern: str, spoken: str, screen: list, **over):
+        script = copy.deepcopy(c.load_scripts()[sid])
+        script["hooks"]["A"] = {"pattern": pattern, "dur": 3.0, "voice": spoken, "screen": screen, **over}
+        beats = self.beats(script)
+        return scenes.Scene(script, "A", beats), beats
+
+    def test_conto_in_corso(self):
+        drops = [b["amount"] for b in c.load_scripts()["QR-001"]["body"] if b["role"] == "drop"]
+        scene, beats = self.scene("QR-001", "CONTO_IN_CORSO", f"Meno {-drops[0]}. Meno {-drops[1]}. Già spesi.", ["GIÀ SPESI"])
+        full, words = scene.script["data"]["start"], beats[0]["words"]
+        self.assertEqual([round(scene._value(t)) for t in (0.0, words[2]["start"], beats[0]["end"] - 0.01)], [full, full + drops[0], full + drops[0] + drops[1]])
+        self.assertEqual(scene._value(beats[1]["start"] + 0.5), full, "il conto vero riparte da capo")
+        names = [name for second, name in sound.cues(beats, "QR") if second < beats[1]["start"] + 0.01]
+        self.assertEqual((names.count("slide"), names.count("rewind")), (2, 1))
+
+    def test_botta_e_risposta(self):
+        said = []
+        with mock.patch.object(voice, "synth", side_effect=lambda engine, text, role, real=voice.synth: said.append((text, role)) or real(engine, text, role)):
+            scene, beats = self.scene("CR-001", "CONFLITTO_DIRETTO", "«Hai mangiato due pizze.» «E allora?»", ["«DUE PIZZE»", "«E ALLORA?»"])
+        cast = scene.script["cast"]
+        self.assertEqual(said[:2], [("«Hai mangiato due pizze.»", cast["a"]["voice"]), ("«E allora?»", cast["b"]["voice"])])
+        answer = scenes.reply_at(beats[0])
+        self.assertEqual(answer, beats[0]["words"][4]["start"])
+        measured = safezone.Measured(scene.script, "A", beats)
+        shown = [{text for _, text in measured.boxes(t)} for t in (answer - 0.1, answer + 0.3)]
+        self.assertEqual(["«E ALLORA?»" in texts for texts in shown], [False, True], "la risposta si legge quando si sente")
+
+    def test_frase_fatta_barrata(self):
+        scene, _ = self.scene("SM-001", "SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"])
+        red = [int((np.abs(np.asarray(scene.frame(t).crop((0, scenes.STAGE[0], 1080, scene.DOTS_TOP - 14)), dtype=int) - scenes.LOSS).sum(axis=2) < 30).sum()) for t in (0.3, 1.2)]
+        self.assertLess(red[0], 50)
+        self.assertGreater(red[1], 5000)
+
+    def test_puntini_dal_primo_fotogramma(self):
+        first = c.load_scripts()["SM-001"]["body"][0]["remain"]
+        still, beats = self.scene("SM-001", "NUMERO_SHOCK", "Mille persone. Guardane una.", ["1.000 PERSONE"])
+        self.assertEqual(still._lit(beats[0]["end"] - 0.01), 1000)
+        target = min(first, 1000) - 100
+        script = still.script
+        script["hooks"]["A"]["remain"] = script["body"][0]["remain"] = target
+        beats = self.beats(script)
+        moving = scenes.Scene(script, "A", beats)
+        self.assertEqual((moving._lit(0.0), round(moving._lit(beats[0]["end"] - 0.01))), (1000, target))
+        self.assertLess(moving._lit(0.3), 1000)
+        self.assertIn((0.0, "crackle"), sound.cues(beats, "SM"))
+
+
 class Stock(ToneSandbox):
     def setUp(self):
         super().setUp()

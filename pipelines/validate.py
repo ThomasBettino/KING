@@ -36,6 +36,7 @@ ADVICE = re.compile(
     r"\b(ti conviene investire|investi (in|ora|subito)|compra (azioni|etf|bitcoin|cripto)|rendiment\w+ (garantit|sicur)\w+|guadagn\w+ (facile|garantit\w+|sicur\w+))",
     re.I,
 )
+QUOTED = re.compile(r"«[^»]+»")
 SECOND_PERSON = re.compile(r"\b(tu|te|ti|tuo|tua|tuoi|tue|hai|sei|paghi|devi|puoi|vuoi|pensi|scopri|trovi|restituisci|dividi|prendi|dividete|voi)\b", re.I)
 
 LIMITS = {
@@ -100,10 +101,30 @@ def _check_hooks(script, rep):
             rep.error(f"hook {key}: {hook['dur']} s, massimo 3,4")
         if SLOW_OPENERS.search(hook["voice"]):
             rep.error(f"hook {key}: apertura lenta («{hook['voice'][:30]}»)")
-        if not (c.numbers_in(hook["voice"]) or "?" in hook["voice"] or SECOND_PERSON.search(hook["voice"])):
-            rep.error(f"hook {key}: manca un numero, una domanda o la seconda persona")
+        if not (c.numbers_in(hook["voice"]) or "?" in hook["voice"] or SECOND_PERSON.search(hook["voice"]) or QUOTED.search(hook["voice"])):
+            rep.error(f"hook {key}: manca un numero, una domanda, la seconda persona o una battuta fra «»")
         if not _lines(hook):
             rep.error(f"hook {key}: nessun testo a schermo, senza audio non si capisce")
+
+
+ONLY_IN = {"SMENTITA": "SM", "CONTO_IN_CORSO": "QR", "CONFLITTO_DIRETTO": "CR"}  # aperture con un'immagine tutta loro (scenes.py)
+
+
+def _check_pictures(script, rep):
+    """Nelle aperture con un'immagine tutta loro il testo deve contenere ciò che si vede."""
+    drops = [-b["amount"] for b in script["body"] if b["role"] == "drop" and b.get("amount", 0) < 0]
+    for key, hook in script["hooks"].items():
+        only = ONLY_IN.get(hook["pattern"], script["format"])
+        if only != script["format"]:
+            rep.error(f"hook {key}: {hook['pattern']} esiste solo nel format {only}")
+        elif hook["pattern"] == "SMENTITA" and not (QUOTED.fullmatch(_lines(hook)[0]) and len(_lines(hook)) == 2):
+            rep.error(f"hook {key}: la prima riga a schermo è la frase fatta fra «», la seconda la smentita")
+        elif hook["pattern"] == "CONTO_IN_CORSO":
+            said = [n for n in c.numbers_in(hook["voice"]) if n in drops]
+            if not said or len(said) == len(drops):
+                rep.error(f"hook {key}: servono uno o più cali veri del conto, mai tutti: si vedrebbe il finale")
+        elif hook["pattern"] == "CONFLITTO_DIRETTO" and not (len(QUOTED.findall(hook["voice"])) == 2 and not QUOTED.sub("", hook["voice"]).strip()):
+            rep.error(f"hook {key}: servono due battute fra «», prima quella di {script['cast']['a']['name']}, e nessun narratore")
 
 
 def _check_pacing(script, rep):
@@ -151,8 +172,10 @@ def structure_problems(script: dict) -> list:
     shape = c.read_json(c.P.growth / "library" / "structures.json")["formats"][script["format"]]["beats"]
     parts = [("hook", h) for h in script["hooks"].values()] + [(b["role"], b) for b in script["body"]] + [("payoff", script["payoff"]), ("cta", script["cta"])]
     out = [f"{role}: parte che il format non prevede" for role, _ in parts if role not in {b["role"] for b in shape}]
+    started = all("remain" in h for h in script["hooks"].values())  # il primo passaggio è già nell'apertura
     for beat in shape:
         mine, (low, high) = [p for role, p in parts if role == beat["role"]], beat["times"]
+        low -= started and beat["role"] == "stage"
         if beat["role"] != "hook" and not low <= len(mine) <= high:
             out.append(f"{beat['role']}: {len(mine)} volte, ne servono da {low} a {high}")
         out += [f"{beat['role']}: {p['dur']} s, il format ne prevede da {beat['seconds'][0]} a {beat['seconds'][1]}" for p in mine if not beat["seconds"][0] <= p["dur"] <= beat["seconds"][1]]
@@ -192,6 +215,10 @@ def _check_math(script, rep) -> set:
     elif script["format"] == "SM":
         value, up = data["start"], data["direction"] == "up"
         known.add(float(value))
+        first = next((b["remain"] for b in script["body"] if b.get("remain") is not None), value)
+        for key, hook in script["hooks"].items():  # con remain i puntini cambiano già durante l'hook
+            if not min(value, first) <= hook.get("remain", value) <= max(value, first):
+                rep.error(f"hook {key}: puntini a {hook['remain']}, devono stare fra {value} e {first}")
         for beat in script["body"]:
             remain = beat.get("remain")
             if remain is None or not 0 <= remain <= 1000:
@@ -391,6 +418,7 @@ def check_script(script: dict) -> Report:
     _check_hooks(script, rep)
     if rep.errors:
         return rep
+    _check_pictures(script, rep)
     _check_pacing(script, rep)
     _check_ending(script, rep)
     known = _check_math(script, rep)

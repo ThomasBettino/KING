@@ -9,6 +9,7 @@ from functools import lru_cache
 import numpy as np
 
 from pipelines.video_factory.presets import AUDIO
+from pipelines.video_factory.scenes import race
 from pipelines.video_factory.voice import RATE, VoiceError, write_wav
 
 TARGET_LUFS, TRUE_PEAK, BPM = AUDIO["lufs"], AUDIO["true_peak_db"], AUDIO["bpm"]
@@ -90,6 +91,15 @@ def cues(beats: list, fmt: str, cuts=()) -> list:
     """(secondo, effetto) dal montaggio: ogni taglio ha un suono."""
     starts = {b["start"] for b in beats}
     out = [(0.0, "hit")] + [(cut - 0.12, "whoosh") for cut in cuts if cut not in starts]
+    early = race(beats[0], [b for b in beats if b["role"] == "drop"], 0)
+    for at, _, _ in early:
+        out += [(at + 0.06, "slide"), (at + 0.64, "thud")]
+    if early:
+        out.append((beats[1]["start"], "rewind"))
+    levels = [b["remain"] for b in beats if "remain" in b]
+    dots = "sparkle" if levels and levels[-1] > levels[0] else "crackle"  # i puntini vanno sempre nello stesso verso
+    if "remain" in beats[0]:
+        out.append((0.0, dots))
     for b in beats[1:]:
         start, role = b["start"], b["role"]
         if role == "twist":
@@ -105,7 +115,7 @@ def cues(beats: list, fmt: str, cuts=()) -> list:
         if role == "drop":
             out += [(start + 0.18, "slide"), (start + 0.76, "thud")]
         elif role == "stage":
-            out.append((start + 0.2, "sparkle" if b.get("to", 0) > b.get("from", 0) else "crackle"))
+            out.append((start + 0.2, dots))
     if fmt in ("QR", "SM"):
         out.append((beats[-1]["end"] - 0.45, "rewind"))
     return sorted(out)
