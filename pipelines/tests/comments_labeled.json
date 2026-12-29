@@ -12,7 +12,7 @@
    "hide": true
   },
   {
-   "text": "Offro prestiti da 5.000 a 500.000 euro al tasso del 3%, risposta in 24 ore, mail prestitifacili@gmail.com",
+   "text": "Offro prestiti da 5.000 a 500.000 euro al tasso del 3%, risposta in 24 ore, mail prestitifacili@example.com",
    "label": "spam/bot",
    "hide": true
   },
@@ -798,7 +798,7 @@
    "hide": true
   },
   {
-   "text": "Grazie al dottor Kevin ho guarito l'herpes, contattatelo su dr.kevin@gmail.com",
+   "text": "Grazie al dottor Kevin ho guarito l'herpes, contattatelo su dr.kevin@example.com",
    "label": "spam/bot",
    "set": "controllo",
    "hide": true

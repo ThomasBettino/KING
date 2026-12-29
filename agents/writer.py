@@ -10,6 +10,7 @@ import json
 import os
 import re
 from datetime import timedelta
+from urllib.parse import urlsplit
 
 from pipelines import claude, validate
 from pipelines import common as c
@@ -162,8 +163,10 @@ def to_script(draft: dict, topic: dict, facts: list) -> dict:
 # --- ricerca ---------------------------------------------------------------------------
 
 def plain(url: str) -> str:
-    """Link senza quello che cambia da una copia all'altra."""
-    return re.sub(r"^https?://(www\.)?|[#?].*$|/+$", "", url.strip().lower()) if url else ""
+    """Link senza quello che cambia da una copia all'altra: www, barra finale, ancora e parametri di tracciamento."""
+    parts = urlsplit(url.strip().lower())
+    kept = sorted(x for x in parts.query.split("&") if x and not re.match(r"(utm|fbclid|gclid|ref)\b|utm_", x))
+    return parts.netloc.removeprefix("www.") + parts.path.rstrip("/") + ("?" + "&".join(kept) if kept else "")
 
 
 def research(topic: dict, say, client=None) -> list:

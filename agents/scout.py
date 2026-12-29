@@ -36,6 +36,7 @@ AHEAD_DAYS = 45
 FEED = "https://www.youtube.com/feeds/videos.xml"
 CHANNEL_ID = re.compile(r"^UC[\w-]{22}$")
 
+FOREIGN = set("a al ci come con da dei del di dire e era fa i il in la le lei lo ma me mi mio ne no non o per quando qui se sei si su sul te ti tu un una va video".split())  # comuni anche in altre lingue
 # Pattern riconosciuto dal solo titolo: è un indizio, il primo secondo del video non si vede dall'API.
 TITLE_PATTERNS = [
     ("COMMENTO_IN_FACCIA", re.compile(r"^\W*[«\"“]|rispondo|mi avete chiesto|commento", re.I)),
@@ -52,10 +53,22 @@ def pattern_of(title: str) -> str:
     return next((name for name, rule in TITLE_PATTERNS if rule.search(title)), "")
 
 
-def italian(title: str, language: str = "") -> bool:
+def words(text: str) -> set:
+    return set(re.findall(r"[a-z]+", text.lower().translate(str.maketrans("àèéìòù", "aeeiou"))))
+
+
+def vocabulary() -> set:
+    """Parole italiane: quelle comuni e quelle dei nostri testi, senza le forme che esistono anche in altre lingue."""
+    ours = [f"{t['title']} {t['angle']} {t['hook_seed']}" for t in c.load_backlog().values()] + [b["voice"] for s in c.load_scripts().values() for b in c.timeline(s, "A")]
+    return (STOP | words(" ".join(ours))) - FOREIGN
+
+
+def italian(title: str, language: str, known: set) -> bool:
+    """La lingua dichiarata; se manca, almeno due parole italiane, o una nei titoli cortissimi."""
     if language:
         return language.lower().startswith("it")
-    return len(set(re.findall(r"[a-zà-ù]+", title.lower())) & STOP) >= 1
+    mine = words(title)
+    return len(mine & known) >= min(2, max(len(mine) - 1, 1))
 
 
 def seconds(iso: str) -> int:
@@ -73,7 +86,7 @@ class YouTubeRadar:
     def __init__(self):
         connector = CONNECTORS["youtube"]()
         key = os.environ.get("YOUTUBE_API_KEY", "").strip()
-        self.api = connector.api
+        self.api, self.known = connector.api, vocabulary()
         self.headers = {"X-Goog-Api-Key": key} if key else {} if connector.missing() else connector.headers()
 
     @property
@@ -90,7 +103,7 @@ class YouTubeRadar:
             for v in self.get("videos", part="snippet,statistics,contentDetails", id=",".join(ids[i : i + 50]), maxResults=50):
                 info, stats = v["snippet"], v["statistics"]
                 long = seconds(v["contentDetails"].get("duration", ""))
-                if 0 < long <= SHORT_S and "viewCount" in stats and italian(info["title"], info.get("defaultAudioLanguage") or info.get("defaultLanguage") or ""):
+                if 0 < long <= SHORT_S and "viewCount" in stats and italian(info["title"], info.get("defaultAudioLanguage") or info.get("defaultLanguage") or "", self.known):
                     out.append({"source": "youtube", "id": v["id"], "title": info["title"], "channel": info["channelId"], "published": info["publishedAt"], "seconds": long, "views": int(stats["viewCount"]), "comments": int(stats.get("commentCount", 0))})
         return out
 

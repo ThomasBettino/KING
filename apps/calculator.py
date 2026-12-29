@@ -65,7 +65,7 @@ def build() -> Path:
     page = (HERE / "calcolatore.template.html").read_text(encoding="utf-8")
     page = page.replace("__FONT__", base64.b64encode(FONT.read_bytes()).decode())
     page = page.replace("__DATA__", json.dumps(page_data(), ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
-    path = c.REPO_ROOT / "apps" / "calcolatore.html"
+    path = c.P.root / "apps" / "calcolatore.html"
     c.write_text(path, page)
     return path
 

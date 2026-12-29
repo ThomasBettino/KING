@@ -172,9 +172,9 @@ def choose_patterns(fmt: str, used: Counter) -> list:
         shrunk = (posts * strength + 6) / (posts + 6)  # sei post immaginari nella media: tre colpi fortunati non bastano
         return shrunk + 0.15 * math.sqrt(math.log(total + 1) / (used[ident] + 1))
 
-    order = list(book)
-    best = sorted(book, key=lambda k: (known.get(k, {}).get("status") == "BOCCIATO", -promise(k), order.index(k)))
-    rare = min((k for k in order if k not in best[:2]), key=lambda k: (used[k], order.index(k)), default=None)
+    order, rejected = list(book), {k for k in book if known.get(k, {}).get("status") == "BOCCIATO"}  # tornano solo se non resta altro
+    best = sorted(book, key=lambda k: (k in rejected, -promise(k), order.index(k)))
+    rare = min((k for k in order if k not in best[:2]), key=lambda k: (k in rejected, used[k], order.index(k)), default=None)
     chosen = best[:2] + ([rare] if rare else [])
     if len(chosen) < 3:  # il format ha solo due aperture adatte
         chosen.append("COMMENTO_IN_FACCIA" if "COMMENTO_IN_FACCIA" not in chosen else "SFIDA_CHIUSA")
