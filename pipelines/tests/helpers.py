@@ -1,6 +1,8 @@
 """Attrezzi dei test: copia temporanea del progetto e piattaforme finte in locale. Nessuna richiesta esce dal computer."""
 from __future__ import annotations
 
+import atexit
+import functools
 import http.server
 import json
 import os
@@ -9,18 +11,39 @@ import shutil
 import tempfile
 import threading
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qsl, urlsplit
 
 from pipelines import common as c
-from pipelines import validate
+from pipelines import launch, validate
 from pipelines.autoposter import credentials, post_queue, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
 
 KEYS = [key.name for group in credentials.GROUPS for key in group.keys]
 DROP = object()  # risposta speciale: il server chiude la connessione senza rispondere
+
+
+@functools.lru_cache(maxsize=1)
+def model() -> Path:
+    """Il progetto da copiare in ogni test: quello vero, con il giorno 1 riportato al 1° gennaio se nel frattempo è stato spostato."""
+    root, before = Path(tempfile.mkdtemp(prefix="growth-modello-")), c.P.root
+    atexit.register(shutil.rmtree, root, ignore_errors=True)
+    skip = shutil.ignore_patterns("media_ready", "data", "reports", "vo", "__pycache__", "*.py")
+    shutil.copytree(c.REPO_ROOT / "growth", root / "growth", ignore=skip)
+    (root / "pipelines").mkdir()
+    for name in ("diagnostic_rules.json", "diagnostic_rules_extra.json"):
+        shutil.copy(c.REPO_ROOT / "pipelines" / name, root / "pipelines")
+    c.set_root(root)
+    try:
+        if c.day_one() != "2027-01-01":
+            launch.move(date(2027, 1, 1))
+            shutil.rmtree(root / "pipelines" / "state")
+    finally:
+        c.set_root(before)
+    return root
 
 
 class Sandbox(unittest.TestCase):
@@ -32,11 +55,7 @@ class Sandbox(unittest.TestCase):
         folder = tempfile.TemporaryDirectory(prefix="growth-test-")
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        skip = shutil.ignore_patterns("media_ready", "data", "reports", "vo", "__pycache__", "*.py")
-        shutil.copytree(c.REPO_ROOT / "growth", self.root / "growth", ignore=skip)
-        (self.root / "pipelines").mkdir()
-        for name in ("diagnostic_rules.json", "diagnostic_rules_extra.json"):
-            shutil.copy(c.REPO_ROOT / "pipelines" / name, self.root / "pipelines")
+        shutil.copytree(model(), self.root, dirs_exist_ok=True)
         clean = {k: v for k, v in os.environ.items() if k not in KEYS}
         env = mock.patch.dict(os.environ, {**clean, "GROWTH_NOW": self.now, "KOKORO_DIR": str(self.root / "voce"), "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}, clear=True)
         env.start()

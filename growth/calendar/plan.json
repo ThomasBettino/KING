@@ -74,9 +74,14 @@
     }
   },
   "why": {
-    "2027-01-01": "Iscrizioni in palestra: il giorno in cui tutti le promettono.",
-    "2027-01-05": "Primo giorno di saldi in quasi tutta Italia.",
-    "2027-01-06": "Epifania e Lotteria Italia: «Chi ha ragione?» sul biglietto regalato è uscito la sera prima."
+    "2027-01-01": {
+      "content_id": "SM-001",
+      "text": "Iscrizioni in palestra: il giorno in cui tutti le promettono."
+    },
+    "2027-01-05": {
+      "content_id": "QR-003",
+      "text": "Primo giorno di saldi in quasi tutta Italia. La sera dopo si estrae la Lotteria Italia: il biglietto regalato esce oggi."
+    }
   },
   "platform_adaptation": {
     "tiktok": {

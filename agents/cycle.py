@@ -26,8 +26,8 @@ def load_state() -> dict:
 
 def first_day() -> str:
     """Il primo giorno in calendario da oggi in poi: è quello che si prova e si produce."""
-    days = sorted(d["date"] for p in c.calendar_files() for d in c.read_json(p)["days"])
-    return next((d for d in days if d >= c.now().date().isoformat()), c.now().date().isoformat())
+    today = c.now().date().isoformat()
+    return next((d["date"] for d in c.calendar_days() if d["date"] >= today), today)
 
 
 def work(agent: Agent, ctx: Context) -> dict:

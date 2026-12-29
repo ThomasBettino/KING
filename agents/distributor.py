@@ -7,7 +7,7 @@ from datetime import timedelta
 
 from agents.base import Agent, Context, Kpi, Result
 from growth.analytics import compare_median
-from pipelines import build_calendar, validate
+from pipelines import build_calendar, launch, validate
 from pipelines import common as c
 from pipelines.autoposter import credentials, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
@@ -60,6 +60,9 @@ def steps(queue: dict) -> list:
             out.append(f"{c.PLATFORM_NAMES[platform]}: mancano {', '.join(missing)}. I passi li dà «python3 -m pipelines.autoposter doctor»")
     if not out and not scheduler.is_live():
         out.append("Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env")
+    late = launch.notice()
+    if late:
+        out.append(late)
     drafts = {i["content_id"] for i in queue["items"].values() if i["status"] == "draft"}
     facts = [s for s in sorted(drafts) if s in scripts and validate.facts_pending(scripts[s])]
     if facts:
@@ -85,7 +88,7 @@ def run(ctx: Context) -> Result:
     if why:
         done.append("ferme: " + ", ".join(f"{n} per {reason}" for reason, n in why.most_common(3)))
     today = c.now().date()
-    week = [d for p in c.calendar_files() for d in c.read_json(p)["days"] if today <= c.parse_day(d["date"]) <= today + timedelta(days=7)]
+    week = [d for d in c.calendar_days() if today <= c.parse_day(d["date"]) <= today + timedelta(days=7)]
     late, over = lateness(queue), Counter(i["status"] for i in queue["items"].values())
     done += best_times(compare_median.prepare("REAL")[0], build_calendar.load_plan())
     kpis = [

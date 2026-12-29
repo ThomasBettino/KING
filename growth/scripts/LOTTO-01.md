@@ -22,7 +22,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-001. 10.000 € fermi sul conto dal 2021
 
-«Quanto resta», 24,6 secondi. Esce venerdì 1 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-QR-1.
+«Quanto resta», 24,6 secondi. Esce venerdì 1° gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-QR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-001. 1.000 iscritti in palestra: quanti durano un anno
 
-«Su 1.000», 19,4 secondi. Esce venerdì 1 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
+«Su 1.000», 19,4 secondi. Esce venerdì 1° gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -77,9 +77,9 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Loop.** I puntini si riaccendono tutti insieme: chi ha perso il suo ne sceglie un altro e riguarda.
 - **Commenti.** Tu quanti mesi hai resistito l'ultima volta? (`CONFESSIONE`). Primo commento: Se hai superato i 12 mesi: cosa ti ha fatto restare?
-- **A chi si manda.** L'amico che si è iscritto ieri: è una presa in giro affettuosa con un numero dentro.
+- **A chi si manda.** L'amico che si è appena iscritto: è una presa in giro affettuosa con un numero dentro.
 - **TikTok.** Iscrizione in palestra a gennaio: quanti arrivano a dicembre? Uno studio su 5.240 iscritti. #palestra #buonipropositi #2027 #statistica
-- **Instagram Reels.** Ogni puntino è una persona che si è iscritta in palestra. Dati: Sperandei e altri, 2016, 5.240 iscritti di una palestra di Rio de Janeiro. Per chi ha firmato ieri. #palestra #buonipropositi #statistica #gennaio
+- **Instagram Reels.** Ogni puntino è una persona che si è iscritta in palestra. Dati: Sperandei e altri, 2016, 5.240 iscritti di una palestra di Rio de Janeiro. Per chi ha appena firmato. #palestra #buonipropositi #statistica #gennaio
 - **YouTube Shorts.** 1.000 iscritti in palestra: quanti durano un anno? — Scegli un puntino e guarda se resta acceso. Dati: Sperandei e altri, 2016, studio su 5.240 iscritti di una palestra di Rio de Janeiro.
 - **Numeri e fonti.**
   - Il 63% degli iscritti smette prima del terzo mese, meno del 4% resta oltre 12 mesi (5.240 iscritti di una palestra di Rio de Janeiro) ([Sperandei, Vieira, Reis, 2016](https://www.researchgate.net/publication/288838848), 2016) **da ricontrollare**
@@ -284,8 +284,8 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Loop.** Dal silenzio dopo la domanda si torna al regalo: «Ti regalano un biglietto...».
 - **Commenti.** Tu quanto gli daresti? (`STIMA_PERSONALE`). Primo commento: L'anno scorso i biglietti vincenti sono stati 306 su 9.616.109. Se capita a te, quanto gli dai?
-- **A chi si manda.** L'amico che ti regala sempre il biglietto a Natale: è una domanda vera la sera prima dell'estrazione.
-- **Instagram Reels.** Domani sera c'è l'estrazione della Lotteria Italia. Lui l'ha comprato, lei l'ha trovato nel pacchetto. Di chi sono i soldi? Storia inventata, conti veri. #lotteriaitalia #epifania #amici #dilemma
+- **A chi si manda.** L'amico che ti regala sempre il biglietto a Natale: è una domanda a cui ognuno ha già la risposta.
+- **Instagram Reels.** Il biglietto della Lotteria Italia era un regalo. Lui l'ha comprato, lei l'ha trovato nel pacchetto. Di chi sono i soldi? Storia inventata, conti veri. #lotteriaitalia #regali #amici #dilemma
 - **YouTube Shorts.** Ti regalano il biglietto e vinci 5 milioni: dividi? — Il biglietto della Lotteria Italia era un regalo, la vincita è di 5 milioni. Di chi sono i soldi? Storia inventata, conti veri.
 - **Numeri e fonti.**
   - Lotteria Italia 2026: primo premio 5 milioni, biglietto da 5 €, estrazione il 6 gennaio 2027 ([Lotteria Italia](https://www.lotteria-italia.it/), 2026-12)
@@ -327,7 +327,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
 | A | Meno 50 per cento. Guarda quanto sconto resta. | SCONTO 50% / QUANTO NE RESTA? | `NUMERO_SHOCK` |
-| B | Da oggi quel meno 50 prova a fregarti. | QUEL −50% / PROVA A FREGARTI | `ACCUSA_DIRETTA` |
+| B | Quel meno 50 prova a fregarti. | QUEL −50% / PROVA A FREGARTI | `ACCUSA_DIRETTA` |
 | C | Questo meno 50 è vero o è falso? | SCONTO 50% / VERO O FALSO? | `SFIDA_CHIUSA` |
 
 | Secondi | Parte | Voce | A schermo |
@@ -341,10 +341,10 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | 18,3-21,4 | domanda | Cosa hai comprato in saldo e mai usato? | COSA HAI COMPRATO IN SALDO E MAI USATO? |
 
 - **Loop.** Lo sconto torna a 50% e il cartello si riaccende sulla prima frase.
-- **Commenti.** Cosa hai comprato in saldo e mai usato? (`CONFESSIONE`). Primo commento: Il cartello deve riportare il prezzo più basso dei 30 giorni prima. Oggi in negozio l'hai visto scritto?
+- **Commenti.** Cosa hai comprato in saldo e mai usato? (`CONFESSIONE`). Primo commento: Il cartello deve riportare il prezzo più basso dei 30 giorni prima. In negozio l'hai visto scritto?
 - **A chi si manda.** Chi sta per uscire a fare i saldi: è un controllo da fare in negozio, vale il giorno stesso.
 - **TikTok.** Saldi 2027: come capire se uno sconto del 50% è vero. La regola dei 30 giorni con un esempio. #saldi #saldi2027 #sconti #shopping
-- **Instagram Reels.** Oggi partono i saldi quasi ovunque. Per legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo. Prezzi di esempio, regola vera. #saldi #saldi2027 #shopping #risparmio
+- **Instagram Reels.** Il −50% si conta dal prezzo giusto. Per legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo. Prezzi di esempio, regola vera. #saldi #saldi2027 #shopping #risparmio
 - **YouTube Shorts.** Saldi 2027: quel −50% è vero? Il conto completo — Come leggere uno sconto del 50% con la regola del prezzo più basso nei 30 giorni precedenti (art. 17-bis Codice del consumo). I prezzi sono un esempio.
 - **Numeri e fonti.**
   - Negli annunci di sconto il prezzo precedente è il più basso applicato nei 30 giorni prima; vale anche per i saldi ([Art. 17-bis Codice del consumo (FAQ del Ministero delle imprese)](https://www.mimit.gov.it/it/assistenza/domande-frequenti/annunci-di-riduzione-di-prezzo-domande-frequenti-faq), 2023-07)
@@ -375,7 +375,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Commenti.** Tu cosa taglieresti? (`COSA_MANCA`). Primo commento: Nella tua città quanto costa una stanza? La prossima puntata la facciamo lì.
 - **A chi si manda.** Chi si è trasferito o sta per farlo: gli dà ragione con i numeri davanti a chi dice «basta risparmiare».
 - **TikTok.** Vivere a Milano con 1.500 euro al mese: affitto, spesa, mezzi. Quanto resta davvero. #milano #affitto #costodellavita #stipendio
-- **Instagram Reels.** Una stanza, non una casa. E il mese è appena iniziato. Dati: Immobiliare.it Insights (agosto 2026), Istat 2025, tariffa ATM. La spesa alimentare è la media italiana: a Milano è probabilmente più alta. #milano #affitto #costodellavita #fuorisede
+- **Instagram Reels.** Una stanza, non una casa. Ed è solo la prima riga del conto. Dati: Immobiliare.it Insights (agosto 2026), Istat 2025, tariffa ATM. La spesa alimentare è la media italiana: a Milano è probabilmente più alta. #milano #affitto #costodellavita #fuorisede
 - **YouTube Shorts.** Vivere a Milano con 1.500 € al mese: quanto resta? — Stanza singola, trasporti, spesa e qualche cena: il conto di un mese a Milano con 1.500 euro netti. Fonti: Immobiliare.it Insights, Istat, ATM.
 - **Numeri e fonti.**
   - Stanza singola a Milano: 704 € al mese in media ([Immobiliare.it Insights (via Wikimilano)](https://www.wikimilano.it/desk/articolo/affitti-in-calo-a-milano-ma-resta-la-citta-piu-cara-ditalia-stanza-singola-a-704-euro-al-mese/), 2026-08)

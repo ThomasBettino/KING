@@ -16,7 +16,7 @@ Prepara i video del prossimo giorno in calendario, fa la prova generale delle us
 | Come sono fatti i format che funzionano | [market_intel/viral_formats.md](market_intel/viral_formats.md) |
 | Che cosa vogliamo ottenere in 30 giorni | [goals.md](goals.md) |
 | Quanto è lontano il milione | [roadmap_1m.md](roadmap_1m.md) |
-| Che cosa esce, giorno per giorno | `calendar/2027-01.json`, più comodo nella dashboard |
+| Che cosa esce, giorno per giorno | `calendar/`, un file al mese; più comodo nella dashboard |
 | I testi dei video | [scripts/LOTTO-01.md](scripts/LOTTO-01.md) |
 | Che cosa va scritto adesso | [scripts/BRIEF.md](scripts/BRIEF.md) |
 | Quali format vincono e quali chiudono | [experiments/README.md](experiments/README.md) |
@@ -31,7 +31,7 @@ Prepara i video del prossimo giorno in calendario, fa la prova generale delle us
 - **Ogni cinque minuti, da solo:** `python3 -m pipelines.autoposter tick` pubblica ciò che è in orario, legge i commenti e risponde.
 - **Ogni notte, da solo:** `python3 -m agents`.
 - **Due volte a settimana, a mano:** i numeri di TikTok, che non li dà a nessun programma: [analytics/README.md](analytics/README.md#tiktok-a-mano).
-- **Una volta a settimana, a mano:** gli script della settimana dopo, da `scripts/BRIEF.md`. I primi due lotti coprono dal 1° al 14 gennaio; dal 15 il calendario ha gli argomenti ma non i testi. Con una chiave Claude ne scrive due al giorno l'Architetto.
+- **Una volta a settimana, a mano:** gli script della settimana dopo, da `scripts/BRIEF.md`. I primi due lotti coprono le prime due settimane del piano; dal quindicesimo giorno il calendario ha gli argomenti ma non i testi. Con una chiave Claude ne scrive due al giorno l'Architetto.
 
 ## Che cosa si cambia a mano
 
@@ -40,6 +40,7 @@ I JSON comandano, le pagine seguono: ogni giro riscrive le tabelle fra i segni `
 | Vuoi cambiare | File |
 |---|---|
 | soglie, obiettivi, quanti video al giorno | `thresholds.json` |
+| giorno in cui comincia il piano | nessun file: `python3 -m pipelines.launch AAAA-MM-GG` |
 | orari, storie, alternanza dei format | `calendar/plan.json`, poi `python3 -m pipelines.build_calendar --mese 2027-02 --scrivi` |
 | cancelli e allarmi delle tre fasi | `phases.json` |
 | voti alle nicchie | `market_intel/niche_scores.json` |

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import calendar as cal
 import sys
+from collections import defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -76,16 +77,27 @@ def make_stories(day: date, slots: list, plan: dict, scripts: dict, backlog: dic
     ]
 
 
+def make_day(day: date, slots: list, plan: dict, scripts: dict, backlog: dict) -> dict:
+    """Una giornata: i video, le storie, la nota se quel contenuto esce proprio lì, lo slot in più per il format che va in SCALE."""
+    key, stories = day.isoformat(), make_stories(day, slots, plan, scripts, backlog)
+    if key >= c.load_thresholds()["output"]["scale_from"] and len(slots) == 2:
+        extra = {"slot": 3, "status": "CONDITIONAL", "condition": "si attiva da solo quando un format passa a SCALE", "times": {p: plan["times"][p][2] for p in c.PLATFORMS}, "posts": {}}
+        slots = [*slots, extra]
+    out, note = {"date": key, "weekday": c.WEEKDAYS[day.weekday()], "slots": slots, "stories": stories}, plan["why"].get(key)
+    if note and note["content_id"] in [s.get("content_id") for s in slots]:
+        out["why"] = note["text"]
+    return out
+
+
+def redate(entry: dict, day: date, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
+    """La stessa giornata in un'altra data: contenuti e rotazione degli hook restano, prove e storie sono quelle del giorno nuovo."""
+    slots = [s for s in entry["slots"] if s.get("content_id")]
+    return make_day(day, [make_slot(s["slot"], s["content_id"], s["order"], day.isoformat(), plan, registry, scripts, backlog) for s in slots], plan, scripts, backlog)
+
+
 def used_before(month: str) -> dict:
     """Contenuti già in calendario nei mesi precedenti, per non ripeterli."""
-    out = {}
-    for path in c.calendar_files():
-        if path.stem < month:
-            for day in c.read_json(path)["days"]:
-                for slot in day["slots"]:
-                    if slot.get("content_id"):
-                        out[slot["content_id"]] = slot["order"]
-    return out
+    return {slot["content_id"]: slot["order"] for day in c.calendar_days() if day["date"][:7] < month for slot in day["slots"] if slot.get("content_id")}
 
 
 def written_days(month: str) -> dict:
@@ -95,25 +107,48 @@ def written_days(month: str) -> dict:
     return {d["date"]: d for d in days if any(s["status"] not in ("TO_WRITE", "CONDITIONAL") for s in d["slots"])}
 
 
-def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
+def bounds(month: str) -> tuple:
+    """Primo e ultimo giorno del mese che il piano può usare: prima del giorno 1 non esce niente."""
     year, number = map(int, month.split("-"))
+    return max(date(year, number, 1), c.parse_day(c.day_one())), date(year, number, cal.monthrange(year, number)[1])
+
+
+def month_file(month: str, days: list, plan: dict) -> dict:
+    return {"schema_version": "2026.1", "month": month, "timezone": plan["timezone"], "generated_by": "pipelines/build_calendar.py", "platform_adaptation": plan["platform_adaptation"], "days": days}
+
+
+def save(days: list, plan: dict) -> None:
+    """Divide le giornate nei file dei mesi e toglie i mesi rimasti vuoti."""
+    months = defaultdict(list)
+    for day in days:
+        months[day["date"][:7]].append(day)
+    for month, mine in months.items():
+        c.write_json(c.P.calendar / f"{month}.json", month_file(month, mine, plan))
+    for path in c.calendar_files():
+        if path.stem not in months:
+            path.unlink()
+
+
+def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, kept: dict | None = None, since: str = "") -> dict:
+    """Il mese, dal giorno 1 fin dove arrivano gli argomenti. `kept` sono le giornate da non toccare, di solito quelle con uno script
+    già scritto; le altre nascono solo da `since` in poi."""
     live = {f: x for f, x in registry["formats"].items() if x["status"] != "DEPRECATED"}
     if not live:
         raise ValueError("tutti i format sono DEPRECATED: scegliere la prossima nicchia in niche_matrix.md")
-    past, kept = used_before(month), written_days(month)
+    past, kept = used_before(month), written_days(month) if kept is None else kept
     placed = {**past, **{s["content_id"]: s["order"] for d in kept.values() for s in d["slots"] if s.get("content_id")}}
     taken = {*placed, *sum(plan["fixed"].values(), [])}
     topics = dict.fromkeys([*scripts, *backlog])  # chi ha già uno script resta anche nel catalogo: una volta sola
     queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken] for f in c.FORMATS}
     order = {f: max([o for i, o in past.items() if i.startswith(f)], default=-1) + 1 for f in c.FORMATS}
-    scale_from = c.load_thresholds()["output"]["scale_from"]
-    days = []
-    for n in range(1, cal.monthrange(year, number)[1] + 1):
-        day = date(year, number, n)
+    days, (first, last) = [], bounds(month)
+    for day in c.day_range(first, (last - first).days + 1):
         key = day.isoformat()
         if key in kept:
             days.append(kept[key])
             order.update({s["format"]: s["order"] + 1 for s in kept[key]["slots"] if s.get("content_id")})
+            continue
+        if key < since:
             continue
         chosen = plan["fixed"].get(key)
         if not chosen:
@@ -122,27 +157,52 @@ def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict) 
                 options = [fmt] if fmt in live and queue[fmt] else sorted((f for f in live if queue[f]), key=lambda f: -len(queue[f]))
                 if options:
                     chosen.append(queue[options[0]].pop(0))
-        if not chosen:
+        if len(chosen) < 2:
+            if days and not any(k > key for k in kept):
+                break  # il resto del mese arriva con i prossimi argomenti: vedi extend()
             raise ValueError(f"{key}: argomenti finiti, aggiungerne in growth/scripts/backlog.json")
         slots = []
         for i, content in enumerate(chosen, 1):
             slots.append(make_slot(i, content, order[content[:2]], key, plan, registry, scripts, backlog))
             order[content[:2]] += 1
-        entry = {"date": key, "weekday": c.WEEKDAYS[day.weekday()], "slots": slots, "stories": make_stories(day, slots, plan, scripts, backlog)}
-        if key in plan["why"]:
-            entry["why"] = plan["why"][key]
-        if key >= scale_from:
-            slots.append({"slot": 3, "status": "CONDITIONAL", "condition": "si attiva da solo quando un format passa a SCALE", "times": {p: plan["times"][p][2] for p in c.PLATFORMS}, "posts": {}})
-        days.append(entry)
-    return {"schema_version": "2026.1", "month": month, "timezone": plan["timezone"], "generated_by": "pipelines/build_calendar.py", "platform_adaptation": plan["platform_adaptation"], "days": days}
+        days.append(make_day(day, slots, plan, scripts, backlog))
+    if not days:
+        raise ValueError(f"{month}: niente da mettere in calendario, il piano comincia {c.date_it(first, True, 'il')}")
+    return month_file(month, days, plan)
+
+
+def extend(since: str) -> list:
+    """Allunga il calendario: finisce il mese rimasto a metà, oppure comincia il prossimo. Ritorna le date aggiunte, nessuna se mancano argomenti."""
+    days = c.calendar_days()
+    start = max(since, (c.parse_day(days[-1]["date"]) + timedelta(days=1)).isoformat() if days else since)
+    month = start[:7]
+    kept = {d["date"]: d for d in days if d["date"][:7] == month}
+    try:
+        data = build(month, load_plan(), load_registry(), c.load_scripts(), c.load_backlog(), kept, start)
+    except ValueError:
+        return []
+    added = [d["date"] for d in data["days"] if d["date"] not in kept]
+    if added:
+        c.write_json(c.P.calendar / f"{month}.json", data)
+    return added
+
+
+def in_order(calendar: dict) -> bool:
+    """Giorni in fila e senza buchi, da oggi in poi: una pausa già passata non è un errore. L'ultimo mese può fermarsi prima, dove finiscono gli argomenti."""
+    dates, today, (first, last) = [d["date"] for d in calendar["days"]], c.now().date(), bounds(calendar["month"])
+    ahead = [c.parse_day(d) for d in dates if d >= today.isoformat()]
+    if ahead:
+        begin = first if first >= today else ahead[0]
+        end = ahead[-1] if all(path.stem <= calendar["month"] for path in c.calendar_files()) else last
+        if ahead != c.day_range(begin, (end - begin).days + 1):
+            return False
+    return bool(dates) and dates == sorted(set(dates))
 
 
 def check(calendar: dict, scripts: dict, backlog: dict) -> list:
     """Errori che manderebbero online il contenuto sbagliato o sporcherebbero i test."""
     errors, seen, hooks = [], {}, {}
-    year, number = map(int, calendar["month"].split("-"))
-    dates = [d["date"] for d in calendar["days"]]
-    if dates != [x.isoformat() for x in c.day_range(date(year, number, 1), cal.monthrange(year, number)[1])]:
+    if not in_order(calendar):
         errors.append("giorni mancanti o fuori ordine")
     blocked = {i: set(s.get("blocked_platforms") or []) | (set(c.PLATFORMS) - set(s["only_platforms"]) if s.get("only_platforms") else set()) for i, s in scripts.items()}
     for day in calendar["days"]:

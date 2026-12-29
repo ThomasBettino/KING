@@ -92,13 +92,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add pipelines/state/queue.json
+          git add pipelines/state/queue.json growth ':!growth/media_ready'  # growth cambia solo se il piano è ricominciato oggi
           git diff --cached --quiet && exit 0
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit --quiet -m 'Growth: coda aggiornata'
           for tentativo in 1 2 3 4; do
-            git pull --quiet --rebase -X theirs && git push --quiet && exit 0
+            git pull --quiet --rebase --autostash -X theirs && git push --quiet && exit 0
             git rebase --abort 2> /dev/null || true
             sleep $((tentativo * ${PAUSA:-5}))
           done

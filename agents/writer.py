@@ -41,6 +41,7 @@ Voce
 - Frasi parlate e corte, dando del tu. Una sola frase per calo o per passaggio.
 - Circa 6 sillabe al secondo, pause comprese: ogni frase deve stare nel tempo massimo della sua parte, indicato nell'ossatura.
 - Mai due cifre attaccate: fra «1.000 euro» e un altro numero ci va almeno una parola.
+- Il testo deve valere in qualunque giorno esca: mai «domani», «ieri», «da oggi», «questa settimana», nemmeno nelle didascalie. Fra «» un personaggio può dirli.
 
 Hook
 - Tre hook, nell'ordine A, B, C, ognuno con il pattern assegnato. Al massimo 12 parole.

@@ -1,6 +1,7 @@
 """Funzioni condivise della pipeline. Solo libreria standard, Python 3.9+."""
 from __future__ import annotations
 
+import argparse
 import ast
 import json
 import math
@@ -174,6 +175,16 @@ def calendar_files() -> list:
     return sorted(P.calendar.glob("[0-9][0-9][0-9][0-9]-[0-9][0-9].json"))
 
 
+def calendar_days() -> list:
+    """Tutte le giornate in calendario, in ordine."""
+    return [day for path in calendar_files() for day in read_json(path)["days"]]
+
+
+def day_one() -> str:
+    """Il giorno 1 del piano: il primo in calendario, oppure l'inizio dell'obiettivo se un calendario non c'è ancora."""
+    return next((day["date"] for path in calendar_files() for day in read_json(path)["days"]), None) or load_thresholds()["window"]["start"]
+
+
 def iter_posts(calendar: dict):
     """Ogni post previsto dal calendario: (giorno, slot, piattaforma, post)."""
     for day in calendar["days"]:
@@ -187,7 +198,7 @@ def iter_posts(calendar: dict):
 def tests_by_content() -> dict:
     """{contenuto: prova in corso nella settimana in cui il calendario lo fa uscire}."""
     tests = {t["id"]: t for t in read_json(P.registry)["tests"]}
-    return {slot["content_id"]: tests[slot["test_id"]] for path in calendar_files() for day in read_json(path)["days"] for slot in day["slots"] if slot.get("test_id") in tests}
+    return {slot["content_id"]: tests[slot["test_id"]] for day in calendar_days() for slot in day["slots"] if slot.get("test_id") in tests}
 
 
 def post_id(day: str, platform: str, content_id: str, hook: str) -> str:
@@ -257,6 +268,15 @@ def parse_day(text: str) -> date:
     return date.fromisoformat(text)
 
 
+def day_arg(text: str) -> str:
+    """Un giorno scritto sulla riga di comando: AAAA-MM-GG, «oggi» o «domani»."""
+    ahead = {"oggi": 0, "domani": 1}.get(text)
+    try:
+        return (parse_day(text) if ahead is None else now().date() + timedelta(days=ahead)).isoformat()
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"«{text}» non è un giorno: serve AAAA-MM-GG, oppure oggi o domani") from None
+
+
 def day_range(start: date, days: int):
     return [start + timedelta(days=i) for i in range(days)]
 
@@ -270,6 +290,12 @@ def utc_iso(dt: datetime) -> str:
 def num_it(value: float, decimals: int = 0) -> str:
     text = f"{value:,.{decimals}f}"
     return text.replace(",", "\0").replace(".", ",").replace("\0", ".")
+
+
+def date_it(day: date, year: bool = False, prep: str = "") -> str:
+    """«1° gennaio», con l'anno se serve. Con prep «il», «al» o «dal» mette la forma giusta: «l'8 gennaio», «all'11 gennaio»."""
+    text = f"{day.day}{'°' * (day.day == 1)} {MONTHS[day.month - 1]}" + (f" {day.year}" if year else "")
+    return f"{prep.replace('il', 'l').replace('al', 'all')}'{text}" if prep and day.day in (8, 11) else f"{prep} {text}".strip()
 
 
 def pct_it(fraction: float | None, decimals: int = 0) -> str:

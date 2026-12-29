@@ -1,4 +1,8 @@
-# Obiettivo a 30 giorni, 1-30 gennaio 2027
+# Obiettivo a 30 giorni
+
+<!-- AUTO:periodo -->
+Dal 1° gennaio al 30 gennaio 2027.
+<!-- /AUTO:periodo -->
 
 **Sapere con numeri nostri quale dei tre format merita il raddoppio, e raccogliere i primi 80 contatti di proprietà.**
 
@@ -9,7 +13,7 @@ Le tre tabelle le scrive `growth/analytics/okr.py --scrivi` a partire da `growth
 ## I risultati chiave
 
 <!-- AUTO:obiettivi -->
-| Risultato chiave | Entro il 30 gennaio | A metà mese |
+| Risultato chiave | Entro il 30 gennaio | A metà strada |
 |---|---|---|
 | Video diversi pubblicati | 60 | 30 |
 | Post pubblicati | 180 | 90 |
@@ -20,7 +24,7 @@ Le tre tabelle le scrive `growth/analytics/okr.py --scrivi` a partire da `growth
 | Incassi | 100 € | 50 € |
 <!-- /AUTO:obiettivi -->
 
-Ogni giorno escono 2 video diversi su 3 piattaforme, quindi 6 post, più 3 storie. Dal 18 gennaio c'è un terzo video, ma solo se un format è in `SCALE`.
+Ogni giorno escono 2 video diversi su 3 piattaforme, quindi 6 post, più 3 storie. Dal diciottesimo giorno c'è un terzo video, ma solo se un format è in `SCALE`.
 
 Come sta in piedi il conto dei soldi, che è un'ipotesi: un clic ogni 1.000 views, un contatto ogni tre clic, tre o quattro affiliazioni da 26-36 € dai link dentro il calcolatore. Dalle piattaforme sono previsti zero euro: TikTok non paga le views in Italia, YouTube chiede 1.000 iscritti e 10 milioni di views in 90 giorni, che dal 1° febbraio diventano 20.
 
@@ -43,7 +47,7 @@ Quanto sono solide:
 - **Quota guardata e arrivo alla fine.** Ipotesi: le fonti si contraddicono, dal 18% al 65% per la stessa misura.
 - **Salvataggi.** Si registrano ma non hanno una soglia: nessuna fonte regge. La si fissa sui primi 30 post nostri.
 
-Sopra o sotto l'allarme il difetto è certo e la diagnosi lo segnala da sola, anche se tutto l'account va male uguale. Gli obiettivi si possono correggere una volta sola, il 14 gennaio, con una riga nel registro dei test.
+Sopra o sotto l'allarme il difetto è certo e la diagnosi lo segnala da sola, anche se tutto l'account va male uguale. Gli obiettivi si possono correggere una volta sola, il quattordicesimo giorno, con una riga nel registro dei test.
 
 ## Quando si chiude e quando si raddoppia
 
@@ -72,24 +76,26 @@ Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre
 
 ## Settimana per settimana
 
+I giorni si contano dal primo del piano. Finché non è uscito niente, `python3 -m pipelines.launch AAAA-MM-GG` lo sposta insieme a calendario, prove e obiettivi.
+
 | Giorni | Che cosa si prova | Che cosa si decide |
 |---|---|---|
-| 1-7 | I tre format così come sono, con tre famiglie di hook a rotazione. Il calcolatore è in bio | Il 10 gennaio, primo verdetto e mediana dell'account |
-| 8-13 | Una variabile per format: durata dei cali, partenza, posizione del colpo di scena | Il 14, unica revisione degli obiettivi. Il 16, secondo verdetto |
-| 14-19 | Ordine dei cali, vicinanza del dato, chi parla per primo | Il 18, terzo video al giorno se c'è un format in `SCALE`. Il 22, terzo verdetto: qui un format può chiudere |
-| 20-25 | Domanda finale, loop, tipo di payoff | Il 28, quarto verdetto |
-| 26-31 | Durata totale, numero di passaggi, verdetto o finale aperto | Il 3 febbraio, quinto verdetto. Febbraio si costruisce sulla classifica |
+| 1-7 | I tre format così come sono, con tre famiglie di hook a rotazione. Il calcolatore è in bio | Giorno 10: primo verdetto e mediana dell'account |
+| 8-13 | Una variabile per format: durata dei cali, partenza, posizione del colpo di scena | Giorno 14: unica revisione degli obiettivi. Giorno 16: secondo verdetto |
+| 14-19 | Ordine dei cali, vicinanza del dato, chi parla per primo | Giorno 18: terzo video al giorno se c'è un format in `SCALE`. Giorno 22: terzo verdetto, qui un format può chiudere |
+| 20-25 | Domanda finale, loop, tipo di payoff | Giorno 28: quarto verdetto |
+| 26-31 | Durata totale, numero di passaggi, verdetto o finale aperto | Giorno 34: quinto verdetto. Il mese dopo si costruisce sulla classifica |
 
 ## Se va male, che cosa succede
 
 Deciso adesso, prima di vedere i numeri:
 
-- **Nessun WIN entro il 22 gennaio.** Entrano le due nicchie di riserva, strumenti di intelligenza artificiale e quiz visivi, al posto del format ultimo in classifica.
+- **Nessun WIN al terzo verdetto, giorno 22.** Entrano le due nicchie di riserva, strumenti di intelligenza artificiale e quiz visivi, al posto del format ultimo in classifica.
 - **Scorrimento sopra l'allarme su tutte e tre le piattaforme per due test di fila.** Non è il format, sono i primi due secondi: si rifanno hook, primo fotogramma e copertine prima di toccare altro.
 - **Meno di 48 video usciti.** Il collo di bottiglia è la scrittura. Si scende a un video al giorno: meglio uno finito che due tirati via.
 - **Meno di 100 clic.** Il problema è la bio o il calcolatore, non i video: si cambia la riga in bio e si rimisura per una settimana.
 
-**Il rischio più grande** è che la voce sintetica e la grafica sempre uguale facciano scorrere via al primo secondo. Si vede già il 10 gennaio dalla prima riga delle soglie, e la contromossa è pronta: la fabbrica accetta una voce umana registrata al posto di quella generata, frase per frase.
+**Il rischio più grande** è che la voce sintetica e la grafica sempre uguale facciano scorrere via al primo secondo. Si vede già al primo verdetto, dalla prima riga delle soglie, e la contromossa è pronta: la fabbrica accetta una voce umana registrata al posto di quella generata, frase per frase.
 
 ## Dove si legge
 

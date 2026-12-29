@@ -39,6 +39,11 @@ ADVICE = re.compile(
     re.I,
 )
 QUOTED = re.compile(r"«[^»]+»")
+DAY_BOUND = re.compile(  # il calendario può spostarsi: vero il 5 gennaio, falso il 16
+    r"\b(dopo)?domani\b|\bieri\b|\bsta(sera|notte|mattina)\b|\bda oggi\b|\bquest[ao] (settimana|mese)\b|\b(settimana|mese) prossim[ao]\b|"
+    r"\b(il mese|l'anno|la settimana) (è|sta) (appena|per)\b|\boggi (parte|partono|inizia\w*|cominci\w*|scad\w*|esc\w+|fini\w+|entra\w*)\b",
+    re.I,
+)
 SECOND_PERSON = re.compile(r"\b(tu|te|ti|tuo|tua|tuoi|tue|hai|sei|paghi|devi|puoi|vuoi|pensi|scopri|trovi|restituisci|dividi|prendi|dividete|voi)\b", re.I)
 
 LIMITS = {
@@ -393,6 +398,9 @@ def _check_policy(script, rep):
             rep.error(f"richiesta esplicita di interazione («{bait.group(0)}»): Meta la penalizza")
         if ADVICE.search(text):
             rep.error(f"consiglio d'investimento o promessa di guadagno: «{text[:60]}»")
+        day = DAY_BOUND.search(QUOTED.sub("", text))  # fra «» parla un personaggio
+        if day:
+            rep.warn(f"«{day.group(0)}» vale solo nel giorno previsto, e il calendario può spostarsi: «{text[:60]}»")
     if "tiktok" in script_platforms(script) and any(GAMBLING.search(t) for t in speech + captions):
         rep.error("gioco o lotterie: TikTok li esclude dal Per te, serve blocked_platforms: [\"tiktok\"]")
 

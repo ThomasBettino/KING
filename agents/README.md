@@ -4,7 +4,7 @@
 python3 -m agents                       # tutti, in fila
 python3 -m agents --senza-video         # salta la produzione dei video: qualche secondo invece di qualche minuto
 python3 -m agents --solo scout,critic   # soltanto alcuni
-python3 -m agents --giorno 2027-01-05   # prova generale di un giorno preciso
+python3 -m agents --giorno domani       # prova generale di un giorno preciso, anche AAAA-MM-GG
 python3 -m agents --stato               # com'è finito l'ultimo giro
 ```
 

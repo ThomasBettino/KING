@@ -32,7 +32,7 @@ GROUPS = [
         [
             Key("DRY_RUN", "true = mostra che cosa pubblicherebbe, senza inviare niente. false = pubblica davvero.", "true"),
             Key("AUTOPOST_PLATFORMS", "Piattaforme attive in live, separate da virgola: si può partire da una sola.", "youtube,instagram,tiktok"),
-            Key("REQUIRE_APPROVAL", "true = ogni post aspetta «python3 -m pipelines.autoposter approva 2027-01-01».", "false"),
+            Key("REQUIRE_APPROVAL", "true = ogni post aspetta «python3 -m pipelines.autoposter approva domani».", "false"),
             Key("COMMUNITY_REPLIES", "Risposte ai commenti in live: auto, revisione (le propone e aspetta) oppure off.", "auto"),
         ],
     ),
@@ -160,8 +160,11 @@ def doctor(online: bool = False) -> tuple:
         lines.append(f"[{'ok' if not missing else 'NO'}] {group.title}: {state}")
         if missing and missing != ["?"]:
             lines += [f"       {i}. {step}" for i, step in enumerate(group.steps, 1)]
+    from pipelines import launch
     from pipelines.video_factory import factory, voice
 
+    late = launch.notice()
+    lines.append(f"[{'!!' if late else 'ok'}] Partenza: {late or 'il giorno 1 è ' + c.date_it(c.parse_day(c.day_one()), True, 'il')}")
     tool = factory.missing_tool()
     lines.append(f"[{'NO' if tool else 'ok'}] Montaggio: {tool or 'ffmpeg'}")
     engines = [e for e in voice.candidates() if not e.draft]

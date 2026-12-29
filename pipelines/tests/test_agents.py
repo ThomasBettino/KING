@@ -164,6 +164,29 @@ class Architect(Sandbox):
         c.write_json(c.P.comment_ideas, {"dataset": "REAL", "ideas": [{"text": "E il condominio?", "count": 7}]})
         self.assertIn("COMMENTO_IN_FACCIA", architect.usable_patterns())
 
+    def test_il_calendario_si_allunga_finche_ci_sono_argomenti(self):
+        self.at("2027-01-20T04:00:00")
+        self.assertEqual(architect.lengthen(), [], "fino al 31 è coperto")
+        self.at("2027-01-22T04:00:00")
+        added = architect.lengthen()
+        self.assertEqual(added, [f"2027-02-{n:02d}" for n in range(1, len(added) + 1)])
+        self.assertTrue(0 < len(added) < 28)
+        self.assertEqual(architect.check_calendars(quiet), 0, "un mese che finisce con gli argomenti non è un errore")
+        self.at(f"{added[-1]}T04:00:00")
+        self.assertEqual(architect.lengthen(), [])
+        said = " ".join(architect.run(Context(say=quiet)).human)
+        self.assertIn(f"Il calendario finisce {c.date_it(c.parse_day(added[-1]), prep='il')}: per andare avanti servono argomenti nuovi in growth/scripts/backlog.json", said)
+
+        book = c.read_json(c.P.backlog)
+        model = {fmt: next(t for t in book["topics"] if t["id"].startswith(fmt)) for fmt in c.FORMATS}
+        book["topics"] += [{**model[fmt], "id": f"{fmt}-{n}"} for fmt in c.FORMATS for n in range(901, 910)]
+        c.write_json(c.P.backlog, book)
+        self.at("2027-02-15T04:00:00")  # dopo una pausa riprende da lì, senza riempire i giorni già passati
+        more = architect.lengthen()
+        self.assertEqual((more[0], more), ("2027-02-17", [x.isoformat() for x in c.day_range(c.parse_day("2027-02-17"), len(more))]))
+        self.at("2027-02-16T23:59:00")
+        self.assertEqual([d["date"] for d in c.calendar_days() if d["date"] > added[-1]], more)
+
     def test_senza_memoria_non_si_crea_niente(self):
         (c.P.growth / "learnings.md").unlink()
         with self.assertRaises(FileNotFoundError):
@@ -386,6 +409,7 @@ class Cycle(LiveSandbox):
         self.addCleanup(patch.stop)
 
     def test_il_giro_non_pubblica_e_non_risponde(self):
+        self.item("published", sid="SM-001", hook="C", when="2027-01-01T13:00:00", published_at="2027-01-01T13:00:00+01:00")  # il piano è già cominciato
         self.at("2027-01-02T13:16:00")  # i tre video del mattino sono in orario e pronti
         for hook in c.HOOKS:
             self.ready_video("CR-001", hook)

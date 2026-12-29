@@ -16,7 +16,7 @@ from pipelines import build_calendar, validate
 from pipelines import common as c
 
 LEAD_DAYS = 2  # sotto, non c'è il tempo di scrivere, controllare e montare
-NEXT_MONTH_DAYS = 10  # anticipo con cui nasce il calendario del mese dopo
+AHEAD_DAYS = 10  # quanti giorni avanti deve arrivare sempre il calendario
 BRIEF_SLOTS = 14  # una settimana di script
 SECTIONS = {"fare": "## Da ripetere", "evitare": "## Da non rifare"}
 
@@ -56,18 +56,20 @@ def check_scripts(say) -> int:
     return len(broken)
 
 
-def next_month(say) -> str:
-    """A fine mese scrive il calendario di quello dopo. Restituisce il mese creato, o ""."""
-    ahead = (c.now().date() + timedelta(days=NEXT_MONTH_DAYS)).strftime("%Y-%m")
-    path = c.P.calendar / f"{ahead}.json"
-    if path.exists():
-        return ""
-    try:
-        c.write_json(path, build_calendar.build(ahead, build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog()))
-    except ValueError as exc:
-        say(f"  {ahead}: {exc}")
-        return ""
-    return ahead
+def lengthen() -> list:
+    """Tiene il calendario pieno per i prossimi giorni, finché ci sono argomenti. Ritorna le date aggiunte."""
+    today, added = c.now().date(), []
+    while not covered(today + timedelta(days=AHEAD_DAYS)):
+        new = build_calendar.extend((today + timedelta(days=LEAD_DAYS)).isoformat())
+        if not new:
+            break
+        added += new
+    return added
+
+
+def covered(day) -> bool:
+    days = c.calendar_days()
+    return bool(days) and days[-1]["date"] >= day.isoformat()
 
 
 def current_calendars() -> dict:
@@ -120,7 +122,7 @@ def place_topics(evidence: dict, say) -> int:
     first = (c.now().date() + timedelta(days=LEAD_DAYS)).isoformat()
     calendars = current_calendars()
     slots, events = open_slots(calendars, first), scout.next_events(days=70)
-    placed = {s["content_id"] for path in c.calendar_files() for d in c.read_json(path)["days"] for s in d["slots"] if s.get("content_id")}
+    placed = {s["content_id"] for d in c.calendar_days() for s in d["slots"] if s.get("content_id")}
     fixed = placed - {slot["content_id"] for _, slot in slots}
     score = {ident: min(evidence.get(ident, 0), 3) + 2 * bool(topic.get("from_comment")) for ident, topic in backlog.items()}
     moved = 0
@@ -143,14 +145,14 @@ def place_topics(evidence: dict, say) -> int:
 
 def covered_events(events: list) -> list:
     """Eventi che hanno almeno un nostro video in calendario dentro la loro finestra."""
-    when = {s["content_id"]: d["date"] for path in c.calendar_files() for d in c.read_json(path)["days"] for s in d["slots"] if s.get("content_id")}
+    when = {s["content_id"]: d["date"] for d in c.calendar_days() for s in d["slots"] if s.get("content_id")}
     return [e for e in events if any(e["first"] <= when.get(t, "") <= e["last"] for t in e["topics"])]
 
 
 def days_ready() -> int:
     """Giorni di fila, dal primo in calendario da oggi, in cui ogni slot ha già il suo script."""
     today, count = c.now().date().isoformat(), 0
-    for day in (d for path in c.calendar_files() for d in c.read_json(path)["days"] if d["date"] >= today):
+    for day in (d for d in c.calendar_days() if d["date"] >= today):
         if any(s["status"] == "TO_WRITE" for s in day["slots"]):
             break
         count += 1
@@ -225,7 +227,7 @@ def brief(rows: list, memory: dict) -> str:
         out += [f"**{fmt}, {shape['name']}** ({shape['video_seconds'][0]}-{shape['video_seconds'][1]} s): {beats}. {shape['promise']}", ""]
     for r in rows:
         topic, date = r["topic"], c.parse_day(r["day"])
-        out += [f"## {topic['id']}: {topic['title']}", "", f"Esce {c.WEEKDAYS[date.weekday()]} {date.day} {c.MONTHS[date.month - 1]}, slot {r['slot']}."]
+        out += [f"## {topic['id']}: {topic['title']}", "", f"Esce {c.WEEKDAYS[date.weekday()]} {c.date_it(date)}, slot {r['slot']}."]
         if r["event"]:
             out.append(f"**Perché adesso:** {r['event']['title']}. {r['event']['why']}")
         out += [f"**Angolo:** {topic['angle']}", f"**Dati da trovare:** {topic['data_needed']}"]
@@ -247,7 +249,7 @@ def run(ctx: Context) -> Result:
     memory, say = lessons(), ctx.say
     radar = c.read_json(scout.radar_path()) if scout.radar_path().exists() else {"topics": {}}
     broken = check_scripts(say)
-    created = next_month(say)
+    added = lengthen()
     moved = place_topics(radar["topics"], say)
     rows, human, written = assignments(), [], []
     if writer.enabled() and rows:
@@ -259,8 +261,8 @@ def run(ctx: Context) -> Result:
     c.write_text(c.P.scripts / "BRIEF.md", brief(rows, memory))
     scripts, ready, events = c.load_scripts(), days_ready(), scout.next_events()
     done = [f"letti {len(memory['fare'])} consigli da ripetere e {len(memory['evitare'])} errori da non rifare", f"{len(scripts) - broken} script validi su {len(scripts)}, {wrong} errori in calendario"]
-    if created:
-        done.append(f"creato il calendario {created}")
+    if added:
+        done.append(f"calendario allungato di {len(added)} giorni, fino {c.date_it(c.parse_day(added[-1]), prep='al')}")
     if moved:
         done.append(f"{moved} slot riordinati per uscire quando se ne parla")
     if written:
@@ -270,6 +272,8 @@ def run(ctx: Context) -> Result:
     urgent = [r["topic"]["id"] for r in rows if r["day"] <= week]
     if urgent:
         human.append(f"Script che escono entro 7 giorni e non esistono ancora: {', '.join(urgent)}. Il brief è pronto in {c.rel(c.P.scripts / 'BRIEF.md')}")
+    if not covered(c.now().date() + timedelta(days=AHEAD_DAYS)):
+        human.append(f"Il calendario finisce {c.date_it(c.parse_day(c.calendar_days()[-1]['date']), prep='il')}: per andare avanti servono argomenti nuovi in {c.rel(c.P.backlog)}")
     recent = {h["pattern"] for s in scripts.values() for h in s["hooks"].values()}
     all_patterns = c.read_json(c.P.intel / "hook_patterns.json")["patterns"]
     kpis = [

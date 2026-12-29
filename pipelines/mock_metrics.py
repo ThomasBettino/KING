@@ -130,13 +130,18 @@ def to_csv(rows: list) -> str:
     return out.getvalue()
 
 
-def main() -> int:
-    calendar, scripts = c.read_json(c.P.calendar / "2027-01.json"), c.load_scripts()
-    rows, truth = generate(calendar, scripts, "2027-01-07")
+def write() -> int:
+    """Riscrive i dati finti della prima settimana del piano. Ritorna quante righe sono."""
+    days = c.calendar_days()[:7]
+    rows, truth = generate({"days": days}, c.load_scripts(), days[-1]["date"])
     c.write_text(c.P.metrics_mock, to_csv(rows))
     c.write_json(c.P.metrics_mock.parent / "planted_MOCK_ONLY.json", {"note": "Difetti piantati nei dati finti: la diagnosi non legge questo file, lo usano solo i test.", "posts": truth})
     c.write_text(c.P.analytics / "templates" / "metrics_template.csv", ",".join(COLUMNS) + "\n")
-    print(f"{len(rows)} righe MOCK_ONLY in {c.rel(c.P.metrics_mock)}")
+    return len(rows)
+
+
+def main() -> int:
+    print(f"{write()} righe MOCK_ONLY in {c.rel(c.P.metrics_mock)}")
     return 0
 
 

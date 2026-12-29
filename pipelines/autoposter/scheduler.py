@@ -2,7 +2,7 @@
 
     python3 -m pipelines.autoposter tick                      un giro: post in orario e commenti (da cron ogni 5 minuti)
     python3 -m pipelines.autoposter loop                      resta acceso e gira da solo
-    python3 -m pipelines.autoposter tick --giorno 2027-01-01  prova generale di una giornata, non invia niente
+    python3 -m pipelines.autoposter tick --giorno domani      prova generale di una giornata, non invia niente
     python3 -m pipelines.autoposter stato | doctor | foglio | fatti | approva | pubblicato | riprova | accesso
 """
 from __future__ import annotations
@@ -14,17 +14,17 @@ import time
 from datetime import timedelta
 
 from pipelines import common as c
-from pipelines import validate
+from pipelines import launch, validate
 from pipelines.autoposter import credentials, oauth, post_queue, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError, mask
 from pipelines.autoposter.connectors.instagram import caption
+from pipelines.autoposter.post_queue import GRACE_HOURS
 from pipelines.community import worker
 from pipelines.video_factory import factory, qa
 from pipelines.video_factory.voice import VoiceError
 
 RETRY_MINUTES = (2, 10, 30)  # quattro tentativi in tutto
-GRACE_HOURS = 3  # computer spento: entro tre ore si pubblica in ritardo, poi lo slot è perso
 RENDER_HOURS = 36  # anticipo con cui si producono i video
 UPLOAD_HOURS = 24  # anticipo con cui YouTube riceve il video già programmato
 UNCERTAIN_MINUTES = 60
@@ -222,6 +222,10 @@ def describe_plan(item: dict, say) -> None:
 def tick(day: str | None = None, render: bool = True, say=print) -> dict:
     """Un giro completo. Con day si simula quella giornata senza inviare niente."""
     live = is_live() and not day
+    if live and launch.overdue():
+        first = launch.next_day()
+        launch.move(first)
+        say(f"  il giorno 1 era passato senza uscite: il piano ricomincia {c.date_it(first, prep='il')}")
     with post_queue.Lock():
         queue, scripts = post_queue.load(), c.load_scripts()
         post_queue.sync(queue, day)
@@ -362,7 +366,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m pipelines.autoposter", description="Produce, programma e pubblica.")
     sub = ap.add_subparsers(dest="cmd", required=True)
     one = sub.add_parser("tick", help="un giro: produce, pubblica ciò che è in orario")
-    one.add_argument("--giorno", help="prova generale di una giornata (AAAA-MM-GG), non invia niente")
+    one.add_argument("--giorno", type=c.day_arg, help="prova generale di una giornata (AAAA-MM-GG, oggi o domani), non invia niente")
     one.add_argument("--senza-video", action="store_true", help="non produce i video mancanti")
     one.add_argument("--senza-commenti", action="store_true", help="pubblica soltanto (così gira su GitHub Actions)")
     loop = sub.add_parser("loop", help="resta acceso")
@@ -372,11 +376,11 @@ def main(argv=None) -> int:
     doc.add_argument("--online", action="store_true", help="prova le chiavi con una lettura")
     doc.add_argument("--scrivi-esempio", action="store_true", help="rigenera .env.example")
     foglio = sub.add_parser("foglio", help="testi e file per pubblicare a mano")
-    foglio.add_argument("giorno", nargs="?")
+    foglio.add_argument("giorno", nargs="?", type=c.day_arg)
     facts = sub.add_parser("fatti", help="fonti da ricontrollare prima della prima uscita")
     facts.add_argument("ids", nargs="*")
     facts.add_argument("--ok", action="store_true")
-    sub.add_parser("approva", help="approva i post di un giorno").add_argument("giorno")
+    sub.add_parser("approva", help="approva i post di un giorno").add_argument("giorno", type=c.day_arg)
     pub = sub.add_parser("pubblicato", help="segna un post uscito a mano")
     pub.add_argument("id")
     pub.add_argument("url")
@@ -410,7 +414,7 @@ def main(argv=None) -> int:
             print(text)
             return 0 if ready else 1
         elif args.cmd == "foglio":
-            print(sheet(args.giorno or c.now().date().isoformat(), post_queue.load(), c.load_scripts()))
+            print("\n\n".join(filter(None, [launch.notice(), sheet(args.giorno or c.now().date().isoformat(), post_queue.load(), c.load_scripts())])))
         elif args.cmd == "fatti":
             return cmd_facts(args)
         elif args.cmd == "approva":

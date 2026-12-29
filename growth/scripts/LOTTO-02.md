@@ -41,7 +41,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Loop.** Arriva un'altra tredicesima: il contatore risale a 1.000 e dicembre ricomincia.
 - **Commenti.** La tua è ancora lì o è già finita? (`CONFESSIONE`). Primo commento: Qual è la voce che si è mangiata la tua: casa, rate o regali?
-- **A chi si manda.** Chi ha detto «quest'anno la metto da parte»: arriva l'8 gennaio, quando il conto è già chiaro.
+- **A chi si manda.** Chi ha detto «quest'anno la metto da parte»: arriva a feste finite, quando il conto è già chiaro.
 - **TikTok.** Tredicesima: su 1.000 euro quanti sono finiti in casa, rate e regali. Stima Confesercenti. #tredicesima #soldi #natale #stipendio
 - **Instagram Reels.** Non sono i regali a mangiarsi la tredicesima. Stima Confesercenti di dicembre 2026, riportata a 1.000 euro. La voce più grande è la solita: la casa. #tredicesima #soldi #risparmio #casa
 - **YouTube Shorts.** 1.000 € di tredicesima: dove sono finiti? — Casa, mutui, conti in sospeso e regali: come se ne va la tredicesima degli italiani, riportata a 1.000 euro. Fonte: Confesercenti, stima di dicembre 2026.
@@ -317,7 +317,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Loop.** Primo giorno, aula piena: i mille puntini si riaccendono.
 - **Commenti.** Tu sei in corso o fuori corso? (`AUTO_COLLOCAZIONE`). Primo commento: «In tre anni» vuol dire entro la durata normale del corso. A te quanto ci è voluto, o quanto manca?
-- **A chi si manda.** Chi ha l'esame a gennaio: gli toglie un peso: il ritardo è la normalità.
+- **A chi si manda.** Chi ha un esame fra poco: gli toglie un peso: il ritardo è la normalità.
 - **TikTok.** Università: quante matricole finiscono la triennale in tre anni precisi? Dati ANVUR 2026. #università #studenti #laurea #esami
 - **Instagram Reels.** Se sei fuori corso, prima di sentirti in ritardo guarda i puntini. Dati ANVUR 2026: matricole 2018/19 delle triennali, seguite per sei anni. #università #fuoricorso #laurea #studenti
 - **YouTube Shorts.** Laurea in tre anni: su 1.000 matricole, quante ce la fanno? — Mille matricole del 2018 seguite per sei anni, un puntino l'una: chi lascia, chi è ancora iscritto, chi si laurea in tempo. Fonte: ANVUR, Rapporto 2026.
@@ -346,7 +346,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | 17,1-19,5 | domanda | Glieli chiedi o lasci perdere? | GLIELI CHIEDI / O LASCI PERDERE? |
 
 - **Loop.** Arriva un altro messaggio: «Mi presti qualcosa?».
-- **Commenti.** Glieli chiedi o lasci perdere? (`SCHIERAMENTO`). Primo commento: Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo da febbraio?» Voi l'avete mai mandato?
+- **Commenti.** Glieli chiedi o lasci perdere? (`SCHIERAMENTO`). Primo commento: Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo dal mese prossimo?» Voi l'avete mai mandato?
 - **A chi si manda.** Chi ti deve ancora qualcosa: dice la cosa al posto tuo, senza litigare.
 - **TikTok.** Hai prestato soldi a un amico e non te li ridà: glieli chiedi o lasci perdere? #amici #soldi #prestito #amicizia
 - **Instagram Reels.** Prestare 500 euro a un amico è facile. Il difficile comincia il mese dopo. C'è una frase che di solito sblocca tutto, e non la dice nessuno dei due. Storia inventata, conti veri. #amici #amicizia #soldi #settimanabianca

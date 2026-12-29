@@ -9,7 +9,7 @@ Un test è un format per una settimana: circa 4 video e 12 post, una variabile s
 1. **`PLANNED`**, con l'ipotesi e il numero che la può smentire già scritti prima di uscire.
 2. **Lettura** 72 ore dopo l'ultimo post, nel giorno indicato da `readout`.
 3. **`WIN`, `ITERATE`, `KILL`** oppure `INSUFFICIENT` se i post o le persone sono troppo pochi. Le soglie sono in [goals.md](../goals.md#quando-si-chiude-e-quando-si-raddoppia).
-4. **Il format cambia stato:** tre `KILL` di fila lo portano a `DEPRECATED`, e i suoi slot futuri passano al format con il segnale migliore. Due `WIN` negli ultimi tre lo portano a `SCALE`, con un video in più al giorno dal 18 gennaio.
+4. **Il format cambia stato:** tre `KILL` di fila lo portano a `DEPRECATED`, e i suoi slot futuri passano al format con il segnale migliore. Due `WIN` negli ultimi tre lo portano a `SCALE`, con un video in più al giorno dal diciottesimo giorno.
 
 Se chiudono tutti e tre, il kill switch indica la prima nicchia di riserva.
 

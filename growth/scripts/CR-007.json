@@ -120,7 +120,7 @@
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
     "question": "Glieli chiedi o lasci perdere?",
-    "pinned": "Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo da febbraio?» Voi l'avete mai mandato?"
+    "pinned": "Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo dal mese prossimo?» Voi l'avete mai mandato?"
   },
   "share_trigger": {
     "send_to": "chi ti deve ancora qualcosa",

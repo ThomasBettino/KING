@@ -25,6 +25,7 @@ MOVES = {
     "published": set(),
 }
 HORIZON_DAYS, BACK_DAYS = 7, 2
+GRACE_HOURS = 3  # computer spento: entro tre ore si pubblica in ritardo, poi lo slot è perso
 
 
 class Locked(RuntimeError):

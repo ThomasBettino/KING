@@ -45,7 +45,7 @@ def thumbnail(sid: str, hook: str) -> str:
 
 def road(found: dict) -> dict:
     """Storia vera dei follower, in mesi dall'inizio, e simulazioni."""
-    start = c.parse_day(c.load_thresholds()["window"]["start"])
+    start = c.parse_day(c.day_one())
     known, history = {}, []
     for row in followers.history():
         known[row["platform"]] = row["followers"]

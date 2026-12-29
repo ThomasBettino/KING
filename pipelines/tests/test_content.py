@@ -23,6 +23,19 @@ class Scripts(Sandbox):
         for sid, script in self.scripts.items():
             self.assertEqual((sid, validate.check_script(script).errors), (sid, []))
 
+    def test_frasi_legate_a_un_giorno(self):
+        def warned(caption: str) -> bool:
+            script = copy.deepcopy(self.scripts["QR-001"])
+            script["platforms"]["tiktok"]["caption"] = caption
+            return any("vale solo nel giorno previsto" in w for w in validate.check_script(script).warnings)
+
+        for text in ("Domani partono i saldi", "Da oggi cambia tutto", "Oggi inizia il Black Friday", "E il mese è appena iniziato.", "Se ne parla da ieri", "Questa settimana i conti", "Il mese prossimo si paga"):
+            self.assertTrue(warned(text), text)
+        for text in ("Quanto valgono oggi 100 euro?", "«Da domani paghi tu»", "Quello che paghi oggi", "Per chi ha appena firmato"):
+            self.assertFalse(warned(text), text)
+        found = {sid: [w for w in validate.check_script(s).warnings if "giorno previsto" in w] for sid, s in self.scripts.items()}
+        self.assertEqual({sid: w for sid, w in found.items() if w}, {}, "gli script già scritti devono valere anche se il piano parte più tardi")
+
     def broken(self, sid: str, change) -> str:
         script = copy.deepcopy(self.scripts[sid])
         change(script)
@@ -208,7 +221,11 @@ class Calendar(Sandbox):
             change(data["days"])
             return " | ".join(build_calendar.check(data, c.load_scripts(), c.load_backlog()))
 
-        self.assertIn("giorni mancanti", broken(lambda d: d.pop()))
+        self.assertIn("giorni mancanti", broken(lambda d: d.pop(5)))
+        self.assertIn("giorni mancanti", broken(lambda d: d.reverse()))
+        self.assertEqual(broken(lambda d: d.pop()), "", "l'ultimo mese può finire prima")
+        c.write_json(c.P.calendar / "2027-02.json", {"month": "2027-02", "days": []})
+        self.assertIn("giorni mancanti", broken(lambda d: d.pop()), "ma non se ne segue un altro")
         self.assertIn("già usato", broken(lambda d: d[1]["slots"][0].update(content_id=d[0]["slots"][0]["content_id"])))
         self.assertIn("non esiste", broken(lambda d: d[1]["slots"][0].update(content_id="QR-999")))
         self.assertIn("troppo vicini", broken(lambda d: d[0]["slots"][1]["posts"]["tiktok"].update(time="13:00")))
@@ -231,8 +248,16 @@ class Calendar(Sandbox):
         self.assertEqual(build_calendar.bring_forward("QR-013", "2027-01-20"), day, "non torna mai indietro")
 
     def test_mese_senza_argomenti_si_ferma(self):
+        def february(backlog):
+            return build_calendar.build("2027-02", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), backlog)["days"]
+
+        used = {s["content_id"] for d in self.calendar["days"] for s in d["slots"] if s.get("content_id")}
+        free = len([t for t in c.load_backlog() if t not in used and t not in c.load_scripts()])
+        self.assertEqual(len(february(c.load_backlog())), free // 2, "due video al giorno, poi basta: mai una giornata a metà")
         with self.assertRaisesRegex(ValueError, "argomenti finiti"):
-            build_calendar.build("2027-02", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
+            february({i: t for i, t in c.load_backlog().items() if i in used})
+        with self.assertRaisesRegex(ValueError, "il piano comincia il 1° gennaio 2027"):
+            build_calendar.build("2026-12", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
 
 
 class Intelligence(Sandbox):

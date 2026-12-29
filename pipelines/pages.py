@@ -25,19 +25,18 @@ def seconds(beat: dict) -> str:
 def dates() -> dict:
     """{id dello script: (giorno, slot)} dalla prima uscita in calendario; la versione solo TikTok segue quella principale."""
     out = {}
-    for path in c.calendar_files():
-        for day in c.read_json(path)["days"]:
-            for slot in day["slots"]:
-                for post in slot.get("posts", {}).values():
-                    out.setdefault(post.get("content_id", slot["content_id"]), (day["date"], slot))
-                if slot.get("content_id"):
-                    out.setdefault(slot["content_id"], (day["date"], slot))
+    for day in c.calendar_days():
+        for slot in day["slots"]:
+            for post in slot.get("posts", {}).values():
+                out.setdefault(post.get("content_id", slot["content_id"]), (day["date"], slot))
+            if slot.get("content_id"):
+                out.setdefault(slot["content_id"], (day["date"], slot))
     return out
 
 
 def lots() -> dict:
-    """{numero della settimana: [script]} contando dall'inizio del periodo. 0 = senza un giorno in calendario."""
-    first, when, out = c.parse_day(c.load_thresholds()["window"]["start"]), dates(), defaultdict(list)
+    """{numero della settimana: [script]} contando dal giorno 1. 0 = senza un giorno in calendario."""
+    first, when, out = c.parse_day(c.day_one()), dates(), defaultdict(list)
     for sid, script in c.load_scripts().items():
         day = when.get(sid) or when.get(sid.rstrip("T"))
         out[(c.parse_day(day[0]) - first).days // 7 + 1 if day else 0].append((day[0] if day else "", sid, script))
@@ -51,7 +50,7 @@ def exit_line(sid: str, when: dict) -> str:
         return "Senza un giorno in calendario."
     posts = [f"{c.PLATFORM_NAMES[p].split()[0]} {x['time']} con l'hook {x['hook']}" for p, x in slot["posts"].items() if x.get("content_id", slot["content_id"]) == sid]
     date = c.parse_day(day)
-    return f"Esce {c.WEEKDAYS[date.weekday()]} {date.day} {c.MONTHS[date.month - 1]}: {', '.join(posts)}. Test {slot['test_id']}."
+    return f"Esce {c.WEEKDAYS[date.weekday()]} {c.date_it(date)}: {', '.join(posts)}. Test {slot['test_id']}."
 
 
 def fact_line(fact: dict) -> str:

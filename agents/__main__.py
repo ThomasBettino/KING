@@ -3,7 +3,7 @@
     python3 -m agents                       giro completo, non pubblica niente
     python3 -m agents --senza-video         salta la produzione dei video mancanti
     python3 -m agents --solo scout,critic   soltanto alcuni agenti
-    python3 -m agents --giorno 2027-01-02   prova generale di un giorno preciso
+    python3 -m agents --giorno domani       prova generale di un giorno preciso, anche AAAA-MM-GG
     python3 -m agents --stato               ultimo esito di ogni agente
 
 A pubblicare e a rispondere ai commenti è «python3 -m pipelines.autoposter tick», da cron ogni cinque minuti.
@@ -23,7 +23,7 @@ from tools import projection
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m agents", description="Fa lavorare i sette agenti in ordine. Non pubblica niente.")
     ap.add_argument("--solo", help=f"agenti separati da virgola: {', '.join(a.id for a in cycle.ORDER)}")
-    ap.add_argument("--giorno", help="giorno della prova generale (AAAA-MM-GG); senza, il primo in calendario")
+    ap.add_argument("--giorno", type=c.day_arg, default="", help="giorno della prova generale (AAAA-MM-GG, oggi o domani); senza, il primo in calendario")
     ap.add_argument("--senza-video", action="store_true", help="non produce i video mancanti")
     ap.add_argument("--stato", action="store_true", help="mostra l'ultimo giro senza eseguire niente")
     args = ap.parse_args(argv)
@@ -43,7 +43,7 @@ def main(argv=None) -> int:
         return 0
 
     print(f"Giro del {c.now():%d/%m/%Y %H:%M}", flush=True)
-    state = cycle.run(only, args.giorno and c.parse_day(args.giorno).isoformat(), not args.senza_video, lambda text: print(text, flush=True))
+    state = cycle.run(only, args.giorno, not args.senza_video, lambda text: print(text, flush=True))
     found, phases = projection.report(), projection.phases()
     projection.write(found, phases)
     pages.write()

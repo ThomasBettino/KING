@@ -18,7 +18,7 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Da oggi quel meno 50 prova a fregarti.",
+      "voice": "Quel meno 50 prova a fregarti.",
       "screen": [
         "QUEL −50%",
         "PROVA A FREGARTI"
@@ -165,7 +165,7 @@
   "comment_trigger": {
     "pattern": "CONFESSIONE",
     "question": "Cosa hai comprato in saldo e mai usato?",
-    "pinned": "Il cartello deve riportare il prezzo più basso dei 30 giorni prima. Oggi in negozio l'hai visto scritto?"
+    "pinned": "Il cartello deve riportare il prezzo più basso dei 30 giorni prima. In negozio l'hai visto scritto?"
   },
   "share_trigger": {
     "send_to": "chi sta per uscire a fare i saldi",
@@ -183,7 +183,7 @@
       ]
     },
     "instagram": {
-      "caption": "Oggi partono i saldi quasi ovunque.\n\nPer legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo.\nPrezzi di esempio, regola vera.",
+      "caption": "Il −50% si conta dal prezzo giusto.\n\nPer legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo.\nPrezzi di esempio, regola vera.",
       "hashtags": [
         "#saldi",
         "#saldi2027",

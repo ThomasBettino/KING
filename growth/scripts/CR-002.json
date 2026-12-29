@@ -137,15 +137,15 @@
   },
   "share_trigger": {
     "send_to": "l'amico che ti regala sempre il biglietto a Natale",
-    "why": "è una domanda vera la sera prima dell'estrazione"
+    "why": "è una domanda a cui ognuno ha già la risposta"
   },
   "source_line": "Storia inventata, conti veri. Lotteria Italia, estrazione 6 gennaio 2027",
   "platforms": {
     "instagram": {
-      "caption": "Domani sera c'è l'estrazione della Lotteria Italia.\n\nLui l'ha comprato, lei l'ha trovato nel pacchetto. Di chi sono i soldi?\nStoria inventata, conti veri.",
+      "caption": "Il biglietto della Lotteria Italia era un regalo.\n\nLui l'ha comprato, lei l'ha trovato nel pacchetto. Di chi sono i soldi?\nStoria inventata, conti veri.",
       "hashtags": [
         "#lotteriaitalia",
-        "#epifania",
+        "#regali",
         "#amici",
         "#dilemma"
       ]
@@ -157,7 +157,7 @@
         "lotteria italia",
         "biglietto regalato",
         "dilemma",
-        "epifania",
+        "regalo",
         "amici"
       ]
     }

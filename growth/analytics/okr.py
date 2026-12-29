@@ -69,7 +69,7 @@ def tables() -> dict:
         return f"{want} {c.pct_it(x['target'], row['decimals'])}, allarme {fail} {c.pct_it(x['limit'], row['decimals'])}"
 
     verdict, sample, life = limits["verdict"], limits["sample"], limits["lifecycle"]
-    end = c.parse_day(found["last"])
+    start, end = c.parse_day(found["first"]), c.parse_day(found["last"])
     streak = c.read_json(c.P.rules)["kill_switch"]["consecutive_failures_to_deprecate"]
     fail, win, guard = c.num_it(verdict["fail_below"], 2), c.num_it(verdict["win_from"], 2), verdict["absolute_guard"]["platforms_under_limit"]
     outcomes = [
@@ -79,7 +79,8 @@ def tables() -> dict:
         ["INSUFFICIENT", f"meno di {sample['min_posts_test']} post, di {c.num_it(sample['min_reach_test'])} persone raggiunte o di {sample['min_platforms_test']} piattaforme", "non conta e non azzera la serie"],
     ]
     return {
-        "obiettivi": c.md_table(["Risultato chiave", f"Entro il {end.day} {c.MONTHS[end.month - 1]}", "A metà mese"], counts),
+        "periodo": f"{big(c.date_it(start, prep='dal'))} {c.date_it(end, True, 'al')}.",
+        "obiettivi": c.md_table(["Risultato chiave", f"Entro {c.date_it(end, prep='il')}", "A metà strada"], counts),
         "soglie": c.md_table(["Mediana a 14 giorni", *c.PLATFORM_NAMES.values()], [[big(r["name"]), *(cell(r, p) for p in c.PLATFORMS)] for r in found["quality"]]),
         "esiti": c.md_table(["Esito di un test", "Quando", "Che cosa succede"], outcomes),
     }

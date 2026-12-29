@@ -66,6 +66,8 @@ class SaveQueue(unittest.TestCase):
         self.git(self.root, "init", "-q", "--bare", "-b", "master", "origin.git")
         self.git(self.root, "clone", "-q", f"file://{self.root}/origin.git", "persona")
         self.write("persona", "pipelines/state/queue.json", '{\n  "a": "ready",\n  "b": "ready"\n}\n')
+        self.write("persona", "growth/calendar/2027-01.json", "{}")
+        self.write("persona", "growth/media_ready/test_001.mp4", "video")
         self.commit("persona", "inizio")
         self.git(self.root, "clone", "-q", "--depth", "1", f"file://{self.root}/origin.git", "bot")
 
@@ -101,6 +103,15 @@ class SaveQueue(unittest.TestCase):
         self.assertEqual((self.save(), self.commits()), (0, 3))
         self.assertIn('"a": "published"', self.online("pipelines/state/queue.json"))
         self.assertEqual(self.online("growth/scripts/QR-006.json"), "{}")
+
+    def test_il_piano_ricominciato_si_salva_con_la_coda(self):
+        self.write("bot", "pipelines/state/queue.json", '{\n  "a": "scheduled",\n  "b": "ready"\n}\n')
+        self.write("bot", "growth/calendar/2027-01.json", '{"days": 20}')
+        self.write("bot", "growth/calendar/2027-02.json", '{"days": 11}')
+        (self.root / "bot" / "growth/media_ready/test_001.mp4").unlink()  # la pulizia dei video vecchi non deve arrivare nel repository
+        self.assertEqual((self.save(), self.commits()), (0, 2))
+        self.assertEqual((self.online("growth/calendar/2027-01.json"), self.online("growth/calendar/2027-02.json")), ('{"days": 20}', '{"days": 11}'))
+        self.assertEqual(self.online("growth/media_ready/test_001.mp4"), "video")
 
     def test_stessa_riga_cambiata_vince_chi_ha_pubblicato(self):
         self.write("persona", "pipelines/state/queue.json", '{\n  "a": "draft",\n  "b": "ready"\n}\n')

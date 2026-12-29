@@ -15,7 +15,7 @@ from pipelines.tests.helpers import Sandbox
 from pipelines.video_factory import factory, voice
 
 COMMANDS = (
-    "agents", "apps.dashboard", "pipelines.autoposter", "pipelines.community", "pipelines.tests", "pipelines.video_factory",
+    "agents", "apps.dashboard", "pipelines.autoposter", "pipelines.community", "pipelines.launch", "pipelines.tests", "pipelines.video_factory",
     "tools.exports", "tools.pacing", "tools.projection", "tools.safezone", "tools.thumbnails",
 )  # fmt: skip
 

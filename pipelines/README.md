@@ -50,14 +50,16 @@ La voce registrata è la mossa che rende di più: il rischio principale di quest
 
 1. **Chiavi.** `python3 -m pipelines.autoposter doctor` dice quali mancano e come ottenerle, passo per passo. Le chiavi dell'app si copiano nel file `.env`; il resto lo salva `python3 -m pipelines.autoposter accesso youtube` (oppure `instagram`, `tiktok`), che apre il consenso ufficiale della piattaforma. `doctor --online` controlla che funzionino.
 2. **Fonti.** `python3 -m pipelines.autoposter fatti` elenca i dati da riaprire prima della prima uscita; `fatti SM-001 --ok` li conferma. Senza conferma quel video non parte.
-3. **Prova generale.** `python3 -m pipelines.autoposter tick --giorno 2027-01-05` mostra che cosa manderebbe, e non manda niente.
+3. **Prova generale.** `python3 -m pipelines.autoposter tick --giorno domani` mostra che cosa manderebbe, e non manda niente. Al posto di `domani` va bene ogni giorno in calendario, `AAAA-MM-GG`.
 4. **Interruttore.** Nel file `.env`: `DRY_RUN=false`. Con `AUTOPOST_PLATFORMS=youtube` si parte da una piattaforma sola.
+
+**Se il giorno 1 è già passato non si perde niente:** al primo giro vero il piano ricomincia dal primo giorno utile, con calendario, prove della settimana e obiettivo a 30 giorni. Per scegliere il giorno: `python3 -m pipelines.launch 2027-01-12`. Dopo la prima uscita non si sposta più, quindi chi pubblica a mano segni i post con `pubblicato`: altrimenti il piano crede di non essere partito e, appena accendi quella vera, rimanda fuori gli stessi video.
 
 **YouTube è la più rapida**: niente verifica dell'app, e il video si carica fino a 24 ore prima con l'orario già scritto. **Instagram** non chiede l'App Review per il proprio account. **TikTok** chiede una verifica dell'app: finché non passa, il video arriva nelle bozze (`TIKTOK_MODE=inbox`) e si pubblica con due tocchi.
 
-Chi vuole vedere tutto prima mette `REQUIRE_APPROVAL=true`: ogni giorno aspetta `python3 -m pipelines.autoposter approva 2027-01-05`.
+Chi vuole vedere tutto prima mette `REQUIRE_APPROVAL=true`: ogni giorno aspetta `python3 -m pipelines.autoposter approva domani`.
 
-Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio 2027-01-05` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda.
+Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda.
 
 ### La coda
 
@@ -95,6 +97,7 @@ Che cosa cambia rispetto a un computer proprio:
 - **si approva anche dal telefono:** con la variabile `REQUIRE_APPROVAL` = `true`, da *Actions → Run workflow* si scrive il giorno da far uscire;
 - **un posto solo pubblica:** con il workflow acceso, sul computer `DRY_RUN` resta `true`, altrimenti i post escono due volte;
 - **la coda vera è quella su GitHub.** Prima di lavorare sul computer: `git checkout pipelines/state/queue.json && git pull`. Dopo `fatti --ok` o `pubblicato` serve un commit, altrimenti GitHub non lo sa;
+- **il giorno 1 si sceglie prima di accendere:** `python3 -m pipelines.launch domani`, poi un commit. Se intanto passa, lo sposta il primo giro vero e salva il piano nuovo insieme alla coda;
 - **i Reel escono fino a un quarto d'ora dopo lo slot**, più i ritardi di GitHub. YouTube è puntuale, perché ha già l'orario;
 - **le regole di GitHub** riservano questi computer alle attività legate al software del repository. Pubblicare video è una zona grigia: per questo la strada consigliata è l'altra;
 - **i minuti** sono gratuiti per un repository pubblico; uno privato ne consuma circa 1.500 al mese.
@@ -117,7 +120,7 @@ Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`
 | `video_factory/` | voce, sottotitoli, grafica, suono, controllo del file finito |
 | `autoposter/` | coda, orari, storie, accessi, connettori di YouTube, Instagram e TikTok |
 | `community/` | etichette, risposte, moderazione, idee dai commenti |
-| `validate.py`, `build_calendar.py`, `pages.py` | controllo degli script, calendario del mese, pagine leggibili |
+| `validate.py`, `build_calendar.py`, `launch.py`, `pages.py` | controllo degli script, calendario del mese, giorno di partenza, pagine leggibili |
 | `diagnose.py`, `kill_switch.py`, `rules.py` | cause dei flop, verdetti, regole: [come funzionano](../growth/experiments/README.md) |
 | `state/` | coda, registri, token: fuori da git, tranne la coda |
 | `tests/` | `python3 -m pipelines.tests`: circa un minuto, nessuna richiesta esce dal computer |

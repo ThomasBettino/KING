@@ -75,19 +75,19 @@ Rifatta 10.000 volte, ogni volta con pesi diversi fino alla metà e con ogni vot
 | Cronaca nera | 0% | 3% |
 <!-- /AUTO:tenuta -->
 
-Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti siano giusti: se ho torto sul motivo per cui un saldo che scende trattiene, ho torto su tutta la riga. Lo decide il primo verdetto, il 10 gennaio.
+Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti siano giusti: se ho torto sul motivo per cui un saldo che scende trattiene, ho torto su tutta la riga. Lo decide il primo verdetto, dopo dieci giorni.
 
 ## Le escluse che facevano gola
 
 - **Matematica dell'azzardo**, 75 punti. Sarebbe quarta, e gli hook sono i migliori di tutti. Ma TikTok toglie dal Per te i contenuti su giochi e lotterie anche quando li criticano, e in Italia le affiliazioni sono vietate. Un terzo della distribuzione e tutti i ricavi persi in partenza.
 - **Calcio**, 65 punti. Commenti infiniti, ma senza immagini proprie e con le scommesse fuori legge resta poco su cui costruire.
-- **Riserve:** strumenti di intelligenza artificiale e quiz visivi. Entrano se un format chiude dopo tre test persi, o se al 22 gennaio nessuno ha ancora vinto.
+- **Riserve:** strumenti di intelligenza artificiale e quiz visivi. Entrano se un format chiude dopo tre test persi, o se al terzo verdetto nessuno ha ancora vinto.
 
 ## Che cosa smentirebbe la scelta
 
 | Se succede | Vuol dire | Si fa |
 |---|---|---|
-| Il 10 gennaio «Quanto resta» ha la quota guardata peggiore dei tre | il contatore non tiene, il voto 8 era sbagliato | si accorciano i cali a 2 secondi: è già il test della settimana dopo |
+| Al primo verdetto «Quanto resta» ha la quota guardata peggiore dei tre | il contatore non tiene, il voto 8 era sbagliato | si accorciano i cali a 2 secondi: è già il test della settimana dopo |
 | «Chi ha ragione?» prende meno commenti di «Quanto resta» | si litiga sui numeri, non sulle persone | i dilemmi passano dentro i conti, con una cifra in gioco |
 | Il radar trova in 21 giorni più di 20 video esplosi con un saldo a schermo | lo spazio libero non c'è | si cambia forma, non tema |
 | TikTok limita un video sui soldi | la regola è più larga di come l'ho letta | quel tema resta su Instagram e YouTube, come per la lotteria di CR-002 |
