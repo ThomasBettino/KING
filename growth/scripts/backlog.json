@@ -363,7 +363,7 @@
       "hook_seed": "1.000 curriculum. Un posto solo.",
       "comment_question": "Quanti ne hai mandati prima del sì?",
       "send_to": "chi cerca lavoro da mesi",
-      "data_needed": "Un dato con campione dichiarato sui passaggi di selezione in Italia",
+      "data_needed": "Un dato con campione dichiarato sui passaggi di selezione in Italia. Cercato il 29 dicembre 2026: solo stime senza fonte, quindi l'argomento è tornato in lista",
       "poll": {
         "question": "Rispondono?",
         "a": "MAI",
@@ -635,7 +635,7 @@
       "hook_seed": "Guadagna 1.600 euro. Vive ancora dai suoi.",
       "comment_question": "Doveva dirglielo?",
       "send_to": "chi ha 28 anni e vive coi suoi",
-      "data_needed": "Età media di uscita di casa: Italia 30,1, Ue 26,2 (Eurostat)",
+      "data_needed": "Età media di uscita di casa nel 2025: Italia 30,2, Ue 26,3 (Eurostat)",
       "poll": {
         "question": "Coi genitori: si paga?",
         "a": "SÌ",

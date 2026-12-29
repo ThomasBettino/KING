@@ -1,0 +1,231 @@
+{
+  "id": "CR-005",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Il figlio di 28 anni in casa: deve pagare?",
+  "status": "pronto",
+  "language": "it",
+  "topic": "28 ANNI, ANCORA IN CASA",
+  "stock_query": "mother adult son kitchen table",
+  "cast": {
+    "a": {
+      "name": "LA MADRE",
+      "voice": "f",
+      "tag": "CHIEDE 300 €"
+    },
+    "b": {
+      "name": "LUI, 28 ANNI",
+      "voice": "m",
+      "tag": "GUADAGNA 1.600 €"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "CONFLITTO_DIRETTO",
+      "dur": 2.7,
+      "voice": "«Da oggi paghi 300 euro.» «Ma sono tuo figlio!»",
+      "screen": [
+        "«DA OGGI PAGHI 300 €»",
+        "«MA SONO TUO FIGLIO!»"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.7,
+      "voice": "A 28 anni vivi dai tuoi e non paghi niente?",
+      "screen": [
+        "28 ANNI, DAI TUOI",
+        "E NON PAGHI NIENTE?"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "A 28 anni dai tuoi: l'affitto si paga, sì o no?",
+      "screen": [
+        "28 ANNI, A CASA DEI TUOI",
+        "SI PAGA, SÌ O NO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 3.0,
+      "voice": "Guadagna 1.600 euro. A casa non mette niente.",
+      "screen": [
+        "GUADAGNA 1.600 € AL MESE",
+        "A CASA METTE ZERO"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 2.0,
+      "voice": "Luce, gas e spesa: ne voglio 300.",
+      "screen": [
+        "LUCE, GAS, SPESA: 300 €"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 1.7,
+      "voice": "Ma allora vado in affitto!",
+      "screen": [
+        "ALLORA VADO IN AFFITTO!"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 2.7,
+      "voice": "Però quei 300 li mette su un libretto per lui.",
+      "screen": [
+        "LEI LI METTE DA PARTE",
+        "SU UN LIBRETTO. PER LUI"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.6,
+    "voice": "In due anni sono 7.200 euro: la caparra di casa sua. Lui non lo sa.",
+    "screen": [
+      "IN 2 ANNI: 7.200 €",
+      "LUI NON LO SA"
+    ]
+  },
+  "cta": {
+    "dur": 2.0,
+    "voice": "Doveva dirglielo o ha fatto bene?",
+    "screen": [
+      "DOVEVA DIRGLIELO?"
+    ]
+  },
+  "loop": "Un'altra cena, un altro mese: «Da oggi paghi...».",
+  "data": {
+    "checks": [
+      {
+        "label": "due anni da 300 euro al mese",
+        "expr": "300*24",
+        "equals": 7200,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1600,
+      300,
+      28
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Nel 2025 si esce di casa in media a 30,2 anni in Italia e a 26,3 nella Ue",
+      "source": "Eurostat, settembre 2026 (via Open)",
+      "url": "https://www.open.online/2026/09/22/eta-giovani-lasciare-casa-italia-eurostat/",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Compare solo nel commento fissato, in una didascalia e in una risposta."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Doveva dirglielo o ha fatto bene?",
+    "pinned": "In Italia si esce di casa in media a 30,2 anni. A casa vostra chi lavora versa qualcosa?",
+    "pinned_instagram": "Genitori e figli: a casa vostra la regola qual è?"
+  },
+  "share_trigger": {
+    "send_to": "chi ha 28 anni e vive coi suoi",
+    "why": "apre il discorso che a tavola non fa nessuno"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Lavori e vivi ancora dai tuoi: è giusto dare qualcosa in casa ogni mese?",
+      "hashtags": [
+        "#genitori",
+        "#figli",
+        "#famiglia",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "A casa dei suoi non ha mai pagato niente. Poi una sera sua madre gli chiede 300 euro.\n\nLui si offende. Lei non gli dice il perché.\nIn Italia si esce di casa in media a 30,2 anni (Eurostat, 2025).\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#famiglia",
+        "#genitori",
+        "#convivenza",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "28 anni, lavora e vive coi suoi: deve pagare l'affitto?",
+      "description": "La madre gli chiede 300 euro al mese, lui minaccia di andarsene. Quello che non sa cambia tutto. Storia inventata, conti veri.",
+      "tags": [
+        "vivere con i genitori",
+        "giovani e casa",
+        "affitto ai genitori",
+        "famiglia",
+        "soldi in famiglia"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Coi genitori: si paga?",
+    "a": "SÌ",
+    "b": "NO"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: 300 euro al mese per due anni fanno 7.200. Da voi chi lavora versa qualcosa?",
+    "sides": {
+      "a": "chi lavora paga",
+      "b": "un figlio non paga"
+    },
+    "when": [
+      {
+        "about": "doveva dirglielo",
+        "match": "dirglielo|di nascosto|bugi|segret|sincer|onest",
+        "say": [
+          "Se gliel'avesse detto subito, li avrebbe versati lo stesso?"
+        ]
+      },
+      {
+        "about": "se ne vada",
+        "match": "se ne vada|fuori di casa|vada via|affitto|indipend|autonom",
+        "say": [
+          "Con 1.600 euro, dopo una stanza e la spesa, quanto gli resterebbe?"
+        ]
+      },
+      {
+        "about": "nel resto d'Europa",
+        "match": "a 18 anni|all'estero|american|appena maggiorenn|europa",
+        "say": [
+          "In media in Europa si esce a 26,3 anni, qui a 30,2. È una questione di soldi o di abitudine?"
+        ]
+      },
+      {
+        "about": "un figlio non paga",
+        "match": "un figlio non|mai chiest|non si chied|vergogn\\w*|e tuo figlio|e casa sua|ma scherz",
+        "say": [
+          "E le bollette e la spesa, da che età in poi?",
+          "Anche se guadagna più dei suoi?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "chi lavora paga",
+        "match": "\\b(giusto|paghi|pagare|deve|contribui\\w+|versa\\w*|ha ragione lei|fa bene)\\b",
+        "say": [
+          "E la cifra giusta qual è: una quota fissa o una parte dello stipendio?",
+          "Anche se sta mettendo via i soldi per andarsene?"
+        ],
+        "side": "a"
+      }
+    ],
+    "open": [
+      "A casa tua chi lavora versa qualcosa?",
+      "A quanti anni hai lasciato casa dei tuoi?",
+      "I tuoi te li hanno mai chiesti?"
+    ]
+  }
+}

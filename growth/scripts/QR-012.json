@@ -1,0 +1,269 @@
+{
+  "id": "QR-012",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "130 € di carrello: che cosa lasci giù",
+  "status": "pronto",
+  "language": "it",
+  "topic": "LA SPESA DEL 2021, OGGI",
+  "stock_query": "supermarket cart groceries checkout",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "dur": 2.8,
+      "voice": "Via il caffè, meno 18. Via l'olio, meno 7.",
+      "screen": [
+        "IL TUO CARRELLO",
+        "NON CI STA TUTTO"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.2,
+      "voice": "130 euro di carrello. Guarda cosa devi lasciare.",
+      "screen": [
+        "130 € DI CARRELLO",
+        "CHE COSA LASCI GIÙ?"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.2,
+      "voice": "La tua spesa è la stessa. Lo scontrino no.",
+      "screen": [
+        "STESSA SPESA",
+        "ALTRO SCONTRINO"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.8,
+      "voice": "Alla cassa fanno 130 euro. Togli qualcosa.",
+      "screen": [
+        "ALLA CASSA: 130 €",
+        "TOGLI QUALCOSA"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 3.0,
+      "voice": "Un chilo di caffè: costava 12, adesso 18.",
+      "label": "1 CHILO DI CAFFÈ",
+      "amount": -18
+    },
+    {
+      "role": "drop",
+      "dur": 2.3,
+      "voice": "Un litro d'olio: da 5 a 7 euro.",
+      "label": "1 LITRO D'OLIO",
+      "amount": -7
+    },
+    {
+      "role": "drop",
+      "dur": 2.0,
+      "voice": "Mancano altri 5 euro: scegli tu.",
+      "label": "SCEGLI TU",
+      "amount": -5
+    }
+  ],
+  "payoff": {
+    "dur": 4.2,
+    "voice": "Adesso sono 100. Nel 2021 con 100 euro portavi via tutto.",
+    "screen": [
+      "ADESSO SONO 100 €",
+      "NEL 2021 BASTAVANO PER TUTTO"
+    ]
+  },
+  "cta": {
+    "dur": 1.8,
+    "voice": "Che cosa hai smesso di comprare?",
+    "screen": [
+      "CHE COSA HAI SMESSO DI COMPRARE?"
+    ]
+  },
+  "loop": "Nuovo carrello, stessa cassa: il conto risale a 130.",
+  "data": {
+    "start": 130,
+    "end": 100,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "stesso carrello, luglio 2021 e luglio 2026",
+        "expr": "100*1.295",
+        "equals": 130,
+        "tol": 0.5
+      },
+      {
+        "label": "un chilo di caffè oggi",
+        "expr": "17.55",
+        "equals": 18,
+        "tol": 0.5
+      },
+      {
+        "label": "un chilo di caffè nel 2021",
+        "expr": "11.64",
+        "equals": 12,
+        "tol": 0.5
+      },
+      {
+        "label": "un litro d'olio oggi",
+        "expr": "6.97",
+        "equals": 7,
+        "tol": 0.5
+      },
+      {
+        "label": "un litro d'olio nel 2021",
+        "expr": "4.73",
+        "equals": 5,
+        "tol": 0.5
+      },
+      {
+        "label": "quello che manca per tornare a 100",
+        "expr": "130-18-7-100",
+        "equals": 5,
+        "tol": 0.5
+      },
+      {
+        "label": "in un anno, 52 settimane",
+        "expr": "29.5*52",
+        "equals": 1534,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      130
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Spesa settimanale di 31 prodotti per una coppia con un figlio: da 100 € a luglio 2021 a 129,50 € a luglio 2026 (+29,5%)",
+      "source": "Il Sole 24 Ore, agosto 2026 (via Soldionline)",
+      "url": "https://www.soldionline.it/notizie/macroeconomia/carrello-della-spesa-295-in-5-anni-i-prodotti-che-pesano-di-piu",
+      "as_of": "2026-07",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Letto dai riassunti di più testate: aprire l'articolo e controllare il totale."
+    },
+    {
+      "claim": "Prezzi medi, luglio 2021 e luglio 2026: caffè da 11,64 a 17,55 € al chilo, olio extravergine da 4,73 a 6,97 € al litro",
+      "source": "Il Sole 24 Ore, agosto 2026 (via Money.it)",
+      "url": "https://www.money.it/zucchine-caffe-fragole-i-20-prodotti-che-sono-aumentati-di-piu-in-5-anni",
+      "as_of": "2026-07",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Controllare le due coppie di prezzi."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "CONFESSIONE",
+    "question": "Che cosa hai smesso di comprare?",
+    "pinned": "Sono 29,50 euro in più a settimana, 1.534 in un anno. Voi che cosa avete cambiato: il supermercato, la marca o il carrello?"
+  },
+  "share_trigger": {
+    "send_to": "chi fa la spesa per tutta la casa",
+    "why": "mette in cifre quello che vede ogni settimana sullo scontrino"
+  },
+  "source_line": "Fonte: Il Sole 24 Ore, 31 prodotti, luglio 2021 e luglio 2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Carrello della spesa: quello che pagavi nel 2021 e quello che paghi oggi, prodotto per prodotto.",
+      "hashtags": [
+        "#spesa",
+        "#supermercato",
+        "#inflazione",
+        "#prezzi"
+      ]
+    },
+    "instagram": {
+      "caption": "Stesso carrello, cinque anni dopo.\n\nTrentuno prodotti per una coppia con un figlio, prezzi medi di luglio 2021 e luglio 2026 (Il Sole 24 Ore).\nPer spendere come allora, qualcosa resta sullo scaffale.",
+      "hashtags": [
+        "#spesa",
+        "#supermercato",
+        "#costodellavita",
+        "#prezzi"
+      ]
+    },
+    "youtube": {
+      "title": "Stessa spesa del 2021: quanto costa oggi?",
+      "description": "Trentuno prodotti, lo stesso carrello, cinque anni di prezzi: che cosa bisogna togliere per spendere come nel 2021. Dati: Il Sole 24 Ore, agosto 2026.",
+      "tags": [
+        "carrello della spesa",
+        "inflazione",
+        "prezzi supermercato",
+        "costo della vita",
+        "prezzo del caffè"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "La spesa oggi?",
+    "a": "COMPRO MENO",
+    "b": "COMPRO ALTRO"
+  },
+  "replies": {
+    "source": "Il Sole 24 Ore, agosto 2026: 31 prodotti per una coppia con un figlio, prezzi medi. Da 100 euro del 2021 a 129,50. Il tuo scontrino com'è cambiato?",
+    "when": [
+      {
+        "about": "la tua spesa",
+        "match": "\\b(spendo|spendevo|spesa|pago|faccio|scontrino)\\b.{0,25}?{N}",
+        "calc": "N/1.295",
+        "min": 20,
+        "max": 600,
+        "say": [
+          "{n} euro di oggi comprano quello che nel 2021 ne costava {r}. Ti torna?",
+          "Con lo stesso carrello, {n} euro di oggi erano {r} nel 2021. Che cosa hai tolto?"
+        ]
+      },
+      {
+        "about": "lo stipendio",
+        "match": "stipend|\\bpaga\\b|salari|guadagn",
+        "say": [
+          "È il confronto che pesa di più: in cinque anni il tuo stipendio è salito altrettanto?"
+        ]
+      },
+      {
+        "about": "il caffè",
+        "match": "\\bcaff\\w",
+        "say": [
+          "Il caffè è fra quelli che corrono di più: da 11,64 a 17,55 euro al chilo. Hai cambiato marca o abitudine?"
+        ]
+      },
+      {
+        "about": "l'olio",
+        "match": "\\bolio\\b|extravergin",
+        "say": [
+          "L'olio è passato da 4,73 a 6,97 euro al litro. Ne usi meno o hai cambiato bottiglia?"
+        ]
+      },
+      {
+        "about": "discount e offerte",
+        "match": "discount|sottomarc|\\bmarc\\w|volantin|offert",
+        "say": [
+          "E qual è il prodotto di marca che non cambieresti mai?"
+        ]
+      },
+      {
+        "about": "orto e mercato",
+        "match": "\\borto\\b|mercato|contadin|km ?0|chilometro zero",
+        "say": [
+          "E lì risparmi davvero o porti a casa roba migliore?"
+        ]
+      },
+      {
+        "about": "colpa di chi",
+        "match": "govern|politic|ministr|europa|guerra|specul",
+        "say": [
+          "Lasciamo fuori i nomi: nel tuo carrello qual è il prezzo che ti ha fatto arrabbiare di più?"
+        ]
+      }
+    ],
+    "open": [
+      "Qual è il prodotto che hai rimesso sullo scaffale?",
+      "Quanto spendi a settimana, e in quanti siete?",
+      "Il prezzo che non riesci a mandare giù?"
+    ]
+  }
+}

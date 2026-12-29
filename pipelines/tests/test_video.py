@@ -138,13 +138,35 @@ class Captions(ToneSandbox):
             for beat in beats:
                 self.assertEqual(" ".join(w["text"] for w in beat["words"]), " ".join(beat["voice"].split()), sid)
                 for chunk in beat["chunks"]:
-                    self.assertLessEqual(len(chunk["words"]), 3)
+                    self.assertLessEqual(len(chunk["words"]), captions.MAX_WORDS)
                     self.assertTrue(len(chunk["text"]) <= captions.MAX_CHARS or len(chunk["words"]) == 1, chunk["text"])
                     self.assertLessEqual(chunk["end"], beat["end"] + 0.001)
                 for a, b in zip(beat["chunks"], beat["chunks"][1:]):
                     self.assertEqual(a["end"], b["start"], "niente sfarfallio")
             for a, b in zip(beats, beats[1:]):
                 self.assertEqual(a["end"], b["start"])
+
+    def chunks(self, text: str) -> str:
+        words = [SimpleNamespace(text=w, start=i * 0.3, end=i * 0.3 + 0.25) for i, w in enumerate(text.split())]
+        return " | ".join(chunk["text"] for chunk in captions.chunk_words(words, len(words) * 0.3))
+
+    def test_si_va_a_capo_dove_si_legge(self):
+        """Pause rispettate, numeri con quello che contano, frazioni intere, nessuna particella appesa."""
+        for text, wanted in {
+            "Meno 48, meno 16. E lo chiamano tasso zero.": "MENO 48 | MENO 16 | E LO CHIAMANO | TASSO ZERO",
+            "La metà sono gli assegni. Ma uno su tre ne prende più di uno.": "LA METÀ SONO | GLI ASSEGNI | MA UNO SU TRE | NE PRENDE | PIÙ DI UNO",
+            "Tre matrimoni in due fanno 1.428 euro.": "TRE MATRIMONI | IN DUE FANNO | 1.428 EURO",
+            "Se hai la partita IVA, non guadagni quello che fatturi.": "SE HAI | LA PARTITA IVA | NON GUADAGNI | QUELLO CHE FATTURI",
+            "«Da oggi paghi 300 euro.» «Ma sono tuo figlio!»": "DA OGGI PAGHI | 300 EURO | MA SONO | TUO FIGLIO!",
+            "Precipitevolissimevolmente": "PRECIPITEVOLISSIMEVOLMENTE",
+        }.items():
+            self.assertEqual(self.chunks(text), wanted)
+        self.assertEqual(captions.chunk_words([], 1.0), [])
+
+    def test_poche_particelle_appese_in_tutti_gli_script(self):
+        ends = [chunk["words"][-1]["text"].lower() for script in c.load_scripts().values() for beat in self.beats(script) for chunk in beat["chunks"]]
+        hanging = [word for word in ends if word in captions.LEANING]
+        self.assertLess(len(hanging) / len(ends), 0.02, hanging)
 
     def test_mai_piu_di_4_secondi_uguali(self):
         for sid, script in c.load_scripts().items():
@@ -161,13 +183,33 @@ class Captions(ToneSandbox):
         self.assertEqual(captions._stamp(3661.5), "01:01:01,500")
 
 
-class SafeZone(ToneSandbox):
-    def test_ogni_testo_sta_nella_zona_sicura(self):
-        """Tutti i testi di tutti gli script e di tutti gli hook: fuori dai comandi delle tre app e mai uno sull'altro."""
-        for sid, script in c.load_scripts().items():
-            for hook in c.HOOKS:
-                self.assertEqual(safezone.check_script(script, hook), [], (sid, hook))
+class EveryText:
+    """Tutti i testi di tutti gli hook di un format: fuori dai comandi delle tre app, mai uno sull'altro, primo fotogramma già leggibile."""
 
+    fmt = ""
+
+    def test_zona_sicura_e_primo_fotogramma(self):
+        for sid, script in c.load_scripts().items():
+            for hook in c.HOOKS if script["format"] == self.fmt else ():
+                self.assertEqual(safezone.check_script(script, hook), [], (sid, hook))
+                seen = safezone.Measured(script, hook, safezone.rehearse(script, hook)).boxes(0.0)
+                first = script["hooks"][hook]["screen"][0]
+                self.assertGreater(max((box[3] - box[1] for box, text in seen if text == first), default=0), 55, (sid, hook, first))
+
+
+class SafeZoneQR(EveryText, ToneSandbox):
+    fmt = "QR"
+
+
+class SafeZoneSM(EveryText, ToneSandbox):
+    fmt = "SM"
+
+
+class SafeZoneCR(EveryText, ToneSandbox):
+    fmt = "CR"
+
+
+class SafeZone(ToneSandbox):
     def test_il_controllo_vede_i_difetti(self):
         script = c.load_scripts()["QR-001"]
         with mock.patch.object(safezone, "safe_area", lambda platform="tutte": (60, 288, 700, 1360)):
@@ -182,13 +224,14 @@ class SafeZone(ToneSandbox):
             x0, y0, x1, y1 = safe_area(platform)
             self.assertTrue(left >= x0 and top >= y0 and right <= x1 and bottom <= y1, platform)
 
-    def test_primo_fotogramma_gia_leggibile(self):
-        """Al fotogramma 0 la prima riga dell'hook c'è già, grande: niente dissolvenze dal nero."""
+    def test_due_righe_restano_due_righe(self):
+        """Sotto il contatore ogni riga scritta nello script resta sulla sua: mai «NOZZE DI / OGGI NON SONO»."""
         for sid, script in c.load_scripts().items():
-            for hook in c.HOOKS:
-                seen = safezone.Measured(script, hook, safezone.rehearse(script, hook)).boxes(0.0)
-                first = script["hooks"][hook]["screen"][0]
-                self.assertGreater(max((box[3] - box[1] for box, text in seen if text == first), default=0), 55, (sid, hook, first))
+            beats = safezone.rehearse(script, "A")
+            for beat, part in zip(beats[1:], script["body"]):
+                if script["format"] != "CR" and len(part.get("screen", [])) == 2:
+                    seen = [text for _, text in safezone.Measured(script, "A", beats).boxes(beat["end"] - 0.05)]
+                    self.assertEqual([text for text in seen if text in part["screen"]], part["screen"], sid)
 
     def test_il_contatore_arriva_al_payoff(self):
         for sid, script in c.load_scripts().items():

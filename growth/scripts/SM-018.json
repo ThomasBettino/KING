@@ -1,0 +1,292 @@
+{
+  "id": "SM-018",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 ore di lavoro: quante sono tue",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.000 ORE DI LAVORO",
+  "stock_query": "clock office worker typing",
+  "hooks": {
+    "A": {
+      "pattern": "SMENTITA",
+      "dur": 2.8,
+      "voice": "«Sei mesi l'anno li lavori per lo Stato.» Non proprio.",
+      "screen": [
+        "«6 MESI L'ANNO PER LO STATO»",
+        "NON PROPRIO"
+      ],
+      "remain": 759
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.7,
+      "voice": "1.000 ore di lavoro. Guarda quante restano tue.",
+      "screen": [
+        "1.000 ORE DI LAVORO",
+        "QUANTE SONO TUE?"
+      ],
+      "remain": 759
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.3,
+      "voice": "Da che mese lavori per te: marzo o giugno?",
+      "screen": [
+        "DA CHE MESE LAVORI PER TE?",
+        "MARZO O GIUGNO?"
+      ],
+      "remain": 759
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.5,
+      "voice": "Le prime 241 vanno nei contributi dell'azienda.",
+      "screen": [
+        "1 PUNTINO = 1 ORA",
+        "CONTRIBUTI DELL'AZIENDA: 241"
+      ],
+      "remain": 759
+    },
+    {
+      "role": "stage",
+      "dur": 1.8,
+      "voice": "I contributi tuoi: altre 70.",
+      "label": "DOPO I CONTRIBUTI TUOI",
+      "remain": 689
+    },
+    {
+      "role": "note",
+      "dur": 2.3,
+      "voice": "Qui dentro c'è soprattutto la tua pensione.",
+      "screen": [
+        "SOPRATTUTTO PENSIONE: LA TUA"
+      ],
+      "remain": 689
+    },
+    {
+      "role": "stage",
+      "dur": 2.3,
+      "voice": "Allo Stato, in Irpef: 147.",
+      "label": "DOPO L'IRPEF",
+      "remain": 542
+    },
+    {
+      "role": "note",
+      "dur": 1.8,
+      "voice": "Adesso mettile sul calendario.",
+      "screen": [
+        "METTILE SUL CALENDARIO"
+      ],
+      "remain": 542
+    }
+  ],
+  "payoff": {
+    "dur": 4.3,
+    "voice": "Fino al 16 giugno lavori per tasse e contributi. Dal 17 per te.",
+    "screen": [
+      "FINO AL 16 GIUGNO: TASSE E CONTRIBUTI",
+      "DAL 17 GIUGNO: PER TE"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Per te quale sarebbe la data giusta?",
+    "screen": [
+      "QUALE SAREBBE LA DATA GIUSTA?"
+    ]
+  },
+  "loop": "Riparte l'anno: primo gennaio, mille ore da rifare.",
+  "data": {
+    "start": 1000,
+    "end": 542,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "ore tue: 100% meno il cuneo del 45,8%",
+        "expr": "1000*(1-0.458)",
+        "equals": 542,
+        "tol": 0.5
+      },
+      {
+        "label": "lordo: netto diviso (1 - 28,6%)",
+        "expr": "542/(1-0.286)",
+        "equals": 759,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi dell'azienda",
+        "expr": "1000-759",
+        "equals": 241,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi del lavoratore, 9,19% del lordo",
+        "expr": "759*0.0919",
+        "equals": 70,
+        "tol": 0.5
+      },
+      {
+        "label": "Irpef",
+        "expr": "759-70-542",
+        "equals": 147,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi in tutto",
+        "expr": "241+70",
+        "equals": 311,
+        "tol": 0.5
+      },
+      {
+        "label": "giorni dell'anno per tasse e contributi",
+        "expr": "365*0.458",
+        "equals": 167,
+        "tol": 0.5
+      },
+      {
+        "label": "il 16 giugno è il giorno numero",
+        "expr": "31+28+31+30+31+16",
+        "equals": 167,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      16,
+      17
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro",
+      "source": "OCSE, Taxing Wages 2026 (via Assolombarda)",
+      "url": "https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media",
+      "source": "OCSE, Taxing Wages 2026, scheda Italia",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf",
+      "as_of": "2025",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Stesso dato di QR-002: riaprire la scheda Italia prima di approvare."
+    },
+    {
+      "claim": "Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda",
+      "source": "INPS, aliquote 2026 (via Centro Fiscale)",
+      "url": "https://centrofiscale.com/contributi-inps-busta-paga-2026/",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Aliquota del settore privato sotto il primo tetto di retribuzione."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "STIMA_PERSONALE",
+    "question": "Per te quale sarebbe la data giusta?",
+    "pinned": "Nelle 311 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?"
+  },
+  "share_trigger": {
+    "send_to": "chi conta i giorni alle ferie",
+    "why": "gli dà una data da segnare sul calendario"
+  },
+  "source_line": "Fonte: OCSE, Taxing Wages 2026. Lavoratore single, retribuzione media",
+  "platforms": {
+    "tiktok": {
+      "caption": "Fino a che giorno dell'anno lavori per tasse e contributi? Dati OCSE, un puntino per ora.",
+      "hashtags": [
+        "#lavoro",
+        "#stipendio",
+        "#tasse",
+        "#irpef"
+      ]
+    },
+    "instagram": {
+      "caption": "«Sei mesi l'anno lavori per lo Stato» è una frase comoda, ma mette insieme due cose diverse.\n\nDati OCSE 2026: lavoratore single, retribuzione media.\nI contributi diventano soprattutto pensione, l'Irpef paga scuole, ospedali, strade.",
+      "hashtags": [
+        "#lavoro",
+        "#stipendio",
+        "#bustapaga",
+        "#pensione"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 ore di lavoro: da che giorno dell'anno lavori per te?",
+      "description": "Contributi dell'azienda, contributi tuoi, Irpef: le ore che servono a pagarli, un puntino per ora. Lavoratore single con retribuzione media. Fonte: OCSE, Taxing Wages 2026.",
+      "tags": [
+        "tasse sul lavoro",
+        "cuneo fiscale",
+        "busta paga",
+        "irpef",
+        "stipendio netto"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico."
+  ],
+  "poll": {
+    "question": "Le tasse?",
+    "a": "GIUSTE",
+    "b": "TROPPE"
+  },
+  "replies": {
+    "source": "OCSE, Taxing Wages 2026: lavoratore single, retribuzione media, tasse e contributi al 45,8% del costo. Con i figli la data arriva prima. La tua quale sarà?",
+    "when": [
+      {
+        "about": "partita IVA",
+        "match": "partit\\w iva|\\bp\\.? ?iva\\b|autonom|forfettari",
+        "say": [
+          "Con la partita IVA la data cambia, e i contributi te li versi per conto tuo. Tu che giorno diresti?"
+        ]
+      },
+      {
+        "about": "i contributi non sono tasse",
+        "match": "contribut|pension",
+        "say": [
+          "Per questo sono separati: 311 ore di contributi, 147 di Irpef. Quali delle due ti pesano di più?"
+        ]
+      },
+      {
+        "about": "altri paesi",
+        "match": "german|franc|svizzer|estero|svezia|danim|spagn|belgio|olanda",
+        "say": [
+          "Da un paese all'altro la data si sposta parecchio. Quale vuoi vedere con gli stessi puntini?"
+        ]
+      },
+      {
+        "about": "chi evade",
+        "match": "\\bnero\\b|evas|evad",
+        "say": [
+          "E chi evade quella data non ce l'ha proprio. Quanto pesa sugli altri, secondo te?"
+        ]
+      },
+      {
+        "about": "troppo",
+        "match": "\\b(troppo|troppe|ladr\\w+|rapina|vergogn\\w*|schifo|furto)\\b",
+        "say": [
+          "E la data giusta per te quale sarebbe?",
+          "Se potessi alleggerire una voce sola, contributi o Irpef?"
+        ]
+      },
+      {
+        "about": "giusto così",
+        "match": "\\b(giusto|normale|corretto|servizi|ospedal\\w|scuol\\w|strade)\\b",
+        "say": [
+          "Allora la domanda è se quello che torna indietro vale quelle ore. Dalle tue parti com'è?"
+        ]
+      }
+    ],
+    "open": [
+      "Che giorno sarebbe il tuo, secondo te?",
+      "Meglio uno stipendio più alto o una pensione più alta?",
+      "Quante ore alla settimana sono davvero tue?"
+    ]
+  }
+}

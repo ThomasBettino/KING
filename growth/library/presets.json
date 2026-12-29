@@ -32,8 +32,8 @@
     "max_silence_s": 1.2
   },
   "captions": {
-    "max_words": 3,
-    "max_chars": 17
+    "max_words": 4,
+    "max_chars": 18
   },
   "palette": {
     "surface": "#0E0F12",

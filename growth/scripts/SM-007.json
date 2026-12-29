@@ -1,0 +1,271 @@
+{
+  "id": "SM-007",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 matrimoni: quanti reggono dieci anni",
+  "status": "pronto",
+  "language": "it",
+  "topic": "MATRIMONI DEL 2005",
+  "stock_query": "wedding rings couple hands",
+  "hooks": {
+    "A": {
+      "pattern": "SMENTITA",
+      "dur": 2.3,
+      "voice": "«Un matrimonio su due finisce.» Non è vero.",
+      "screen": [
+        "«UN MATRIMONIO SU 2 FINISCE»",
+        "NON È VERO"
+      ],
+      "remain": 907
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.7,
+      "voice": "1.000 coppie dicono sì. Dieci anni dopo, guarda.",
+      "screen": [
+        "1.000 COPPIE DICONO SÌ",
+        "DIECI ANNI DOPO..."
+      ],
+      "remain": 907
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.7,
+      "voice": "Dopo dieci anni si separa una coppia su due?",
+      "screen": [
+        "10 ANNI DI MATRIMONIO",
+        "1 COPPIA SU 2 SI SEPARA?"
+      ],
+      "remain": 907
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.8,
+      "voice": "Sposate nel 2005. In sette anni se ne separano 93.",
+      "screen": [
+        "1 PUNTINO = 1 COPPIA",
+        "IN 7 ANNI: VIA 93"
+      ],
+      "remain": 907
+    },
+    {
+      "role": "note",
+      "dur": 2.5,
+      "voice": "La crisi del settimo anno. Adesso crollano.",
+      "screen": [
+        "CRISI DEL SETTIMO ANNO?"
+      ],
+      "remain": 907
+    },
+    {
+      "role": "stage",
+      "dur": 2.8,
+      "voice": "Invece no. Tre anni dopo, solo altre 17.",
+      "label": "DOPO 10 ANNI",
+      "remain": 890
+    },
+    {
+      "role": "note",
+      "dur": 3.3,
+      "voice": "Quel conto mescola separazioni e nozze di coppie diverse.",
+      "screen": [
+        "SEPARAZIONI DI OGGI, NOZZE DI OGGI",
+        "NON SONO LE STESSE COPPIE"
+      ],
+      "remain": 890
+    }
+  ],
+  "payoff": {
+    "dur": 4.0,
+    "voice": "Dopo dieci anni ne restano 890. Quasi nove su dieci.",
+    "screen": [
+      "DOPO 10 ANNI: 890 SU 1.000",
+      "QUASI 9 SU 10"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Secondo te qual è l'anno più difficile?",
+    "screen": [
+      "L'ANNO PIÙ DIFFICILE?"
+    ]
+  },
+  "loop": "Mille coppie nuove davanti all'altare: tutti i puntini accesi, stessa domanda.",
+  "data": {
+    "start": 1000,
+    "end": 890,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "separate entro 7 anni, 9,3%",
+        "expr": "1000*0.093",
+        "equals": 93,
+        "tol": 0.5
+      },
+      {
+        "label": "insieme dopo 7 anni",
+        "expr": "1000-93",
+        "equals": 907,
+        "tol": 0.5
+      },
+      {
+        "label": "insieme dopo 10 anni, senza l'11%",
+        "expr": "1000*(1-0.11)",
+        "equals": 890,
+        "tol": 0.5
+      },
+      {
+        "label": "separate fra il settimo e il decimo anno",
+        "expr": "907-890",
+        "equals": 17,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Matrimoni del 2005: il 9,3% si è interrotto con una separazione entro 7 anni, l'11% entro 10",
+      "source": "Istat, Matrimoni, separazioni e divorzi, anno 2014",
+      "url": "https://www.istat.it/comunicato-stampa/matrimoni-separazioni-e-divorzi-anno-2014/",
+      "as_of": "2015",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Letto dai riassunti: aprire il comunicato e controllare le due percentuali della coorte 2005."
+    },
+    {
+      "claim": "Dopo dieci anni restano 914 matrimoni religiosi su 1.000 e 841 civili, sempre fra quelli del 2005",
+      "source": "Istat, Matrimoni, separazioni e divorzi, anno 2015",
+      "url": "https://www.istat.it/it/files//2016/11/matrimoni-separazioni-divorzi-2015.pdf",
+      "as_of": "2015",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Serve solo per una risposta ai commenti."
+    },
+    {
+      "claim": "Nel 2024 in Italia 173.272 matrimoni e 75.014 separazioni",
+      "source": "Istat, Matrimoni, unioni civili, separazioni e divorzi, anno 2024",
+      "url": "https://www.istat.it/wp-content/uploads/2026/01/MATRIMONI-UNIONI-SEPARAZIONI-DIVORZI_anno-2024.pdf",
+      "as_of": "2024",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "È il confronto da cui nasce «uno su due»."
+    },
+    {
+      "claim": "Nel 2014 le separazioni erano 319,5 ogni 1.000 matrimoni, contando tutte le durate",
+      "source": "Istat, Matrimoni, separazioni e divorzi, anno 2014",
+      "url": "https://www.istat.it/it/files//2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf",
+      "as_of": "2014",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Tasso di separazione totale: serve per chi chiede che cosa succede dopo i dieci anni."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "STIMA_PERSONALE",
+    "question": "Secondo te qual è l'anno più difficile?",
+    "pinned": "La frase nasce da qui: nel 2024, 75.014 separazioni e 173.272 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?"
+  },
+  "share_trigger": {
+    "send_to": "gli sposi dell'estate scorsa",
+    "why": "è una buona notizia, con i numeri Istat sotto"
+  },
+  "source_line": "Fonte: Istat, matrimoni celebrati nel 2005",
+  "platforms": {
+    "tiktok": {
+      "caption": "È vero che un matrimonio su due finisce? 1.000 coppie sposate nel 2005, seguite per dieci anni. Dati Istat.",
+      "hashtags": [
+        "#matrimonio",
+        "#coppia",
+        "#sposi",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "La frase la dice sempre qualcuno, di solito al pranzo di nozze.\n\nDati Istat: matrimoni del 2005, seguiti per dieci anni.\nIl conto sbagliato divide le separazioni di quest'anno per le nozze di quest'anno: non sono le stesse coppie.",
+      "hashtags": [
+        "#matrimonio",
+        "#sposi",
+        "#coppia",
+        "#nozze"
+      ]
+    },
+    "youtube": {
+      "title": "È vero che un matrimonio su due finisce?",
+      "description": "Mille coppie sposate nel 2005, un puntino per coppia: quante si separano dopo 7 e dopo 10 anni. Fonte: Istat.",
+      "tags": [
+        "matrimonio",
+        "separazioni",
+        "divorzio italia",
+        "crisi del settimo anno",
+        "istat"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Tema personale: nessun giudizio su chi si è separato.",
+    "Dopo i dieci anni le separazioni continuano: va detto a chi lo chiede."
+  ],
+  "poll": {
+    "question": "L'anno peggiore?",
+    "a": "IL PRIMO",
+    "b": "IL SETTIMO"
+  },
+  "replies": {
+    "source": "Istat: matrimoni celebrati nel 2005 e seguiti negli anni. Entro dieci anni si separa l'11%. Te ne aspettavi di più?",
+    "when": [
+      {
+        "about": "mi sono separato",
+        "match": "mi sono separat|sono (divorziat|separat)|(il mio|la mia) ex|ex (marito|moglie)",
+        "say": [
+          "Grazie di averlo detto. C'è una cosa che diresti a chi si sposa quest'anno?"
+        ]
+      },
+      {
+        "about": "chiesa o comune",
+        "match": "chiesa|in comune|\\bcivil[ei]\\b|religios|\\bprete\\b",
+        "say": [
+          "Istat le divide: dopo dieci anni restano 914 su 1.000 in chiesa e 841 in comune. Te l'aspettavi così?"
+        ]
+      },
+      {
+        "about": "convivenze",
+        "match": "conviv|non sposat|senza sposar|coppie di fatto",
+        "say": [
+          "Le convivenze qui non ci sono: quando finiscono non le registra nessuno. Durano di più o di meno, secondo te?"
+        ]
+      },
+      {
+        "about": "e dopo i dieci anni",
+        "match": "dopo (i |altri )?(dieci|10|venti|20|quindici)|poi si separ|a vent'?anni|piu avanti|col tempo",
+        "say": [
+          "Continuano, è vero: contando tutte le durate, nel 2014 Istat arrivava a circa una su tre. Qual è l'anno più duro, per te?"
+        ]
+      },
+      {
+        "about": "restano per i soldi",
+        "match": "\\bsoldi\\b|costa|avvocat|per i figli|separat\\w in casa|non posson",
+        "say": [
+          "Chi resta per i soldi o per i figli, nei dati non si vede. Quanti saranno, secondo te?"
+        ]
+      },
+      {
+        "about": "insieme da",
+        "match": "da (\\w+ )?(\\d+|vent|trent|quarant|dieci)\\w* ?anni|sposat\\w (da|nel)",
+        "say": [
+          "E l'anno più difficile qual è stato?",
+          "Se dovessi dire una regola sola a chi comincia, quale?"
+        ]
+      }
+    ],
+    "open": [
+      "Da quanti anni state insieme?",
+      "Il settimo anno esiste davvero, secondo voi?",
+      "Chi vi ha detto per primo «uno su due finisce»?"
+    ]
+  }
+}

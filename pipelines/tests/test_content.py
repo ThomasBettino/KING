@@ -1,4 +1,4 @@
-"""Script, calendario e validatore: i 15 pronti passano, gli errori tipici vengono fermati."""
+"""Script, calendario e validatore: gli script pronti passano, gli errori tipici vengono fermati."""
 from __future__ import annotations
 
 import contextlib
@@ -18,7 +18,8 @@ class Scripts(Sandbox):
         self.scripts = c.load_scripts()
 
     def test_tutti_validi(self):
-        self.assertEqual(len(self.scripts), 15)
+        self.assertEqual(set(self.scripts), {p.stem for p in c.P.scripts.glob("??-*.json")}, "nessun file saltato in silenzio")
+        self.assertGreaterEqual(len(self.scripts), 29)
         for sid, script in self.scripts.items():
             self.assertEqual((sid, validate.check_script(script).errors), (sid, []))
 
@@ -44,6 +45,7 @@ class Scripts(Sandbox):
             ("QR-001", put(["hooks", "B", "pattern"], self.scripts["QR-001"]["hooks"]["A"]["pattern"]), "stesso pattern"),
             ("QR-001", put(["cta", "voice"], "Tagga un amico che spende troppo?"), "richiesta esplicita di interazione"),
             ("QR-001", put(["cta"], {"voice": "Ecco fatto.", "dur": 2.0, "screen": ["ECCO FATTO"]}), "non fa una domanda"),
+            ("CR-001", put(["replies", "sides", "b"], "si divide in proporzione allo stipendio"), "da una a quattro parole"),
             ("QR-001", put(["payoff", "voice"], "Ti restano 7.777 euro, forse."), "numero senza origine"),
             ("QR-001", put(["platforms", "youtube", "title"], "x" * 101), "titolo di 101"),
             ("QR-001", put(["platforms", "tiktok", "hashtags"], ["#a"] * 6), "6 hashtag"),
@@ -126,7 +128,7 @@ class Scripts(Sandbox):
             self.assertEqual(validate.main([]), 0)
             self.assertEqual(validate.main(["QR-999"]), 2)
             self.assertEqual(validate.main(["--json", "QR-001"]), 0)
-        self.assertIn("15 validi su 15", out.getvalue())
+        self.assertIn(f"{len(self.scripts)} validi su {len(self.scripts)}", out.getvalue())
 
 
 class Calendar(Sandbox):
@@ -141,23 +143,32 @@ class Calendar(Sandbox):
         self.assertEqual({(d["date"], p): 2 for d, _, p, _ in posts}, {(d["date"], p): sum(1 for a, _, b, _ in posts if a["date"] == d["date"] and b == p) for d, _, p, _ in posts})
         self.assertTrue(all(len(d["stories"]) == 3 for d in self.calendar["days"]))
 
-    def test_la_prima_settimana_e_pronta(self):
-        self.assertEqual([s["status"] for d in self.calendar["days"][:7] for s in d["slots"]], ["SCRIPTED"] * 14)
+    def test_le_prime_due_settimane_sono_pronte(self):
+        self.assertEqual([s["status"] for d in self.calendar["days"][:14] for s in d["slots"]], ["SCRIPTED"] * 28)
 
     def test_ogni_hook_passa_su_ogni_piattaforma(self):
         for fmt in c.FORMATS:
             seen = {(platform, post["hook"]) for _, slot, platform, post in c.iter_posts(self.calendar) if slot["format"] == fmt}
             self.assertEqual(len(seen), 9, fmt)
 
-    def test_rigenerare_da_lo_stesso_calendario(self):
-        """Test, orari e hook escono uguali: l'Architetto cambia solo gli argomenti ancora da scrivere."""
-        again = build_calendar.build("2027-01", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
-
+    def test_rifare_il_mese(self):
+        """Test, orari e hook escono uguali; i giorni già scritti restano com'erano, anche se l'ordine è stato cambiato."""
         def frame(calendar):
-            free = ("content_id", "title")
-            return [[{k: v for k, v in s.items() if k not in free or s["status"] == "SCRIPTED"} for s in d["slots"]] for d in calendar["days"]]
+            return [[{k: v for k, v in s.items() if k not in ("content_id", "title")} for s in d["slots"]] for d in calendar["days"]]
 
-        self.assertEqual(frame(again), frame(self.calendar))
+        def again():
+            return build_calendar.build("2027-01", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
+
+        done = [n for n, d in enumerate(self.calendar["days"]) if any(s["status"] == "SCRIPTED" for s in d["slots"])]
+        self.assertGreaterEqual(len(done), 14)
+        made = again()
+        self.assertEqual(frame(made), frame(self.calendar))
+        self.assertEqual([made["days"][n] for n in done], [self.calendar["days"][n] for n in done])
+        self.assertEqual(build_calendar.check(made, c.load_scripts(), c.load_backlog()), [])
+        (c.P.calendar / "2027-01.json").unlink()
+        fresh = again()
+        self.assertEqual([[s["posts"] for s in d["slots"]] for d in fresh["days"]], [[s["posts"] for s in d["slots"]] for d in self.calendar["days"]], "anche da zero gli orari e la rotazione degli hook sono quelli")
+        self.assertEqual(build_calendar.check(fresh, c.load_scripts(), c.load_backlog()), [])
 
     def test_errori_trovati(self):
         def broken(change):

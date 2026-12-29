@@ -233,7 +233,9 @@ def _check_math(script, rep) -> set:
     return known
 
 
-LAW_REF = re.compile(r"\b(art\.?|articolo|d\.\s?lgs\.?|dpr|legge|l\.)\s*(n\.\s*)?\d[\w./-]*", re.I)
+NOT_FIGURES = re.compile(  # riferimenti di legge e testate con un numero nel nome: «art. 930», «Il Sole 24 Ore»
+    r"\b(art\.?|articolo|d\.\s?lgs\.?|dpr|legge|l\.)\s*(n\.\s*)?\d[\w./-]*|\b(sole 24 ore|rai ?news ?24|tg ?24|tgcom ?24)\b", re.I
+)
 
 
 def _check_numbers(script, known, rep):
@@ -250,7 +252,7 @@ def _check_numbers(script, known, rep):
     for copy in script["platforms"].values():
         texts += [copy.get("caption", ""), copy.get("title", "")]
     for text in texts:
-        for number in c.numbers_in(LAW_REF.sub("", text)):
+        for number in c.numbers_in(NOT_FIGURES.sub("", text)):
             if number <= 12 or 1900 <= number <= 2100:
                 continue
             if not any(abs(number - k) < 0.01 for k in known):
@@ -269,7 +271,7 @@ def reply_problem(text: str, known: set) -> str:
         return "contiene un link, una menzione o un hashtag"
     if ENGAGEMENT_BAIT.search(text) or ADVICE.search(text):
         return "chiede interazioni o promette guadagni"
-    for number in c.numbers_in(LAW_REF.sub("", text)):
+    for number in c.numbers_in(NOT_FIGURES.sub("", text)):
         if number > 12 and number not in (100, 1000) and not 1900 <= number <= 2100 and not any(abs(number - k) < 0.01 for k in known):
             return f"numero senza origine: {c.num_it(number, 0 if number.is_integer() else 2)}"
     return ""
@@ -305,6 +307,11 @@ def _check_replies(script, known, rep):
             rep.error(f"risposta «{text[:50]}»: {problem}")
     if any("?" not in text for text in bank["open"]):
         rep.error("le risposte aperte devono finire con una domanda")
+    if script["format"] == "CR":
+        for side in ("a", "b"):
+            name = bank.get("sides", {}).get(side, "")
+            if not name or len(name.split()) > 4 or len(name) > 24:
+                rep.error(f"sides.{side} «{name}»: servono da una a quattro parole, finiscono nell'hook del video che conta i commenti")
 
 
 def _check_spoiler(script, rep):

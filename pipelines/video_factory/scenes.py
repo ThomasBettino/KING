@@ -105,6 +105,13 @@ def fit(text: str, name: str, max_w: int, size: int, smallest: int = 34, max_lin
     return smallest, tuple(balance(text, font(name, smallest), max_w))
 
 
+def stack(lines, name: str, max_w: int, size: int, smallest: int, max_h: int):
+    """Righe scritte una per una: ciascuna resta sulla sua riga, tutte dello stesso corpo. Una riga sola può andare a capo."""
+    if len(lines) < 2:
+        return fit(" ".join(lines), name, max_w, size, smallest, 2, max_h)
+    return min(fit(line, name, max_w, size, smallest, 1, max_h // len(lines))[0] for line in lines), tuple(lines)
+
+
 def euro(value: float, unit: str) -> str:
     return f"{c.num_it(value)}%" if unit == "%" else f"{c.num_it(value)} €"
 
@@ -229,7 +236,7 @@ class Scene:
         draw.text((LEFT, SOURCE_Y), lines[0], font=font("semi", size), fill=INK if self.format == "CR" else INK2, anchor="lm")
 
     def _captions(self, draw, t: float) -> None:
-        """Due o tre parole alla volta, quella pronunciata in giallo."""
+        """Poche parole alla volta, quella pronunciata in giallo."""
         chunk = next((ch for ch in self.chunks if ch["start"] <= t < ch["end"]), None)
         if not chunk:
             return
@@ -443,7 +450,7 @@ class Scene:
             if b["role"] == "drop":
                 self._row(draw, b.get("label", ""), b["amount"], line_y, 92, 50, ease((t - b["start"]) / 0.18))
             else:
-                size, rows = fit(" · ".join(lines), "bold", WIDTH, 60, 36, 2, 104)
+                size, rows = stack(lines, "bold", WIDTH, 60, 36, 104)
                 for i, row in enumerate(rows):
                     y = line_y + (i - (len(rows) - 1) / 2) * size * 1.16
                     draw.text((CX, y), row, font=font("bold", int(size * (1.2 - 0.2 * ease((t - b["start"]) / 0.14)))), fill=ACCENT if b["role"] == "note" else INK, anchor="mm")
@@ -564,8 +571,8 @@ class Scene:
             self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=b["role"] == "hook", struck=struck)
             return
         counter(draw, c.num_it(round(lit)), CX, STAGE[0] + 102, 196, INK)
-        text, color = (b["label"], INK) if b.get("label") else (" ".join(lines), ACCENT)
-        fs, rows = fit(text, "bold", WIDTH, 56, 34, 2, 100)
+        rows, color = ([b["label"]], INK) if b.get("label") else (lines, ACCENT)
+        fs, rows = stack(rows, "bold", WIDTH, 56, 34, 100)
         y = self.DOTS_TOP - (74 if len(rows) == 1 else 62) - (len(rows) - 1) * fs * 0.6
         for row in rows:
             draw.text((CX, y), row, font=font("bold", int(fs * (1.2 - 0.2 * ease((t - b["start"]) / 0.14)))), fill=color, anchor="mm")

@@ -30,12 +30,15 @@ class Generated(Sandbox):
         self.assertIn("Quale prezzo ti fa arrabbiare di più?", (c.P.scripts / "LOTTO-01.md").read_text(encoding="utf-8"))
 
     def test_ogni_settimana_ha_il_suo_lotto(self):
-        script = c.read_json(c.P.scripts / "QR-001.json")
-        c.write_json(c.P.scripts / "QR-006.json", {**script, "id": "QR-006", "title": "Prova"})
-        c.write_json(c.P.scripts / "QR-099.json", {**script, "id": "QR-099", "title": "Senza giorno"})
-        lots = {week: [sid for sid, _ in rows] for week, rows in pages.lots().items()}
-        self.assertEqual((lots[2], lots[0], len(lots[1])), (["QR-006"], ["QR-099"], 15))
-        self.assertEqual({p.name for p in pages.write()}, {"LOTTO-02.md", "LOTTO-senza-data.md"})
+        script, before = c.read_json(c.P.scripts / "QR-001.json"), pages.lots()
+        day, slot = next((d, s) for d in c.read_json(c.P.calendar / "2027-01.json")["days"] for s in d["slots"] if s["status"] == "TO_WRITE" and s["format"] == "QR")
+        new, week = slot["content_id"], (c.parse_day(day["date"]).day - 1) // 7 + 1
+        for sid in (new, "QR-099"):
+            c.write_json(c.P.scripts / f"{sid}.json", {**script, "id": sid, "title": "Prova"})
+        lots = {number: [sid for sid, _ in rows] for number, rows in pages.lots().items()}
+        self.assertEqual((lots[0], len(lots[1]), len(lots[2])), (["QR-099"], 15, 14))
+        self.assertEqual(sorted(lots[week]), sorted([sid for sid, _ in before.get(week, [])] + [new]))
+        self.assertEqual({p.name for p in pages.write()}, {f"LOTTO-{week:02d}.md", "LOTTO-senza-data.md"})
 
     def test_pagina_tolta_a_mano_non_ferma_il_giro(self):
         c.P.goals.unlink()
@@ -44,10 +47,11 @@ class Generated(Sandbox):
         self.assertEqual(pages.write(), [])
 
     def test_i_fatti_da_ricontrollare_si_vedono(self):
-        text = (c.P.scripts / "LOTTO-01.md").read_text(encoding="utf-8")
-        flagged = sum(bool(f.get("recheck")) for s in c.load_scripts().values() for f in s["facts"])
-        self.assertEqual(text.count("**da ricontrollare**"), flagged)
-        self.assertIn(f"prima di pubblicare: {flagged},", text)
+        for week, rows in pages.lots().items():
+            text = (c.P.scripts / f"LOTTO-{week:02d}.md").read_text(encoding="utf-8")
+            flagged = sum(bool(f.get("recheck")) for _, s in rows for f in s["facts"])
+            self.assertEqual(text.count("**da ricontrollare**"), flagged)
+            self.assertIn(f"prima di pubblicare: {flagged},", text)
 
     def test_collegamenti_interni_esistono(self):
         def titles(path):

@@ -32,7 +32,7 @@ MIN_BEAT = RHYTHM["min_beat_s"]
 COVER_AT = RHYTHM["cover_at_s"]  # tutte le righe dell'hook sono entrate
 VOICE_ROLE = {"side_a": "a", "side_b": "b"}
 QUOTE = re.compile(r"«[^»]+»")
-FORMAT_VERSION = 5  # cambia quando cambia la grafica: i video vecchi risultano da rifare
+FORMAT_VERSION = 6  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
 def missing_tool() -> str | None:

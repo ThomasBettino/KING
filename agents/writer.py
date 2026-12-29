@@ -66,7 +66,8 @@ Testi
 
 Risposte pronte ai commenti
 - Da 4 a 6 regole in when: match è un'espressione regolare minuscola e senza accenti sulle parole che la gente scriverebbe, say ha una o due risposte.
-- source risponde a «dove l'hai preso?». open ha tre domande. Tutte sotto i 200 caratteri, nessuna sceglie una parte."""
+- source risponde a «dove l'hai preso?». open ha tre domande. Tutte sotto i 200 caratteri, nessuna sceglie una parte.
+- Nei dilemmi sides dà un nome alle due posizioni, al massimo quattro parole ciascuna: «metà e metà», «in proporzione»."""
 
 
 def enabled() -> bool:

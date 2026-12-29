@@ -1,0 +1,261 @@
+{
+  "id": "SM-008",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 matricole: quante si laureano in tre anni",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.000 MATRICOLE",
+  "stock_query": "university students lecture hall",
+  "hooks": {
+    "A": {
+      "pattern": "SMENTITA",
+      "dur": 2.2,
+      "voice": "«La triennale dura tre anni.» Sulla carta.",
+      "screen": [
+        "«LA TRIENNALE DURA 3 ANNI»",
+        "SULLA CARTA"
+      ],
+      "remain": 736
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.3,
+      "voice": "1.000 matricole, primo giorno. Quante si laureano in tempo?",
+      "screen": [
+        "1.000 MATRICOLE",
+        "QUANTE IN TEMPO?"
+      ],
+      "remain": 736
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "Laurea in tre anni: una matricola su tre o su due?",
+      "screen": [
+        "LAUREA IN 3 ANNI",
+        "1 SU 3 O 1 SU 2?"
+      ],
+      "remain": 736
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.7,
+      "voice": "In sei anni 264 hanno lasciato. Una su quattro.",
+      "screen": [
+        "1 PUNTINO = 1 MATRICOLA",
+        "HANNO LASCIATO: 264"
+      ],
+      "remain": 736
+    },
+    {
+      "role": "stage",
+      "dur": 3.2,
+      "voice": "Altre 109 dopo sei anni sono ancora iscritte.",
+      "label": "LAUREATE IN 6 ANNI",
+      "remain": 627
+    },
+    {
+      "role": "note",
+      "dur": 2.5,
+      "voice": "Le altre ce l'hanno fatta. Ma in quanto tempo?",
+      "screen": [
+        "LAUREA PRESA. IN QUANTO TEMPO?"
+      ],
+      "remain": 627
+    },
+    {
+      "role": "stage",
+      "dur": 2.3,
+      "voice": "In tre anni precisi: 362.",
+      "label": "LAUREATE IN 3 ANNI",
+      "remain": 362
+    }
+  ],
+  "payoff": {
+    "dur": 4.2,
+    "voice": "Poco più di una su tre. Altre 265 ci hanno messo di più.",
+    "screen": [
+      "IN 3 ANNI: 1 SU 3",
+      "ALTRE 265: CI È VOLUTO DI PIÙ"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Tu sei in corso o fuori corso?",
+    "screen": [
+      "IN CORSO O FUORI CORSO?"
+    ]
+  },
+  "loop": "Primo giorno, aula piena: i mille puntini si riaccendono.",
+  "data": {
+    "start": 1000,
+    "end": 362,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "hanno lasciato, 26,4%",
+        "expr": "1000*0.264",
+        "equals": 264,
+        "tol": 0.5
+      },
+      {
+        "label": "senza chi ha lasciato",
+        "expr": "1000-264",
+        "equals": 736,
+        "tol": 0.5
+      },
+      {
+        "label": "ancora iscritte, 10,9%",
+        "expr": "1000*0.109",
+        "equals": 109,
+        "tol": 0.5
+      },
+      {
+        "label": "laureate entro sei anni, 62,7%",
+        "expr": "1000*0.627",
+        "equals": 627,
+        "tol": 0.5
+      },
+      {
+        "label": "laureate in tre anni, 36,2%",
+        "expr": "1000*0.362",
+        "equals": 362,
+        "tol": 0.5
+      },
+      {
+        "label": "laureate dopo il terzo anno",
+        "expr": "627-362",
+        "equals": 265,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Matricole 2018/19 delle triennali: dopo sei anni il 62,7% è laureato, il 26,4% ha lasciato, il 10,9% è ancora iscritto",
+      "source": "ANVUR, Rapporto sul sistema della formazione superiore 2026",
+      "url": "https://www.anvur.it/sites/default/files/2026-03/Rapporto-sul-sistema-della-formazione-superiore-e-della-ricerca-2026-web.pdf",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Letto dai riassunti: aprire il rapporto e controllare le tre percentuali della coorte."
+    },
+    {
+      "claim": "Laurea entro tre anni: il 36,2% delle matricole 2018/19, il 32,1% di quelle 2020/21",
+      "source": "ANVUR, Rapporto 2026 (via Italpress)",
+      "url": "https://www.italpress.com/?p=663388",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Controllare che le due coorti siano quelle delle triennali."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "AUTO_COLLOCAZIONE",
+    "question": "Tu sei in corso o fuori corso?",
+    "pinned": "«In tre anni» vuol dire entro la durata normale del corso. A te quanto ci è voluto, o quanto manca?"
+  },
+  "share_trigger": {
+    "send_to": "chi ha l'esame a gennaio",
+    "why": "gli toglie un peso: il ritardo è la normalità"
+  },
+  "source_line": "Fonte: ANVUR 2026, matricole 2018/19 delle triennali",
+  "platforms": {
+    "tiktok": {
+      "caption": "Università: quante matricole finiscono la triennale in tre anni precisi? Dati ANVUR 2026.",
+      "hashtags": [
+        "#università",
+        "#studenti",
+        "#laurea",
+        "#esami"
+      ]
+    },
+    "instagram": {
+      "caption": "Se sei fuori corso, prima di sentirti in ritardo guarda i puntini.\n\nDati ANVUR 2026: matricole 2018/19 delle triennali, seguite per sei anni.",
+      "hashtags": [
+        "#università",
+        "#fuoricorso",
+        "#laurea",
+        "#studenti"
+      ]
+    },
+    "youtube": {
+      "title": "Laurea in tre anni: su 1.000 matricole, quante ce la fanno?",
+      "description": "Mille matricole del 2018 seguite per sei anni, un puntino l'una: chi lascia, chi è ancora iscritto, chi si laurea in tempo. Fonte: ANVUR, Rapporto 2026.",
+      "tags": [
+        "università",
+        "fuori corso",
+        "laurea triennale",
+        "abbandono universitario",
+        "studenti"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non far sentire in colpa chi è fuori corso: il dato serve a togliere un peso."
+  ],
+  "poll": {
+    "question": "In corso?",
+    "a": "SÌ",
+    "b": "FUORI CORSO"
+  },
+  "replies": {
+    "source": "ANVUR, Rapporto 2026: matricole 2018/19 delle triennali, seguite per sei anni. Tu quando hai cominciato?",
+    "when": [
+      {
+        "about": "AlmaLaurea",
+        "match": "almalaurea|la maggioranza|quasi tutti",
+        "say": [
+          "AlmaLaurea conta chi la laurea l'ha presa. Qui si parte da tutte le matricole, anche da chi ha lasciato. Cambia parecchio, no?"
+        ]
+      },
+      {
+        "about": "chi ha lasciato",
+        "match": "ho (lasciato|mollato|smesso)|ritirat|abbandonat|rinunci",
+        "say": [
+          "Capita a 264 su 1.000 in sei anni. Rifaresti la stessa scelta?"
+        ]
+      },
+      {
+        "about": "chi lavora",
+        "match": "\\blavor\\w+|part.?time|mi mantengo|pago io",
+        "say": [
+          "Studiare e lavorare insieme cambia tutto. Quante ore lavori a settimana?"
+        ]
+      },
+      {
+        "about": "la facoltà",
+        "match": "ingegner|medicin|giurisprud|facolta|economia|lettere|fisica|matematic|infermier",
+        "say": [
+          "Fra una facoltà e l'altra cambia parecchio. Nella tua, del primo giorno quanti sono arrivati in fondo?"
+        ]
+      },
+      {
+        "about": "fuori corso",
+        "match": "fuori ?corso|in ritardo|anni in piu|ancora iscritt|mi manc",
+        "say": [
+          "Allora sei in buona compagnia: in tre anni ci arriva poco più di una matricola su tre. Quanti esami ti mancano?",
+          "Che cosa ti ha rallentato di più: gli esami, il lavoro o la tesi?"
+        ]
+      },
+      {
+        "about": "in corso",
+        "match": "in corso|in tempo|in (tre|3) anni",
+        "say": [
+          "Allora hai un trucco: che cosa diresti a chi comincia adesso?"
+        ]
+      }
+    ],
+    "open": [
+      "Quanti esami ti mancano?",
+      "L'esame che hai rifatto più volte?",
+      "Rifaresti la stessa facoltà?"
+    ]
+  }
+}

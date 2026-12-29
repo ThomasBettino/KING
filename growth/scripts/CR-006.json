@@ -1,0 +1,258 @@
+{
+  "id": "CR-006",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "La busta agli sposi: 100 € bastano?",
+  "status": "pronto",
+  "language": "it",
+  "topic": "LA BUSTA AGLI SPOSI",
+  "stock_query": "wedding table guests dinner",
+  "cast": {
+    "a": {
+      "name": "LA SPOSA",
+      "voice": "f",
+      "tag": "238 € A INVITATO"
+    },
+    "b": {
+      "name": "L'INVITATO",
+      "voice": "m",
+      "tag": "100 € NELLA BUSTA"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "CONFLITTO_DIRETTO",
+      "dur": 3.2,
+      "voice": "«Solo cento euro in busta?» «È un regalo, non un biglietto.»",
+      "screen": [
+        "«SOLO 100 € IN BUSTA?»",
+        "«È UN REGALO, NON UN BIGLIETTO»"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.2,
+      "voice": "Agli sposi costi 238 euro. Tu ne dai 100.",
+      "screen": [
+        "AGLI SPOSI COSTI 238 €",
+        "TU NE DAI 100"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "Nella busta degli sposi: 100 euro o quanto gli costi?",
+      "screen": [
+        "NELLA BUSTA: 100 €",
+        "O QUANTO GLI COSTI?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 3.0,
+      "voice": "Ogni invitato è costato 238 euro.",
+      "screen": [
+        "238 € A INVITATO",
+        "100 € NELLA BUSTA"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 2.0,
+      "voice": "Ci rimettiamo 138 euro.",
+      "screen": [
+        "CI RIMETTIAMO 138 €"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 1.6,
+      "voice": "E il viaggio? E l'albergo?",
+      "screen": [
+        "E IL VIAGGIO? E L'ALBERGO?"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 3.0,
+      "voice": "Però il posto l'hanno scelto loro: il più caro dei tre.",
+      "screen": [
+        "IL POSTO L'HANNO SCELTO LORO",
+        "IL PIÙ CARO DEI TRE"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.8,
+    "voice": "Se la busta copre il conto, tre matrimoni in due fanno 1.428 euro.",
+    "screen": [
+      "SE LA BUSTA COPRE IL CONTO",
+      "3 MATRIMONI IN DUE: 1.428 €"
+    ]
+  },
+  "cta": {
+    "dur": 1.8,
+    "voice": "Quanto si mette nella busta?",
+    "screen": [
+      "QUANTO SI METTE?"
+    ]
+  },
+  "loop": "Arriva un altro invito nella buca delle lettere: stessa busta, stessa domanda.",
+  "data": {
+    "checks": [
+      {
+        "label": "quanto manca agli sposi",
+        "expr": "238-100",
+        "equals": 138,
+        "tol": 0.5
+      },
+      {
+        "label": "tre matrimoni in coppia",
+        "expr": "238*2*3",
+        "equals": 1428,
+        "tol": 0.5
+      },
+      {
+        "label": "con cento invitati",
+        "expr": "138*100",
+        "equals": 13800,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      238,
+      100
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Costo medio di un matrimonio in Italia: 238 € a invitato, il 6% in più dell'anno prima",
+      "source": "Matrimonio.com, Rapporto 2026 (via DiLei)",
+      "url": "https://dilei.it/matrimonio/quanto-costa-sposarsi-italia-2026/2218856/",
+      "as_of": "2026",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Costo di tutta la festa diviso per gli invitati, non del solo pranzo: controllare la cifra nel rapporto."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "REGOLA_DI_CASA",
+    "question": "Quanto si mette nella busta?",
+    "pinned": "Dall'altra parte: con 100 euro a testa, su 100 invitati agli sposi ne mancano 13.800. Da voi la busta copre il posto o è un regalo?"
+  },
+  "share_trigger": {
+    "send_to": "chi ha tre matrimoni quest'estate",
+    "why": "gli fa vedere il conto dell'estate prima che cominci"
+  },
+  "source_line": "Storia inventata. Costo medio: Matrimonio.com 2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Busta al matrimonio: deve coprire il posto a tavola o è un regalo?",
+      "hashtags": [
+        "#matrimonio",
+        "#sposi",
+        "#invitati",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "Nessuno te lo dice, tutti ci pensano: quanto si mette nella busta?\n\nUn invitato costa in media 238 euro (rapporto Matrimonio.com 2026).\nMa il posto l'hanno scelto gli sposi.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#matrimonio",
+        "#sposi",
+        "#nozze",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Busta al matrimonio: 100 € bastano?",
+      "description": "Gli sposi spendono in media 238 euro a invitato, lui ne mette 100 nella busta. Chi ha ragione? Storia inventata, costo medio dal rapporto Matrimonio.com 2026.",
+      "tags": [
+        "busta matrimonio",
+        "quanto regalare agli sposi",
+        "matrimonio",
+        "invitati",
+        "regalo di nozze"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "La busta copre il piatto?",
+    "a": "DEVE",
+    "b": "È UN REGALO"
+  },
+  "replies": {
+    "source": "Storia inventata. I 238 euro a invitato sono la media 2026 di un portale di nozze: tutta la festa divisa per gli invitati. Dalle tue parti è di più o di meno?",
+    "sides": {
+      "a": "copre il posto",
+      "b": "basta un pensiero"
+    },
+    "when": [
+      {
+        "about": "in quanti siete",
+        "match": "\\b(in|siamo|eravamo) {N}\\b",
+        "calc": "N*238",
+        "min": 2,
+        "max": 8,
+        "say": [
+          "In {n} sarebbero {r} euro, se la busta copre il conto. Li metteresti?"
+        ]
+      },
+      {
+        "about": "non ci vado",
+        "match": "non (ci )?(vado|andrei)|declin|rifiut|\\bscus\\w|invento",
+        "say": [
+          "E se sono amici stretti, la scusa regge?"
+        ]
+      },
+      {
+        "about": "dipende da dove",
+        "match": "\\b(sud|nord|puglia|sicilia|napoli|calabria|milano|veneto|campania)\\b",
+        "say": [
+          "Si dice che cambi da regione a regione. Dalle tue parti la cifra normale qual è?"
+        ]
+      },
+      {
+        "about": "dipende da chi",
+        "match": "dipend|parent|testimon|amic|collegh|cugin|fratell",
+        "say": [
+          "Mettiamoci i numeri: collega, amico, fratello. Tu quanto daresti a ognuno?"
+        ]
+      },
+      {
+        "about": "lista e IBAN",
+        "match": "\\blista\\b|viaggio di nozze|\\biban\\b|bonifico",
+        "say": [
+          "Con l'IBAN sull'invito la cifra si decide prima o dopo aver visto il posto?"
+        ]
+      },
+      {
+        "about": "copre il posto",
+        "match": "copr\\w+|almeno il (piatto|posto|coperto)|buona educazione|tirchi\\w|figura",
+        "say": [
+          "E se il posto l'hanno scelto di lusso, la differenza la paga chi è invitato?",
+          "Vale anche per chi arriva da lontano, con treno e albergo?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "è un regalo",
+        "match": "regalo|quello che (posso|puoi|vuoi|si puo)|non e un biglietto|100 (euro )?bast|nessun obbligo",
+        "say": [
+          "E se tutti ragionassero così, gli sposi dovrebbero invitare meno gente?",
+          "Anche se a te, al tuo, hanno dato di più?"
+        ],
+        "side": "b"
+      }
+    ],
+    "open": [
+      "Quanto hai messo nell'ultima busta?",
+      "La cifra la decidi prima o dopo aver visto il posto?",
+      "Al tuo matrimonio ci hai guadagnato o rimesso?"
+    ]
+  }
+}

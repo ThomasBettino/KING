@@ -203,7 +203,7 @@ class Queue(Sandbox):
         self.ready_video("QR-002", "A")
         self.item(status="published", sid="QR-002", when="2026-12-30T17:30:00")
         self.assertIn("is_repost", post_queue.reasons(item, scripts, post_queue.load())[0])
-        self.assertEqual(post_queue.reasons({**item, "content_id": "QR-006"}, scripts, queue), ["script da scrivere"])
+        self.assertEqual(post_queue.reasons({**item, "content_id": "QR-998"}, scripts, queue), ["script da scrivere"])
         self.assertIn("contenuto escluso da TikTok", post_queue.reasons({**item, "content_id": "CR-002", "platform": "tiktok"}, scripts, queue)[0])
 
     def test_voce_di_prova_blocca(self):

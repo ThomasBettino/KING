@@ -61,7 +61,7 @@ class Replies(unittest.TestCase):
         return choose(classify(text), text, self.scripts[sid], memory or Memory(), self.cities)
 
     def test_ogni_risposta_rispetta_le_regole(self):
-        """I 243 commenti sotto ognuno dei 15 video: mai un numero inventato, un link, una frase troppo lunga."""
+        """I 243 commenti di prova sotto ogni video: mai un numero inventato, un link, una frase troppo lunga."""
         sent = 0
         for sid, script in self.scripts.items():
             known, memory = validate.known_numbers(script), Memory()
@@ -241,6 +241,7 @@ class Live(LiveSandbox):
 
     def test_cinque_richieste_diventano_uno_script_in_calendario(self):
         asks = ("fate Roma", "e a Roma?", "Roma per favore, con lo stesso stipendio", "prossima Roma!", "a roma come si vive con 1500?")
+        before = set(c.load_scripts())
         self.comments = [(f"c{n}", text, n) for n, text in enumerate(asks)]
         self.go()
         script = c.load_scripts()["QR-013"]
@@ -258,7 +259,7 @@ class Live(LiveSandbox):
         self.assertIn("Roma", worker.load_cities(c.load_scripts())["done"])
         self.comments = [(f"d{n}", text, n) for n, text in enumerate(asks)]
         self.go("2027-01-06T20:30:00")
-        self.assertEqual([i for i in c.load_scripts() if i.startswith("QR")], [f"QR-00{n}" for n in range(1, 6)] + ["QR-013"], "non lo genera due volte")
+        self.assertEqual(set(c.load_scripts()) - before, {"QR-013"}, "non lo genera due volte")
 
 
 class Growth(Sandbox):

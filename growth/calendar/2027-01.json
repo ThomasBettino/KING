@@ -601,8 +601,8 @@
           "content_id": "SM-023",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 pensionati sotto i 1.000 €",
-          "status": "TO_WRITE",
+          "title": "1.000 pensionati: quanti sotto i 1.000 euro",
+          "status": "SCRIPTED",
           "test_id": "T-SM-2",
           "order": 5,
           "posts": {
@@ -625,8 +625,8 @@
           "content_id": "QR-006",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "La tredicesima al 7 gennaio",
-          "status": "TO_WRITE",
+          "title": "1.000 € di tredicesima: dove sono finiti",
+          "status": "SCRIPTED",
           "test_id": "T-QR-2",
           "order": 5,
           "posts": {
@@ -682,8 +682,8 @@
           "content_id": "CR-014",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "L'idraulico: 500 con fattura, 400 senza",
-          "status": "TO_WRITE",
+          "title": "L'idraulico: 500 € con la fattura, 400 senza",
+          "status": "SCRIPTED",
           "test_id": "T-CR-2",
           "order": 4,
           "posts": {
@@ -706,8 +706,8 @@
           "content_id": "SM-018",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 ore di lavoro: per chi",
-          "status": "TO_WRITE",
+          "title": "1.000 ore di lavoro: quante sono tue",
+          "status": "SCRIPTED",
           "test_id": "T-SM-2",
           "order": 6,
           "posts": {
@@ -763,8 +763,8 @@
           "content_id": "QR-014",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Il divano a «tasso zero»",
-          "status": "TO_WRITE",
+          "title": "Il divano a tasso zero: quanto lo paghi",
+          "status": "SCRIPTED",
           "test_id": "T-QR-2",
           "order": 6,
           "posts": {
@@ -787,8 +787,8 @@
           "content_id": "CR-005",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "Il figlio di 28 anni in casa",
-          "status": "TO_WRITE",
+          "title": "Il figlio di 28 anni in casa: deve pagare?",
+          "status": "SCRIPTED",
           "test_id": "T-CR-2",
           "order": 5,
           "posts": {
@@ -844,8 +844,8 @@
           "content_id": "SM-007",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 coppie sposate",
-          "status": "TO_WRITE",
+          "title": "1.000 matrimoni: quanti reggono dieci anni",
+          "status": "SCRIPTED",
           "test_id": "T-SM-2",
           "order": 7,
           "posts": {
@@ -868,8 +868,8 @@
           "content_id": "QR-011",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Un'ora di straordinario",
-          "status": "TO_WRITE",
+          "title": "10 ore di straordinario: quanto resta",
+          "status": "SCRIPTED",
           "test_id": "T-QR-2",
           "order": 7,
           "posts": {
@@ -925,8 +925,8 @@
           "content_id": "CR-006",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "La busta del matrimonio",
-          "status": "TO_WRITE",
+          "title": "La busta agli sposi: 100 € bastano?",
+          "status": "SCRIPTED",
           "test_id": "T-CR-2",
           "order": 6,
           "posts": {
@@ -949,8 +949,8 @@
           "content_id": "SM-008",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 matricole",
-          "status": "TO_WRITE",
+          "title": "1.000 matricole: quante si laureano in tre anni",
+          "status": "SCRIPTED",
           "test_id": "T-SM-2",
           "order": 8,
           "posts": {
@@ -1006,8 +1006,8 @@
           "content_id": "QR-010",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "2.000 € fatturati in partita IVA",
-          "status": "TO_WRITE",
+          "title": "2.000 € fatturati: quanti sono tuoi",
+          "status": "SCRIPTED",
           "test_id": "T-QR-2",
           "order": 8,
           "posts": {
@@ -1031,7 +1031,7 @@
           "format": "CR",
           "niche": "dilemmi_soldi",
           "title": "500 € prestati a un amico",
-          "status": "TO_WRITE",
+          "status": "SCRIPTED",
           "test_id": "T-CR-2",
           "order": 7,
           "posts": {
@@ -1084,11 +1084,11 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "SM-009",
+          "content_id": "SM-014",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 curriculum per un posto",
-          "status": "TO_WRITE",
+          "title": "1.000 giorni tuoi: quanti li passi online",
+          "status": "SCRIPTED",
           "test_id": "T-SM-3",
           "order": 9,
           "posts": {
@@ -1111,8 +1111,8 @@
           "content_id": "QR-012",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "100 € di spesa del 2021, oggi",
-          "status": "TO_WRITE",
+          "title": "130 € di carrello: che cosa lasci giù",
+          "status": "SCRIPTED",
           "test_id": "T-QR-3",
           "order": 9,
           "posts": {
@@ -1135,7 +1135,7 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "SM-009",
+          "content_id": "SM-014",
           "hook": "B"
         },
         {
@@ -1149,7 +1149,7 @@
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "SM-009",
+          "content_id": "SM-014",
           "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
           "examples": [
             "IL PARRUCCHIERE",
@@ -1868,10 +1868,10 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "SM-014",
+          "content_id": "SM-022",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 giorni al telefono",
+          "title": "1.000 trentenni: chi vive coi genitori",
           "status": "TO_WRITE",
           "test_id": "T-SM-4",
           "order": 15,
@@ -1930,7 +1930,7 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "SM-014",
+          "content_id": "SM-022",
           "hook": "B"
         },
         {
@@ -1944,7 +1944,7 @@
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "SM-014",
+          "content_id": "SM-022",
           "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
           "examples": [
             "IL DENTISTA",

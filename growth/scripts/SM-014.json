@@ -1,0 +1,268 @@
+{
+  "id": "SM-014",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 giorni tuoi: quanti li passi online",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.000 GIORNI TUOI",
+  "stock_query": "person scrolling phone sofa",
+  "hooks": {
+    "A": {
+      "pattern": "SMENTITA",
+      "dur": 2.8,
+      "voice": "«Cinque minuti e metto via il telefono.» Sì, certo.",
+      "screen": [
+        "«5 MINUTI E LO METTO VIA»",
+        "SÌ, CERTO"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.5,
+      "voice": "1.000 giorni tuoi. Guarda quanti ne passi online.",
+      "screen": [
+        "1.000 GIORNI TUOI",
+        "QUANTI ONLINE?"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.2,
+      "voice": "Su 1.000 giorni, online ne passi 50 o più di 100?",
+      "screen": [
+        "SU 1.000 GIORNI, ONLINE",
+        "50 O PIÙ DI 100?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.7,
+      "voice": "Ogni puntino è un giorno dei tuoi. Scegline uno.",
+      "screen": [
+        "1 PUNTINO = 1 GIORNO TUO",
+        "SCEGLINE UNO"
+      ],
+      "remain": 1000
+    },
+    {
+      "role": "stage",
+      "dur": 2.2,
+      "voice": "Via quelli in cui dormi: 333.",
+      "label": "SENZA IL SONNO: 8 ORE",
+      "remain": 667
+    },
+    {
+      "role": "stage",
+      "dur": 2.2,
+      "voice": "Via il lavoro: altri 238.",
+      "label": "SENZA IL LAVORO: 40 ORE",
+      "remain": 429
+    },
+    {
+      "role": "note",
+      "dur": 2.3,
+      "voice": "Quelli accesi sono il tuo tempo libero.",
+      "screen": [
+        "QUESTO È IL TUO TEMPO LIBERO"
+      ],
+      "remain": 429
+    },
+    {
+      "role": "stage",
+      "dur": 2.5,
+      "voice": "Adesso togli quelli online: 115.",
+      "label": "SENZA 2 ORE E 46 ONLINE",
+      "remain": 314
+    }
+  ],
+  "payoff": {
+    "dur": 4.8,
+    "voice": "Più di un giorno libero su quattro lo passi così. Per tutto il resto: 314.",
+    "screen": [
+      "ONLINE: PIÙ DI 1 GIORNO LIBERO SU 4",
+      "PER TUTTO IL RESTO: 314"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Quante ore ti segna il telefono?",
+    "screen": [
+      "QUANTE ORE TI SEGNA IL TELEFONO?"
+    ]
+  },
+  "loop": "I mille giorni si riaccendono: da oggi, altri mille.",
+  "data": {
+    "start": 1000,
+    "end": 314,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "sonno, 8 ore al giorno",
+        "expr": "1000*8/24",
+        "equals": 333,
+        "tol": 0.5
+      },
+      {
+        "label": "senza il sonno",
+        "expr": "1000-333",
+        "equals": 667,
+        "tol": 0.5
+      },
+      {
+        "label": "lavoro, 40 ore a settimana",
+        "expr": "1000*40/168",
+        "equals": 238,
+        "tol": 0.5
+      },
+      {
+        "label": "tempo libero",
+        "expr": "667-238",
+        "equals": 429,
+        "tol": 0.5
+      },
+      {
+        "label": "online, 166 minuti al giorno",
+        "expr": "1000*166/1440",
+        "equals": 115,
+        "tol": 0.5
+      },
+      {
+        "label": "tutto il resto",
+        "expr": "429-115",
+        "equals": 314,
+        "tol": 0.5
+      },
+      {
+        "label": "quota del tempo libero, più del 25%",
+        "expr": "115/429*100",
+        "equals": 27,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      40,
+      50,
+      100
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Giugno 2026: chi va online ci passa in media 2 ore e 46 minuti al giorno, fra telefono e computer",
+      "source": "Audicom (via Affaritaliani)",
+      "url": "https://www.affaritaliani.it/mediatech/quanto-tempo-passiamo-online-dati-audicom.html",
+      "as_of": "2026-06",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Una parte di quel tempo è lavoro: lo dice il commento fissato."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "AUTO_COLLOCAZIONE",
+    "question": "Quante ore ti segna il telefono?",
+    "pinned": "Dentro c'è anche chi è online per lavoro. Impostazioni, tempo di utilizzo: a te che numero esce?"
+  },
+  "share_trigger": {
+    "send_to": "chi hai a fianco sul divano",
+    "why": "basta girargli lo schermo e confrontare i numeri"
+  },
+  "source_line": "Fonte: Audicom, giugno 2026. Sonno e lavoro: esempio",
+  "platforms": {
+    "tiktok": {
+      "caption": "Quanto tempo passi online? La media italiana riportata a 1.000 giorni della tua vita.",
+      "hashtags": [
+        "#telefono",
+        "#tempo",
+        "#scroll",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "Conta i puntini accesi: sono i giorni che ti restano davvero.\n\nMedia di chi va online in Italia: 2 ore e 46 minuti al giorno (Audicom, giugno 2026).\nSonno 8 ore, lavoro 40 ore a settimana: sono un esempio, metti i tuoi.",
+      "hashtags": [
+        "#telefono",
+        "#tempolibero",
+        "#abitudini",
+        "#statistica"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 giorni della tua vita: quanti li passi online?",
+      "description": "Sonno, lavoro, schermo: mille giorni, un puntino per giorno. Tempo medio online: Audicom, giugno 2026. Sonno e lavoro sono un esempio.",
+      "tags": [
+        "tempo al telefono",
+        "tempo online",
+        "scrolling",
+        "tempo libero",
+        "statistica"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Nessun tono da predica: chi guarda è online anche adesso."
+  ],
+  "poll": {
+    "question": "Al giorno?",
+    "a": "SOTTO 3 ORE",
+    "b": "SOPRA 3 ORE"
+  },
+  "replies": {
+    "source": "Audicom, giugno 2026: 2 ore e 46 minuti al giorno in media per chi si collega, fra telefono e computer. Il tuo quanto segna?",
+    "when": [
+      {
+        "about": "le tue ore",
+        "match": "{N} ?(ore|h)\\b",
+        "calc": "N*1000/24",
+        "min": 1,
+        "max": 16,
+        "say": [
+          "{n} ore al giorno fanno {r} giorni su 1.000. Te l'aspettavi?",
+          "Con {n} ore al giorno sono {r} giorni su 1.000. Qual è l'app che ne mangia di più?"
+        ]
+      },
+      {
+        "about": "proprio adesso",
+        "match": "sto guardando|proprio adesso|ironia|questo video|mentre",
+        "say": [
+          "Touché: questo dura meno di mezzo minuto. Dopo quanti altri ne guardi?"
+        ]
+      },
+      {
+        "about": "per lavoro",
+        "match": "\\blavor\\w*|ufficio|smart ?working|\\bstudio\\b",
+        "say": [
+          "Quello per lavoro conta doppio o non conta? Tu come lo separi?"
+        ]
+      },
+      {
+        "about": "tempo ben speso",
+        "match": "\\blegg\\w+|\\blibr\\w|musica|podcast|mapp\\w|chiam\\w+",
+        "say": [
+          "Allora non è tutto tempo perso. Quanto ne salveresti?"
+        ]
+      },
+      {
+        "about": "grandi e ragazzi",
+        "match": "giovan|ragazzin|\\bfigli\\w?\\b|\\bnonn\\w|boomer",
+        "say": [
+          "E in casa vostra chi vince, i grandi o i ragazzi?"
+        ]
+      },
+      {
+        "about": "ho provato a smettere",
+        "match": "smett|smess|limit|disinstall|cancellat|digiuno",
+        "say": [
+          "E ha funzionato? Quanti giorni hai resistito?"
+        ]
+      }
+    ],
+    "open": [
+      "Qual è l'app che si mangia più tempo?",
+      "La prima cosa che tocchi al mattino è il telefono?",
+      "Se ti restituissero due ore al giorno, che cosa ci faresti?"
+    ]
+  }
+}

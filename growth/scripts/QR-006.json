@@ -1,0 +1,252 @@
+{
+  "id": "QR-006",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "1.000 € di tredicesima: dove sono finiti",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.000 € DI TREDICESIMA",
+  "stock_query": "christmas gifts shopping bags",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "dur": 3.4,
+      "voice": "Meno 380. Meno 302. Era la tredicesima.",
+      "screen": [
+        "LA TREDICESIMA",
+        "SE NE VA COSÌ"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.2,
+      "voice": "1.000 euro di tredicesima. Guarda dove sono finiti.",
+      "screen": [
+        "1.000 € DI TREDICESIMA",
+        "DOVE SONO FINITI?"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.5,
+      "voice": "La tredicesima non l'hai spesa in regali.",
+      "screen": [
+        "LA TREDICESIMA?",
+        "NON L'HAI SPESA IN REGALI"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.0,
+      "voice": "Su 1.000 euro di tredicesima, a dicembre va così.",
+      "screen": [
+        "OGNI 1.000 € DI TREDICESIMA"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 2.0,
+      "voice": "Casa e famiglia: 380.",
+      "label": "CASA, BOLLETTE, FAMIGLIA",
+      "amount": -380
+    },
+    {
+      "role": "drop",
+      "dur": 1.8,
+      "voice": "Mutuo e arretrati: 302.",
+      "label": "MUTUI E CONTI IN SOSPESO",
+      "amount": -302
+    },
+    {
+      "role": "note",
+      "dur": 2.0,
+      "voice": "E non hai ancora fatto un regalo.",
+      "screen": [
+        "E ANCORA NESSUN REGALO"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.7,
+      "voice": "I regali: 143.",
+      "label": "REGALI DI NATALE",
+      "amount": -143
+    }
+  ],
+  "payoff": {
+    "dur": 4.3,
+    "voice": "Restano 175 euro. I regali erano la voce più piccola.",
+    "screen": [
+      "RESTANO 175 €",
+      "I REGALI: LA VOCE PIÙ PICCOLA"
+    ]
+  },
+  "cta": {
+    "dur": 2.2,
+    "voice": "La tua è ancora lì o è già finita?",
+    "screen": [
+      "ANCORA LÌ O GIÀ FINITA?"
+    ]
+  },
+  "loop": "Arriva un'altra tredicesima: il contatore risale a 1.000 e dicembre ricomincia.",
+  "data": {
+    "start": 1000,
+    "end": 175,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "casa e famiglia, 38%",
+        "expr": "0.38*1000",
+        "equals": 380,
+        "tol": 0.5
+      },
+      {
+        "label": "mutui e conti in sospeso",
+        "expr": "16.5/54.6*1000",
+        "equals": 302,
+        "tol": 0.5
+      },
+      {
+        "label": "regali, 14,3%",
+        "expr": "0.143*1000",
+        "equals": 143,
+        "tol": 0.5
+      },
+      {
+        "label": "quello che resta coincide con la quota di risparmio, 17,5%",
+        "expr": "0.175*1000",
+        "equals": 175,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Tredicesime 2026: 54,6 miliardi netti. Il 38% va a casa e famiglia, bollette comprese, 16,5 miliardi a mutui e conti in sospeso, il 14,3% ai regali",
+      "source": "Confesercenti, stima di dicembre 2026 (via Avvenire)",
+      "url": "https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Letto dai riassunti di tre testate: aprire l'articolo e controllare le quattro cifre."
+    },
+    {
+      "claim": "Il 17,5% delle tredicesime 2026 va a risparmio e investimenti",
+      "source": "Confesercenti, stima di dicembre 2026 (via Avvenire)",
+      "url": "https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936",
+      "as_of": "2026-12",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Una sola testata riporta questa quota, ma coincide con quello che resta togliendo le altre tre."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "CONFESSIONE",
+    "question": "La tua è ancora lì o è già finita?",
+    "pinned": "Qual è la voce che si è mangiata la tua: casa, rate o regali?"
+  },
+  "share_trigger": {
+    "send_to": "chi ha detto «quest'anno la metto da parte»",
+    "why": "arriva l'8 gennaio, quando il conto è già chiaro"
+  },
+  "source_line": "Fonte: Confesercenti, tredicesime 2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Tredicesima: su 1.000 euro quanti sono finiti in casa, rate e regali. Stima Confesercenti.",
+      "hashtags": [
+        "#tredicesima",
+        "#soldi",
+        "#natale",
+        "#stipendio"
+      ]
+    },
+    "instagram": {
+      "caption": "Non sono i regali a mangiarsi la tredicesima.\n\nStima Confesercenti di dicembre 2026, riportata a 1.000 euro.\nLa voce più grande è la solita: la casa.",
+      "hashtags": [
+        "#tredicesima",
+        "#soldi",
+        "#risparmio",
+        "#casa"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 € di tredicesima: dove sono finiti?",
+      "description": "Casa, mutui, conti in sospeso e regali: come se ne va la tredicesima degli italiani, riportata a 1.000 euro. Fonte: Confesercenti, stima di dicembre 2026.",
+      "tags": [
+        "tredicesima",
+        "tredicesima 2026",
+        "risparmio",
+        "spese di natale",
+        "stipendio"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "La tredicesima?",
+    "a": "FINITA",
+    "b": "NE HO ANCORA"
+  },
+  "replies": {
+    "source": "Confesercenti, stima di dicembre 2026: 54,6 miliardi di tredicesime, qui riportati a 1.000 euro. Il tuo conto assomiglia a questo?",
+    "when": [
+      {
+        "about": "la tua cifra",
+        "match": "\\b(tredicesima|presi|preso|avevo|erano|di)\\b.{0,20}?{N}",
+        "calc": "N*0.175",
+        "min": 300,
+        "max": 9000,
+        "say": [
+          "Su {n} euro, alla media ne restano {r}. Ci sei vicino?",
+          "Con {n} e le stesse proporzioni ne restano {r}. Tu sei sopra o sotto?"
+        ]
+      },
+      {
+        "about": "chi non ce l'ha",
+        "match": "partit\\w iva|\\bp\\.? ?iva\\b|autonom|disoccup|non (ce l'ho|la prendo|l'ho presa)",
+        "say": [
+          "Chi lavora in proprio la tredicesima deve costruirsela da solo. Tu ci riesci o a dicembre si stringe?"
+        ]
+      },
+      {
+        "about": "messa da parte",
+        "match": "da parte|risparmi|ne ho ancora|intatta|non l'ho toccat",
+        "say": [
+          "Bel colpo. A che cosa hai rinunciato per tenerla?"
+        ]
+      },
+      {
+        "about": "mutuo e rate",
+        "match": "mutuo|\\brat[ae]\\b|prestit|debit|assicurazion|bollett|arretrat",
+        "say": [
+          "E quella voce torna anche a gennaio. Quanto ti porta via ogni mese?"
+        ]
+      },
+      {
+        "about": "regali",
+        "match": "\\bregal|parent|nipot|figli",
+        "say": [
+          "In media i regali sono 143 euro su 1.000. A casa tua di più o di meno?"
+        ]
+      },
+      {
+        "about": "già finita",
+        "match": "finit|sparit|volat|\\bzero\\b|gia andat|mai vist",
+        "say": [
+          "E la voce che se l'è mangiata qual è?",
+          "In quanti giorni? Il record secondo te è sotto la settimana?"
+        ]
+      }
+    ],
+    "open": [
+      "A novembre che progetti avevi per quei soldi?",
+      "Quanta ne è arrivata a gennaio?",
+      "L'anno prossimo da che voce cominceresti a tagliare?"
+    ]
+  }
+}

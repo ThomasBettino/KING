@@ -1,0 +1,236 @@
+{
+  "id": "CR-007",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "500 € prestati a un amico",
+  "status": "pronto",
+  "language": "it",
+  "topic": "500 € A UN AMICO",
+  "stock_query": "friends snow mountain ski",
+  "cast": {
+    "a": {
+      "name": "TU",
+      "voice": "f",
+      "tag": "HAI PRESTATO 500 €"
+    },
+    "b": {
+      "name": "L'AMICO",
+      "voice": "m",
+      "tag": "IN SETTIMANA BIANCA"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "CONFLITTO_DIRETTO",
+      "dur": 3.0,
+      "voice": "«E i miei 500 euro?» «Appena torno dalla neve.»",
+      "screen": [
+        "«E I MIEI 500 EURO?»",
+        "«APPENA TORNO DALLA NEVE»"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.0,
+      "voice": "Hai prestato 500 euro e non osi richiederli.",
+      "screen": [
+        "HAI PRESTATO 500 €",
+        "E NON OSI RICHIEDERLI"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.3,
+      "voice": "Presti 500 euro a un amico: li rivedi, sì o no?",
+      "screen": [
+        "500 € A UN AMICO",
+        "LI RIVEDI, SÌ O NO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 2.8,
+      "voice": "Tre mesi di silenzio. Poi, le foto dalla neve.",
+      "screen": [
+        "3 MESI DI SILENZIO",
+        "POI LE FOTO DALLA NEVE"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 1.6,
+      "voice": "Per la neve i soldi li hai.",
+      "screen": [
+        "PER LA NEVE I SOLDI LI HAI"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 1.6,
+      "voice": "Dai, te li ridò. Con calma.",
+      "screen": [
+        "TE LI RIDÒ. CON CALMA"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 3.2,
+      "voice": "Però la settimana bianca gliel'ha regalata la ragazza.",
+      "screen": [
+        "LA SETTIMANA BIANCA?",
+        "GLIEL'HA REGALATA LA RAGAZZA"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.7,
+    "voice": "A 50 euro al mese te li ridà in dieci mesi. Nessuno dei due l'ha proposto.",
+    "screen": [
+      "50 € AL MESE: 10 MESI",
+      "NESSUNO DEI DUE L'HA PROPOSTO"
+    ]
+  },
+  "cta": {
+    "dur": 1.8,
+    "voice": "Glieli chiedi o lasci perdere?",
+    "screen": [
+      "GLIELI CHIEDI",
+      "O LASCI PERDERE?"
+    ]
+  },
+  "loop": "Arriva un altro messaggio: «Mi presti qualcosa?».",
+  "data": {
+    "checks": [
+      {
+        "label": "mesi per restituirli",
+        "expr": "500/50",
+        "equals": 10,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      500,
+      50
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Il diritto a farsi restituire un prestito si prescrive in dieci anni",
+      "source": "Codice civile, art. 2946",
+      "url": "https://brocardi.it/codice-civile/libro-sesto/titolo-v/capo-i/sezione-iv/art2946.html",
+      "as_of": "2026",
+      "confidence": "alta",
+      "recheck": false
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Glieli chiedi o lasci perdere?",
+    "pinned": "Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo da febbraio?» Voi l'avete mai mandato?"
+  },
+  "share_trigger": {
+    "send_to": "chi ti deve ancora qualcosa",
+    "why": "dice la cosa al posto tuo, senza litigare"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Hai prestato soldi a un amico e non te li ridà: glieli chiedi o lasci perdere?",
+      "hashtags": [
+        "#amici",
+        "#soldi",
+        "#prestito",
+        "#amicizia"
+      ]
+    },
+    "instagram": {
+      "caption": "Prestare 500 euro a un amico è facile. Il difficile comincia il mese dopo.\n\nC'è una frase che di solito sblocca tutto, e non la dice nessuno dei due.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#amici",
+        "#amicizia",
+        "#soldi",
+        "#settimanabianca"
+      ]
+    },
+    "youtube": {
+      "title": "500 € prestati a un amico: li chiedi indietro o no?",
+      "description": "Tre mesi di silenzio, poi le foto in settimana bianca. Chi ha ragione, e qual è la proposta che nessuno dei due fa? Storia inventata, conti veri.",
+      "tags": [
+        "prestare soldi agli amici",
+        "amicizia e soldi",
+        "soldi prestati",
+        "amici",
+        "debiti"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "500 € a un amico?",
+    "a": "PRESTATI",
+    "b": "REGALATI"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: 500 euro a 50 al mese sono dieci mesi. A te quanto devono ancora?",
+    "sides": {
+      "a": "li chiede indietro",
+      "b": "lascia perdere"
+    },
+    "when": [
+      {
+        "about": "mai prestare",
+        "match": "mai (piu )?prest|non prest|\\bregal\\w+",
+        "say": [
+          "Quindi solo regali, mai prestiti. E se a chiederteli è tuo fratello?"
+        ]
+      },
+      {
+        "about": "la legge",
+        "match": "avvocat|\\blegge\\b|denunc|\\bprov[ae]\\b|scritt|bonifico|\\bcausa\\b",
+        "say": [
+          "Per legge c'è tempo dieci anni, ma serve qualcosa che dimostri il prestito. Tu avevi un messaggio, un bonifico?"
+        ]
+      },
+      {
+        "about": "l'amicizia finita",
+        "match": "pers\\w (un |l')?amic|amicizia finita|bloccat|sparit|non (mi )?rispond",
+        "say": [
+          "Quindi ti è costato i soldi e l'amicizia. Quale dei due ti è dispiaciuto di più?"
+        ]
+      },
+      {
+        "about": "la vacanza",
+        "match": "\\bneve\\b|vacanz|ragazza|settimana bianca|\\bsci\\b",
+        "say": [
+          "E se la vacanza se la fosse pagata lui, cambierebbe qualcosa?"
+        ]
+      },
+      {
+        "about": "lascio perdere",
+        "match": "lascio perdere|lasci\\w* perdere|pazienza|considerali|me ne frego|\\bamen\\b",
+        "say": [
+          "Fino a che cifra lasceresti perdere?",
+          "E la prossima volta che te li chiede?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "glieli chiedo",
+        "match": "\\bchied\\w+|glieli|li voglio|insist|pretend|ogni mese",
+        "say": [
+          "Con un messaggio o di persona?",
+          "E se risponde «appena posso», quanto aspetti?"
+        ],
+        "side": "a"
+      }
+    ],
+    "open": [
+      "Qual è la cifra più alta che hai prestato?",
+      "Ti hanno mai ridato tutto?",
+      "I soldi fra amici: sì o mai?"
+    ]
+  }
+}

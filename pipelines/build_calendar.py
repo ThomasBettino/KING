@@ -88,27 +88,40 @@ def used_before(month: str) -> dict:
     return out
 
 
+def written_days(month: str) -> dict:
+    """{data: giorno} dei giorni che nel calendario esistente hanno già uno script: rifare il mese non li tocca."""
+    path = c.P.calendar / f"{month}.json"
+    days = c.read_json(path)["days"] if path.exists() else []
+    return {d["date"]: d for d in days if any(s["status"] not in ("TO_WRITE", "CONDITIONAL") for s in d["slots"])}
+
+
 def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
     year, number = map(int, month.split("-"))
     live = {f: x for f, x in registry["formats"].items() if x["status"] != "DEPRECATED"}
     if not live:
         raise ValueError("tutti i format sono DEPRECATED: scegliere la prossima nicchia in niche_matrix.md")
-    past = used_before(month)
-    queue = {f: [i for i in [*scripts, *backlog] if i.startswith(f) and not i.endswith("T") and i not in past and i not in sum(plan["fixed"].values(), [])] for f in c.FORMATS}
+    past, kept = used_before(month), written_days(month)
+    placed = {**past, **{s["content_id"]: s["order"] for d in kept.values() for s in d["slots"] if s.get("content_id")}}
+    taken = {*placed, *sum(plan["fixed"].values(), [])}
+    topics = dict.fromkeys([*scripts, *backlog])  # chi ha già uno script resta anche nel catalogo: una volta sola
+    queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken] for f in c.FORMATS}
     order = {f: max([o for i, o in past.items() if i.startswith(f)], default=-1) + 1 for f in c.FORMATS}
     scale_from = c.load_thresholds()["output"]["scale_from"]
-    days, turn = [], 0
+    days = []
     for n in range(1, cal.monthrange(year, number)[1] + 1):
         day = date(year, number, n)
         key = day.isoformat()
+        if key in kept:
+            days.append(kept[key])
+            order.update({s["format"]: s["order"] + 1 for s in kept[key]["slots"] if s.get("content_id")})
+            continue
         chosen = plan["fixed"].get(key)
         if not chosen:
             chosen = []
-            for fmt in plan["rotation"][turn % len(plan["rotation"])]:
+            for fmt in plan["rotation"][day.toordinal() % len(plan["rotation"])]:
                 options = [fmt] if fmt in live and queue[fmt] else sorted((f for f in live if queue[f]), key=lambda f: -len(queue[f]))
                 if options:
                     chosen.append(queue[options[0]].pop(0))
-            turn += 1
         if not chosen:
             raise ValueError(f"{key}: argomenti finiti, aggiungerne in growth/scripts/backlog.json")
         slots = []
@@ -215,7 +228,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Genera o controlla il calendario di un mese.")
     ap.add_argument("--mese", default=default_month())
     ap.add_argument("--scrivi", action="store_true")
-    ap.add_argument("--rifai", action="store_true", help="sovrascrive un mese esistente, comprese le riassegnazioni del kill switch")
+    ap.add_argument("--rifai", action="store_true", help="con --scrivi rifà un mese esistente, riassegnazioni del kill switch comprese: restano solo i giorni con uno script già scritto")
     args = ap.parse_args(argv)
     path = c.P.calendar / f"{args.mese}.json"
     scripts, backlog = c.load_scripts(), c.load_backlog()

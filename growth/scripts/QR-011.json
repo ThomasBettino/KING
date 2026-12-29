@@ -1,0 +1,298 @@
+{
+  "id": "QR-011",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "10 ore di straordinario: quanto resta",
+  "status": "pronto",
+  "language": "it",
+  "topic": "200 € DI STRAORDINARI",
+  "stock_query": "worker evening office overtime",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "dur": 3.3,
+      "voice": "Meno 18. Meno 60. Erano i tuoi straordinari.",
+      "screen": [
+        "I TUOI STRAORDINARI",
+        "10 ORE, 200 € LORDI"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.5,
+      "voice": "10 ore in più, 200 euro. Lordi, però.",
+      "screen": [
+        "10 ORE IN PIÙ: 200 €",
+        "LORDI, PERÒ"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.8,
+      "voice": "Dici sempre sì agli straordinari? Guarda la busta.",
+      "screen": [
+        "SEMPRE SÌ AGLI STRAORDINARI?",
+        "GUARDA LA BUSTA PAGA"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.3,
+      "voice": "Reddito da 30.000 euro, 10 ore a 20 l'una.",
+      "screen": [
+        "IMPONIBILE: 30.000 €",
+        "10 ORE A 20 € = 200 €"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Contributi: 18.",
+      "label": "CONTRIBUTI INPS",
+      "amount": -18
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "L'Irpef ne prende 60.",
+      "label": "IRPEF AL 33%",
+      "amount": -60
+    },
+    {
+      "role": "note",
+      "dur": 2.2,
+      "voice": "Perché si somma in cima al tuo reddito.",
+      "screen": [
+        "SI SOMMA IN CIMA AL REDDITO"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.8,
+      "voice": "La detrazione che cala: 16.",
+      "label": "DETRAZIONE CHE SCENDE",
+      "amount": -16
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Comune e regione: 4.",
+      "label": "ADDIZIONALI",
+      "amount": -4
+    }
+  ],
+  "payoff": {
+    "dur": 3.2,
+    "voice": "In tasca 102 euro su 200. Dieci euro l'ora.",
+    "screen": [
+      "IN TASCA: 102 €",
+      "10 € L'ORA, NON 20 €"
+    ]
+  },
+  "cta": {
+    "dur": 2.2,
+    "voice": "Un'ora in più: a quanto diresti di sì?",
+    "screen": [
+      "UN'ORA IN PIÙ: A QUANTO?"
+    ]
+  },
+  "loop": "Il capo si affaccia alla porta: «Ti fermi un'altra ora?».",
+  "data": {
+    "start": 200,
+    "end": 102,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "ore per paga oraria",
+        "expr": "10*20",
+        "equals": 200,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi, 9,19%",
+        "expr": "200*0.0919",
+        "equals": 18,
+        "tol": 0.5
+      },
+      {
+        "label": "Irpef al 33%",
+        "expr": "(200-18.38)*0.33",
+        "equals": 60,
+        "tol": 0.5
+      },
+      {
+        "label": "detrazione da lavoro che scende",
+        "expr": "(200-18.38)*1910/22000",
+        "equals": 16,
+        "tol": 0.5
+      },
+      {
+        "label": "addizionali, circa il 2%",
+        "expr": "(200-18.38)*0.02",
+        "equals": 4,
+        "tol": 0.5
+      },
+      {
+        "label": "netto all'ora",
+        "expr": "102/10",
+        "equals": 10,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      200,
+      20,
+      30000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Irpef 2027: 33% sulla parte di reddito fra 28.000 e 55.000 €",
+      "source": "Legge di bilancio 2027 (via QuiFinanza)",
+      "url": "https://quifinanza.it/fisco-tasse/irpef-33-2027-fino-55000-euro/1029238/",
+      "as_of": "2027",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Legge approvata in via definitiva dal Senato il 29 dicembre 2026: controllare gli scaglioni in Gazzetta Ufficiale."
+    },
+    {
+      "claim": "Detrazione per lavoro dipendente fra 28.000 e 50.000 €: 1.910 × (50.000 − reddito) / 22.000",
+      "source": "Fiscomania, detrazioni da lavoro dipendente",
+      "url": "https://fiscomania.com/detrazioni-per-redditi-da-lavoro-dipendente/",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Controllare che la legge di bilancio 2027 non l'abbia cambiata."
+    },
+    {
+      "claim": "Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda",
+      "source": "INPS, aliquote 2026 (via Centro Fiscale)",
+      "url": "https://centrofiscale.com/contributi-inps-busta-paga-2026/",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true
+    },
+    {
+      "claim": "Maggiorazioni per notte, festivi e turni: nel 2027 imposta sostitutiva del 15% fino a 1.500 € l'anno, con reddito fino a 40.000 €",
+      "source": "TiConsiglio, detassazione 2027",
+      "url": "https://www.ticonsiglio.com/detassazione-straordinari-2027/",
+      "as_of": "2027",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Serve per il commento fissato: controllare che il testo finale della legge sia questo."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "STIMA_PERSONALE",
+    "question": "Un'ora in più: a quanto diresti di sì?",
+    "pinned": "Conto senza figli e senza bonus. Su notte, festivi e turni c'è un'imposta ridotta al 15%: lì resta di più. Tu a quanto l'ora diresti di sì?"
+  },
+  "share_trigger": {
+    "send_to": "il collega che non dice mai di no",
+    "why": "gli dice quanto vale davvero quella sera in più"
+  },
+  "source_line": "Esempio: imponibile 30.000 €, regole Irpef 2027",
+  "platforms": {
+    "tiktok": {
+      "caption": "Straordinari: quanto ti resta davvero di 10 ore in più? Il conto con le aliquote 2027.",
+      "hashtags": [
+        "#straordinari",
+        "#bustapaga",
+        "#stipendio",
+        "#lavoro"
+      ]
+    },
+    "instagram": {
+      "caption": "Quando ti chiedono un'ora in più, il conto lo fai sul lordo o sul netto?\n\nEsempio: imponibile di 30.000 euro, 10 ore a 20 euro, addizionali intorno al 2%.\nMaggiorazioni per notte, festivi e turni seguono regole diverse.",
+      "hashtags": [
+        "#straordinari",
+        "#lavoro",
+        "#stipendio",
+        "#colleghi"
+      ]
+    },
+    "youtube": {
+      "title": "10 ore di straordinario: quanto ti resta davvero?",
+      "description": "Contributi, Irpef, detrazione che cala e addizionali: dove finiscono 200 euro lordi di straordinari con un imponibile di 30.000 euro. Regole Irpef 2027.",
+      "tags": [
+        "straordinari",
+        "busta paga",
+        "irpef 2027",
+        "lordo netto",
+        "stipendio"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Tema fiscale: il conto è un esempio, non vale per ogni busta paga."
+  ],
+  "poll": {
+    "question": "Un'ora in più?",
+    "a": "SÌ, PAGATA",
+    "b": "A CASA"
+  },
+  "replies": {
+    "source": "Esempio con imponibile di 30.000 euro: contributi al 9,19%, Irpef al 33%, detrazione da lavoro che cala, addizionali intorno al 2%. La tua busta dice altro?",
+    "when": [
+      {
+        "about": "la tua ora",
+        "match": "{N} ?(euro|€)? ?(lord\\w )?(l'|all'|al)ora",
+        "calc": "N*0.51",
+        "min": 8,
+        "max": 70,
+        "say": [
+          "{n} lordi l'ora, con lo stesso conto, diventano circa {r} netti. Diresti di sì?"
+        ]
+      },
+      {
+        "about": "mai pagati",
+        "match": "non (me )?(li |l')?(pag|vengono pag|vedo)|gratis|regalat|mai pagat|forfait",
+        "say": [
+          "Allora 102 euro su 200 sarebbero già un passo avanti. Da quanto va così?"
+        ]
+      },
+      {
+        "about": "fuori busta",
+        "match": "\\bnero\\b|fuori busta|sottobanco",
+        "say": [
+          "Fuori busta niente pensione e niente tutela se ti fai male. Te l'hanno mai proposto?"
+        ]
+      },
+      {
+        "about": "recupero",
+        "match": "recuper|banca ore|permess|riposo",
+        "say": [
+          "Ore di riposo al posto dei soldi: a te le fanno recuperare davvero?"
+        ]
+      },
+      {
+        "about": "notte e festivi",
+        "match": "\\bnott\\w|festiv|domenic|\\bturn\\w",
+        "say": [
+          "Su notte, festivi e turni l'imposta è ridotta, quindi resta di più. A te li riconoscono?"
+        ]
+      },
+      {
+        "about": "mi servono",
+        "match": "mi serv|fine mese|mutuo|bollett|senza non",
+        "say": [
+          "Quindi più che una scelta è una necessità. Quante ore fai in un mese?"
+        ]
+      },
+      {
+        "about": "meglio a casa",
+        "match": "a casa|famigli|figli|\\btempo\\b|\\bvita\\b",
+        "say": [
+          "E sotto quale cifra il tempo a casa vale di più?"
+        ]
+      }
+    ],
+    "open": [
+      "Quante ore in più fai in un mese?",
+      "Preferisci i soldi o il giorno di riposo?",
+      "Da te gli straordinari si chiedono o si danno per scontati?"
+    ]
+  }
+}

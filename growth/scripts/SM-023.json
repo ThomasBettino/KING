@@ -1,0 +1,276 @@
+{
+  "id": "SM-023",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 pensionati: quanti sotto i 1.000 euro",
+  "status": "pronto",
+  "language": "it",
+  "topic": "PENSIONATI SOTTO I 1.000 €",
+  "stock_query": "senior couple park bench",
+  "hooks": {
+    "A": {
+      "pattern": "SMENTITA",
+      "dur": 3.3,
+      "voice": "«Metà dei pensionati prende meno di 1.000 euro.» Non è così.",
+      "screen": [
+        "«METÀ SOTTO I 1.000 €»",
+        "NON È COSÌ"
+      ],
+      "remain": 971
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.3,
+      "voice": "1.000 pensionati. Guarda quanti prendono meno di 1.000 euro.",
+      "screen": [
+        "1.000 PENSIONATI",
+        "QUANTI SOTTO I 1.000 €?"
+      ],
+      "remain": 971
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "Sotto i 1.000 euro: un pensionato su due o su quattro?",
+      "screen": [
+        "PENSIONE SOTTO I 1.000 €",
+        "1 SU 2 O 1 SU 4?"
+      ],
+      "remain": 971
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.7,
+      "voice": "I primi 29 a spegnersi prendono più di 5.000 euro.",
+      "screen": [
+        "1 PUNTINO = 1 PENSIONATO",
+        "VIA 29: OLTRE 5.000 €"
+      ],
+      "remain": 971
+    },
+    {
+      "role": "stage",
+      "dur": 3.3,
+      "voice": "Altri 521 stanno sopra i 1.500.",
+      "label": "SOTTO I 1.500 €",
+      "remain": 450
+    },
+    {
+      "role": "note",
+      "dur": 2.0,
+      "voice": "Scegline uno. È ancora acceso?",
+      "screen": [
+        "SCEGLINE UNO: È ACCESO?"
+      ],
+      "remain": 450
+    },
+    {
+      "role": "stage",
+      "dur": 2.5,
+      "voice": "Altri 175 passano i 1.000.",
+      "label": "SOTTO I 1.000 €",
+      "remain": 275
+    },
+    {
+      "role": "note",
+      "dur": 3.3,
+      "voice": "La metà sono gli assegni. Ma uno su tre ne prende più di uno.",
+      "screen": [
+        "SOTTO I 1.000 €: METÀ DEGLI ASSEGNI",
+        "MA 1 SU 3 NE PRENDE PIÙ DI UNO"
+      ],
+      "remain": 275
+    }
+  ],
+  "payoff": {
+    "dur": 4.0,
+    "voice": "Restano 275: poco più di uno su quattro, non la metà.",
+    "screen": [
+      "POCO PIÙ DI 1 SU 4",
+      "NON 1 SU 2"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Tu ci conti sulla pensione?",
+    "screen": [
+      "TU CI CONTI SULLA PENSIONE?"
+    ]
+  },
+  "loop": "I puntini si riaccendono tutti: altri mille pensionati, stessa domanda.",
+  "data": {
+    "start": 1000,
+    "end": 275,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "da 5.000 € in su",
+        "expr": "477654/16405073*1000",
+        "equals": 29,
+        "tol": 0.5
+      },
+      {
+        "label": "fra 1.000 e 1.500 €",
+        "expr": "2871778/16405073*1000",
+        "equals": 175,
+        "tol": 0.5
+      },
+      {
+        "label": "sotto i 1.000 €",
+        "expr": "27.5*10",
+        "equals": 275,
+        "tol": 0.5
+      },
+      {
+        "label": "fra 1.500 e 5.000 €",
+        "expr": "1000-29-175-275",
+        "equals": 521,
+        "tol": 0.5
+      },
+      {
+        "label": "sotto i 1.500 €",
+        "expr": "175+275",
+        "equals": 450,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      1500,
+      5000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Nel 2025 i pensionati sono 16.405.073: il 27,5% ha redditi da pensione sotto i 1.000 € lordi al mese",
+      "source": "INPS, Osservatorio sulle prestazioni pensionistiche, dati 2025",
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Letto dai riassunti: aprire il comunicato e controllare la percentuale. Gli importi del Casellario sono lordi."
+    },
+    {
+      "claim": "Fra 1.000 e 1.500 € sono 2.871.778 pensionati (17,5%), da 5.000 € in su 477.654 (2,9%)",
+      "source": "INPS, dati 2025 (via Orizzonte Scuola)",
+      "url": "https://www.orizzontescuola.it/pensioni-nel-2025-spesa-a-3724-miliardi-23-oltre-164-milioni-i-beneficiari-persiste-il-divario-di-genere-i-dati-inps/",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Controllare i due conteggi nelle tavole INPS."
+    },
+    {
+      "claim": "Sotto i 1.000 € è il 53% delle singole pensioni; il 32% dei pensionati ne riceve due o più",
+      "source": "INPS, dati 2025 (via Focus Risparmio)",
+      "url": "https://www.focusrisparmio.com/news/inps-pensioni-osservatorio-2025",
+      "as_of": "2025",
+      "confidence": "media",
+      "recheck": true,
+      "note": "È la frase che spiega l'equivoco: controllare entrambe le percentuali."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Tu ci conti sulla pensione?",
+    "pinned": "Sono importi lordi e contano tutti gli assegni di una persona. Chi non è ancora in pensione: quanto pensi di prendere?"
+  },
+  "share_trigger": {
+    "send_to": "chi dice «tanto non la vedremo»",
+    "why": "gli mette davanti i numeri al posto della frase fatta"
+  },
+  "source_line": "Fonte: INPS, dati 2025. Importi lordi al mese",
+  "platforms": {
+    "tiktok": {
+      "caption": "Quanti pensionati prendono meno di 1.000 euro al mese? Dati INPS 2025, un puntino per persona.",
+      "hashtags": [
+        "#pensione",
+        "#inps",
+        "#soldi",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "«Metà dei pensionati è sotto i 1.000 euro»: la frase gira da anni, i numeri dicono altro.\n\nDati INPS 2025, importi lordi.\nLa metà sono gli assegni, non le persone: uno su tre ne riceve più di uno.",
+      "hashtags": [
+        "#pensione",
+        "#pensionati",
+        "#inps",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 pensionati: quanti prendono meno di 1.000 € al mese?",
+      "description": "Le pensioni italiane per fascia di importo, un puntino per pensionato. Fonte: INPS, Osservatorio sulle prestazioni pensionistiche, dati 2025, importi lordi.",
+      "tags": [
+        "pensioni",
+        "inps",
+        "pensione minima",
+        "quanto prendono i pensionati",
+        "statistica"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Tema sensibile: nessun giudizio su chi prende poco o tanto, nessuno slogan politico."
+  ],
+  "poll": {
+    "question": "La pensione?",
+    "a": "CI SARÀ",
+    "b": "NON LA VEDO"
+  },
+  "replies": {
+    "source": "INPS, dati 2025: il 27,5% dei pensionati sta sotto i 1.000 euro lordi al mese, contando tutti i suoi assegni. Te ne aspettavi di più?",
+    "when": [
+      {
+        "about": "la metà degli assegni",
+        "match": "\\bmeta\\b|uno su due|50 ?%|la maggior parte|quasi tutti",
+        "say": [
+          "La metà vale per gli assegni, non per le persone: uno su tre ne prende più di uno. Conosci qualcuno con due pensioni?"
+        ]
+      },
+      {
+        "about": "lordo o netto",
+        "match": "\\b(lord\\w|nett\\w|tass\\w+|irpef)\\b",
+        "say": [
+          "Sono importi lordi, quindi in tasca arriva qualcosa meno. Da che cifra in su si vive tranquilli, secondo te?"
+        ]
+      },
+      {
+        "about": "non la vedremo",
+        "match": "non (la |ci )?(vedr|prender|avrem|arriv|esister)|mai in pensione|lavor\\w+ fino",
+        "say": [
+          "Lo dicono in tanti. E tu metti da parte qualcosa o aspetti di vedere come va?",
+          "Se non ci conti, su cosa conti?"
+        ]
+      },
+      {
+        "about": "nonni e genitori",
+        "match": "\\b(nonn\\w|mia madre|mio padre|i miei|mamma|papa|suocer\\w)\\b",
+        "say": [
+          "E ce la fa con quella o in famiglia vi dividete le spese?"
+        ]
+      },
+      {
+        "about": "pensioni alte",
+        "match": "d'oro|politic\\w|parlament\\w|vitaliz\\w|5\\.?000",
+        "say": [
+          "Sopra i 5.000 euro lordi sono 29 su 1.000. Tu un tetto lo metteresti, e dove?"
+        ]
+      },
+      {
+        "about": "troppo bassa",
+        "match": "\\b(vergogn\\w*|miseria|fame|poc\\w|bass\\w|minim\\w)\\b",
+        "say": [
+          "Quale sarebbe la cifra minima giusta, dalle tue parti?"
+        ]
+      }
+    ],
+    "open": [
+      "A quanti anni pensi di andarci?",
+      "Quanto pensi di prendere, a occhio?",
+      "In famiglia c'è qualcuno che ne prende più di una?"
+    ]
+  }
+}

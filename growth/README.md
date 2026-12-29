@@ -31,7 +31,7 @@ Prepara i video del prossimo giorno in calendario, fa la prova generale delle us
 - **Ogni cinque minuti, da solo:** `python3 -m pipelines.autoposter tick` pubblica ciò che è in orario, legge i commenti e risponde.
 - **Ogni notte, da solo:** `python3 -m agents`.
 - **Due volte a settimana, a mano:** i numeri di TikTok, che non li dà a nessun programma: [analytics/README.md](analytics/README.md#tiktok-a-mano).
-- **Una volta a settimana, a mano:** gli script della settimana dopo, da `scripts/BRIEF.md`. Il primo lotto copre dal 1° al 7 gennaio; dall'8 il calendario ha gli argomenti ma non i testi. Con una chiave Claude ne scrive due al giorno l'Architetto.
+- **Una volta a settimana, a mano:** gli script della settimana dopo, da `scripts/BRIEF.md`. I primi due lotti coprono dal 1° al 14 gennaio; dal 15 il calendario ha gli argomenti ma non i testi. Con una chiave Claude ne scrive due al giorno l'Architetto.
 
 ## Che cosa si cambia a mano
 

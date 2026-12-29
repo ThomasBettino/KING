@@ -1,0 +1,274 @@
+{
+  "id": "QR-010",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "2.000 € fatturati: quanti sono tuoi",
+  "status": "pronto",
+  "language": "it",
+  "topic": "2.000 € FATTURATI",
+  "stock_query": "freelancer laptop home desk",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "dur": 3.3,
+      "voice": "Meno 407. Meno 173. Non sono tuoi.",
+      "screen": [
+        "LA TUA FATTURA",
+        "NON È TUTTA TUA"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.7,
+      "voice": "2.000 euro fatturati. Fermo: quanti sono tuoi?",
+      "screen": [
+        "2.000 € FATTURATI",
+        "QUANTI SONO TUOI?"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.0,
+      "voice": "Se hai la partita IVA, non guadagni quello che fatturi.",
+      "screen": [
+        "HAI LA PARTITA IVA?",
+        "NON GUADAGNI QUELLO CHE FATTURI"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.8,
+      "voice": "Forfettario, 2.000 euro fatturati in un mese.",
+      "screen": [
+        "REGIME FORFETTARIO",
+        "2.000 € FATTURATI IN UN MESE"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.8,
+      "voice": "Contributi Inps: 407.",
+      "label": "CONTRIBUTI INPS",
+      "amount": -407
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Imposta: 173.",
+      "label": "IMPOSTA AL 15%",
+      "amount": -173
+    },
+    {
+      "role": "note",
+      "dur": 2.2,
+      "voice": "E se ad agosto ti fermi, non fatturi.",
+      "screen": [
+        "AD AGOSTO TI FERMI? NON FATTURI"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.8,
+      "voice": "Un mese di ferie: 118.",
+      "label": "UN MESE DI FERIE ALL'ANNO",
+      "amount": -118
+    }
+  ],
+  "payoff": {
+    "dur": 4.5,
+    "voice": "Restano 1.302. Senza tredicesima, ferie pagate e liquidazione.",
+    "screen": [
+      "RESTANO 1.302 €",
+      "SENZA TREDICESIMA, FERIE, LIQUIDAZIONE"
+    ]
+  },
+  "cta": {
+    "dur": 3.5,
+    "voice": "Dipendente a 1.400 o partita IVA a 2.000?",
+    "screen": [
+      "DIPENDENTE A 1.400 €",
+      "O PARTITA IVA A 2.000 €?"
+    ]
+  },
+  "loop": "Nuova fattura, di nuovo 2.000: il contatore risale e il mese ricomincia.",
+  "data": {
+    "start": 2000,
+    "end": 1302,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "reddito imponibile, 78%",
+        "expr": "2000*0.78",
+        "equals": 1560,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi, 26,07%",
+        "expr": "1560*0.2607",
+        "equals": 407,
+        "tol": 0.5
+      },
+      {
+        "label": "imposta, 15%",
+        "expr": "(1560-407)*0.15",
+        "equals": 173,
+        "tol": 0.5
+      },
+      {
+        "label": "prima delle ferie",
+        "expr": "2000-407-173",
+        "equals": 1420,
+        "tol": 0.5
+      },
+      {
+        "label": "un mese di ferie diviso in dodici",
+        "expr": "1420/12",
+        "equals": 118,
+        "tol": 0.5
+      },
+      {
+        "label": "imposta al 5% nei primi cinque anni",
+        "expr": "(1560-407)*0.05",
+        "equals": 58,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      2000,
+      1400
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Gestione separata INPS 2026: contributi al 26,07% per i professionisti senza un'altra cassa",
+      "source": "INPS, aliquote contributive 2026",
+      "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html",
+      "as_of": "2026",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "La circolare 2027 esce di solito fra gennaio e febbraio: controllare se l'aliquota cambia."
+    },
+    {
+      "claim": "Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti",
+      "source": "Fiscomania, coefficienti di redditività",
+      "url": "https://fiscomania.com/coefficiente-di-redditivita/",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Il 78% vale per le attività professionali: altre attività hanno coefficienti diversi."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Dipendente a 1.400 o partita IVA a 2.000?",
+    "pinned": "Professionista in gestione separata INPS. Nei primi cinque anni l'imposta può scendere al 5%. Voi quanto mettete via di ogni fattura?"
+  },
+  "share_trigger": {
+    "send_to": "chi sta per aprire la partita IVA",
+    "why": "gli dice quanto mettere via prima di spendere"
+  },
+  "source_line": "Esempio: forfettario, gestione separata INPS 2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Partita IVA forfettaria: di 2.000 euro fatturati, quanti sono tuoi? Contributi, imposta e un mese di ferie.",
+      "hashtags": [
+        "#partitaiva",
+        "#forfettario",
+        "#freelance",
+        "#tasse"
+      ]
+    },
+    "instagram": {
+      "caption": "Il bonifico dice 2.000. Il conto vero arriva dopo.\n\nEsempio: professionista in regime forfettario, gestione separata INPS, imposta al 15%.\nNei primi cinque anni l'imposta può scendere al 5%.",
+      "hashtags": [
+        "#partitaiva",
+        "#freelance",
+        "#lavoro",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Partita IVA: di 2.000 € fatturati quanti sono tuoi?",
+      "description": "Contributi INPS, imposta sostitutiva e un mese senza fatture: quanto resta a un professionista in regime forfettario. Esempio con le aliquote 2026.",
+      "tags": [
+        "partita iva",
+        "regime forfettario",
+        "gestione separata",
+        "freelance",
+        "quanto resta"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non consigliare né sconsigliare di aprire la partita IVA."
+  ],
+  "poll": {
+    "question": "Meglio?",
+    "a": "DIPENDENTE",
+    "b": "PARTITA IVA"
+  },
+  "replies": {
+    "source": "Esempio: forfettario al 78%, gestione separata INPS al 26,07%, imposta al 15%. Con un'altra cassa il conto cambia. Tu quale hai?",
+    "when": [
+      {
+        "about": "il tuo fatturato",
+        "match": "\\b(fatturo|fatturat\\w|faccio|incasso|sono|con)\\b.{0,20}?{N}",
+        "calc": "N*0.651",
+        "min": 500,
+        "max": 7000,
+        "say": [
+          "Con {n} al mese, alle stesse condizioni, te ne restano {r}. Li tieni separati o si mescolano?"
+        ]
+      },
+      {
+        "about": "primi cinque anni",
+        "match": "\\b5 ?%|cinque per cento|primi (cinque|5) anni|start.?up",
+        "say": [
+          "Con il 5% l'imposta scende a 58 euro. Dopo i cinque anni però torna al 15%: l'hai già messo in conto?"
+        ]
+      },
+      {
+        "about": "commercialista",
+        "match": "commercialist|fattura elettronica|software",
+        "say": [
+          "Vero, manca la voce del commercialista. Tu quanto spendi all'anno?"
+        ]
+      },
+      {
+        "about": "finta partita IVA",
+        "match": "\\bfint\\w\\b|un solo cliente|\\borari\\b|\\bcapo\\b",
+        "say": [
+          "Orari, capo e scrivania fissa: allora il conto giusto è con un contratto. Te l'hanno mai proposto?"
+        ]
+      },
+      {
+        "about": "altra cassa",
+        "match": "inarcassa|cassa forense|artigian|commerciant|enpam|enpap",
+        "say": [
+          "Con un'altra cassa i contributi cambiano parecchio. Da te quanto pesano?"
+        ]
+      },
+      {
+        "about": "libertà",
+        "match": "\\bliber\\w+|nessun capo|gestisco|mi organizzo|indipend",
+        "say": [
+          "E quella libertà, in euro al mese, quanto la conti?"
+        ]
+      },
+      {
+        "about": "dipendente",
+        "match": "dipendent|contratto|posto fisso|indeterminato",
+        "say": [
+          "Ferie, malattia e tredicesima hanno un prezzo: per te quanto valgono al mese?"
+        ]
+      }
+    ],
+    "open": [
+      "Di ogni fattura quanto metti via?",
+      "A che cifra lasceresti il contratto?",
+      "Le ferie le fai o le sogni?"
+    ]
+  }
+}

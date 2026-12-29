@@ -1,0 +1,245 @@
+{
+  "id": "QR-014",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "Il divano a tasso zero: quanto lo paghi",
+  "status": "pronto",
+  "language": "it",
+  "topic": "TASSO ZERO, 12 RATE",
+  "stock_query": "sofa living room furniture store",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "dur": 3.3,
+      "voice": "Meno 48, meno 16. E lo chiamano tasso zero.",
+      "screen": [
+        "DIVANO A TASSO ZERO",
+        "IN 12 RATE"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.3,
+      "voice": "Divano a tasso zero. Ma paghi 67 euro in più.",
+      "screen": [
+        "DIVANO A TASSO ZERO",
+        "MA PAGHI 67 € IN PIÙ"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.0,
+      "voice": "Hai firmato a tasso zero? Allora perché paghi di più?",
+      "screen": [
+        "HAI FIRMATO A TASSO ZERO?",
+        "E PERCHÉ PAGHI DI PIÙ?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.4,
+      "voice": "In 12 rate paghi 2.567 euro.",
+      "screen": [
+        "12 RATE, INTERESSI ZERO",
+        "IN TUTTO: 2.567 €"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.8,
+      "voice": "Incasso delle rate: 48.",
+      "label": "INCASSO: 4 € A RATA",
+      "amount": -48
+    },
+    {
+      "role": "note",
+      "dur": 1.7,
+      "voice": "Il tasso è zero. Le spese no.",
+      "screen": [
+        "IL TASSO È ZERO. LE SPESE NO"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Imposta di bollo: 16.",
+      "label": "IMPOSTA DI BOLLO",
+      "amount": -16
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "E tre di comunicazioni.",
+      "label": "COMUNICAZIONI",
+      "amount": -3
+    }
+  ],
+  "payoff": {
+    "dur": 5.2,
+    "voice": "Costava 2.500. Con 67 euro di spese, il tasso vero è il 5%.",
+    "screen": [
+      "IL DIVANO COSTAVA 2.500 €",
+      "TASSO VERO (TAEG): 5%"
+    ]
+  },
+  "cta": {
+    "dur": 2.0,
+    "voice": "Leggi mai il TAEG prima di firmare?",
+    "screen": [
+      "LEGGI MAI IL TAEG?"
+    ]
+  },
+  "loop": "Nuovo cartello in vetrina, stesso zero gigante: si ricomincia.",
+  "data": {
+    "start": 2567,
+    "end": 2500,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "totale da pagare",
+        "expr": "12*208.34+12*4+16+3.2",
+        "equals": 2567,
+        "tol": 0.5
+      },
+      {
+        "label": "incasso delle rate",
+        "expr": "12*4",
+        "equals": 48,
+        "tol": 0.5
+      },
+      {
+        "label": "spese in tutto",
+        "expr": "2567-2500",
+        "equals": 67,
+        "tol": 0.5
+      },
+      {
+        "label": "tasso con le spese (TAEG)",
+        "expr": "taeg(2500,19.2,212.34,12)*100",
+        "equals": 5,
+        "tol": 0.2
+      }
+    ],
+    "premises": [
+      16,
+      2500
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Offerta 2026 a TAN 0%: 2.500 € in 12 rate da 208,34 €, più 4 € d'incasso a rata e 16 € di imposta di bollo; totale dovuto 2.567,28 €, TAEG 5,07%",
+      "source": "Fiditalia, esempio rappresentativo di un'offerta 2026",
+      "url": "https://www.fiditalia.it/pdf/piazzetta_2026.pdf",
+      "as_of": "2026",
+      "confidence": "alta",
+      "recheck": true,
+      "note": "Aprire il PDF e controllare le condizioni. L'offerta vera riguarda un altro prodotto: il divano è l'esempio, e il marchio non va nominato nel video."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "CONFESSIONE",
+    "question": "Leggi mai il TAEG prima di firmare?",
+    "pinned": "Il tasso zero vero esiste: TAN e TAEG tutti e due a zero. Qual è l'ultima cosa che hai preso a rate?"
+  },
+  "share_trigger": {
+    "send_to": "chi sta per firmare un finanziamento",
+    "why": "gli dice quale riga guardare prima di firmare"
+  },
+  "source_line": "Esempio con le condizioni di un'offerta reale del 2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Tasso zero: perché alla fine paghi più del prezzo? La riga da guardare prima di firmare.",
+      "hashtags": [
+        "#tassozero",
+        "#rate",
+        "#finanziamento",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "Zero interessi non vuol dire zero spese.\n\nEsempio con le condizioni di un'offerta reale del 2026: 12 rate, incasso, bollo, comunicazioni.\nLa riga che le somma tutte si chiama TAEG.",
+      "hashtags": [
+        "#tassozero",
+        "#rate",
+        "#casa",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Divano a tasso zero: quanto paghi davvero?",
+      "description": "Interessi zero, ma incasso rata, imposta di bollo e comunicazioni si pagano: il conto di un finanziamento in 12 rate e la differenza fra TAN e TAEG. Esempio con le condizioni di un'offerta reale del 2026.",
+      "tags": [
+        "tasso zero",
+        "taeg",
+        "tan e taeg",
+        "comprare a rate",
+        "finanziamento"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non nominare il marchio dell'offerta a schermo né nelle didascalie."
+  ],
+  "poll": {
+    "question": "Rate o contanti?",
+    "a": "RATE",
+    "b": "CONTANTI"
+  },
+  "replies": {
+    "source": "Esempio con le condizioni di un'offerta reale del 2026: TAN zero, 4 euro d'incasso a rata, 16 di bollo, TAEG intorno al 5%. Nel tuo contratto che TAEG c'è?",
+    "when": [
+      {
+        "about": "le tue rate",
+        "match": "{N} rate",
+        "calc": "N*4+16",
+        "min": 6,
+        "max": 84,
+        "say": [
+          "Con {n} rate a 4 euro d'incasso, più il bollo, sono {r} euro oltre il prezzo. Te l'avevano detto?"
+        ]
+      },
+      {
+        "about": "zero davvero",
+        "match": "taeg (a |allo )?(0|zero)|davvero zero|zero spese|senza spese",
+        "say": [
+          "Quando TAN e TAEG sono tutti e due a zero, è zero davvero. Quante volte ti è capitato?"
+        ]
+      },
+      {
+        "about": "contanti",
+        "match": "contant|mai a rate|compro solo se|risparmi",
+        "say": [
+          "E se per i contanti non ti fanno nessuno sconto, le rate le prendi?"
+        ]
+      },
+      {
+        "about": "non te lo dicono",
+        "match": "commess|venditor|negozi|non (me )?l'hanno detto|nascost|piccol\\w",
+        "say": [
+          "È scritto, di solito in piccolo. L'hai scoperto prima o dopo la firma?"
+        ]
+      },
+      {
+        "about": "altri acquisti",
+        "match": "telefon|iphone|macchina|\\bauto\\b|cucina|lavatric|\\btv\\b",
+        "say": [
+          "Stessa riga da cercare, qualunque cosa compri. Quanto si è aggiunto al prezzo, alla fine?"
+        ]
+      },
+      {
+        "about": "è poco",
+        "match": "solo 67|sono pochi|poca roba|ci sta|conviene|vale la pena",
+        "say": [
+          "Può valerne la pena, se lo sai prima. Fino a quanto pagheresti per averlo a rate?"
+        ]
+      }
+    ],
+    "open": [
+      "L'ultima cosa che hai preso a rate?",
+      "Il TAEG del tuo finanziamento lo sai a memoria?",
+      "Rate comode o contanti e via?"
+    ]
+  }
+}
