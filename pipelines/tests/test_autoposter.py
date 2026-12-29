@@ -85,6 +85,16 @@ class Day(LiveSandbox):
         del os.environ["DRY_RUN"]
         self.assertFalse(scheduler.is_live(), "senza indicazioni non si pubblica")
 
+    def test_un_refuso_non_accende_la_pubblicazione(self):
+        for value in ("ture", "flase", "falso", "0,"):
+            os.environ["DRY_RUN"] = value
+            with self.assertRaisesRegex(SystemExit, "usare true oppure false"):
+                self.tick("2027-01-01T13:20:00")
+        os.environ.update(DRY_RUN="false", REQUIRE_APPROVAL="sii")
+        with self.assertRaises(SystemExit):
+            self.tick("2027-01-01T13:20:00")
+        self.assertEqual(self.api.seen, [])
+
     def test_solo_le_piattaforme_scelte(self):
         os.environ["AUTOPOST_PLATFORMS"] = "youtube"
         self.tick("2026-12-31T18:00:00")

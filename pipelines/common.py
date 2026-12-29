@@ -123,9 +123,15 @@ def load_env() -> None:
             os.environ.setdefault(key.strip(), value)
 
 
+YES, NO = ("true", "1", "si", "sì", "yes", "on"), ("false", "0", "no", "off")
+
+
 def env_flag(name: str, default: bool) -> bool:
+    """Un interruttore del .env. Scritto male ferma tutto: un refuso in DRY_RUN non deve accendere la pubblicazione."""
     value = os.environ.get(name, "").strip().lower()
-    return default if not value else value in ("1", "true", "si", "sì", "yes", "on")
+    if value and value not in YES + NO:
+        raise SystemExit(f"{name}={value}: usare true oppure false")
+    return value in YES if value else default
 
 
 # --- caricamento contenuti ----------------------------------------------

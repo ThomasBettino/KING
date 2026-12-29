@@ -1,0 +1,114 @@
+name: Growth, produce e pubblica i video
+
+# Fa uscire YouTube e Instagram agli orari del calendario anche a computer spento.
+# Spento finché non crei la variabile AUTOPOSTER_ENABLED = true, e anche allora resta in prova finché DRY_RUN non è false.
+# Commenti, metriche e verdetti non passano di qui: li fa il computer. Istruzioni in pipelines/README.md.
+on:
+  schedule:
+    - cron: '16,46 11-22 * * *'
+      timezone: Europe/Rome
+    - cron: '10 5 * * *'  # di mattina presto, per produrre con calma i video del giorno
+      timezone: Europe/Rome
+  workflow_dispatch:
+    inputs:
+      approva:
+        description: 'Giorno da approvare, AAAA-MM-GG (solo con REQUIRE_APPROVAL = true)'
+        type: string
+
+permissions:
+  contents: write  # salva la coda
+  actions: write  # si spegne da solo se non riesce a salvarla
+
+concurrency:
+  group: growth-autoposter
+  cancel-in-progress: false
+
+jobs:
+  giro:
+    if: vars.AUTOPOSTER_ENABLED == 'true' && (github.event_name == 'schedule' || github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: pipelines/requirements.txt
+
+      - name: Voce gratuita
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/kokoro
+          key: voce-${{ hashFiles('pipelines/video_factory/voice.py') }}
+          restore-keys: voce-
+
+      - name: Video già pronti
+        uses: actions/cache/restore@v6
+        with:
+          path: growth/media_ready
+          key: video-nessuno
+          restore-keys: video-
+
+      - name: Strumenti
+        run: |
+          command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg; }
+          pip install --quiet -r pipelines/requirements.txt
+          python3 -m pipelines.video_factory --scarica-voce
+
+      - name: Produce e pubblica
+        id: giro
+        env:
+          DRY_RUN: ${{ vars.DRY_RUN || 'true' }}
+          AUTOPOST_PLATFORMS: ${{ vars.AUTOPOST_PLATFORMS || 'youtube,instagram' }}
+          REQUIRE_APPROVAL: ${{ vars.REQUIRE_APPROVAL || 'false' }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          MEDIA_PUBLIC_BASE_URL: ${{ vars.MEDIA_PUBLIC_BASE_URL }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+          ELEVENLABS_VOICE_ID_F: ${{ secrets.ELEVENLABS_VOICE_ID_F }}
+          ELEVENLABS_VOICE_ID_M: ${{ secrets.ELEVENLABS_VOICE_ID_M }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          APPROVA: ${{ inputs.approva }}
+        run: |
+          impronta() { find growth/media_ready -type f -printf '%P %s %T@\n' 2> /dev/null | sort | sha256sum; }
+          find growth/media_ready -name '*.mp4' -mtime +3 -delete 2> /dev/null || true
+          prima=$(impronta)
+          [ -z "$APPROVA" ] || python3 -m pipelines.autoposter approva "$APPROVA"
+          esito=0
+          python3 -m pipelines.autoposter tick --senza-commenti || esito=$?
+          [ "$prima" = "$(impronta)" ] || echo "video=nuovi" >> "$GITHUB_OUTPUT"
+          exit $esito
+
+      - name: Salva la coda
+        if: always() && steps.giro.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add pipelines/state/queue.json
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --quiet -m 'Growth: coda aggiornata'
+          for tentativo in 1 2 3 4; do
+            git pull --quiet --rebase -X theirs && git push --quiet && exit 0
+            git rebase --abort 2> /dev/null || true
+            sleep $((tentativo * ${PAUSA:-5}))
+          done
+          echo '::error::Coda non salvata. Spengo il giro: al prossimo, i post già usciti uscirebbero di nuovo. Guarda che cosa è uscito, correggi la coda e riaccendilo da Actions.'
+          gh api --silent -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/growth-autoposter.yml/disable"
+          exit 1
+
+      - name: Conserva i video nuovi
+        if: always() && steps.giro.outputs.video == 'nuovi'
+        uses: actions/cache/save@v6
+        with:
+          path: growth/media_ready
+          key: video-${{ github.run_id }}-${{ github.run_attempt }}

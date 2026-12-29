@@ -251,10 +251,10 @@ def tick(day: str | None = None, render: bool = True, say=print) -> dict:
     return queue
 
 
-def round_trip(say=print, render: bool = True) -> None:
+def round_trip(say=print, render: bool = True, comments: bool = True) -> None:
     """Il giro di cron: pubblicazione, poi commenti dei post già usciti."""
     queue = tick(render=render, say=say)
-    if any(item["status"] == "published" for item in queue["items"].values()):
+    if comments and any(item["status"] == "published" for item in queue["items"].values()):
         with post_queue.Lock():
             worker.run(say=say)
 
@@ -360,6 +360,7 @@ def main(argv=None) -> int:
     one = sub.add_parser("tick", help="un giro: produce, pubblica ciò che è in orario")
     one.add_argument("--giorno", help="prova generale di una giornata (AAAA-MM-GG), non invia niente")
     one.add_argument("--senza-video", action="store_true", help="non produce i video mancanti")
+    one.add_argument("--senza-commenti", action="store_true", help="pubblica soltanto (così gira su GitHub Actions)")
     loop = sub.add_parser("loop", help="resta acceso")
     loop.add_argument("--ogni", type=int, default=5, help="minuti fra un giro e l'altro")
     sub.add_parser("stato", help="elenco della coda")
@@ -385,7 +386,7 @@ def main(argv=None) -> int:
             if args.giorno:
                 tick(args.giorno, not args.senza_video)
             else:
-                round_trip(render=not args.senza_video)
+                round_trip(render=not args.senza_video, comments=not args.senza_commenti)
         elif args.cmd == "loop":
             while True:
                 print(f"{c.now():%Y-%m-%d %H:%M} {'LIVE' if is_live() else 'DRY_RUN'}", flush=True)

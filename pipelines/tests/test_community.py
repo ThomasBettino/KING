@@ -11,7 +11,7 @@ from unittest import mock
 
 from pipelines import build_calendar, validate
 from pipelines import common as c
-from pipelines.autoposter import post_queue
+from pipelines.autoposter import post_queue, scheduler
 from pipelines.community import followups, ideas, llm, worker
 from pipelines.community.classify import LABELS, SPAM, classify, clean
 from pipelines.community.reply import Memory, choose
@@ -152,6 +152,13 @@ class Live(LiveSandbox):
         self.assertIn("nessuna risposta inviata", self.go())
         self.assertEqual({r.method for r in self.api.seen if r.path != "/token"}, {"GET"})
         self.assertFalse(worker.state_path().exists())
+
+    def test_solo_pubblicazione_non_tocca_i_commenti(self):
+        self.comments = [("c1", "E se guadagno 2.000?")]
+        for args, reads in ((["--senza-commenti"], 0), ([], 1)):
+            with contextlib.redirect_stdout(io.StringIO()), mock.patch.object(worker, "PAUSE", (0, 0)):
+                self.assertEqual(scheduler.main(["tick", "--senza-video", *args]), 0)
+            self.assertEqual(len(self.api.calls("GET", "/yt/commentThreads")), reads)
 
     def test_revisione_poi_approva(self):
         os.environ["COMMUNITY_REPLIES"] = "revisione"
