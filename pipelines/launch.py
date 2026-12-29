@@ -48,7 +48,7 @@ def notice() -> str:
         return ""
     return (
         f"Il giorno 1 del piano era {c.date_it(c.parse_day(c.day_one()), prep='il')} e non risulta uscito niente. Scegli da quando ripartire: python3 -m pipelines.launch {next_day()}. "
-        "Con DRY_RUN=false riparte da solo dal primo giorno utile. Se hai già pubblicato a mano, segna prima quei post: python3 -m pipelines.autoposter pubblicato ID LINK"
+        "Con DRY_RUN=false riparte da solo dal primo giorno utile. Se hai già pubblicato a mano, segna prima quei post: i comandi sono in python3 -m pipelines.autoposter foglio " + c.day_one()
     )
 
 

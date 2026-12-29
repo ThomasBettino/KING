@@ -118,16 +118,21 @@ def expected(extra: str | None = None) -> dict:
     return out
 
 
+def follows_calendar(item: dict) -> bool:
+    """Non ancora partito: orario e presenza in coda li decide il calendario. Chi è stato rimesso in fila a mano invece esce appena può."""
+    return item["status"] in ("draft", "ready") and not item["in_flight"] and not item.get("by_hand")
+
+
 def sync(queue: dict, extra: str | None = None) -> None:
-    """Allinea la coda al calendario. Ciò che è già partito non si tocca."""
+    """Allinea la coda al calendario. Ciò che è già partito, o rimesso in fila a mano, non si tocca."""
     items, wanted = queue["items"], expected(extra)
     for ident, fresh in wanted.items():
         if ident not in items:
             items[ident] = fresh
-        elif items[ident]["status"] in ("draft", "ready") and not items[ident]["in_flight"]:
+        elif follows_calendar(items[ident]):
             items[ident].update({k: fresh[k] for k in ("publish_at", "story") if k in fresh})
     for ident in [i for i, x in items.items() if i not in wanted]:
-        if items[ident]["status"] in ("draft", "ready") and not items[ident]["in_flight"]:
+        if follows_calendar(items[ident]):
             del items[ident]  # slot riassegnato dal kill switch, oppure passato senza partire
 
 

@@ -342,30 +342,55 @@ def cmd_facts(args) -> int:
     return 0
 
 
+def moment_arg(text: str):
+    """Un'ora già passata, scritta sulla riga di comando: AAAA-MM-GGTHH:MM."""
+    try:
+        moment = c.parse_dt(text if ":" in text else "")
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"«{text}» non è un'ora: serve AAAA-MM-GGTHH:MM") from None
+    if moment > c.now():
+        raise argparse.ArgumentTypeError(f"«{text}» deve ancora arrivare")
+    return moment
+
+
+def clock(moment) -> str:
+    return f"{c.date_it(moment.date(), prep='il')} alle {moment:%H:%M}"
+
+
 def edit(ident: str, change) -> int:
+    """Cambia un post a mano e dice che cosa succede adesso."""
     with post_queue.Lock():
         queue = post_queue.load()
         if ident not in queue["items"]:
-            print(f"{ident} non è in coda")
+            post_queue.sync(queue, ident[:10])  # un giorno che nessun giro ha messo in coda, o che è già uscito dalla finestra
+        if ident not in queue["items"]:
+            print(f"{ident} non è in calendario. Gli ID di un giorno li dà «python3 -m pipelines.autoposter foglio AAAA-MM-GG»")
             return 1
-        change(queue["items"][ident])
+        print(change(queue["items"][ident]))
         post_queue.save(queue)
     return 0
 
 
-def mark_published(item, url):
-    item.update(url=url, published_at=c.now().isoformat(), in_flight=None, last_error=None, reasons=[])
+def mark_published(item: dict, url: str, when=None) -> str:
+    """Uscito a mano. L'ora conta: le metriche si leggono due giorni dopo e il verdetto guarda le prime 72 ore."""
+    when = when or min(c.now(), c.parse_dt(item["publish_at"]))
+    item.update(url=url, published_at=when.isoformat(), in_flight=None, last_error=None, reasons=[])
     item["remote_id"] = CONNECTORS[item["platform"]]().find(url)
     post_queue.move(item, "published", "a mano")
+    return f"{item['id']}: segnato come uscito {clock(when)}. Se l'ora è un'altra, ripeti il comando con --quando AAAA-MM-GGTHH:MM"
 
 
-def retry(item):
+def retry(item: dict) -> str:
+    """Rimette in fila un post fallito. Se il suo orario è passato esce subito, qualunque cosa dica il calendario."""
     if item["status"] != "failed":
-        raise SystemExit(f"{item['id']} è {item['status']}, non failed")
+        raise ValueError(f"{item['id']} è {item['status']}: si rimette in fila solo un post fallito")
     item.update(attempts=0, next_try=None, in_flight=None, last_error=None, remote_id=None)
-    if c.now() - c.parse_dt(item["publish_at"]) > timedelta(hours=GRACE_HOURS):
-        item["publish_at"] = (c.now() + timedelta(minutes=1)).isoformat()
+    when = c.parse_dt(item["publish_at"])
+    if when <= c.now():
+        item.update(publish_at=c.now().isoformat(), by_hand=True)
     post_queue.move(item, "ready", "riprova")
+    missing = post_queue.reasons(item, c.load_scripts(), post_queue.load())
+    return f"{item['id']}: di nuovo in fila, esce {'al prossimo giro' if item.get('by_hand') else clock(when)}" + (f". Prima però: {'; '.join(missing)}" if missing else "")
 
 
 def approve(day: str) -> int:
@@ -406,7 +431,8 @@ def main(argv=None) -> int:
     pub = sub.add_parser("pubblicato", help="segna un post uscito a mano")
     pub.add_argument("id")
     pub.add_argument("url")
-    sub.add_parser("riprova", help="rimette in coda un post fallito").add_argument("id")
+    pub.add_argument("--quando", type=moment_arg, help="ora vera di uscita, AAAA-MM-GGTHH:MM (se manca vale quella dello slot)")
+    sub.add_parser("riprova", help="rimette in fila un post fallito: se il suo orario è passato esce al prossimo giro").add_argument("id")
     sub.add_parser("accesso", help="consenso ufficiale e salvataggio del token").add_argument("piattaforma", choices=sorted(oauth.LOGIN))
     args = ap.parse_args(argv)
     c.load_env()
@@ -442,7 +468,7 @@ def main(argv=None) -> int:
         elif args.cmd == "approva":
             return approve(args.giorno)
         elif args.cmd == "pubblicato":
-            return edit(args.id, lambda item: mark_published(item, args.url))
+            return edit(args.id, lambda item: mark_published(item, args.url, args.quando))
         elif args.cmd == "riprova":
             return edit(args.id, retry)
         elif args.cmd == "accesso":

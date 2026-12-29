@@ -9,7 +9,7 @@ import urllib.request
 from unittest import mock
 
 from pipelines import common as c
-from pipelines import validate
+from pipelines import launch, validate
 from pipelines.autoposter import credentials, oauth, post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError
@@ -154,13 +154,52 @@ class Failures(LiveSandbox):
         self.assertIn("slot perso", item["last_error"] or item["history"][-1]["note"])
         self.assertFalse(self.api.seen)
 
-    def test_riprova_e_pubblicato_a_mano(self):
-        self.turn("2027-01-02T15:01:00")
-        self.assertEqual(scheduler.edit(self.post["id"], scheduler.retry), 0)
-        self.assertEqual(self.turn("2027-01-02T15:03:00")["status"], "published")
-        other = self.item(platform="youtube", status="draft")
-        scheduler.edit(other["id"], lambda item: scheduler.mark_published(item, "https://www.youtube.com/shorts/abc123?x=1"))
-        self.assertEqual((self.queued(other["id"])["remote_id"], self.queued(other["id"])["status"]), ("abc123", "published"))
+    def command(self, *args) -> tuple:
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = scheduler.main(list(args))
+        return code, out.getvalue()
+
+    def test_riprova_esce_anche_giorni_dopo(self):
+        """Con il giro completo: l'allineamento al calendario non deve ridargli il vecchio orario, né toglierlo dalla coda."""
+        self.item("published", sid="SM-001", hook="C", when="2027-01-01T13:00:00", published_at="2027-01-01T13:00:00+01:00", remote_id="V")  # il piano è cominciato
+        ident = "2027-01-01_youtube_QR-001_C"
+        for moment in ("2027-01-01T18:00:00", "2027-01-01T22:00:00", "2027-01-05T10:00:00"):
+            with self.subTest(moment):
+                self.item("failed", sid="QR-001", hook="C", when="2027-01-01T17:30:00", last_error="slot perso")
+                self.at(moment)
+                self.assertIn("esce al prossimo giro. Prima però: video da produrre", self.command("riprova", ident)[1])
+                self.ready_video("QR-001", "C")
+                self.at(moment[:14] + "05:00")
+                scheduler.tick(render=False, say=quiet)
+                self.assertEqual(self.queued(ident)["status"], "published")
+                (factory.folder("QR-001", "C") / "metadata.json").unlink()
+
+    def test_riprova_prima_dell_orario_aspetta_lo_slot(self):
+        self.item("failed", sid="QR-001", hook="A", platform="instagram", when="2027-01-02T18:00:00", last_error="chiave scaduta")
+        self.assertIn("esce il 2 gennaio alle 18:00", self.command("riprova", "2027-01-02_instagram_QR-001_A")[1])
+        code, text = self.command("riprova", "2027-01-02_instagram_QR-001_A")
+        self.assertEqual((code, "solo un post fallito" in text), (1, True))
+
+    def test_pubblicato_a_mano_giorni_dopo(self):
+        """L'ora resta quella dello slot: metriche e verdetti contano da lì, non da quando ci si ricorda di segnarlo."""
+        c.P.queue.unlink()
+        self.at("2027-01-06T09:00:00")
+        self.assertTrue(launch.overdue())
+        ident, link = "2027-01-01_youtube_SM-001_C", "https://www.youtube.com/shorts/abc123?x=1"
+        self.assertIn("segnato come uscito il 1° gennaio alle 13:00", self.command("pubblicato", ident, link)[1])
+        self.assertEqual((self.queued(ident)["remote_id"], self.queued(ident)["published_at"]), ("abc123", "2027-01-01T13:00:00+01:00"))
+        self.command("pubblicato", ident, link, "--quando", "2027-01-01T15:40")
+        scheduler.tick(render=False, say=quiet)
+        self.assertEqual((self.queued(ident)["status"], self.queued(ident)["published_at"]), ("published", "2027-01-01T15:40:00+01:00"))
+        self.assertFalse(launch.overdue(), "il piano è cominciato: non si sposta più")
+        for wrong in ("2027-01-09T10:00", "2027-01-01", "ieri"):
+            with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+                self.command("pubblicato", ident, link, "--quando", wrong)
+        self.assertEqual(self.command("pubblicato", "2027-01-01_youtube_XX-001_A", link)[0], 1)
+        self.at("2027-01-06T12:00:00")
+        self.assertEqual(self.command("pubblicato", "2027-01-06_youtube_SM-003_C", link)[0], 0)
+        self.assertEqual(self.queued("2027-01-06_youtube_SM-003_C")["published_at"], "2027-01-06T12:00:00+01:00", "uscito prima dello slot: vale adesso")
 
     def test_esito_incerto_non_crea_doppioni(self):
         self.post = self.item(platform="tiktok")

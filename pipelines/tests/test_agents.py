@@ -399,6 +399,14 @@ class Distributor(LiveSandbox):
         os.environ.pop("IG_USER_ID")
         self.assertTrue(distributor.steps(post_queue.load())[0].startswith("Instagram Reels: mancano IG_USER_ID"))
 
+    def test_post_persi_da_poco(self):
+        self.at("2027-01-12T09:00:00")
+        self.item("published", sid="SM-001", when="2027-01-01T13:00:00", published_at="2027-01-01T13:00:00+01:00")
+        self.item("failed", sid="QR-001", when="2027-01-02T12:00:00")
+        self.assertNotIn("post non usciti", " ".join(distributor.steps(post_queue.load())), "dopo una settimana non è più una cosa da fare")
+        self.item("failed", sid="CR-001", when="2027-01-10T12:00:00")
+        self.assertIn("1 post non usciti negli ultimi 7 giorni", " ".join(distributor.steps(post_queue.load())))
+
 
 class Cycle(LiveSandbox):
     """L'orchestratore: un agente rotto non ferma gli altri e il giro non pubblica mai."""

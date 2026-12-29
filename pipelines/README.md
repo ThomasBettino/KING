@@ -59,7 +59,7 @@ La voce registrata è la mossa che rende di più: il rischio principale di quest
 
 Chi vuole vedere tutto prima mette `REQUIRE_APPROVAL=true`: ogni giorno aspetta `python3 -m pipelines.autoposter approva domani`.
 
-Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda.
+Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda con l'ora dello slot, oppure con quella vera se aggiungi `--quando 2027-01-01T13:20`.
 
 ### La coda
 
@@ -67,7 +67,7 @@ Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter fogli
 
 ```bash
 python3 -m pipelines.autoposter stato        # tutta la coda
-python3 -m pipelines.autoposter riprova ID   # rimette in fila un post fallito
+python3 -m pipelines.autoposter riprova ID   # rimette in fila un post fallito: a orario passato esce al prossimo giro
 ```
 
 ## Tenerla accesa

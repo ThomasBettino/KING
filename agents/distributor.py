@@ -14,6 +14,7 @@ from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
 
 PUNCTUAL_MIN = 10
+LOST_DAYS = 7  # un post perso da più tempo non è più una cosa da fare
 SLOT_POSTS, SLOT_GAIN = 8, 1.2  # post per orario e distacco minimo prima di proporre un cambio
 
 
@@ -66,9 +67,9 @@ def steps(queue: dict) -> list:
     waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" for i in queue["items"].values())
     if waiting:
         out.append(f"TikTok: {waiting} video nelle bozze dell'app, da pubblicare con due tocchi")
-    lost = sum(i["status"] == "failed" for i in queue["items"].values())
+    lost = sum(i["status"] == "failed" and c.now() - c.parse_dt(i["publish_at"]) <= timedelta(days=LOST_DAYS) for i in queue["items"].values())
     if lost:
-        out.append(f"{lost} post non usciti, il motivo è in «python3 -m pipelines.autoposter stato»")
+        out.append(f"{lost} post non usciti negli ultimi {LOST_DAYS} giorni: il motivo è in «python3 -m pipelines.autoposter stato», «riprova ID» li rimette in fila")
     return out
 
 
