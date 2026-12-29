@@ -5,11 +5,15 @@
 Serve Python 3.10 o più recente (3.9 basta con una voce diversa da Kokoro) e ffmpeg.
 
 ```bash
-sudo apt install ffmpeg                              # su Mac: brew install ffmpeg
+sudo apt install ffmpeg python3-venv                 # su Mac: brew install ffmpeg
+python3 -m venv .venv && source .venv/bin/activate   # il secondo comando si ripete a ogni nuovo terminale
 pip install -r pipelines/requirements.txt
 python3 -m pipelines.video_factory --scarica-voce    # voce italiana gratuita, 350 MB, una volta sola
 cp .env.example .env
+python3 -m pipelines.autoposter doctor               # che cosa manca ancora
 ```
+
+Su Windows: `winget install ffmpeg`, l'ambiente si attiva con `.venv\Scripts\activate` e al posto di `python3` si scrive `python`. Su Windows e Mac non l'ho potuto provare: il codice non usa niente che esista solo su Linux, ma il primo giro va guardato.
 
 Fin qui non serve nessuna chiave: si producono i video, si prova la giornata, si pubblica a mano con il foglio pronto.
 
@@ -67,9 +71,11 @@ python3 -m pipelines.autoposter riprova ID   # rimette in fila un post fallito
 **Un computer o un piccolo server sempre acceso** è la strada consigliata: fa tutto, commenti compresi. Con `crontab -e`:
 
 ```cron
-*/5 * * * * cd /percorso/KING && python3 -m pipelines.autoposter tick >> pipelines/state/cron.log 2>&1
-42 3 * * *  cd /percorso/KING && python3 -m agents >> pipelines/state/agents_cron.log 2>&1
+*/5 * * * * cd /percorso/KING && .venv/bin/python -m pipelines.autoposter tick >> pipelines/state/cron.log 2>&1
+42 3 * * *  cd /percorso/KING && .venv/bin/python -m agents >> pipelines/state/agents_cron.log 2>&1
 ```
+
+Su Mac serve una riga in più, la prima, perché cron trovi ffmpeg: `PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin`.
 
 Senza cron, anche su Windows: `python3 -m pipelines.autoposter loop`. Due giri insieme non si pestano i piedi: il secondo aspetta il turno dopo.
 

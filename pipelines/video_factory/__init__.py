@@ -8,3 +8,6 @@ stock.py    clip Pexels / Pixabay (facoltative)
 qa.py       controlli sul file finito
 factory.py  regia: python3 -m pipelines.video_factory SM-001 --hook A
 """
+from pipelines import common
+
+common.need_libraries()

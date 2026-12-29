@@ -343,12 +343,16 @@ class Kokoro(Engine):
         self.folder = Path(os.environ.get("KOKORO_DIR") or Path.home() / ".cache" / "kokoro")
         self.model, self.styles = (self.folder / name for name in self.files)
 
-    def available(self):
+    @staticmethod
+    def no_package():
         try:
             import kokoro_onnx  # noqa: F401
         except ImportError:
-            return "pacchetto kokoro-onnx non installato"
-        return None if self.model.exists() and self.styles.exists() else f"modello assente in {self.folder}"
+            return "manca il pacchetto kokoro-onnx: pip install -r pipelines/requirements.txt, con Python 3.10 o più recente"
+        return None
+
+    def available(self):
+        return self.no_package() or (None if self.model.exists() and self.styles.exists() else f"modello assente in {self.folder}")
 
     def download(self, say=print) -> None:
         """Una volta sola, 350 MB. Un file incompleto o diverso da quello provato non viene tenuto."""
@@ -450,6 +454,14 @@ def candidates(wanted: str = "auto") -> list:
 def publishable() -> bool:
     """C'è almeno una voce che si può pubblicare?"""
     return any(not engine.draft for engine in candidates())
+
+
+def advice() -> str | None:
+    """Che cosa fare quando non c'è una voce pubblicabile."""
+    if publishable():
+        return None
+    start = "La voce installata serve solo per le prove" if candidates() else "Non c'è ancora una voce"
+    return f"{start}. Quella gratuita si scarica una volta sola: python3 -m pipelines.video_factory --scarica-voce"
 
 
 def synth(engine: Engine, text: str, role: str) -> Speech:

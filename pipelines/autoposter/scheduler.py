@@ -44,6 +44,10 @@ def produce(queue: dict, scripts: dict, until, say=print, start=None) -> int:
         in_time = (start or c.now() - timedelta(hours=GRACE_HOURS)) <= when <= until
         if item["status"] == "draft" and in_time and (post_queue.is_card(item) or item["content_id"] in scripts):
             todo.append(item)
+    if todo and factory.missing_tool():
+        say(f"  {factory.missing_tool()}")
+        post_queue.log("produzione fallita", error=factory.missing_tool())
+        return 0
     done = set()
     for item in sorted(todo, key=lambda x: (x["kind"] == "story", x["publish_at"])):
         script, key = scripts.get(item["content_id"]), (item["kind"], item["content_id"], item["hook"], item["id"] if item["kind"] == "story" else "")

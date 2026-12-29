@@ -9,4 +9,4 @@ kokoro-onnx>=0.7; python_version >= "3.10"
 # Facoltativi
 # faster-whisper>=1.0   tempi parola per parola letti dall'audio (WHISPER_MODEL=small)
 # edge-tts>=7.0         voce online gratuita: Microsoft non dà un permesso d'uso commerciale
-# anthropic             risposte ai commenti scritte da Claude (ANTHROPIC_MODEL)
+# anthropic             script nuovi e risposte ai commenti scritti da Claude (ANTHROPIC_MODEL)

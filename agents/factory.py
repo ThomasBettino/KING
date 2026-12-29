@@ -69,9 +69,7 @@ def run(ctx: Context) -> Result:
     for (sid, hook), mark in zip(ready, marks):
         if mark["score"] < GOOD_PACE:
             done.append(f"{sid} hook {hook}, ritmo {mark['score']}/100: {mark['problems'][0]}")
-    human = []
-    if not voice.publishable():
-        human.append("La voce installata serve solo per le prove. Quella gratuita si scarica una volta: python3 -m pipelines.video_factory --scarica-voce")
+    human = [text for text in (factory.missing_tool(), voice.advice()) if text]
     cost = pages["cost"]
     kpis = [
         Kpi("video pronti per la giornata in prova", len(ready) / len(wanted) if wanted else None, 1.0, "%"),

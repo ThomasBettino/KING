@@ -33,6 +33,13 @@ VOICE_ROLE = {"side_a": "a", "side_b": "b"}
 FORMAT_VERSION = 5  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
+def missing_tool() -> str | None:
+    """Che cosa installare prima di poter montare un video."""
+    if shutil.which("ffmpeg") and shutil.which("ffprobe"):
+        return None
+    return "Manca ffmpeg, che monta i video: sudo apt install ffmpeg (Mac: brew install ffmpeg, Windows: winget install ffmpeg)"
+
+
 def video_id(content_id: str, hook: str) -> str:
     return f"{content_id}_{hook}"
 
@@ -73,7 +80,7 @@ def speak(script: dict, hook: str, wanted: str):
         except Exception as exc:
             errors.append(f"{engine.name}: {type(exc).__name__}: {str(exc)[:120]}")
             print(f"  voce {errors[-1]}")
-    raise voice.VoiceError("nessun motore vocale utilizzabile. " + "; ".join(errors))
+    raise voice.VoiceError("; ".join(errors) or voice.advice())
 
 
 def retime(beats: list, said: list) -> list:
@@ -255,11 +262,17 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     c.load_env()
     if args.scarica_voce:
+        kokoro = voice.Kokoro()
         try:
-            voice.Kokoro().download()
+            if kokoro.no_package():
+                raise voice.VoiceError(kokoro.no_package())
+            kokoro.download()
         except (voice.VoiceError, OSError) as exc:
             print(f"voce non scaricata: {exc}")
             return 1
+    if (args.test or args.ids) and missing_tool():
+        print(missing_tool())
+        return 1
     if args.test:
         print(describe(make_test(args.voce)))
     if args.test or args.scarica_voce:

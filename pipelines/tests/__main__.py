@@ -14,6 +14,8 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from pipelines import common as c
+
 ROOT = Path(__file__).resolve().parents[2]
 SLOW = ("Render", "SafeZone", "Quality", "Captions", "Diagnosis")  # partono per prime: il totale si accorcia
 
@@ -43,6 +45,7 @@ def run(name: str) -> tuple:
 
 
 def main() -> int:
+    c.need_libraries()
     names, started, failed, total, skipped = classes(sys.argv[1:]), time.time(), [], 0, 0
     if not names:
         print("nessun test con questo nome")

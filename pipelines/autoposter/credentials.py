@@ -160,14 +160,16 @@ def doctor(online: bool = False) -> tuple:
         lines.append(f"[{'ok' if not missing else 'NO'}] {group.title}: {state}")
         if missing and missing != ["?"]:
             lines += [f"       {i}. {step}" for i, step in enumerate(group.steps, 1)]
-    from pipelines.video_factory import voice
+    from pipelines.video_factory import factory, voice
 
+    tool = factory.missing_tool()
+    lines.append(f"[{'NO' if tool else 'ok'}] Montaggio: {tool or 'ffmpeg'}")
     engines = [e for e in voice.candidates() if not e.draft]
     if engines:
         lines.append(f"[{'ok' if engines[0].commercial else '!!'}] Voce: {engines[0].name}. {engines[0].licence}")
     else:
-        lines.append("[NO] Voce: resta solo quella di prova. Gratis: python3 -m pipelines.video_factory --scarica-voce")
-        ready = False
+        lines.append(f"[NO] Voce: {voice.advice()}")
+    ready = ready and bool(engines) and not tool
     stock = [k for k in ("PEXELS_API_KEY", "PIXABAY_API_KEY") if os.environ.get(k)]
     lines.append(f"[{'ok' if stock else '--'}] Clip di sfondo: {', '.join(stock) if stock else 'nessuna chiave, si usa la grafica generata (va bene così)'}")
     radar, model = os.environ.get("YOUTUBE_API_KEY"), os.environ.get("ANTHROPIC_MODEL")

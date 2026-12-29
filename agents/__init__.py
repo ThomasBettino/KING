@@ -2,3 +2,6 @@
 
 Gli agenti usano pipelines/, tools/ e growth/analytics/; niente là dentro dipende da loro.
 """
+from pipelines import common
+
+common.need_libraries()

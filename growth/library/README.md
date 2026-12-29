@@ -6,7 +6,7 @@ I pezzi che ogni video nuovo riusa. Stanno in file, non nella testa di qualcuno:
 |---|---|---|---|
 | `presets.json` | montaggio: formato, x264, volume, ritmo, sottotitoli, colori, zone sicure | fabbrica, storie, `tools/` | una persona |
 | `structures.json` | ossature dei tre format: ogni parte, quanto dura, che cosa deve fare, come si chiude il loop | Architetto, validatore, chi scrive | una persona |
-| `hooks.json` | tutte le aperture andate in onda, con quanto hanno fermato lo scroll | Architetto, per scegliere le tre aperture dei prossimi script | il Critico, solo con dati veri |
+| `hooks.json` | tutte le aperture scritte e, quando sono uscite, quanto hanno fermato lo scroll | Architetto, per scegliere le tre aperture dei prossimi script | il Critico, solo con dati veri |
 
 Cataloghi collegati, in `growth/market_intel/`: `hook_patterns.json` (gli schemi di apertura), `comment_triggers.json` (gli inneschi dei commenti), `cities.json` (affitti, spesa e trasporti con le fonti, da cui nascono i conti per città).
 

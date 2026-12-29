@@ -7,8 +7,10 @@ import math
 import operator
 import os
 import re
+import sys
 import tempfile
 from datetime import date, datetime, timedelta, timezone
+from importlib.util import find_spec
 from pathlib import Path
 
 try:
@@ -17,6 +19,10 @@ try:
     TZ = ZoneInfo("Europe/Rome")
 except Exception as exc:  # Windows senza database dei fusi orari
     raise SystemExit("Manca il fuso orario Europe/Rome: pip install tzdata") from exc
+
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):  # su Windows un registro su file non è in UTF-8, e il primo «→» fermerebbe tutto
+        _stream.reconfigure(encoding="utf-8")
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
@@ -69,6 +75,13 @@ P = Paths(Path(os.environ.get("GROWTH_ROOT", REPO_ROOT)))
 def set_root(root) -> None:
     global P
     P = Paths(Path(root))
+
+
+def need_libraries() -> None:
+    """Al posto di una pagina di errori, il comando da lanciare."""
+    missing = [name for name, module in (("Pillow", "PIL"), ("numpy", "numpy")) if find_spec(module) is None]
+    if missing:
+        raise SystemExit(f"Mancano le librerie per i video ({', '.join(missing)}): pip install -r pipelines/requirements.txt")
 
 
 # --- file ---------------------------------------------------------------

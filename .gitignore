@@ -33,6 +33,7 @@
 
 # Growth: il repo è pubblico. Segreti, dati veri e file pesanti restano fuori.
 .env
+.venv/
 /growth/analytics/data/
 /growth/experiments/reports/
 /growth/scripts/vo/

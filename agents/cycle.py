@@ -11,7 +11,7 @@ from pipelines.autoposter import post_queue
 from pipelines.autoposter.connectors.base import mask
 
 ORDER = (scout.AGENT, architect.AGENT, factory.AGENT, distributor.AGENT, community.AGENT, critic.AGENT, monetization.AGENT)
-URGENT = ("distributor", "architect", "factory", "community", "critic", "monetization", "scout")
+URGENT = ("factory", "distributor", "architect", "community", "critic", "monetization", "scout")
 KEEP_RUNS = 60
 MARK = {True: "ok", False: "sotto", None: "·"}
 

@@ -10,6 +10,11 @@ from pipelines import pages
 from pipelines.tests.helpers import Sandbox
 
 
+def guides() -> list:
+    """Le pagine scritte da noi: non quelle dei pacchetti in .venv."""
+    return sorted(p for top in ("README.md", "agents", "apps", "growth", "pipelines", "tools") for p in ([c.REPO_ROOT / top] if top.endswith(".md") else (c.REPO_ROOT / top).rglob("*.md")) if "media_ready" not in p.parts)
+
+
 class Generated(Sandbox):
     def test_nessuna_pagina_resta_indietro(self):
         old = [c.rel(path) for path, text in pages.pages().items() if not path.exists() or path.read_text(encoding="utf-8") != text]
@@ -48,9 +53,7 @@ class Generated(Sandbox):
         def titles(path):
             return {pages.slug(line.lstrip("# ").strip()) for line in path.read_text(encoding="utf-8").splitlines() if line.startswith("#")}
 
-        for path in sorted(c.REPO_ROOT.rglob("*.md")):
-            if "node_modules" in path.parts or "media_ready" in path.parts:
-                continue
+        for path in guides():
             for target in re.findall(r"\]\(([^)\s]+)\)", path.read_text(encoding="utf-8")):
                 if target.startswith(("http", "mailto:")):
                     continue
@@ -62,11 +65,9 @@ class Generated(Sandbox):
 
     def test_i_comandi_delle_guide_esistono(self):
         """Ogni «python3 -m modulo» e «python3 percorso.py» scritto nelle pagine corrisponde a un file."""
-        for path in sorted(c.REPO_ROOT.rglob("*.md")):
-            if "node_modules" in path.parts or "media_ready" in path.parts:
-                continue
+        for path in guides():
             text = path.read_text(encoding="utf-8")
-            for module in re.findall(r"python3 -m ([\w.]+)", text):
+            for module in set(re.findall(r"python3? -m ([\w.]+)", text)) - {"venv"}:
                 file = c.REPO_ROOT.joinpath(*module.split("."))
                 self.assertTrue(file.with_suffix(".py").exists() or (file / "__main__.py").exists(), f"{path.name}: {module}")
             for script in re.findall(r"python3 ([\w/]+\.py)", text):
