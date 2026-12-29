@@ -3,6 +3,7 @@
     python3 -m pipelines.video_factory QR-001 --hook A
     python3 -m pipelines.video_factory QR-001 --hook tutti --voce edge
     python3 -m pipelines.video_factory --test          growth/media_ready/test_001.mp4
+    python3 -m pipelines.video_factory --scarica-voce  voce gratuita Kokoro, una volta sola
 """
 from __future__ import annotations
 
@@ -245,10 +246,18 @@ def main(argv=None) -> int:
     ap.add_argument("--senza-stock", action="store_true")
     ap.add_argument("--rifai", action="store_true", help="rigenera anche i video già pronti")
     ap.add_argument("--test", action="store_true", help="genera growth/media_ready/test_001.mp4")
+    ap.add_argument("--scarica-voce", action="store_true", help="scarica una volta la voce gratuita Kokoro (350 MB)")
     args = ap.parse_args(argv)
     c.load_env()
+    if args.scarica_voce:
+        try:
+            voice.Kokoro().download()
+        except (voice.VoiceError, OSError) as exc:
+            print(f"voce non scaricata: {exc}")
+            return 1
     if args.test:
         print(describe(make_test(args.voce)))
+    if args.test or args.scarica_voce:
         return 0
     if not args.ids:
         ap.error("indica almeno uno script, oppure --test")

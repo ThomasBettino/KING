@@ -3,8 +3,8 @@ Pillow>=10.0
 numpy>=1.26
 tzdata; platform_system == "Windows"
 
-# Voce gratuita in locale con licenza Apache 2.0 (i modelli si scaricano a parte: vedi README)
-kokoro-onnx>=0.4
+# Voce gratuita in locale con licenza Apache 2.0. Il modello: python3 -m pipelines.video_factory --scarica-voce
+kokoro-onnx>=0.7; python_version >= "3.10"
 
 # Facoltativi
 # faster-whisper>=1.0   tempi parola per parola letti dall'audio (WHISPER_MODEL=small)

@@ -92,8 +92,8 @@ GROUPS = [
             Key("ELEVENLABS_VOICE_ID_F", "Facoltativa: voce femminile per «Chi ha ragione?»."),
             Key("ELEVENLABS_VOICE_ID_M", "Facoltativa: voce maschile per «Chi ha ragione?»."),
             Key("OPENAI_API_KEY", "In alternativa a ElevenLabs."),
-            Key("KOKORO_DIR", "Cartella con kokoro-v1.0.onnx e voices-v1.0.bin (vedi pipelines/README.md)."),
-            Key("WHISPER_MODEL", "Facoltativa: per esempio small. Tempi parola per parola con faster-whisper."),
+            Key("KOKORO_DIR", "Cartella della voce gratuita, se diversa da ~/.cache/kokoro. Si scarica con «python3 -m pipelines.video_factory --scarica-voce»."),
+            Key("WHISPER_MODEL", "Facoltativa, per esempio small: tempi parola per parola con faster-whisper quando la voce non li dà (OpenAI o voce registrata)."),
         ],
     ),
     Group(
@@ -158,7 +158,7 @@ def doctor(online: bool = False) -> tuple:
     if engines:
         lines.append(f"[{'ok' if engines[0].commercial else '!!'}] Voce: {engines[0].name}. {engines[0].licence}")
     else:
-        lines.append("[NO] Voce: resta solo quella di prova. Scarica Kokoro (gratis) oppure imposta ELEVENLABS_API_KEY")
+        lines.append("[NO] Voce: resta solo quella di prova. Gratis: python3 -m pipelines.video_factory --scarica-voce")
         ready = False
     stock = [k for k in ("PEXELS_API_KEY", "PIXABAY_API_KEY") if os.environ.get(k)]
     lines.append(f"[{'ok' if stock else '--'}] Clip di sfondo: {', '.join(stock) if stock else 'nessuna chiave, si usa la grafica generata (va bene così)'}")

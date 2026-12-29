@@ -38,7 +38,7 @@ class Sandbox(unittest.TestCase):
         for name in ("diagnostic_rules.json", "diagnostic_rules_extra.json"):
             shutil.copy(c.REPO_ROOT / "pipelines" / name, self.root / "pipelines")
         clean = {k: v for k, v in os.environ.items() if k not in KEYS}
-        env = mock.patch.dict(os.environ, {**clean, "GROWTH_NOW": self.now, "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}, clear=True)
+        env = mock.patch.dict(os.environ, {**clean, "GROWTH_NOW": self.now, "KOKORO_DIR": str(self.root / "voce"), "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}, clear=True)
         env.start()
         self.addCleanup(env.stop)
         self.addCleanup(c.set_root, c.P.root)
@@ -122,7 +122,7 @@ class FakeApi:
                     self.connection.close()
                     return
                 status, data, headers = (200, answer, {}) if isinstance(answer, dict) else (*answer, {})[:3]
-                raw = json.dumps(data).encode()
+                raw = data if isinstance(data, bytes) else json.dumps(data).encode()
                 self.send_response(status)
                 for key, value in {"Content-Type": "application/json", "Content-Length": str(len(raw)), **headers}.items():
                     self.send_header(key, value)

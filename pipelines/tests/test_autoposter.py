@@ -267,9 +267,9 @@ class Keys(LiveSandbox):
         self.assertNotIn("yt-secret-0001", text)
 
     def test_file_env(self):
-        c.P.env.write_text('# commento\nPEXELS_API_KEY="abc def"\nKOKORO_DIR=/x/y # nota\nDRY_RUN=true\nPIXABAY_API_KEY=\n', encoding="utf-8")
+        c.P.env.write_text('# commento\nPEXELS_API_KEY="abc def"\nWHISPER_MODEL=/x/y # nota\nDRY_RUN=true\nPIXABAY_API_KEY=\n', encoding="utf-8")
         c.load_env()
-        self.assertEqual((os.environ["PEXELS_API_KEY"], os.environ["KOKORO_DIR"], os.environ["DRY_RUN"]), ("abc def", "/x/y", "false"), "ciò che è già impostato vince")
+        self.assertEqual((os.environ["PEXELS_API_KEY"], os.environ["WHISPER_MODEL"], os.environ["DRY_RUN"]), ("abc def", "/x/y", "false"), "ciò che è già impostato vince")
         self.assertNotIn("PIXABAY_API_KEY", os.environ)
         oauth.save_env("PIXABAY_API_KEY", "nuova")
         oauth.save_env("IG_USER_ID", "42")

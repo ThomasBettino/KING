@@ -21,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 from pipelines import common as c
+from pipelines.video_factory.qa import sha256
 
 RATE = 48000
 MAX_PAUSE = 0.28  # le pause interne più lunghe si accorciano a KEEP_PAUSE
@@ -326,31 +327,71 @@ class Edge(Engine):
 
 
 class Kokoro(Engine):
-    """Locale e gratuito. Modello Apache 2.0: vedi pipelines/README.md per scaricarlo."""
+    """Locale e gratuito: python3 -m pipelines.video_factory --scarica-voce."""
 
     name = "kokoro"
     licence = "Kokoro-82M, pesi Apache 2.0: uso commerciale ammesso"
     voices = {"n": "im_nicola", "f": "if_sara", "m": "im_nicola"}
+    pitch = {"m": 0.88}  # una sola voce maschile italiana: più grave quando non è il narratore
+    source = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/"
+    files = {  # impronte dei file provati: questa versione dà anche la durata dei fonemi
+        "kokoro-v1.0.onnx": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a",
+        "voices-v1.0.bin": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+    }
     _model = None
 
     def __init__(self):
-        folder = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
-        self.model, self.styles = folder / "kokoro-v1.0.onnx", folder / "voices-v1.0.bin"
+        self.folder = Path(os.environ.get("KOKORO_DIR") or Path.home() / ".cache" / "kokoro")
+        self.model, self.styles = (self.folder / name for name in self.files)
 
     def available(self):
         try:
             import kokoro_onnx  # noqa: F401
         except ImportError:
             return "pacchetto kokoro-onnx non installato"
-        return None if self.model.exists() and self.styles.exists() else f"modello assente in {self.model.parent}"
+        return None if self.model.exists() and self.styles.exists() else f"modello assente in {self.folder}"
+
+    def download(self, say=print) -> None:
+        """Una volta sola, 350 MB. Un file incompleto o diverso da quello provato non viene tenuto."""
+        self.folder.mkdir(parents=True, exist_ok=True)
+        for name, expected in self.files.items():
+            target, part = self.folder / name, self.folder / f"{name}.part"
+            if target.exists() and sha256(target) == expected:
+                say(f"  {name}: già presente")
+                continue
+            with urllib.request.urlopen(self.source + name, timeout=60) as resp, open(part, "wb") as fh:
+                shutil.copyfileobj(resp, fh, 1 << 20)
+            if sha256(part) != expected:
+                part.unlink()
+                raise VoiceError(f"{name}: impronta diversa da quella attesa, file scartato")
+            os.replace(part, target)
+            say(f"  {name}: scaricato in {self.folder}")
 
     def speak(self, text, role):
         import kokoro_onnx
 
         if Kokoro._model is None:
             Kokoro._model = kokoro_onnx.Kokoro(str(self.model), str(self.styles))
-        samples, rate = Kokoro._model.create(text, voice=self.voices[role], speed=1.05, lang="it")
-        return ffmpeg_pcm(_wav_at(samples, rate)), []
+        samples, rate, phonemes = Kokoro._model.create_timed(text, voice=self.voices[role], speed=1.05, lang="it")
+        return stretch(ffmpeg_pcm(_wav_at(samples, rate)), pitch=self.pitch.get(role, 1.0)), word_events(text, phonemes)
+
+
+def word_events(text: str, phonemes: list) -> list:
+    """Dai tempi dei fonemi a quelli delle parole: uno spazio separa due parole.
+    Se i conti non tornano (parole fuse dal fonetizzatore) restituisce [], e i tempi si stimano."""
+    groups, open_group = [], False
+    for p in phonemes:
+        if not p.phoneme.isalpha():  # spazi e punteggiatura
+            open_group = open_group and not p.phoneme.isspace()
+            continue
+        if open_group:
+            groups[-1][1] = p.end
+        else:
+            groups.append([p.start, p.end])
+            open_group = True
+    words = [w for w in text.split() if _norm(w)]
+    return [(w, a, b) for w, (a, b) in zip(words, groups)] if len(words) == len(groups) else []
+
 
 
 class Pico(Engine):

@@ -2,9 +2,11 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import os
 import subprocess
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
@@ -73,6 +75,31 @@ class Voice(ToneSandbox):
         self.assertEqual(len(words), 4)
         self.assertTrue(all(a.end <= b.start + 0.02 for a, b in zip(words, words[1:])))
         self.assertGreater(words[2].end - words[2].start, words[1].end - words[1].start, "un numero lungo da leggere occupa più tempo")
+
+    def test_dai_fonemi_alle_parole(self):
+        said = "ne rˈɛstano dʊetʃentotrentˈɔtːo, ˈɛʊro."
+        phonemes = [SimpleNamespace(phoneme=p, start=i / 10, end=(i + 1) / 10) for i, p in enumerate(said)]
+        events = voice.word_events("Ne restano duecentotrentotto, euro.", phonemes)
+        self.assertEqual([(w, a) for w, a, _ in events], [("Ne", 0.0), ("restano", 0.3), ("duecentotrentotto,", 1.2), ("euro.", said.index("ˈɛʊro") / 10)])
+        self.assertEqual([w.text for w in voice.map_events("Ne restano 238, euro.", events)], ["Ne", "restano", "238,", "euro."])
+        self.assertEqual(voice.word_events("Parole in più rispetto ai suoni", phonemes), [], "se i conti non tornano i tempi si stimano")
+
+    def test_scarica_la_voce_e_scarta_i_file_alterati(self):
+        api = FakeApi()
+        self.addCleanup(api.close)
+        good = {"kokoro-v1.0.onnx": b"modello", "voices-v1.0.bin": b"voci"}
+        for name, data in good.items():
+            api.on("GET", f"/{name}", (200, data))
+        engine = voice.Kokoro()
+        with mock.patch.multiple(engine, create=True, source=f"{api.url}/", files={n: hashlib.sha256(d).hexdigest() for n, d in good.items()}):
+            engine.download(lambda text: None)
+            engine.download(lambda text: None)
+            self.assertEqual(len(api.seen), 2, "ciò che c'è già non si riscarica")
+            engine.model.write_bytes(b"rotto")
+            api.on("GET", "/kokoro-v1.0.onnx", (200, b"alterato"))
+            with self.assertRaises(voice.VoiceError):
+                engine.download(lambda text: None)
+        self.assertEqual(sorted(p.name for p in engine.folder.iterdir()), sorted(good), "nessun file parziale in giro")
 
     def test_motore_che_si_blocca(self):
         class Broken(Tone):
