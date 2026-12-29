@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import random
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -101,10 +102,14 @@ def props(img, script: dict, box: tuple) -> None:
         img.paste(piece, (int(rng.uniform(x0 - 40, x1 - w + 40)), int(rng.uniform(y0, max(y1 - piece.height, y0 + 1)))), piece)
 
 
-def backdrop(script: dict, kind: str) -> Image.Image:
+@lru_cache(maxsize=8)
+def _glow(tint: int, kind: str) -> Image.Image:
     w, h = SIZES[kind]
-    full = scenes.background(sum(map(ord, script["id"])), (h, w))
-    return Image.fromarray(np.clip(full.astype(np.int16) + 14, 0, 255).astype(np.uint8))
+    return Image.fromarray(np.clip(scenes.background(tint, (h, w)).astype(np.int16) + 14, 0, 255).astype(np.uint8))
+
+
+def backdrop(script: dict, kind: str) -> Image.Image:
+    return _glow(sum(map(ord, script["id"])) % len(scenes.GLOWS), kind).copy()
 
 
 def split(box: tuple, at: float, wide: bool) -> tuple:
@@ -184,7 +189,7 @@ def measure(img: Image.Image, seen: list, kind: str) -> dict:
     heights, ratios, used = [], [], 0
     for box, _ in seen:
         a, b, d, e = (max(int(v), 0) for v in box)
-        patch = pixels[b:e, a:d].reshape(-1, 3)
+        patch = pixels[b:e:2, a:d:2].reshape(-1, 3)
         light = patch @ np.array([0.2126, 0.7152, 0.0722])
         ratios.append(contrast(np.median(patch[light >= np.percentile(light, 88)], axis=0), np.median(patch[light <= np.percentile(light, 12)], axis=0)))
         heights.append((e - b) * shrink)

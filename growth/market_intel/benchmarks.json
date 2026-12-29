@@ -1,0 +1,31 @@
+{
+  "schema_version": "2026.1",
+  "note": "Numeri pubblici usati per i target e per la proiezione. Non sono dati nostri: appena ci sono 30 post REAL per piattaforma, valgono i nostri.",
+  "views_per_post": {
+    "source": "ContHunt / Synthenova, short-form-video-benchmark-2026 (CC BY 4.0), rilevazione del 23 novembre 2026, 1.500 video con testo in inglese, 5 nicchie, nessuna sui soldi. Percentili ricalcolati da noi sul CSV.",
+    "url": "https://github.com/Synthenova/short-form-video-benchmark-2026",
+    "tiktok": { "p25": 475, "median": 2818, "p75": 38921, "p90": 202504, "p99": 4660000, "mean": 331397, "log_sigma": 3.0, "top_1pct_share": 0.667 },
+    "instagram": { "median": 3068, "p75": 15621, "p90": 78858, "p99": 832000, "mean": 47476, "log_sigma": 2.53, "top_1pct_share": 0.432 },
+    "youtube": { "median": 998, "p75": 3130, "p90": 29277, "p99": 859000, "mean": 35131, "log_sigma": 2.37, "top_1pct_share": 0.573 }
+  },
+  "engagement_per_view": {
+    "source": "Stesso dataset.",
+    "tiktok": { "comments": { "median": 0.00087, "p75": 0.00364 }, "shares": { "median": 0.00191, "p75": 0.00556, "p90": 0.01084 } },
+    "instagram": { "comments": { "median": 0.00221, "p75": 0.01038 } },
+    "youtube": { "comments": { "median": 0.00103 } }
+  },
+  "views_by_followers": {
+    "source": "Virlo, medie per fascia di follower. Le due pagine di Virlo danno numeri diversi fra loro: servono solo a stimare quanto le views crescono con i follower.",
+    "url": "https://virlo.ai/blog/how-to-go-viral-on-tiktok-with-no-followers",
+    "tiktok": [[500, 2349], [3200, 7005], [32000, 14704], [224000, 49504], [2000000, 130300]]
+  },
+  "followers_per_1000_views": {
+    "source": "Quattro canali Shorts pubblici: 0,5-0,9. Un'altra guida chiama forte 0,8-1,5. Non esiste un benchmark autorevole.",
+    "urls": ["https://note.com/kumanomin/n/ne9d51c12a9c4?hl=en", "https://clip-forge.io/blog/youtube-shorts-distribution-playbook-2026"],
+    "p10": 0.5, "median": 0.9, "p90": 1.6
+  },
+  "videos_needed": {
+    "source": "OverseerOS: canali YouTube vicini a 100.000 iscritti, 157 video di mediana (81-368 metà centrale); vicini a 1.000.000, 518.",
+    "urls": ["https://www.overseeros.com/blog/how-many-videos-to-get-100000-youtube-subscribers", "https://www.overseeros.com/blog/how-many-videos-to-get-1-million-youtube-subscribers"]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "2026.1",
+  "note": "Fasi verso 1.000.000 di follower combinati. Le leggono roadmap_1m.md, la dashboard e gli agenti. Un cancello si apre solo con dati REAL: tutti i cancelli di una fase aperti = si passa alla successiva. Gli allarmi delle fasi 1 e 2 stanno sul quarto peggiore delle simulazioni di tools/projection.py.",
+  "goal": 1000000,
+  "phases": [
+    {
+      "id": 1,
+      "name": "Validazione",
+      "from": 0,
+      "to": 10000,
+      "gates": [
+        {"metric": "followers", "min": 10000, "label": "follower combinati"},
+        {"metric": "formats_in_scale", "min": 1, "label": "format in SCALE (2 WIN negli ultimi 3 test)"},
+        {"metric": "median_views", "min": 3000, "label": "views mediane per post a 14 giorni, sulla piattaforma migliore"},
+        {"metric": "retention_vs_target", "min": 1.0, "label": "retention mediana diviso il target, sulla piattaforma migliore"},
+        {"metric": "follows_per_1000_views", "min": 1.0, "label": "nuovi follower ogni 1.000 views"}
+      ],
+      "alarm": {"after_posts": 540, "metric": "followers", "below": 2000, "action": "Cambiano i pacchetti: si aprono le nicchie di riserva e si rifanno nome, bio e copertine prima di pubblicare altro."}
+    },
+    {
+      "id": 2,
+      "name": "Raddoppio",
+      "from": 10000,
+      "to": 100000,
+      "gates": [
+        {"metric": "followers", "min": 100000, "label": "follower combinati"},
+        {"metric": "formats_in_scale", "min": 2, "label": "format in SCALE"},
+        {"metric": "median_views", "min": 15000, "label": "views mediane per post a 14 giorni, sulla piattaforma migliore"},
+        {"metric": "shares_vs_target", "min": 1.0, "label": "condivisioni diviso il target, sulla piattaforma migliore"},
+        {"metric": "revenue_30d", "min": 1000, "label": "euro incassati negli ultimi 30 giorni"}
+      ],
+      "alarm": {"after_posts": 2700, "metric": "followers", "below": 20000, "action": "Si taglia il format più debole anche se non è ancora DEPRECATED e i suoi slot vanno alle varianti del migliore."}
+    },
+    {
+      "id": 3,
+      "name": "Industrializzazione",
+      "from": 100000,
+      "to": 1000000,
+      "gates": [
+        {"metric": "followers", "min": 1000000, "label": "follower combinati"},
+        {"metric": "median_views", "min": 60000, "label": "views mediane per post a 14 giorni, sulla piattaforma migliore"},
+        {"metric": "revenue_per_1000_views", "min": 1.0, "label": "euro ogni 1.000 views"},
+        {"metric": "revenue_30d", "min": 10000, "label": "euro incassati negli ultimi 30 giorni"}
+      ],
+      "alarm": {"after_posts": 6480, "metric": "followers", "below": 250000, "action": "Si aprono i canali in altre lingue solo se quello italiano è in utile, altrimenti si vende la tecnologia come servizio."}
+    }
+  ]
+}

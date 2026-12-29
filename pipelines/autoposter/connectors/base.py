@@ -139,6 +139,10 @@ class Connector:
         parts = urllib.parse.urlsplit(url)
         return dict(urllib.parse.parse_qsl(parts.query)).get("v") or parts.path.rstrip("/").rsplit("/", 1)[-1] or None
 
+    def followers(self) -> int | None:
+        """Follower dell'account adesso. None se l'API non li dà con i permessi che chiediamo."""
+        return None
+
     def first_comment(self, item: dict, text: str) -> str | None:
         """Primo commento sotto il post. None se l'API non lo permette."""
         return None

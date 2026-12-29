@@ -131,6 +131,12 @@ class YouTube(Connector):
             self._channel = data["items"][0]["id"]
         return self._channel
 
+    def followers(self):
+        """Iscritti, arrotondati da YouTube a tre cifre significative."""
+        _, _, data = call("GET", f"{self.api}/channels", params={"part": "statistics", "mine": "true"}, headers=self.headers())
+        found = data["items"][0]["statistics"]
+        return None if found.get("hiddenSubscriberCount") else int(found["subscriberCount"])
+
     # --- metriche: https://developers.google.com/youtube/analytics/channel_reports ---
 
     def _report(self, item: dict, metrics: str, dimensions: str | None = None) -> list:

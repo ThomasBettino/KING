@@ -117,6 +117,10 @@ class Instagram(Connector):
         _, _, data = call("GET", f"{self.api}/{self.user}/media", params={"fields": "id,permalink", "limit": 50}, headers=self.headers())
         return next((m["id"] for m in data.get("data", []) if super(Instagram, self).find(m.get("permalink", "")) == code), None)
 
+    def followers(self):
+        _, _, data = call("GET", f"{self.api}/{self.user}", params={"fields": "followers_count"}, headers=self.headers())
+        return data.get("followers_count")
+
     # --- metriche: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights ---
 
     def insights(self, item, duration):
