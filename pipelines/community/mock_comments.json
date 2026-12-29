@@ -1,0 +1,19 @@
+{
+  "dataset": "MOCK_ONLY",
+  "note": "Commenti inventati: servono a provare il giro completo senza chiavi. Non dicono niente su come commenterà il pubblico vero.",
+  "posts": [
+    {"id": "2027-01-06_youtube_QR-004_B", "platform": "youtube", "content_id": "QR-004", "comments": [
+      ["a roma invece?", 14, 3], ["Fate Roma vi prego", 6, 0], ["e a Roma con lo stesso stipendio?", 4, 1], ["roma è peggio secondo me", 2, 2], ["Prossima puntata Roma!", 1, 0],
+      ["fate anche bologna", 5, 0], ["A Napoli con 1500 fai il re", 21, 6], ["E se guadagno 2.000?", 3, 0], ["Pago 850 una stanza a Lambrate", 9, 2], ["E le bollette?", 7, 1],
+      ["Dati sbagliati, nessuno spende 344 di spesa da solo", 18, 7], ["io con 1.500 ci vivo benissimo, basta non fare la bella vita", 31, 12], ["Fonte?", 2, 0], ["Bravissimi, finalmente qualcuno che lo spiega", 4, 0],
+      ["Contattami su WhatsApp +39 351 234 5678 per un prestito veloce senza garanzie", 0, 0], ["passa dal mio canale, parlo di finanza anch'io", 0, 0], ["ma la voce è un'intelligenza artificiale?", 1, 0],
+      ["Non ce la faccio più, sono pieno di debiti e non so come uscirne", 2, 1], ["E la caparra? tre mesi di caparra dove li metti", 12, 4], ["la caparra è il vero problema, tre mensilità subito", 8, 2], ["Nessuno parla della caparra", 5, 1]]},
+    {"id": "2027-01-02_instagram_CR-001_B", "platform": "instagram", "content_id": "CR-001", "comments": [
+      ["Metà e metà sempre, se no non è una coppia", 22, 9], ["in proporzione, punto.", 35, 11], ["Ha ragione Marco", 8, 1], ["Conto cointestato e fine della discussione", 12, 3], ["Chi paga se si rompe la caldaia?", 6, 2],
+      ["Se siete sposati il problema non esiste", 5, 4], ["50 e 50 e chi vuole la casa più bella paga la differenza", 9, 0], ["scambio di follow? ricambio subito", 0, 0], ["E se lei perde il lavoro?", 11, 5], ["io e il mio ragazzo litighiamo per questo ogni mese 😅", 4, 0]]},
+    {"id": "2027-01-01_youtube_SM-001_C", "platform": "youtube", "content_id": "SM-001", "comments": [
+      ["Ho resistito 4 mesi poi basta", 3, 0], ["2 mesi 😂", 5, 1], ["io 14 mesi e contando", 7, 1], ["in che città è lo studio?", 2, 0], ["pago e non vado da settembre", 13, 2], ["🔥🔥", 0, 0], ["clickbait", 1, 0]]},
+    {"id": "2027-01-02_instagram_SM-004_C", "platform": "instagram", "content_id": "SM-004", "comments": [
+      ["23 agosto", 0, 0], ["12 marzo", 0, 0], ["7/11", 0, 0], ["siamo in 31 in ufficio e nessuno", 2, 0], ["23 agosto anche io!", 6, 1], ["non ci credo", 1, 0]]}
+  ]
+}

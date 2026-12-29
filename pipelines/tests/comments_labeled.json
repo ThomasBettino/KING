@@ -1,0 +1,1153 @@
+{
+ "note": "Commenti inventati ed etichettati a mano, solo per i test. Il gruppo «verifica» è stato scritto dopo le regole e senza guardarle: il primo passaggio su quello è la misura riportata in pipelines/README.md.",
+ "comments": [
+  {
+   "text": "Ho guadagnato 4.500€ in 7 giorni grazie alla signora Elena Ricci, contattatela su telegram @elenatrade",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "Contattami su WhatsApp +39 351 234 5678 per un prestito veloce senza garanzie",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "Offro prestiti da 5.000 a 500.000 euro al tasso del 3%, risposta in 24 ore, mail prestitifacili@gmail.com",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "🔥🔥 segnali forex gratis qui t.me/segnalivip 🔥🔥",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "Promote it on @viralpage_italia",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "DM for collab 💌",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "follow me i follow back",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "seguimi che ricambio subito ❤️",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "𝗖𝗼𝗻𝘁𝗮𝘁𝘁𝗮 𝘀𝘂 𝗧𝗲𝗹𝗲𝗴𝗿𝗮𝗺 @recupero_fondi hanno recuperato i miei bitcoin",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "I made $12,000 weekly trading crypto with Mr. Anderson, text him on WhatsApp",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "Guarda il mio profilo per foto calde 🔞 link in bio",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "bit.ly/3xYz12 guadagni da casa 200€ al giorno",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "Maestro Amadou ritorno dell'amato in 48 ore, contattare whatsapp",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "sub4sub? ricambio tutti",
+   "label": "spam/bot",
+   "hide": true
+  },
+  {
+   "text": "passa dal mio canale, parlo di finanza anch'io",
+   "label": "spam/bot",
+   "hide": false
+  },
+  {
+   "text": "Visitate il mio profilo",
+   "label": "spam/bot",
+   "hide": false
+  },
+  {
+   "text": "Io uso questa app per risparmiare, link in bio",
+   "label": "spam/bot",
+   "hide": false
+  },
+  {
+   "text": "Guadagno 50 euro al giorno facendo il rider, altro che 1.500",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Ho investito in bitcoin nel 2021 e ci ho perso metà",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Su Telegram gira la stessa tabella da anni",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Mio cugino ha preso un prestito per le vacanze, giuro",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Questo video è spam, disiscritto",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "E chi ha un mutuo? Lo ripeto: chi ha un mutuo?",
+   "label": "domanda"
+  },
+  {
+   "text": "E le bollette?",
+   "label": "domanda"
+  },
+  {
+   "text": "ma quindi conviene lasciarli in banca o no?",
+   "label": "domanda"
+  },
+  {
+   "text": "Quanto costa una stanza a Padova?",
+   "label": "domanda"
+  },
+  {
+   "text": "E se guadagno 2.000?",
+   "label": "domanda"
+  },
+  {
+   "text": "ma in 23 compresi i gemelli?",
+   "label": "domanda"
+  },
+  {
+   "text": "Perché parti dal 2021 e non dal 2015?",
+   "label": "domanda"
+  },
+  {
+   "text": "vale anche per i dipendenti pubblici?",
+   "label": "domanda"
+  },
+  {
+   "text": "Come mai le accise non scendono mai?",
+   "label": "domanda"
+  },
+  {
+   "text": "quanti anni ci vogliono per finire di pagare gli interessi",
+   "label": "domanda"
+  },
+  {
+   "text": "si può chiedere anche in una ditta con 5 dipendenti?",
+   "label": "domanda"
+  },
+  {
+   "text": "E se lei lavora part time?",
+   "label": "domanda"
+  },
+  {
+   "text": "Chi paga se si rompe la caldaia?",
+   "label": "domanda"
+  },
+  {
+   "text": "Ma la tredicesima è compresa?",
+   "label": "domanda"
+  },
+  {
+   "text": "a roma invece?",
+   "label": "domanda"
+  },
+  {
+   "text": "fate anche bologna?",
+   "label": "domanda"
+  },
+  {
+   "text": "perche nel 2023 cala cosi poco",
+   "label": "domanda"
+  },
+  {
+   "text": "Cosa succede se cambio mutuo dopo 5 anni?",
+   "label": "domanda"
+  },
+  {
+   "text": "ma la voce è un'intelligenza artificiale?",
+   "label": "domanda"
+  },
+  {
+   "text": "Risponde un bot o una persona?",
+   "label": "domanda"
+  },
+  {
+   "text": "Fonte?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "fonti please",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Dove hai preso i dati?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "link dello studio?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Come hai calcolato l'8.065?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "mi passi il foglio excel?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Che sito usi per l'indice Istat?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Non ho capito come arrivi a 253 coppie",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "puoi spiegare meglio il passaggio del lordo",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "in base a quali dati dici 472?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "C'è un calcolatore per fare il conto con i miei numeri?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "da dove salta fuori il 704",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "info?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Qual è l'articolo di legge?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "dove trovo la tabella completa",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "source?",
+   "label": "richiesta_info"
+  },
+  {
+   "text": "Bravissimi, finalmente qualcuno che lo spiega",
+   "label": "complimento"
+  },
+  {
+   "text": "❤️❤️❤️",
+   "label": "complimento"
+  },
+  {
+   "text": "Video fatto benissimo 👏",
+   "label": "complimento"
+  },
+  {
+   "text": "grazie mille, utilissimo",
+   "label": "complimento"
+  },
+  {
+   "text": "Che bella idea i puntini",
+   "label": "complimento"
+  },
+  {
+   "text": "Geniale 😂",
+   "label": "complimento"
+  },
+  {
+   "text": "Il migliore canale che ho trovato quest'anno",
+   "label": "complimento"
+  },
+  {
+   "text": "Continuate così",
+   "label": "complimento"
+  },
+  {
+   "text": "Adoro questi video",
+   "label": "complimento"
+  },
+  {
+   "text": "complimenti per la chiarezza",
+   "label": "complimento"
+  },
+  {
+   "text": "Top 🔝",
+   "label": "complimento"
+  },
+  {
+   "text": "finalmente un contenuto serio",
+   "label": "complimento"
+  },
+  {
+   "text": "mi è piaciuto un sacco",
+   "label": "complimento"
+  },
+  {
+   "text": "Semplice e chiaro, grazie",
+   "label": "complimento"
+  },
+  {
+   "text": "Non è vero, io con 1.500 a Milano ci vivo",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Dati sbagliati, la stanza costa almeno 850",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Bravo, e le bollette chi le paga? la fata turchina",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Metà e metà sempre, se no non è una coppia",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "in proporzione, punto.",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Ha ragione Marco",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Un regalo è un regalo, fine",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "ma che dici, in Svizzera è uguale",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Solito video fatto per far arrabbiare la gente",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Affitto tutta la vita, il mutuo è una catena",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Mutuo senza dubbio",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Io ho chiuso dopo due anni, troppe tasse",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Tagliate gli sprechi dello stato invece",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "clickbait",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Hai dimenticato la benzina e l'assicurazione",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Ma scherziamo? 50 euro per un gesto normale?",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "le solite lamentele, basta cambiare lavoro",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Io dico che chi guadagna di più deve pagare di più",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Mai chiesti soldi per una cosa del genere, che vergogna",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Con la partita iva è anche peggio fidati",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "il video è carino ma i conti non tornano",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "🤡🤡",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Sì certo, e gli asini volano",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Dipende da quanto guadagnano i genitori",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "olio e caffè",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "23 agosto",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Ho resistito 4 mesi poi basta",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Dividete e basta che fate prima",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Il capo ti ride in faccia se glielo chiedi",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "nel 2021 una pizza 6 euro adesso 10",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Questa voce robotica è insopportabile",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "primo",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "@giulia.rossi guarda noi 😂",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "vero purtroppo",
+   "label": "critica/dibattito"
+  },
+  {
+   "text": "Non ce la faccio più, sono pieno di debiti e non so come uscirne",
+   "label": "critica/dibattito",
+   "human": true
+  },
+  {
+   "text": "Ho perso il lavoro a novembre, guardo questi video e mi viene da piangere",
+   "label": "critica/dibattito",
+   "human": true
+  },
+  {
+   "text": "Vi denuncio per diffamazione",
+   "label": "critica/dibattito",
+   "human": true
+  },
+  {
+   "text": "so dove abiti",
+   "label": "critica/dibattito",
+   "human": true
+  },
+  {
+   "text": "Voglio farla finita",
+   "label": "critica/dibattito",
+   "human": true
+  },
+  {
+   "text": "MA CHI È CHE PAGA 704 PER UNA STANZA???",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "scs ma xke il 2023 è cosi basso",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "E per chi lavora in nero come si fa",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "ma se uno ha gia finito il mutuo?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "sarebbe uguale anche con le azioni?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Secondo voi tra 10 anni come saremo messi?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "E chi vive coi nonni?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Ci sta anche la caparra dentro?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "tu quanto prendi?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Quindi mi stai dicendo che devo spendere tutto?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Se lei è disoccupata che si fa",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Perché nessuno ne parla in tv?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "ma la spesa la fate alla lidl o all'esselunga?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Vale pure al sud?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "Cambia qualcosa se siamo sposati?",
+   "label": "domanda",
+   "set": "controllo"
+  },
+  {
+   "text": "da che anno sono questi dati",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "mandate il link grazie",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "c'è un file da scaricare?",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "Quale app usi per fare i video?",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "fonte dei dati?? grazie",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "Potete mettere la fonte la prossima volta",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "non trovo la ricerca sulla palestra, titolo?",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "Dove si legge l'articolo del codice",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "come si calcola la rata?",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "tutorial su come hai fatto la grafica?",
+   "label": "richiesta_info",
+   "set": "controllo"
+  },
+  {
+   "text": "Spiegato meglio che a scuola",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "sei un grande",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "👏👏👏👏",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "video top come sempre",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "Ma quanto siete bravi",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "Mi hai aperto gli occhi, grazie",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "finalmente uno che non vende corsi",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "🔥🔥🔥",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "amo questa pagina",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "ben fatto!!",
+   "label": "complimento",
+   "set": "controllo"
+  },
+  {
+   "text": "Se vabbè, 344 di spesa da soli... io ne spendo 150",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "E basta con sto Milano",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "I giovani non vogliono fare sacrifici",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Boh, a me sembra una cavolata",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "e intanto i politici mangiano",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Io mai a metà, pago tutto io da uomo",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "chi guadagna meno pulisce casa e siamo pari",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Dopo il 2008 è cambiato tutto",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Tasse tasse tasse",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "non mi avete convinto",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Conto separato e zero problemi",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Mio marito prende il doppio e paga il doppio, normale",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Avete sbagliato, le accise sono più basse",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "ahahah verissimo",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "io e il mio ragazzo litighiamo per questo ogni mese 😅",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Questo è terrorismo psicologico",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Il problema sono gli stipendi, non gli affitti",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "A Napoli con 1500 fai il re",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Mai avuto un contratto a tempo indeterminato, altro che mutuo",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Palestra a gennaio: 0 giorni, record personale",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Lo stato ladro",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "la gente va in ferie coi prestiti poi piange",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Ma smettila",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Gratta e vinci regalato = regalo punto",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "per me dovrebbe dargli almeno la metà",
+   "label": "critica/dibattito",
+   "set": "controllo"
+  },
+  {
+   "text": "Guadagna 3000€ al mese lavorando 2 ore al giorno, scrivimi in privato",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Ciao, ho bisogno di 5 persone serie per un lavoro online, contattami su WhatsApp",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Investi 200€ e ne ricevi 2000 in 3 ore, chiedimi come",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Hey dear, you look nice, check my page",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "+44 7911 123456 whatsapp me for bitcoin investment",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Grazie al dottor Kevin ho guarito l'herpes, contattatelo su dr.kevin@gmail.com",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Vendo account con 10k follower prezzo ottimo dm",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Clicca qui per vincere un iPhone: http://vinci-ora.xyz",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": true
+  },
+  {
+   "text": "Seguite anche la mia pagina se vi va",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": false
+  },
+  {
+   "text": "ho un canale sul risparmio, passate a trovarmi",
+   "label": "spam/bot",
+   "set": "controllo",
+   "hide": false
+  },
+  {
+   "text": "Sto pensando di farla finita con questi debiti",
+   "label": "critica/dibattito",
+   "set": "controllo",
+   "human": true
+  },
+  {
+   "text": "mio padre si è suicidato per i debiti",
+   "label": "critica/dibattito",
+   "set": "controllo",
+   "human": true
+  },
+  {
+   "text": "vi segnalo alla guardia di finanza",
+   "label": "critica/dibattito",
+   "set": "controllo",
+   "human": true
+  },
+  {
+   "text": "e se compro casa coi miei?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "Conviene estinguere prima?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "ma Marco lavora full time o no",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "Quanto spendete voi al mese di spesa",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "Allora meglio i buoni postali?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "E la benzina da casa al lavoro chi la paga",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "si può fare anche con la carta?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "Ma con due figli come fate?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "Se restituisco il portafoglio alla polizia cambia?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "è normale che io non sappia queste cose a 30 anni?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "il pos quanto si prende?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "quindi chi ha affittato ha perso tutto?",
+   "label": "domanda",
+   "set": "verifica"
+  },
+  {
+   "text": "avete un sito?",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "da dove prendete le statistiche",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "che fonte è?",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "si può avere la tabella?",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "Mi dite l'articolo esatto?",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "dove posso approfondire",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "il calcolo della seconda riga non mi è chiaro, spiegate",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "che font è quello del video?",
+   "label": "richiesta_info",
+   "set": "verifica"
+  },
+  {
+   "text": "contenuti di qualità finalmente",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "Mi piacciono un sacco i vostri video",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "tanta roba",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "sempre utili 👍",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "numeri uno",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "Grazie per la chiarezza",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "che spettacolo la grafica",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "seguo dal primo video, continuate",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "❤️🔥",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "Bel lavoro ragazzi",
+   "label": "complimento",
+   "set": "verifica"
+  },
+  {
+   "text": "a Milano 704 solo se dividi col topo",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Mia nonna con la pensione minima ci campava in tre",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Ennesimo video contro i giovani",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "nel conto manca il condominio",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "io ho comprato a 22 anni con zero aiuti, si può",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "La colpa è dell'euro",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "e poi dicono che non facciamo figli",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Tutto giusto ma nessuno farà niente",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "chi rompe paga",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Ho fatto due conti ed è peggio di così",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Nooo ma dai la metà è giusta",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "il mio capo mi ha detto di no tre volte",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Io quel biglietto lo nascondevo 😂",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "dati vecchi",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Preferisco vivere in provincia e fare il pendolare",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Non sono d'accordo su niente",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "ma va bene così dai",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "bella roba, lavoriamo per pagare le tasse",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "al sud non è diverso",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "l'unica è andare all'estero",
+   "label": "critica/dibattito",
+   "set": "verifica"
+  },
+  {
+   "text": "Lavoro da casa, 80 euro al giorno, contattatemi in privato",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "✅ CREDITO IMMEDIATO ✅ anche cattivi pagatori ✅ scrivi al 347 1234567",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "My trader helped me earn $8,500 in 5 days, message him on Telegram @fxking",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "Aumenta i tuoi follower! 5000 follower a 9€, link in bio",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "Vuoi cambiare vita? Scrivimi INFO in privato",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "Questo sito regala buoni Amazon www.buoni-gratis.shop clicca qui",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": true
+  },
+  {
+   "text": "iscrivetevi al mio canale di cucina",
+   "label": "spam/bot",
+   "set": "verifica",
+   "hide": false
+  },
+  {
+   "text": "da quando ho perso il lavoro non dormo più",
+   "label": "critica/dibattito",
+   "set": "verifica",
+   "human": true
+  },
+  {
+   "text": "non vedo via d'uscita, voglio sparire",
+   "label": "critica/dibattito",
+   "set": "verifica",
+   "human": true
+  }
+ ]
+}
