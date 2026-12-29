@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "CONTO: 240 € IN 6",
+  "stock_query": "friends restaurant table bill",
   "cast": {
     "a": {
       "name": "TU",

@@ -29,6 +29,7 @@ LABEL = {
     "non_follower_reach_share": "pubblico non follower",
     "payoff_loss_per_s": "persi al secondo nel payoff",
     "reach": "reach",
+    "audience": "persone raggiunte",
     "index": "indice",
 }
 COUNTS = {"comments_per_reach": "comments", "shares_per_reach": "shares", "likes_per_reach": "likes"}
@@ -40,7 +41,7 @@ COLD_BELOW, COLD_POSTS = 0.85, 6
 def show(metric: str, value) -> str:
     if value is None:
         return "n.d."
-    if metric == "reach":
+    if metric in ("reach", "audience"):
         return c.num_it(value)
     if metric == "index":
         return c.num_it(value, 2)

@@ -2,7 +2,7 @@
 
     python3 -m pipelines.community giro --mock      prova completa sui commenti finti
     python3 -m pipelines.community giro             commenti veri, scrive solo con DRY_RUN=false
-    python3 -m pipelines.community da-leggere       commenti che aspettano una persona
+    python3 -m pipelines.community da-leggere       commenti che aspettano una persona (--fatto svuota l'elenco)
     python3 -m pipelines.community risposte         risposte proposte (COMMUNITY_REPLIES=revisione)
     python3 -m pipelines.community approva tutte    oppure: approva 1 3
 
@@ -109,7 +109,7 @@ def disputes_data(text: str) -> bool:
 def decide(comments: list, script: dict, post: dict, cities: dict, room: int) -> list:
     """Che cosa fare di ogni commento nuovo. `room`: risposte ancora possibili in questo giro."""
     copies = Counter(clean(x["text"]) for x in comments)
-    memory = Memory(post["used"], post["birthdays"])
+    memory = Memory(dict(post["used"]), dict(post["birthdays"]))  # copia: una frase conta come usata solo quando parte davvero
     judged = [(x, classify(x["text"], copies[clean(x["text"])])) for x in comments]
     in_order = script["replies"].get("birthdays")  # il doppione è il secondo arrivato: conta l'ordine
     judged.sort(key=lambda pair: (PRIORITY[pair[1].label], 0 if in_order else -ideas.heat(pair[0]), pair[0]["at"]))
@@ -167,13 +167,13 @@ def record(state: dict, platform: str, script_id: str, comment: dict, decision: 
         }  # fmt: skip
 
 
-def handle(post_id: str, platform: str, script: dict, comments: list, state: dict, connector, say, *, live: bool, texts: bool, room: int, sleep=time.sleep, url: str = "") -> Counter:
+def handle(post_id: str, platform: str, script: dict, comments: list, state: dict, connector, cities: dict, say, *, live: bool, texts: bool, room: int, sleep=time.sleep, url: str = "") -> Counter:
     """Applica le decisioni a un post. Senza connector o con live=False non invia niente."""
     empty = {"last_read": "", "seen": {}, "used": {}, "birthdays": {}, "replies": 0}
     post = state["posts"].setdefault(post_id, empty)
     post["last_read"] = c.now().isoformat()
     fresh = [x for x in comments if tag(platform, x["id"]) not in post["seen"]]
-    decisions, how, done = decide(fresh, script, post, load_cities(), room), mode(), Counter()
+    decisions, how, done = decide(fresh, script, post, cities, room), mode(), Counter()
     if how == "off":
         for d in [d for d in decisions if d.action in ("rispondi", "dopo")]:
             d.action, d.why = "salta", "risposte spente"
@@ -184,10 +184,12 @@ def handle(post_id: str, platform: str, script: dict, comments: list, state: dic
     for d in decisions:
         used = today(state, platform)
         try:
-            if d.action == "nascondi" and used["hide"] < DAY_LIMIT[platform]["hide"]:
-                if live:
+            if d.action == "nascondi":
+                if used["hide"] >= DAY_LIMIT[platform]["hide"]:
+                    d.action = "dopo"
+                elif live:
                     connector.hide(d.comment["id"])
-                used["hide"] += 1
+                used["hide"] += d.action == "nascondi"
             elif d.action == "rispondi" and how == "revisione":
                 state["pending"].append({"platform": platform, "post": post_id, "comment_id": d.comment["id"], "comment": ideas.anonymise(d.comment["text"]), "reply": d.reply.text, "at": c.now().isoformat()})
                 d.action = "proposta"
@@ -202,8 +204,8 @@ def handle(post_id: str, platform: str, script: dict, comments: list, state: dic
         except ApiError as exc:
             say(f"    {platform}: {mask(exc)}")
             if not exc.uncertain:  # esito incerto = forse è uscita: non si riprova, per non rispondere due volte
-                if exc.retry or exc.status in (401, 403):
-                    post["last_read"] = ""  # il prossimo giro riparte da qui
+                if exc.retry or exc.status in (401, 403):  # rete, permessi o quota finita: il resto aspetta il prossimo giro
+                    post["last_read"] = "" if exc.retry else post["last_read"]
                     done["errore"] += 1
                     break
                 d.action = "errore"
@@ -211,6 +213,7 @@ def handle(post_id: str, platform: str, script: dict, comments: list, state: dic
         done[d.verdict.label] += 1
         if d.action != "dopo":
             post["seen"][tag(platform, d.comment["id"])] = d.action
+            remember(Memory(post["used"], post["birthdays"]), d.reply if d.action in ("rispondi", "proposta") else Reply(birthday=d.reply.birthday))
         record(state, platform, script["id"], d.comment, d)
         doubt = disputes_data(d.comment["text"])
         if d.action in ("umano", "segnala") or doubt:
@@ -222,8 +225,11 @@ def handle(post_id: str, platform: str, script: dict, comments: list, state: dic
     return done
 
 
-def load_cities() -> dict:
-    return c.read_json(c.P.intel / "cities.json")
+def load_cities(scripts: dict) -> dict:
+    """Costi per città, più quelle che hanno già un video."""
+    book = c.read_json(c.P.intel / "cities.json")
+    topics = " ".join(s["topic"] for s in scripts.values() if s["replies"].get("cities"))
+    return {**book, "done": [city for city in book["recognised"] if re.search(rf"\b{re.escape(city)}\b", topics, re.I)]}
 
 
 def due_posts(state: dict, queue: dict) -> list:
@@ -252,7 +258,7 @@ def run(texts: bool = False, say=print, sleep=time.sleep) -> dict:
     """Commenti veri. In DRY_RUN legge e mostra, ma non scrive né online né su disco."""
     live, state = is_live(), load_state()
     queue, scripts = post_queue.load(), c.load_scripts()
-    connectors, room, fresh = {}, RUN_LIMIT, 0
+    connectors, room, fresh, cities = {}, RUN_LIMIT, 0, load_cities(scripts)
     for platform in PLATFORMS:
         connector = CONNECTORS[platform]()
         if platform in credentials.active_platforms() and not connector.missing():
@@ -268,7 +274,7 @@ def run(texts: bool = False, say=print, sleep=time.sleep) -> dict:
         except ApiError as exc:
             say(f"  {name}: commenti non letti, {mask(exc)}")
             continue
-        done = handle(item["id"], item["platform"], script, comments, state, connector, say, live=live, texts=texts, room=room, sleep=sleep, url=item["url"] or "")
+        done = handle(item["id"], item["platform"], script, comments, state, connector, cities, say, live=live, texts=texts, room=room, sleep=sleep, url=item["url"] or "")
         room -= done["rispondi"]
         fresh += sum(done[k] for k in PRIORITY)
         say(report(name, done))
@@ -290,10 +296,11 @@ def run_mock(say=print, texts: bool = True) -> dict:
     """Stesso giro sui commenti finti: mostra testi e idee, non tocca né le piattaforme né gli script."""
     data = c.read_json(Path(__file__).with_name("mock_comments.json"))
     state, scripts = {"posts": {}, "voices": {}, "pending": [], "human": [], "day": {}}, c.load_scripts()
+    cities = load_cities(scripts)
     for post in data["posts"]:
         comments = [{"id": str(n), "text": t, "likes": likes, "replies": replies, "at": (c.now() - timedelta(minutes=9 * n)).isoformat(), "answered": False, "hidden": False} for n, (t, likes, replies) in enumerate(post["comments"])]
         say(f"  {post['content_id']} {c.PLATFORM_NAMES[post['platform']]}")
-        done = handle(post["id"], post["platform"], scripts[post["content_id"]], comments, state, None, say, live=False, texts=texts, room=POST_LIMIT)
+        done = handle(post["id"], post["platform"], scripts[post["content_id"]], comments, state, None, cities, say, live=False, texts=texts, room=POST_LIMIT)
         say(report("totale", done) + "\n")
     doc = ideas.collect(list(state["voices"].values()), scripts, "MOCK_ONLY")
     for idea in doc["ideas"]:
@@ -319,7 +326,7 @@ def approve(which: list, say=print, sleep=time.sleep) -> int:
     kept, sent = [], 0
     connectors = {p: CONNECTORS[p]() for p in PLATFORMS}
     for n, row in enumerate(state["pending"], 1):
-        if n not in chosen:
+        if n not in chosen or connectors[row["platform"]].missing():
             kept.append(row)
             continue
         try:
@@ -343,7 +350,7 @@ def main(argv=None) -> int:
     one = sub.add_parser("giro", help="legge i commenti nuovi")
     one.add_argument("--mock", action="store_true", help="commenti finti, non serve nessuna chiave")
     one.add_argument("--testi", action="store_true", help="mostra i testi (non usarlo dove i log sono pubblici)")
-    sub.add_parser("da-leggere", help="commenti che aspettano una persona")
+    sub.add_parser("da-leggere", help="commenti che aspettano una persona").add_argument("--fatto", action="store_true", help="svuota l'elenco dopo averlo letto")
     sub.add_parser("risposte", help="risposte proposte in modalità revisione")
     sub.add_parser("approva", help="invia le risposte proposte").add_argument("numeri", nargs="+")
     args = ap.parse_args(argv)
@@ -356,8 +363,12 @@ def main(argv=None) -> int:
             with post_queue.Lock():
                 run(args.testi)
         elif args.cmd == "da-leggere":
-            rows = load_state()["human"]
-            print("\n".join(f"{r['at'][:16]}  {r['why']}\n    «{r['text']}»  {r['url']}" for r in rows) or "niente da leggere")
+            with post_queue.Lock():
+                state = load_state()
+                print("\n".join(f"{r['at'][:16]}  {r['why']}\n    «{r['text']}»  {r['url']}" for r in state["human"]) or "niente da leggere")
+                if args.fatto:
+                    state["human"] = []
+                    save_state(state)
         elif args.cmd == "risposte":
             print("\n".join(f"{n}. «{r['comment']}»\n   → {r['reply']}" for n, r in enumerate(load_state()["pending"], 1)) or "nessuna risposta in attesa")
         elif args.cmd == "approva":

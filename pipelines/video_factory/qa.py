@@ -39,9 +39,14 @@ def probe(path) -> dict:
     }
 
 
-def _intervals(path, option: str, filt: str, pattern: str) -> list:
+def _longest(path, option: str, filt: str, name: str, total: float) -> float:
+    """Il tratto più lungo trovato da freezedetect o silencedetect, in secondi."""
     run = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), option, filt, "-f", "null", "-"], capture_output=True, text=True)
-    return [float(x) for x in re.findall(pattern, run.stderr)]
+    found = [float(x) for x in re.findall(rf"{name}_duration: ([\d.]+)", run.stderr)]
+    starts = re.findall(rf"{name}_start: (-?[\d.]+)", run.stderr)
+    if len(starts) > len(found):  # dura fino alla fine del file: ffmpeg non ne stampa la durata
+        found.append(total - float(starts[-1]))
+    return max(found, default=0.0)
 
 
 def check(path, fmt: str, loudness: dict | None = None) -> dict:
@@ -57,10 +62,10 @@ def check(path, fmt: str, loudness: dict | None = None) -> dict:
     low, high = DURATION_RANGE[fmt]
     if not low - 3 <= info["duration_s"] <= high + 4:
         warnings.append(f"durata {info['duration_s']} s fuori dalla fascia del format ({low}-{high})")
-    freeze = max(_intervals(path, "-vf", "freezedetect=n=0.0006:d=1", r"freeze_duration: ([\d.]+)"), default=0.0)
+    freeze = _longest(path, "-vf", "freezedetect=n=0.0006:d=1", "freeze", info["duration_s"])
     if freeze > MAX_FREEZE_S:
         errors.append(f"immagine ferma per {freeze:.1f} s, massimo {MAX_FREEZE_S}")
-    silence = max(_intervals(path, "-af", "silencedetect=n=-45dB:d=0.4", r"silence_duration: ([\d.]+)"), default=0.0)
+    silence = _longest(path, "-af", "silencedetect=n=-45dB:d=0.4", "silence", info["duration_s"])
     if silence > MAX_SILENCE_S:
         errors.append(f"silenzio di {silence:.1f} s, massimo {MAX_SILENCE_S}")
     if loudness:

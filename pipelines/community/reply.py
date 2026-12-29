@@ -85,6 +85,16 @@ def find_city(text: str, cities: dict) -> str:
     return ""
 
 
+def asked_city(text: str, script: dict, cities: dict) -> str:
+    """La città chiesta. Sotto un video che parla d'altro vale solo se il commento è la richiesta:
+    «Bologna!», «fate Napoli». Lì ci porta la storia «Quale città facciamo?»."""
+    name = find_city(text, cities)
+    if not name or name in cities.get("done", ()) or clean(name) in clean(script["topic"]):
+        return ""
+    direct = len(text.split()) <= 3 or re.search(r"\b(fate|fai|facci\w*|prossim\w)\b", text)
+    return name if script["replies"].get("cities") or direct else ""
+
+
 def find_birthday(text: str) -> str:
     found = re.search(r"\b(\d{1,2})(?:°|º)? ?(" + "|".join(c.MONTHS) + r")\b", text) or re.search(r"\b(\d{1,2})[/.-](\d{1,2})\b", text)
     if not found:
@@ -116,11 +126,9 @@ def _options(verdict: Verdict, text: str, script: dict, memory: Memory, cities: 
         if shown is not None:
             reply.side = reply.side or rule.get("side", "")
             out += [(rule["about"], say, shown) for say in rule["say"]]
-    if bank.get("cities"):
-        reply.city = find_city(text, cities)
-        if reply.city and clean(reply.city) not in clean(script["topic"]):  # altra città: i conti di questo video non valgono
-            return [("città", say, {"c": reply.city}) for say in CITY]
-        reply.city = ""
+    reply.city = asked_city(text, script, cities)
+    if reply.city:  # altra città: i conti di questo video non valgono
+        return [("città", say, {"c": reply.city}) for say in CITY]
     if out or verdict.label == QUESTION:
         return out
     if verdict.label == PRAISE:

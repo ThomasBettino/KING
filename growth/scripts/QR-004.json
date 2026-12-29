@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.500 € AL MESE A MILANO",
+  "stock_query": "milan city street tram",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

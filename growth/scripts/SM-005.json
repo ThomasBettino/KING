@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "EURO DI BENZINA",
+  "stock_query": "gas station fuel pump night",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

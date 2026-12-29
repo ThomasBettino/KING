@@ -16,7 +16,7 @@ import re
 from pipelines import common as c
 
 METRICS = (
-    "views", "reach", "skip_rate_3s", "retention", "completion_rate", "non_follower_reach_share",
+    "views", "reach", "audience", "skip_rate_3s", "retention", "completion_rate", "non_follower_reach_share",
     "likes_per_reach", "comments_per_reach", "shares_per_reach", "saves_per_reach", "payoff_loss_per_s", "duration_s",
 )  # fmt: skip
 _COMPARE = {ast.Gt: operator.gt, ast.Lt: operator.lt, ast.GtE: operator.ge, ast.LtE: operator.le, ast.Eq: operator.eq, ast.NotEq: operator.ne}

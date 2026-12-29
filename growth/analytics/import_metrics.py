@@ -145,7 +145,8 @@ def load(dataset: str) -> list:
 
 
 def add_real(rows: list) -> tuple:
-    """Unisce ai dati veri: per ogni post vale la rilevazione più recente."""
+    """Unisce ai dati veri: per ogni post vale la rilevazione più recente, ma un campo vuoto non cancella quello che c'era.
+    Così i numeri presi dall'API e quelli copiati a mano si completano."""
     if any(r["dataset"] != "REAL" for r in rows):
         raise MetricsError("righe MOCK_ONLY: non possono entrare fra i dati veri")
     store = c.read_json(c.P.metrics_real) if c.P.metrics_real.exists() else {"schema_version": "2026.1", "posts": []}
@@ -156,7 +157,7 @@ def add_real(rows: list) -> tuple:
         if old and old["captured_at"] >= row["captured_at"]:
             continue
         new, updated = new + (old is None), updated + (old is not None)
-        known[row["post_id"]] = row
+        known[row["post_id"]] = {**(old or {}), **{k: v for k, v in row.items() if v not in (None, "", []) or k not in (old or {})}}
     store["posts"] = sorted(known.values(), key=lambda x: (x["published_at"], x["post_id"]))
     c.write_json(c.P.metrics_real, store)
     return new, updated

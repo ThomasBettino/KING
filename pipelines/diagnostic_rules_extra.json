@@ -32,10 +32,10 @@
     {
       "id": "LOW_DISTRIBUTION",
       "stage": "distribuzione",
-      "condition": "reach < median_reach * 0.4 AND skip_rate_3s <= median_skip_rate_3s",
+      "condition": "audience < median_audience * 0.4 AND skip_rate_3s <= median_skip_rate_3s",
       "root_cause": "Pochi l'hanno visto, e chi l'ha visto non è scappato: il problema viene prima del video",
       "action": "audit_account_status_and_originality",
-      "why": "COLD_START_STALL guarda la quota di non follower: su un account nuovo è quasi sempre sopra il 50%, quindi non scatta mai."
+      "why": "COLD_START_STALL guarda la quota di non follower: su un account nuovo è quasi sempre sopra il 50%, quindi non scatta mai. audience è la reach o, dove la piattaforma non la dà, le views."
     },
     {
       "id": "HOOK_OVER_LIMIT",
@@ -83,7 +83,7 @@
     },
     "audit_account_status_and_originality": {
       "do": "Controllare Stato dell'account (Instagram), Controllo account (TikTok), Restrizioni (YouTube Studio), filigrane e doppioni. Non toccare il contenuto finché non è chiarito.",
-      "metric": "reach",
+      "metric": "audience",
       "direction": "su",
       "ratio": 1.5
     },

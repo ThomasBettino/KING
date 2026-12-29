@@ -13,7 +13,7 @@ from pipelines.community import followups
 from pipelines.community.classify import DEBATE, QUESTION, clean
 
 LEAD_DAYS = 3  # anticipo minimo fra script generato e uscita: il tempo di rileggerlo
-MAX_NEW_TOPICS = 5  # argomenti nuovi in backlog a ogni giro
+MAX_OPEN_TOPICS = 20  # argomenti nati dai commenti e non ancora scritti: oltre, il backlog diventa rumore
 STOP = set(
     "a ad al alla allo ai alle anche ancora avere ci che chi come con cosa da dal dalla dei del della delle di dire e ed era essere fa fare fate gli ha hai hanno ho i il in io la le lei lo loro lui ma me meno mi mio molto ne nel "
     "nella no noi non o ogni per perche piu poi puo quale quando quanti quanto quello questa questo qui se sei senza si sia siamo solo sono sta su sul sulla te ti tra tu tua tuo tutti tutto un una uno va vi voi video "
@@ -150,10 +150,16 @@ def grow(doc: dict, post_urls: dict, say=print) -> list:
 
 
 def add_topics(doc: dict, scripts: dict, backlog: dict, say) -> None:
-    """Le altre idee diventano argomenti: li scrive una persona, perché servono dati con una fonte."""
-    known = {t.get("idea_id") for t in backlog.values()}
+    """Le altre idee, dalla più forte, diventano argomenti: servono dati con una fonte, quindi non si scrivono da sole."""
+    known = {key: t["id"] for t in backlog.values() if t.get("from_comment") for key in (t["idea_id"], t["hook_seed"])}
+    room = MAX_OPEN_TOPICS - len({i for i in known.values() if i not in scripts})
     new = []
-    for idea in [i for i in doc["ideas"] if i["id"].startswith("tema-") and i["id"] not in known][:MAX_NEW_TOPICS]:
+    for idea in [i for i in doc["ideas"] if i["id"].startswith("tema-")]:
+        seen = known.get(idea["id"]) or known.get(idea["title"])
+        if seen or room <= 0:
+            idea["next"] = f"già in backlog come {seen}" if seen else "in attesa: ci sono già troppi argomenti da scrivere"
+            continue
+        room -= 1
         base = scripts[idea["from"][0]]
         ident = next_id(idea["format"], scripts, backlog)
         topic = {

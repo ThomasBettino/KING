@@ -1,0 +1,137 @@
+"""Kill switch: tre fallimenti di fila chiudono un format e spostano i suoi slot. I dubbi non contano come fallimenti."""
+from __future__ import annotations
+
+import contextlib
+import io
+
+from growth.analytics import import_metrics
+from pipelines import build_calendar
+from pipelines import common as c
+from pipelines import kill_switch, mock_metrics, rules
+from pipelines.autoposter import post_queue
+from pipelines.tests.helpers import Sandbox
+
+
+def quiet(*args, **kwargs):
+    pass
+
+
+class KillSwitch(Sandbox):
+    now = "2027-01-22T22:00:00"
+
+    def setUp(self):
+        super().setUp()
+        self.limits = c.load_thresholds()
+
+    def write_scripts(self) -> None:
+        """Completa gli argomenti del backlog con copie degli script pronti: servono 15 giorni di dati finti."""
+        scripts = c.load_scripts()
+        for ident, topic in c.load_backlog().items():
+            if ident not in scripts:
+                scripts[ident] = {**scripts[{"QR": "QR-001", "SM": "SM-001", "CR": "CR-001"}[ident[:2]]], "id": ident, "title": topic["title"]}
+        self.scripts = scripts
+
+    def feed(self, until: str, **quality) -> None:
+        """Dati «veri» generati qui: quality["SM"] = 0.5 dimezza quota guardata e condivisioni di quel format."""
+        self.write_scripts()
+        rows, _ = mock_metrics.generate(c.read_json(c.P.calendar / "2027-01.json"), self.scripts, until, seed=3)
+        for row in rows:
+            factor = quality.get(row["content_id"][:2], 1.0)
+            row.update(dataset="REAL", eligibility_flags="", avg_watch_s=round(float(row["avg_watch_s"]) * factor, 2), shares=round(int(row["shares"]) * factor**2))
+        import_metrics.add_real([import_metrics.normalise(r) for r in rows])
+
+    def run_switch(self, write=True) -> str:
+        said = []
+        kill_switch.run("REAL", write, said.append)
+        return "\n".join(said)
+
+    def life(self, *statuses) -> dict:
+        tests = [{"from": f"2027-01-{n:02d}", "status": s} for n, s in enumerate(statuses, 1)]
+        return kill_switch.life(tests, self.limits, rules.load()["deprecate_after"])
+
+    def test_regola_dei_tre_fallimenti(self):
+        self.assertEqual(self.life("KILL", "KILL")["status"], "ACTIVE")
+        self.assertEqual(self.life("KILL", "KILL", "KILL")["status"], "DEPRECATED")
+        self.assertEqual(self.life("KILL", "KILL", "ITERATE", "KILL")["status"], "ACTIVE", "un test non fallito azzera la serie")
+        self.assertEqual(self.life("KILL", "INSUFFICIENT", "KILL", "INSUFFICIENT", "KILL")["status"], "DEPRECATED", "i dati insufficienti non azzerano e non contano")
+        self.assertEqual(self.life("KILL", "INSUFFICIENT", "INSUFFICIENT", "KILL")["fail_streak"], 2)
+        self.assertEqual(self.life("KILL", "KILL", "KILL", "WIN")["status"], "DEPRECATED", "chiuso resta chiuso")
+
+    def test_scale_e_format_fermi(self):
+        self.assertEqual(self.life("WIN", "ITERATE", "WIN")["status"], "SCALE")
+        self.assertEqual(self.life("WIN", "WIN", "ITERATE", "KILL")["status"], "ACTIVE")
+        self.assertEqual(self.life(*["ITERATE"] * 5)["status"], "DEPRECATED", "cinque test senza un WIN")
+
+    def test_un_format_debole_viene_chiuso_e_i_suoi_slot_passano_al_migliore(self):
+        self.feed("2027-01-19", SM=0.45)
+        before = c.read_json(c.P.calendar / "2027-01.json")
+        text = self.run_switch()
+        registry = c.read_json(c.P.registry)
+        self.assertEqual(registry["formats"]["SM"]["status"], "DEPRECATED", text)
+        self.assertEqual({registry["formats"][f]["status"] for f in ("QR", "CR")} - {"ACTIVE", "SCALE"}, set())
+        after = c.read_json(c.P.calendar / "2027-01.json")
+        self.assertEqual(before["days"][:22], after["days"][:22], "i giorni passati e oggi non si toccano")
+        left = [s for d in after["days"][22:] for s in d["slots"] if s.get("format") == "SM"]
+        self.assertEqual(left, [])
+        moved = [s for d in after["days"][22:] for s in d["slots"] if s.get("reallocated_from")]
+        self.assertGreater(len(moved), 3)
+        self.assertEqual({s["reallocated_from"]["format"] for s in moved}, {"SM"})
+        self.assertEqual(build_calendar.check(after, c.load_scripts(), c.load_backlog()), [])
+        self.assertTrue(any("DEPRECATED" in e["event"] for e in registry["log"]))
+        self.assertGreaterEqual(len(list(c.P.reports.glob("postmortem_*.md"))), 3)
+        self.assertEqual(self.run_switch().count("esce, entra"), 0, "la seconda passata non sposta altro")
+
+    def test_prova_non_scrive(self):
+        self.feed("2027-01-19", SM=0.45)
+        files = c.P.registry, c.P.calendar / "2027-01.json", c.P.backlog
+        before = [f.read_bytes() for f in files]
+        self.assertIn("DEPRECATED", self.run_switch(write=False))
+        self.assertEqual(before, [f.read_bytes() for f in files])
+
+    def test_slot_gia_consegnati_restano(self):
+        self.feed("2027-01-19", SM=0.45)
+        calendar = c.read_json(c.P.calendar / "2027-01.json")
+        day, slot = next((d, s) for d in calendar["days"][22:] for s in d["slots"] if s.get("format") == "SM")
+        ident = c.post_id(day["date"], "youtube", slot["content_id"], "A")
+        queue = post_queue.load()
+        queue["items"][ident] = {**post_queue.new_item(ident, "youtube", slot["content_id"], "A", f"{day['date']}T17:30:00+01:00"), "status": "scheduled"}
+        post_queue.save(queue)
+        self.run_switch()
+        after = next(d for d in c.read_json(c.P.calendar / "2027-01.json")["days"] if d["date"] == day["date"])
+        self.assertIn(slot["content_id"], [s.get("content_id") for s in after["slots"]])
+
+    def test_pochi_dati_nessun_verdetto(self):
+        self.feed("2027-01-19", SM=0.45)
+        store = c.read_json(c.P.metrics_real)
+        for row in store["posts"]:
+            row["views"] = row["reach"] = 60
+        c.write_json(c.P.metrics_real, store)
+        self.run_switch()
+        registry = c.read_json(c.P.registry)
+        self.assertEqual({t["status"] for t in registry["tests"]} & set(kill_switch.DECIDED), set())
+        self.assertEqual({f["status"] for f in registry["formats"].values()}, {"ACTIVE"})
+
+    def test_account_tutto_debole(self):
+        """Se va male tutto, la mediana non lo vede: ci pensa il limite assoluto."""
+        self.feed("2027-01-19", QR=0.35, SM=0.35, CR=0.35)
+        self.run_switch()
+        registry = c.read_json(c.P.registry)
+        decided = [t for t in registry["tests"] if t["status"] in kill_switch.DECIDED]
+        self.assertTrue(decided)
+        self.assertEqual({t["status"] for t in decided}, {"KILL"})
+        self.assertIn("limite assoluto", decided[0]["result"]["reason"])
+
+    def test_senza_dati_o_con_dati_finti_non_cambia_niente(self):
+        files = c.P.registry, c.P.calendar / "2027-01.json", c.P.backlog
+        before = [f.read_bytes() for f in files]
+        self.assertIn("Nessun dato vero", self.run_switch())
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(kill_switch.main(["--mock"]), 0)
+        self.assertEqual(before, [f.read_bytes() for f in files])
+
+    def test_quanto_spesso_sbaglia(self):
+        rows = {r["quality"]: r for r in kill_switch.simulate(self.limits, 3, runs=600)}
+        self.assertLess(rows[1.0]["killed"], 0.03, "un format nella media quasi mai chiuso per errore")
+        self.assertGreater(rows[0.6]["killed"], 0.75)
+        self.assertEqual(rows[0.6]["scaled"], 0)
+        self.assertGreater(rows[1.5]["scaled"], 0.7)

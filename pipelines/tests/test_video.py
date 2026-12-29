@@ -1,0 +1,315 @@
+"""Fabbrica video: tempi, sottotitoli, zone sicure, clip di sfondo e un render vero in miniatura."""
+from __future__ import annotations
+
+import copy
+import os
+import subprocess
+import unittest
+from unittest import mock
+
+import numpy as np
+from PIL import ImageDraw
+
+from pipelines import common as c
+from pipelines import validate
+from pipelines.tests.helpers import FakeApi, Sandbox
+from pipelines.video_factory import captions, factory, qa, scenes, sound, stock, voice
+
+
+class Tone(voice.Engine):
+    """Voce finta e ripetibile: una nota per parola, con i tempi esatti."""
+
+    name = "prova"
+    licence = "suono generato dal test"
+    voices = {"n": "n", "f": "f", "m": "m"}
+
+    def speak(self, text, role):
+        parts, events, clock = [], [], 0.0
+        for word in text.split():
+            length = c.syllables(word) / 6.6
+            t = np.arange(int(length * voice.RATE)) / voice.RATE
+            parts.append(np.sin(2 * np.pi * {"n": 180, "f": 240, "m": 120}[role] * t) * 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 6.6 * t)))
+            events.append((word, clock, clock + length))
+            clock += len(t) / voice.RATE
+        return np.concatenate(parts).astype(np.float32), events
+
+
+class ToneSandbox(Sandbox):
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch.dict(voice.ENGINES, {"prova": Tone}, clear=True)
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def beats(self, script, hook="A"):
+        beats, said, _ = factory.speak(script, hook, "auto")
+        factory.retime(beats, said)
+        return beats
+
+
+class Voice(ToneSandbox):
+    def test_silenzi_tagliati_e_parole_spostate(self):
+        rate = voice.RATE
+        tone = np.sin(2 * np.pi * 200 * np.arange(rate) / rate).astype(np.float32) * 0.5
+        quiet = np.zeros(rate, dtype=np.float32)
+        raw = voice.Speech(np.concatenate([quiet, tone, quiet, tone, quiet]), [voice.Word("uno", 1.0, 2.0), voice.Word("due", 3.0, 4.0)], "motore")
+        cut = voice.trim_silence(raw)
+        self.assertAlmostEqual(cut.seconds, 2.0 + voice.KEEP_PAUSE + 0.09, delta=0.03)
+        self.assertAlmostEqual(cut.words[1].start - cut.words[0].end, voice.KEEP_PAUSE, delta=0.03)
+        with self.assertRaises(voice.VoiceError):
+            voice.trim_silence(voice.Speech(quiet))
+
+    def test_numeri_letti_e_numeri_scritti(self):
+        events = [("ne", 0.0, 0.2), ("restano", 0.2, 0.7), ("ottomila", 0.7, 1.3), ("sessantacinque", 1.3, 2.0), ("euro", 2.0, 2.3)]
+        words = voice.map_events("Ne restano 8.065 euro.", events)
+        self.assertEqual([w.text for w in words], ["Ne", "restano", "8.065", "euro."])
+        self.assertAlmostEqual(words[2].start, 0.7, delta=0.05)
+        self.assertAlmostEqual(words[2].end, 2.0, delta=0.05)
+        self.assertEqual(voice.map_events("Una frase del tutto diversa e molto più lunga di quella che il motore ha letto davvero", events), [], "se non combacia non si inventa")
+
+    def test_senza_tempi_dal_motore(self):
+        samples = np.concatenate([np.zeros(4800), np.sin(np.arange(voice.RATE * 2) / 40) * 0.4]).astype(np.float32)
+        words = voice.estimate_words("Restano solo 238 euro", samples)
+        self.assertEqual(len(words), 4)
+        self.assertTrue(all(a.end <= b.start + 0.02 for a, b in zip(words, words[1:])))
+        self.assertGreater(words[2].end - words[2].start, words[1].end - words[1].start, "un numero lungo da leggere occupa più tempo")
+
+    def test_motore_che_si_blocca(self):
+        class Broken(Tone):
+            name = "rotto"
+
+            def speak(self, text, role):
+                raise OSError("servizio irraggiungibile")
+
+        with mock.patch.dict(voice.ENGINES, {"rotto": Broken, "prova": Tone}, clear=True), mock.patch("builtins.print"):
+            _, _, info = factory.speak(c.load_scripts()["QR-001"], "A", "auto")
+        self.assertEqual(info["engine"], "prova")
+        self.assertIn("servizio irraggiungibile", info["skipped"][0])
+        with mock.patch.dict(voice.ENGINES, {"rotto": Broken}, clear=True), mock.patch("builtins.print"), self.assertRaises(voice.VoiceError):
+            factory.speak(c.load_scripts()["QR-001"], "A", "auto")
+
+    def test_voce_registrata_vince(self):
+        script = c.load_scripts()["QR-001"]
+        texts = [b["voice"] for b in c.timeline(script, "A")]
+        c.P.voice.mkdir(parents=True)
+        engine = Tone()
+        voice.write_wav(c.P.voice / "QR-001_hookA.wav", engine.speak(c.spoken(texts[0]), "n")[0])
+        gap = np.zeros(voice.RATE // 4)
+        voice.write_wav(c.P.voice / "QR-001_corpo.wav", np.concatenate([x for t in texts[1:] for x in (engine.speak(c.spoken(t), "n")[0], gap)]))
+        beats, said, info = factory.speak(script, "A", "auto")
+        self.assertEqual((info["engine"], info["synthetic"], len(said)), ("voce registrata", False, len(beats)))
+        expected = [c.syllables(t) / 6.6 for t in texts]
+        for speech, length in zip(said, expected):
+            self.assertAlmostEqual(speech.seconds, length, delta=0.6)
+
+
+class Captions(ToneSandbox):
+    def test_parola_per_parola_in_tutti_gli_script(self):
+        for sid, script in c.load_scripts().items():
+            beats = self.beats(script)
+            for beat in beats:
+                self.assertEqual(" ".join(w["text"] for w in beat["words"]), " ".join(beat["voice"].split()), sid)
+                for chunk in beat["chunks"]:
+                    self.assertLessEqual(len(chunk["words"]), 3)
+                    self.assertTrue(len(chunk["text"]) <= 19 or len(chunk["words"]) == 1, chunk["text"])
+                    self.assertLessEqual(chunk["end"], beat["end"] + 0.001)
+                for a, b in zip(beat["chunks"], beat["chunks"][1:]):
+                    self.assertEqual(a["end"], b["start"], "niente sfarfallio")
+            for a, b in zip(beats, beats[1:]):
+                self.assertEqual(a["end"], b["start"])
+
+    def test_mai_piu_di_4_secondi_uguali(self):
+        for sid, script in c.load_scripts().items():
+            for hook in c.HOOKS:
+                beats = self.beats(script, hook)
+                marks = scenes.cuts(beats) + [beats[-1]["end"]]
+                self.assertLessEqual(max(b - a for a, b in zip(marks, marks[1:])), 4.0, (sid, hook))
+
+    def test_srt(self):
+        text = captions.srt(self.beats(c.load_scripts()["QR-001"]))
+        blocks = text.strip().split("\n\n")
+        self.assertEqual(len(blocks), len(c.timeline(c.load_scripts()["QR-001"], "A")))
+        self.assertRegex(blocks[0], r"^1\n00:00:00,\d{3} --> 00:00:0\d,\d{3}\n")
+        self.assertEqual(captions._stamp(3661.5), "01:01:01,500")
+
+
+class SafeZone(ToneSandbox):
+    def test_ogni_testo_sta_nella_zona_sicura(self):
+        """Tutti i testi di tutti gli script, tutti gli hook: dentro x 60-960 e y 160-1540."""
+        left, top, right, bottom = scenes.SAFE[0], scenes.SAFE[1], scenes.SAFE[2], 1540
+        seen, real = [], ImageDraw.ImageDraw.text
+
+        def spy(draw, xy, text, *args, **kwargs):
+            if draw._image.size == (scenes.W, scenes.H):
+                seen.append((draw.textbbox(xy, text, font=kwargs["font"], anchor=kwargs.get("anchor")), text))
+            return real(draw, xy, text, *args, **kwargs)
+
+        shots = 0
+        with mock.patch.object(ImageDraw.ImageDraw, "text", spy), mock.patch.object(scenes.Scene, "_finish", lambda self, img, t: img):
+            for sid, script in c.load_scripts().items():
+                for hook in c.HOOKS:
+                    beats = self.beats(script, hook)
+                    scene = scenes.Scene(script, hook, beats)
+                    for beat in beats if hook == "A" else beats[:1]:
+                        seen.clear()
+                        scene.frame(beat["end"] - 0.6 if beat["role"] == "cta" else beat["end"] - 0.05)
+                        shots += 1
+                        self.assertTrue(seen)
+                        for (x0, y0, x1, y1), text in seen:
+                            self.assertTrue(x0 >= left - 12 and x1 <= right + 12 and y0 >= top - 12 and y1 <= bottom, (sid, hook, beat["role"], text, (x0, y0, x1, y1)))
+        self.assertGreater(shots, 120)
+
+    def test_primo_fotogramma_gia_leggibile(self):
+        """Al fotogramma 0 la prima riga dell'hook c'è già: niente dissolvenze dal nero."""
+        for sid in ("QR-001", "SM-001", "CR-001"):
+            script = c.load_scripts()[sid]
+            scene = scenes.Scene(script, "A", self.beats(script))
+            image = np.asarray(scene.frame(0.0).convert("L"), dtype=float)
+            self.assertGreater((image[240:900, 60:960] > 200).mean(), 0.03, sid)
+
+    def test_il_contatore_arriva_al_payoff(self):
+        for sid, script in c.load_scripts().items():
+            if script["format"] == "QR":
+                beats = self.beats(script)
+                scene = scenes.Scene(script, "A", beats)
+                payoff = next(b for b in beats if b["role"] == "payoff")
+                self.assertEqual(round(scene._value(payoff["start"] + 0.01)), script["data"]["end"], sid)
+                self.assertEqual(scene._value(0), script["data"]["start"])
+
+
+class Stock(ToneSandbox):
+    def setUp(self):
+        super().setUp()
+        self.api = FakeApi()
+        self.addCleanup(self.api.close)
+        for name, path in (("PEXELS", "/pexels"), ("PIXABAY", "/pixabay")):
+            patch = mock.patch.object(stock, name, self.api.url + path)
+            patch.start()
+            self.addCleanup(patch.stop)
+        self.api.on("GET", "/clip/\\w+", {"clip": "finta"})
+
+    def files(self, *sizes):
+        return [{"width": w, "height": h, "link": f"{self.api.url}/clip/{w}x{h}"} for w, h in sizes]
+
+    def test_senza_chiavi_nessuna_richiesta(self):
+        self.assertIsNone(stock.find_clip("milan tram"))
+        self.assertEqual(self.api.seen, [])
+
+    def test_pexels_sceglie_la_clip_verticale_giusta_e_la_scarica_una_volta(self):
+        os.environ["PEXELS_API_KEY"] = "pexels-key-0001"
+        videos = [
+            {"id": 1, "duration": 2, "url": "u1", "user": {"name": "a"}, "video_files": self.files((1080, 1920))},
+            {"id": 2, "duration": 9, "url": "u2", "user": {"name": "b"}, "video_files": self.files((3840, 2160), (720, 1100))},
+            {"id": 3, "duration": 9, "url": "https://www.pexels.com/video/3/", "user": {"name": "Ada"}, "video_files": self.files((720, 1280), (1080, 1920), (2160, 3840))},
+        ]
+        self.api.on("GET", "/pexels/videos/search", {"videos": videos})
+        clip = stock.find_clip("milan tram")
+        self.assertEqual((clip["id"], clip["url"].rsplit("/", 1)[1], clip["author"]), (3, "1080x1920", "Ada"))
+        request = self.api.calls("GET", "/pexels/videos/search")[0]
+        self.assertEqual((request.headers["Authorization"], request.query["orientation"], request.query["query"]), ("pexels-key-0001", "portrait", "milan tram"))
+        stock.find_clip("milan tram")
+        self.assertEqual(len(self.api.calls("GET", "/clip/1080x1920")), 1)
+
+    def test_se_pexels_non_va_si_prova_pixabay(self):
+        os.environ.update(PEXELS_API_KEY="pexels-key-0001", PIXABAY_API_KEY="pixabay-key-01")
+        self.api.on("GET", "/pexels/videos/search", (429, {"error": "troppe richieste"}))
+        self.api.on("GET", "/pixabay/videos/", {"hits": [{"id": 5, "duration": 8, "pageURL": "https://pixabay.com/videos/id-5/", "user": "Bo", "videos": {"large": {"url": ""}, "medium": {"url": f"{self.api.url}/clip/medio"}}}]})
+        with mock.patch("builtins.print"):
+            self.assertEqual(stock.find_clip("gym")["provider"], "Pixabay")
+
+    def test_ogni_script_ha_parole_di_ricerca_e_la_fonte_va_nei_testi(self):
+        for sid, script in c.load_scripts().items():
+            self.assertRegex(script["stock_query"], r"^[a-z ]{8,50}$", sid)
+            credited = factory.with_credit(script["platforms"], {"author": "Ada", "provider": "Pexels", "page": "https://www.pexels.com/video/3/"})
+            rep = validate.Report()
+            for platform in validate.script_platforms(script):
+                validate.check_copy({"platforms": credited}, platform, rep)
+            self.assertEqual(rep.errors, [], sid)
+            if "youtube" in credited:
+                self.assertIn("Clip: Ada / Pexels https://www.pexels.com/video/3/", credited["youtube"]["description"])
+                self.assertNotIn("Pexels", script["platforms"]["youtube"]["description"])
+
+    def test_clip_corta_ripetuta_e_scurita(self):
+        clip = self.root / "clip.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=white:s=360x640:r=30:d=0.4", "-c:v", "libx264", "-preset", "ultrafast", str(clip)], check=True)
+        found = stock.Broll.extract(str(clip), str(self.root / "frames"), 1.0, 30)
+        self.assertEqual(found.count, 30)
+        frame = np.asarray(found.frame(29))
+        self.assertEqual(frame.shape, (1920, 1080, 3))
+        self.assertLess(frame.mean(), 115, "il bianco diventa abbastanza scuro da leggerci sopra")
+        self.assertIsNone(found.frame(30))
+
+
+class Render(ToneSandbox):
+    def short_script(self) -> dict:
+        script = copy.deepcopy(c.load_scripts()["QR-001"])
+        drops = [b for b in script["body"] if b["role"] == "drop"][:2]
+        script["body"] = [script["body"][0], *drops]
+        script["data"]["end"] = script["data"]["start"] + sum(b["amount"] for b in drops)
+        return script
+
+    def test_da_script_a_file_pubblicabile(self):
+        script = self.short_script()
+        with mock.patch.object(validate, "check_script", return_value=validate.Report()):
+            meta = factory.build(script, "A", use_stock=False)
+        folder = factory.folder("QR-001", "A")
+        self.assertEqual({p.name for p in folder.iterdir()}, {"video.mp4", "cover.jpg", "captions.srt", "metadata.json"})
+        info = meta["file"]
+        self.assertEqual((info["width"], info["height"], info["fps"], info["video_codec"], info["pixel_format"], info["audio_codec"]), (1080, 1920, 30.0, "h264", "yuv420p", "aac"))
+        self.assertEqual((meta["publishable"], meta["blockers"], info["errors"]), (True, [], []))
+        self.assertAlmostEqual(meta["loudness"]["lufs"], -14, delta=1.0)
+        self.assertLess(meta["loudness"]["true_peak_db"], -0.5)
+        self.assertAlmostEqual(info["duration_s"], meta["beats"][-1]["end"], delta=0.1)
+        self.assertTrue(meta["ai_generated"])
+        self.assertEqual(qa.sha256(folder / "video.mp4"), info["sha256"])
+        self.assertTrue(factory.is_current(script, "A"))
+        changed = copy.deepcopy(script)
+        changed["payoff"]["voice"] += " Davvero."
+        self.assertFalse(factory.is_current(changed, "A"), "script cambiato: il video va rifatto")
+
+    def test_voce_di_prova_non_pubblicabile(self):
+        with mock.patch.object(Tone, "draft", True), mock.patch.object(validate, "check_script", return_value=validate.Report()), mock.patch.object(factory, "encode", self.fake_encode):
+            meta = factory.build(self.short_script(), "A", use_stock=False)
+        self.assertFalse(meta["publishable"])
+        self.assertIn("voce di prova", " ".join(meta["blockers"]))
+
+    @staticmethod
+    def fake_encode(make, args, total, fps, audio, out):
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s=1080x1920:r=30:d={total:.2f}", "-i", str(audio), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)], check=True)
+
+    def test_script_non_valido_non_si_produce(self):
+        script = copy.deepcopy(c.load_scripts()["QR-001"])
+        script["body"][1]["amount"] = -1
+        with self.assertRaisesRegex(ValueError, "non valido"):
+            factory.build(script, "A")
+        self.assertFalse(factory.folder("QR-001", "A").exists())
+
+
+class Quality(Sandbox):
+    def clip(self, video: str, audio: str = "sine=f=300:d=6", *extra) -> dict:
+        path = self.root / "prova.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", video, "-f", "lavfi", "-i", audio, "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", *extra, str(path)], check=True)
+        return qa.check(path, "QR")
+
+    def test_difetti_trovati(self):
+        cases = (
+            ("testsrc2=s=720x1280:r=30:d=6", "sine=f=300:d=6", "risoluzione 720x1280"),
+            ("color=gray:s=1080x1920:r=30:d=6", "sine=f=300:d=6", "immagine ferma"),
+            ("testsrc2=s=1080x1920:r=30:d=6", "anullsrc=d=6", "silenzio di"),
+            ("testsrc2=s=1080x1920:r=15:d=6", "sine=f=300:d=6", "servono 30-60"),
+        )
+        for video, audio, expected in cases:
+            self.assertIn(expected, " | ".join(self.clip(video, audio)["errors"]))
+
+
+class Sounds(unittest.TestCase):
+    def test_un_suono_per_ogni_taglio(self):
+        script = c.load_scripts()["QR-001"]
+        beats = c.timeline(script, "A")
+        cuts = scenes.cuts(beats)
+        found = [round(second, 2) for second, _ in sound.cues(beats, "QR", cuts)]
+        for cut in cuts:
+            self.assertTrue(any(abs(cut - second) <= 0.2 for second in found), cut)
+        for name in {name for _, name in sound.cues(beats, "QR", cuts)}:
+            self.assertLessEqual(np.max(np.abs(sound.effect(name))), 0.61)
+

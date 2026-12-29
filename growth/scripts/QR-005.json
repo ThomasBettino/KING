@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "MUTUO DA 200.000 €",
+  "stock_query": "house keys hand apartment",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

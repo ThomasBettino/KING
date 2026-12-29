@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "10.000 € SUL CONTO",
+  "stock_query": "euro banknotes close up dark",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

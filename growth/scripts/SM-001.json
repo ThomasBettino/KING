@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "ISCRITTI IN PALESTRA",
+  "stock_query": "empty gym treadmill",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

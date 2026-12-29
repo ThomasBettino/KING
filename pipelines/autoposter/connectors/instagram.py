@@ -19,6 +19,7 @@ class Instagram(Connector):
     required = ("META_ACCESS_TOKEN", "IG_USER_ID")
     api = f"https://graph.facebook.com/{VERSION}"
     upload_host = "rupload.facebook.com"
+    has_insights = True
     poll_seconds, poll_max = 5, 60
     _name = ""
 
@@ -107,6 +108,39 @@ class Instagram(Connector):
 
     def whoami(self):
         return "@" + self.username()
+
+    def find(self, url):
+        """Il link di un Reel non contiene l'id che serve all'API: si cerca fra gli ultimi pubblicati."""
+        code = super().find(url)
+        if self.missing() or not code:
+            return None
+        _, _, data = call("GET", f"{self.api}/{self.user}/media", params={"fields": "id,permalink", "limit": 50}, headers=self.headers())
+        return next((m["id"] for m in data.get("data", []) if super(Instagram, self).find(m.get("permalink", "")) == code), None)
+
+    # --- metriche: https://developers.facebook.com/documentation/instagram-platform/reference/instagram-media/insights ---
+
+    def insights(self, item, duration):
+        columns = {"views": "views", "reach": "reach", "likes": "likes", "comments": "comments", "shares": "shares", "saved": "saves", "ig_reels_avg_watch_time": "avg_watch_s", "reels_skip_rate": "skip_rate_3s_pct"}
+        found = {}
+        for asked in (list(columns), list(columns)[:-1]):  # lo skip è una metrica recente: se manca, le altre bastano
+            try:
+                _, _, data = call("GET", f"{self.api}/{item['remote_id']}/insights", params={"metric": ",".join(asked)}, headers=self.headers())
+            except ApiError as exc:
+                if exc.status == 400 and len(asked) == len(columns):
+                    continue
+                raise
+            for row in data.get("data", []):
+                value = (row.get("total_value") or (row.get("values") or [{}])[0]).get("value")
+                if value is not None:
+                    found[columns[row["name"]]] = value
+            break
+        if not found.get("views"):
+            return None
+        if found.get("avg_watch_s", 0) > duration * 10:  # in millisecondi
+            found["avg_watch_s"] = found["avg_watch_s"] / 1000
+        if 0 < found.get("skip_rate_3s_pct", 0) <= 1:  # scritto come frazione
+            found["skip_rate_3s_pct"] *= 100
+        return found
 
     # --- commenti ---
 

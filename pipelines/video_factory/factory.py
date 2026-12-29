@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import multiprocessing
@@ -132,6 +133,20 @@ def encode(make, args: tuple, total: float, fps: int, audio, out) -> None:
 
 # --- un video ------------------------------------------------------------------
 
+def with_credit(platforms: dict, clip: dict | None) -> dict:
+    """Pexels e Pixabay chiedono di citare la fonte della clip: la riga va in fondo ai testi."""
+    if not clip:
+        return platforms
+    out = copy.deepcopy(platforms)
+    for name, texts in out.items():
+        line = f"\n\nClip: {clip['author']} / {clip['provider']}"
+        if name == "youtube":
+            texts["description"] += f"{line} {clip['page']}"
+        elif name == "instagram":
+            texts["caption"] += line
+    return out
+
+
 def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True, fps: int = 30, out_dir=None) -> dict:
     """Produce la cartella del video e restituisce i metadati."""
     report = validate.check_script(script)
@@ -185,7 +200,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
             "loudness": loudness,
             "file": checks,
             "beats": [{"role": b["role"], "start": b["start"], "end": b["end"], "voice": b["voice"], "words": b["words"]} for b in beats],
-            "platforms": script["platforms"],
+            "platforms": with_credit(script["platforms"], clip),
         }
         out_dir.mkdir(parents=True, exist_ok=True)
         for name in ("video.mp4", "cover.jpg", "captions.srt"):

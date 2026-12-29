@@ -329,8 +329,7 @@ def edit(ident: str, change) -> int:
 
 def mark_published(item, url):
     item.update(url=url, published_at=c.now().isoformat(), in_flight=None, last_error=None, reasons=[])
-    last = url.rstrip("/").split("?")[0].rsplit("/", 1)[-1]
-    item["remote_id"] = item["remote_id"] or (last if item["platform"] != "instagram" else None)
+    item["remote_id"] = CONNECTORS[item["platform"]]().find(url)
     post_queue.move(item, "published", "a mano")
 
 

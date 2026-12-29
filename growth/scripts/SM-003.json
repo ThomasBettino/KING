@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "IMPRESE ANCORA APERTE",
+  "stock_query": "shop closed shutter street",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

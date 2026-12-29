@@ -1,0 +1,164 @@
+"""Script, calendario e validatore: i 15 pronti passano, gli errori tipici vengono fermati."""
+from __future__ import annotations
+
+import contextlib
+import copy
+import io
+import json
+import re
+
+from pipelines import build_calendar, validate
+from pipelines import common as c
+from pipelines.tests.helpers import Sandbox
+
+
+class Scripts(Sandbox):
+    def setUp(self):
+        super().setUp()
+        self.scripts = c.load_scripts()
+
+    def test_tutti_validi(self):
+        self.assertEqual(len(self.scripts), 15)
+        for sid, script in self.scripts.items():
+            self.assertEqual((sid, validate.check_script(script).errors), (sid, []))
+
+    def broken(self, sid: str, change) -> str:
+        script = copy.deepcopy(self.scripts[sid])
+        change(script)
+        return " | ".join(validate.check_script(script).errors)
+
+    def test_errori_fermati(self):
+        def put(path, value):
+            def change(script):
+                node = script
+                for key in path[:-1]:
+                    node = node[key]
+                node[path[-1]] = value
+
+            return change
+
+        cases = [
+            ("QR-001", put(["body", 1, "amount"], -1), "contatore arriva a"),
+            ("SM-001", put(["data", "end"], 41), "puntini finiscono a"),
+            ("QR-001", put(["hooks", "A", "voice"], "Ciao ragazzi, oggi parliamo di 100 euro"), "apertura lenta"),
+            ("QR-001", put(["hooks", "B", "pattern"], self.scripts["QR-001"]["hooks"]["A"]["pattern"]), "stesso pattern"),
+            ("QR-001", put(["cta", "voice"], "Tagga un amico che spende troppo?"), "richiesta esplicita di interazione"),
+            ("QR-001", put(["cta"], {"voice": "Ecco fatto.", "dur": 2.0, "screen": ["ECCO FATTO"]}), "non fa una domanda"),
+            ("QR-001", put(["payoff", "voice"], "Ti restano 7.777 euro, forse."), "numero senza origine"),
+            ("QR-001", put(["platforms", "youtube", "title"], "x" * 101), "titolo di 101"),
+            ("QR-001", put(["platforms", "tiktok", "hashtags"], ["#a"] * 6), "6 hashtag"),
+            ("QR-001", put(["platforms", "tiktok", "caption"], "Compra azioni adesso"), "consiglio d'investimento"),
+            ("QR-001", put(["niche"], "cucina"), "topic_mismatch"),
+            ("QR-001", put(["share_trigger"], {}), "motivo di condivisione"),
+            ("QR-001", put(["facts"], []), "nessuna fonte|numero senza origine"),
+            ("CR-002", put(["blocked_platforms"], []), "gioco o lotterie|mancano i testi"),
+        ]
+        for sid, change, expected in cases:
+            self.assertRegex(self.broken(sid, change), expected)
+
+    def test_non_svela_il_finale(self):
+        script = copy.deepcopy(self.scripts["QR-001"])
+        script["platforms"]["tiktok"]["caption"] = f"Alla fine restano {c.num_it(script['data']['end'])} euro"
+        self.assertIn("svela il numero", " | ".join(validate.check_script(script).errors))
+
+    def test_cambio_di_fonte_richiede_nuova_conferma(self):
+        script = self.scripts["QR-004"]
+        self.assertTrue(validate.facts_pending(script))
+        validate.confirm_facts(script)
+        self.assertEqual(validate.facts_pending(script), [])
+        fact = next(f for f in script["facts"] if f.get("recheck"))
+        fact["claim"] = fact["claim"].replace("39", "42")
+        self.assertEqual(len(validate.facts_pending(script)), 1)
+
+    def test_tre_hook_diversi_e_catalogo(self):
+        known = {p["id"] for p in c.read_json(c.P.intel / "hook_patterns.json")["patterns"]}
+        for script in self.scripts.values():
+            used = [h["pattern"] for h in script["hooks"].values()]
+            self.assertEqual(len(set(used)), 3)
+            self.assertLessEqual(set(used), known)
+
+    def test_calcoli_sicuri(self):
+        self.assertAlmostEqual(c.safe_eval("compleanno(23)"), 0.507, places=3)
+        self.assertAlmostEqual(c.safe_eval("rata(150000, 0.0367, 25)"), 765, delta=2)
+        for bad in ("__import__('os')", "(1).__class__", "open('x')", "round(1, ndigits=2)", "'a'*3"):
+            with self.assertRaises((ValueError, SyntaxError), msg=bad):
+                c.safe_eval(bad)
+
+    def test_comando(self):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(validate.main([]), 0)
+            self.assertEqual(validate.main(["QR-999"]), 2)
+            self.assertEqual(validate.main(["--json", "QR-001"]), 0)
+        self.assertIn("15 validi su 15", out.getvalue())
+
+
+class Calendar(Sandbox):
+    def setUp(self):
+        super().setUp()
+        self.calendar = c.read_json(c.P.calendar / "2027-01.json")
+
+    def test_gennaio(self):
+        self.assertEqual(build_calendar.check(self.calendar, c.load_scripts(), c.load_backlog()), [])
+        posts = list(c.iter_posts(self.calendar))
+        self.assertEqual((len(self.calendar["days"]), len(posts)), (31, 186))
+        self.assertEqual({(d["date"], p): 2 for d, _, p, _ in posts}, {(d["date"], p): sum(1 for a, _, b, _ in posts if a["date"] == d["date"] and b == p) for d, _, p, _ in posts})
+        self.assertTrue(all(len(d["stories"]) == 3 for d in self.calendar["days"]))
+
+    def test_la_prima_settimana_e_pronta(self):
+        self.assertEqual([s["status"] for d in self.calendar["days"][:7] for s in d["slots"]], ["SCRIPTED"] * 14)
+
+    def test_ogni_hook_passa_su_ogni_piattaforma(self):
+        for fmt in c.FORMATS:
+            seen = {(platform, post["hook"]) for _, slot, platform, post in c.iter_posts(self.calendar) if slot["format"] == fmt}
+            self.assertEqual(len(seen), 9, fmt)
+
+    def test_rigenerare_da_lo_stesso_calendario(self):
+        again = build_calendar.build("2027-01", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
+        self.assertEqual(again["days"], self.calendar["days"])
+
+    def test_errori_trovati(self):
+        def broken(change):
+            data = copy.deepcopy(self.calendar)
+            change(data["days"])
+            return " | ".join(build_calendar.check(data, c.load_scripts(), c.load_backlog()))
+
+        self.assertIn("giorni mancanti", broken(lambda d: d.pop()))
+        self.assertIn("già usato", broken(lambda d: d[1]["slots"][0].update(content_id=d[0]["slots"][0]["content_id"])))
+        self.assertIn("non esiste", broken(lambda d: d[1]["slots"][0].update(content_id="QR-999")))
+        self.assertIn("troppo vicini", broken(lambda d: d[0]["slots"][1]["posts"]["tiktok"].update(time="13:00")))
+        self.assertIn("tre storie", broken(lambda d: d[0]["stories"].pop()))
+        self.assertIn("lo script esiste", broken(lambda d: d[0]["slots"][0].update(status="TO_WRITE")))
+        self.assertIn("varianti sbilanciate", broken(lambda d: [s["posts"]["tiktok"].update(hook="A") for x in d for s in x["slots"] if s.get("format") == "QR"]))
+
+    def test_script_nuovo_anticipato(self):
+        script = {**c.load_scripts()["QR-001"], "id": "QR-013"}
+        c.write_json(c.P.scripts / "QR-013.json", script)
+        where = lambda cal, ident: next(d["date"] for d in cal["days"] for s in d["slots"] if s.get("content_id") == ident)  # noqa: E731
+        old = where(self.calendar, "QR-013")
+        day = build_calendar.bring_forward("QR-013", "2027-01-09")
+        after = c.read_json(c.P.calendar / "2027-01.json")
+        self.assertEqual(day, where(after, "QR-013"))
+        self.assertTrue("2027-01-09" <= day < old)
+        self.assertEqual(build_calendar.check(after, c.load_scripts(), c.load_backlog()), [])
+        ids = lambda cal: sorted(s["content_id"] for d in cal["days"] for s in d["slots"] if s.get("content_id"))  # noqa: E731
+        self.assertEqual(ids(after), ids(self.calendar), "si scambiano, nessun argomento si perde")
+        self.assertEqual(build_calendar.bring_forward("QR-013", "2027-01-20"), day, "non torna mai indietro")
+
+    def test_mese_senza_argomenti_si_ferma(self):
+        with self.assertRaisesRegex(ValueError, "argomenti finiti"):
+            build_calendar.build("2027-02", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), c.load_backlog())
+
+
+class Intelligence(Sandbox):
+    def test_json_leggibili_e_senza_segnaposto(self):
+        for path in [*c.P.growth.rglob("*.json"), *(c.REPO_ROOT / "pipelines").glob("*.json")]:
+            text = path.read_text(encoding="utf-8")
+            json.loads(text)
+            self.assertIsNone(re.search(r"\b(TODO|FIXME|lorem ipsum|xxx+)\b", text, re.I), path)
+
+    def test_backlog_completo(self):
+        need = ("title", "angle", "hook_seed", "comment_question", "send_to", "data_needed", "poll")
+        for ident, topic in c.load_backlog().items():
+            self.assertTrue(all(topic.get(k) for k in need), ident)
+            self.assertIn(topic["niche"], c.NICHES)

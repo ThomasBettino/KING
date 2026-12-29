@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 € PER IL TUO LAVORO",
+  "stock_query": "office worker laptop night",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "SCONTO 50%",
+  "stock_query": "shopping window sale street",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

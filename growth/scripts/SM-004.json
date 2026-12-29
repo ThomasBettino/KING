@@ -6,6 +6,7 @@
   "status": "pronto",
   "language": "it",
   "topic": "UFFICI CON DUE COMPLEANNI UGUALI",
+  "stock_query": "birthday candles office",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",

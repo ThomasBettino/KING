@@ -21,6 +21,8 @@ class YouTube(Connector):
     api = "https://www.googleapis.com/youtube/v3"
     upload = "https://www.googleapis.com/upload/youtube/v3"
     token_url = "https://oauth2.googleapis.com/token"
+    analytics = "https://youtubeanalytics.googleapis.com/v2"
+    has_insights = True
     _token = ("", 0.0)
     _channel = ""
 
@@ -128,6 +130,29 @@ class YouTube(Connector):
             _, _, data = call("GET", f"{self.api}/channels", params={"part": "id", "mine": "true"}, headers=self.headers())
             self._channel = data["items"][0]["id"]
         return self._channel
+
+    # --- metriche: https://developers.google.com/youtube/analytics/channel_reports ---
+
+    def _report(self, item: dict, metrics: str, dimensions: str | None = None) -> list:
+        start = (c.parse_dt(item["published_at"]) - timedelta(days=1)).date()  # i giorni di Analytics sono quelli della California
+        params = {"ids": "channel==MINE", "startDate": start.isoformat(), "endDate": c.now().date().isoformat(), "metrics": metrics, "dimensions": dimensions, "filters": f"video=={item['remote_id']}"}
+        _, _, data = call("GET", f"{self.analytics}/reports", params=params, headers=self.headers())
+        return data.get("rows") or []
+
+    def insights(self, item, duration):
+        names = ("views", "likes", "comments", "shares", "follows", "avg_watch_s")
+        rows = self._report(item, "views,likes,comments,shares,subscribersGained,averageViewDuration")
+        if not rows or not rows[0][0]:
+            return None  # Analytics arriva con due o tre giorni di ritardo
+        out = dict(zip(names, rows[0]))
+        curve = [(share * duration, watched) for share, watched in sorted(self._report(item, "audienceWatchRatio", "elapsedVideoTimeRatio"))]
+        if curve:
+            third = min(curve, key=lambda p: abs(p[0] - 3))[1]  # YouTube non dà lo skip: è chi non c'è più al terzo secondo
+            out.update(retention_curve=curve, skip_rate_3s_pct=min(max(100 * (1 - third), 0), 100), completion_rate_pct=min(100 * curve[-1][1], 100))
+        who = dict(self._report(item, "views", "subscribedStatus"))
+        if sum(who.values()):
+            out["non_follower_reach_share_pct"] = 100 * who.get("UNSUBSCRIBED", 0) / sum(who.values())
+        return out
 
     # --- commenti ---
 

@@ -128,6 +128,17 @@ class Connector:
         """Commenti sotto un post: {id, text, likes, replies, at, answered, hidden}. Vuoto se l'API non li dà."""
         return []
 
+    has_insights = False  # l'API dà quota guardata e condivisioni del singolo video?
+
+    def insights(self, item: dict, duration: float) -> dict | None:
+        """Numeri del post con i nomi di colonna di import_metrics. None se non sono ancora arrivati."""
+        return None
+
+    def find(self, url: str) -> str | None:
+        """Id del post dal suo link, per ciò che è stato pubblicato a mano."""
+        parts = urllib.parse.urlsplit(url)
+        return dict(urllib.parse.parse_qsl(parts.query)).get("v") or parts.path.rstrip("/").rsplit("/", 1)[-1] or None
+
     def first_comment(self, item: dict, text: str) -> str | None:
         """Primo commento sotto il post. None se l'API non lo permette."""
         return None
