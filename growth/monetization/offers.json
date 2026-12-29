@@ -1,20 +1,20 @@
 {
   "schema_version": "2026.1",
-  "note": "Offerte in ordine di quanto pubblico serve. Il MonetizationAgent apre un'offerta solo quando tutti i suoi cancelli passano con dati veri: prima si costruisce attenzione, poi si vende. Le cifre in eur sono ipotesi di partenza, con la fonte; appena c'è un incasso valgono i nostri numeri.",
+  "note": "Offerte in ordine di quanto pubblico serve. Il MonetizationAgent apre un'offerta solo quando tutti i suoi cancelli passano con dati veri: prima si costruisce attenzione, poi si vende. Le cifre di earns sono ipotesi di partenza, con la fonte; appena c'è un incasso valgono i nostri numeri.",
   "offers": [
     {
       "id": "calcolatore", "name": "Calcolatore «Quanto ti resta?»", "type": "lead magnet", "formats": ["QR"],
       "unlock": [],
-      "what": "Il conto dei video rifatto con i numeri di chi guarda. In fondo lascia la mail per ricevere il proprio conto in un foglio da tenere.",
+      "what": "Il conto dei video rifatto con i numeri di chi guarda. Si manda agli amici come immagine e, lasciando la mail, avvisa quando cambiano i prezzi della propria città.",
       "file": "apps/calcolatore.html",
-      "eur": "0: serve a trasformare le views in contatti",
-      "steps": ["Pubblicare apps/calcolatore.html su un dominio proprio e metterlo come unico link in bio.", "Collegare il modulo a un servizio di newsletter con doppia conferma e informativa privacy."]
+      "earns": "niente di diretto: trasforma le views in contatti",
+      "steps": ["Pubblicare apps/calcolatore.html su un dominio proprio e metterlo come unico link in bio.", "Accendere il modulo mail: indirizzo del servizio di newsletter e informativa privacy in growth/monetization/site.json, poi python3 -m apps.calculator."]
     },
     {
       "id": "affiliazioni", "name": "Affiliazioni che tolgono una spesa", "type": "affiliazione", "formats": ["QR", "CR"],
       "unlock": [{"metric": "views_30d", "min": 50000}],
       "what": "Cambio di fornitore luce e gas, conto a canone zero, sim, confronto RC auto: solo servizi che fanno scendere una voce già vista in un video.",
-      "eur": "26-36 a contatto qualificato, fonte debole; con 0,08-0,15% di clic e 3-5% di conversioni fanno 62-270 ogni 100.000 views",
+      "earns": "26-36 € a contatto qualificato (fonte debole). Con 0,08-0,15% di clic e 3-5% di conversioni, 62-270 € ogni 100.000 views",
       "steps": ["Iscriversi a una rete con programmi italiani e scegliere un solo prodotto per voce di spesa.", "Mettere il link nel calcolatore, accanto alla voce che fa scendere.", "Scrivere «link affiliato» accanto al link e #adv nella didascalia: lo chiedono le regole AGCOM."],
       "never": ["Scommesse e giochi: pubblicità vietata in Italia.", "Investimenti, cripto, trading: servirebbe un'autorizzazione, e Consob controlla chi li consiglia sui social."]
     },
@@ -22,35 +22,35 @@
       "id": "foglio", "name": "Il foglio dei conti di casa", "type": "prodotto digitale", "formats": ["QR"],
       "unlock": [{"metric": "leads_total", "min": 80}, {"metric": "wins_QR", "min": 1}],
       "what": "Un foglio di calcolo con le stesse voci dei video: si scrivono le proprie cifre e dice il giorno in cui finisce lo stipendio.",
-      "eur": "9 a copia; con il 3% dei contatti che compra, 80 contatti valgono circa 22",
+      "earns": "9 € a copia. Se compra il 3% dei contatti, 80 contatti valgono circa 22 €",
       "steps": ["Chiedere ai primi 20 iscritti quale voce non riescono a tenere sotto controllo.", "Costruire il foglio su quella voce e venderlo dalla mail di benvenuto."]
     },
     {
       "id": "carte", "name": "«Chi ha ragione?», il gioco di carte", "type": "prodotto digitale", "formats": ["CR"],
       "unlock": [{"metric": "wins_CR", "min": 2}, {"metric": "followers", "min": 10000}],
       "what": "50 liti di soldi da stampare o giocare al telefono: le più commentate, con il verdetto sul retro.",
-      "eur": "7 a copia da stampare",
+      "earns": "7 € a copia da stampare",
       "steps": ["Prendere le 50 liti con più commenti da comment_ideas.json.", "Provarlo in prevendita: si produce solo se arrivano 30 ordini."]
     },
     {
       "id": "sponsor", "name": "Serie sponsorizzata", "type": "sponsor", "formats": ["QR", "SM", "CR"],
       "unlock": [{"metric": "followers", "min": 10000}, {"metric": "median_views", "min": 3000}],
       "what": "Tre video dello stesso format con una voce di spesa legata al marchio. Il conto resta vero e il marchio non lo rivede.",
-      "eur": "100-300 a post sotto i 10.000 follower, 300-1.500 su Instagram e 200-750 su TikTok fra 10.000 e 100.000",
+      "earns": "100-300 € a post sotto i 10.000 follower; fra 10.000 e 100.000, 300-1.500 € su Instagram e 200-750 € su TikTok",
       "steps": ["Preparare una pagina con le mediane vere degli ultimi 30 giorni.", "Proporre pacchetti da tre video, mai uno: un video solo può non partire e il marchio non torna."]
     },
     {
       "id": "youtube", "name": "Programma partner di YouTube", "type": "piattaforma", "formats": ["QR", "SM", "CR"],
       "unlock": [{"metric": "youtube_followers", "min": 1000}, {"metric": "youtube_views_90d", "min": 20000000}],
       "what": "Quota delle pubblicità fra gli Shorts. Dal 1° febbraio 2027 servono 20 milioni di views in 90 giorni invece di 10.",
-      "eur": "0,11-0,16 ogni 1.000 views: 10 milioni di views fanno circa 1.300",
+      "earns": "0,11-0,16 € ogni 1.000 views: 10 milioni di views fanno circa 1.300 €",
       "steps": ["Tenere pronta la prova che ogni video è originale: script, fonti, conti. Il rischio vero è la regola sui contenuti non autentici."]
     },
     {
       "id": "fabbrica", "name": "La fabbrica per altri", "type": "asset", "formats": ["QR", "SM", "CR"],
       "unlock": [{"metric": "followers", "min": 100000}, {"metric": "formats_in_scale", "min": 2}],
       "what": "Il motore che produce i video, dato in uso ad aziende con dati propri: prezzi, tariffe, statistiche.",
-      "eur": "da stabilire sul primo cliente",
+      "earns": "da stabilire sul primo cliente",
       "steps": ["Rifare un format con i colori e i dati di un'azienda e usarlo come prova.", "Separare questo repository, che è pubblico, prima di venderlo."]
     }
   ],

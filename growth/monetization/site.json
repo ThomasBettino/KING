@@ -1,0 +1,16 @@
+{
+  "schema_version": "2026.1",
+  "note": "Quello che cambia nella pagina pubblica apps/calcolatore.html. Dopo ogni modifica: python3 -m apps.calculator. Sono indirizzi pubblici: qui non vanno chiavi segrete.",
+  "brand": "Quanto Resta",
+  "address": "",
+  "lead_form": {
+    "note": "Il modulo compare solo quando ci sono tutti e due gli indirizzi, https. action è quello che il servizio di newsletter dà per i moduli esterni; la doppia conferma si accende là.",
+    "action": "",
+    "privacy_url": "",
+    "email_field": "email",
+    "city_field": "citta",
+    "source_field": "fonte"
+  },
+  "links_note": "Un link per voce di spesa, per esempio {\"item\": \"bollette\", \"label\": \"Confronta luce e gas\", \"url\": \"https://…\"}. La pagina ci scrive accanto «link affiliato». Voci: casa, bollette, spesa, mezzi, fuori, telefono, abbonamenti, rate, resto.",
+  "links": []
+}

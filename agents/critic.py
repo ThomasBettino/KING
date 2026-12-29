@@ -141,7 +141,7 @@ def run(ctx: Context) -> Result:
     if real and remember(verdicts(registry, book, found)):
         done.append("lezioni aggiornate in growth/learnings.md")
     if not real:
-        human.append("I verdetti qui sopra sono su dati finti: quelli veri partono 72 ore dopo il primo post")
+        done.append("i verdetti veri partono 72 ore dopo l'ultimo post di ogni test")
     today = c.now().date().isoformat()
     due = [t for t in registry["tests"] if t["readout"] <= today]
     if real and all(f["status"] == "DEPRECATED" for f in registry["formats"].values()):

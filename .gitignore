@@ -46,3 +46,4 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+/apps/dashboard_reale.html

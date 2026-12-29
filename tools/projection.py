@@ -147,17 +147,20 @@ def phases(measured: dict | None = None) -> dict:
 
 
 def report(runs: int = RUNS) -> dict:
-    """Tutto quello che serve a roadmap e dashboard."""
+    """Tutto quello che serve a roadmap e dashboard. months_best: l'ultimo scenario di LEVERS, quello con tutte le leve."""
     start, own = followers.latest(), observed()
     base = simulate(start, own, runs=runs)
     goal = c.read_json(c.P.growth / "phases.json")["goal"]
-    levers = [{"name": name, "p50_24": int(np.median(total[:, 23])), **reach(total, goal)} for name, total in ((name, simulate(start, own, runs=runs, **change)) for name, change in LEVERS)]
+    levers, total = [], base
+    for name, change in LEVERS:
+        total = simulate(start, own, runs=runs, **change)
+        levers.append({"name": name, "p50_24": int(np.median(total[:, 23])), **reach(total, goal)})
     median, _ = ASSUMPTIONS["follower_ogni_1000_views"]
     per_view = (own["conversion"] or median) / 1000
     missing = max(goal - sum(start.values()), 0)
     needed = {str(m): int(missing / per_view / (m * POSTS * len(c.PLATFORMS))) for m in (12, 24, 36)}
     return {
-        "own_data": bool(own["median"] or own["conversion"]), "start": start, "months": spread(base), "base": {"p50_24": int(np.median(base[:, 23])), **reach(base, goal)},
+        "own_data": bool(own["median"] or own["conversion"]), "start": start, "months": spread(base), "months_best": spread(total), "base": {"p50_24": int(np.median(base[:, 23])), **reach(base, goal)},
         "milestones": [reach(base, x) for x in (10_000, 100_000, goal)], "levers": levers, "views_needed": int(missing / per_view), "views_per_post_needed": needed,
     }  # fmt: skip
 

@@ -33,11 +33,20 @@ def gates(offer: dict, found: dict) -> list:
     return [{"label": LABELS[g["metric"]], "min": g["min"], "value": found.get(g["metric"]), "open": (found.get(g["metric"]) or 0) >= g["min"]} for g in offer["unlock"]]
 
 
+def offers(found: dict) -> list:
+    """Tutte le offerte con lo stato dei loro cancelli."""
+    out = []
+    for offer in c.read_json(c.P.growth / "monetization" / "offers.json")["offers"]:
+        state = gates(offer, found)
+        out.append({**{k: offer[k] for k in ("id", "name", "type", "what", "earns", "steps")}, "gates": state, "open": all(g["open"] for g in state)})
+    return out
+
+
 def run(ctx: Context) -> Result:
     found, month, goal = measures(), business.totals(30), c.load_thresholds()["business"]
-    offers = [{"id": o["id"], "name": o["name"], "type": o["type"], "gates": (g := gates(o, found)), "open": all(x["open"] for x in g), "steps": o["steps"], "file": o.get("file", "")} for o in c.read_json(c.P.growth / "monetization" / "offers.json")["offers"]]
-    opened, closed = [o for o in offers if o["open"]], [o for o in offers if not o["open"]]
-    done = [f"offerte aperte, {len(opened)} su {len(offers)}: {', '.join(o['name'] for o in opened)}"]
+    book = offers(found)
+    opened, closed = [o for o in book if o["open"]], [o for o in book if not o["open"]]
+    done = [f"offerte aperte, {len(opened)} su {len(book)}: {', '.join(o['name'] for o in opened)}"]
     if closed:
         missing = [f"{c.num_it(g['min'])} {g['label']} (oggi {'da misurare' if g['value'] is None else c.num_it(g['value'])})" for g in closed[0]["gates"] if not g["open"]]
         done.append(f"la prossima è {closed[0]['name']}, servono {' e '.join(missing)}")
@@ -52,7 +61,7 @@ def run(ctx: Context) -> Result:
         Kpi("contatti in 30 giorni", month and month["leads"], goal["leads"]),
         Kpi("incassi in 30 giorni", month and month["revenue_eur"], goal["revenue_eur"], "€"),
     ]
-    return Result(kpis, done, human, {"offers": offers})
+    return Result(kpis, done, human)
 
 
 AGENT = Agent(
