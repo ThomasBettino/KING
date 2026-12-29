@@ -29,7 +29,7 @@ class Topics:
         self.new = []
 
     def info(self, ident: str) -> dict:
-        return self.scripts.get(ident) or self.backlog[ident]
+        return c.content_info(ident, self.scripts, self.backlog)
 
     def ready(self, fmt: str) -> str:
         """Uno script già scritto e non ancora in calendario, "" se non c'è."""
@@ -45,7 +45,8 @@ class Topics:
         return self.sequel(fmt) if self.sources[fmt] else ""
 
     def sequel(self, fmt: str) -> str:
-        source = self.sources[fmt][len(self.new) % min(BEST, len(self.sources[fmt]))]
+        """Un argomento nuovo dal più forte fra i video che hanno avuto meno seguiti finora."""
+        source = min(self.sources[fmt][:BEST], key=lambda i: sum(t.get("sequel_of") == i for t in self.backlog.values()))
         base, number = self.info(source), max(int(i[3:6]) for i in [*self.scripts, *self.backlog] if i[:2] == fmt) + 1
         topic = {
             "id": f"{fmt}-{number:03d}", "format": fmt, "niche": self.registry["formats"][fmt]["niche"], "title": f"Seguito: {base['title'].replace('Seguito: ', '')}",

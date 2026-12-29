@@ -17,7 +17,7 @@ from pathlib import Path
 from pipelines import common as c
 
 ROOT = Path(__file__).resolve().parents[2]
-SLOW = ("Render", "SafeZoneSM", "SafeZoneQR", "SafeZoneCR", "Quality", "Captions", "Diagnosis")  # partono per prime: il totale si accorcia
+SLOW = ("RealRender", "Render", "SafeZoneSM", "SafeZoneQR", "SafeZoneCR", "Quality", "Captions", "Diagnosis")  # partono per prime: il totale si accorcia
 
 
 def classes(words: list) -> list:

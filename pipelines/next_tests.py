@@ -4,8 +4,9 @@ A un format che sta finendo le prove in programma ne nasce una nuova, dal difett
 una modifica sola, un numero che la può smentire, il confronto con la prova prima. Le mosse possibili sono quelle del playbook in
 diagnostic_rules_extra.json, campo «week».
 
-La nicchia di riserva entra da sola in due casi: tutti i format sono chiusi, oppure dopo tre verdetti nessuno ha vinto e le views sono
-sotto il passo. Il format resta, cambia l'argomento: una variabile per volta. Gli argomenti sono già in growth/scripts/backlog.json.
+La nicchia di riserva entra da sola in tre casi: tutti i format sono chiusi; ne resta uno solo, e senza un confronto il suo indice vale
+sempre 1; dopo tre verdetti nessuno ha vinto e le views sono sotto il passo. Il format resta, cambia l'argomento: una variabile per volta.
+Gli argomenti sono già in growth/scripts/backlog.json.
 """
 from __future__ import annotations
 
@@ -99,18 +100,19 @@ def nobody_wins(registry: dict) -> bool:
 def open_reserve(registry: dict, backlog: dict, late: bool, today) -> list:
     """Fa entrare la prossima nicchia di riserva che ha argomenti pronti, se serve. `late`: le views sono sotto il passo. Ritorna che cosa è cambiato."""
     live = alive(registry)
-    if live and not (late and nobody_wins(registry)):
+    if len(live) > 1 and not (late and nobody_wins(registry)):
         return []
     niche = next((n for n in registry["reserve_niches"] if any(t["niche"] == n for t in backlog.values())), None)
     if not niche:
         return []
     ready = [f for f in registry["formats"] if any(t["niche"] == niche and t["format"] == f for t in backlog.values())]
-    if live:
-        chosen = [f for f in live if f in ready][-1:]  # l'ultimo in classifica
-        if not chosen:
-            return []
+    if len(live) > 1:
+        chosen, why = [f for f in live if f in ready][-1:], "nessun format ha vinto in tre verdetti e le views sono sotto il passo"  # l'ultimo in classifica
     else:
-        chosen = sorted(ready, key=lambda f: signal(registry, f), reverse=True)[:2]
+        chosen = sorted((f for f in ready if f not in live), key=lambda f: signal(registry, f), reverse=True)[: 2 - len(live)]
+        why = f"restava solo «{c.FORMATS[live[0]]}», e senza un confronto l'indice vale sempre 1" if live else "tutti i format erano chiusi"
+    if not chosen:
+        return []
     old = set()
     for fmt in chosen:
         entry = registry["formats"][fmt]
@@ -121,5 +123,4 @@ def open_reserve(registry: dict, backlog: dict, late: bool, today) -> list:
         registry["niches"][name]["status"] = "DEPRECATED"
     registry["reserve_niches"].remove(niche)
     registry["niches"][niche] = {"name": c.NICHES[niche], "status": "ACTIVE", "fail_streak": 0, "tests_done": 0, "wins": 0}
-    why = "nessun format ha vinto in tre verdetti e le views sono sotto il passo" if live else "tutti i format erano chiusi"
     return [f"Entra la riserva «{c.NICHES[niche]}» con {' e '.join(f'«{c.FORMATS[f]}»' for f in chosen)}: {why}"]

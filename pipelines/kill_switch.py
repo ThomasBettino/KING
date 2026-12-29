@@ -140,19 +140,23 @@ def judge_all(registry: dict, rows: list, thresholds: dict) -> list:
 # --- ciclo di vita ------------------------------------------------------------------
 
 def life(tests: list, thresholds: dict, deprecate_after: int) -> dict:
-    """Stato di un format o di una nicchia, ricalcolato da zero sui verdetti in ordine di data. Chiudono solo i fallimenti di fila."""
+    """Stato di un format o di una nicchia, ricalcolato da zero sui verdetti in ordine di data. Chiudono solo i fallimenti di fila.
+
+    Chi arriva in SCALE ci resta finché non perde una prova: con più slot la mediana dell'account diventa la sua, e il suo indice torna
+    per forza intorno a 1 anche se rende come prima."""
     streak = wins = 0
-    history, status, why = [], "ACTIVE", ""
+    history, status, why, scale = [], "ACTIVE", "", False
     rule = thresholds["lifecycle"]
     for test in sorted((t for t in tests if t["status"] in DECIDED), key=lambda t: t["from"]):
         history.append(test["status"])
         streak = streak + 1 if test["status"] == "KILL" else 0
         wins += test["status"] == "WIN"
+        scale = test["status"] != "KILL" and (scale or history[-rule["scale_window"] :].count("WIN") >= rule["scale_wins"])
         if streak >= deprecate_after:
             status, why = "DEPRECATED", f"{streak} test falliti di fila"
             break
-    if status == "ACTIVE" and history[-rule["scale_window"] :].count("WIN") >= rule["scale_wins"]:
-        status, why = "SCALE", f"{rule['scale_wins']} WIN negli ultimi {rule['scale_window']} test"
+    if status == "ACTIVE" and scale:
+        status, why = "SCALE", f"{rule['scale_wins']} WIN in {rule['scale_window']} test"
     return {"status": status, "fail_streak": streak, "tests_done": len(history), "wins": wins, "why": why}
 
 
@@ -170,7 +174,7 @@ def update_life(registry: dict, thresholds: dict, deprecate_after: int) -> list:
             if new["status"] == "ACTIVE" and new["tests_done"] >= limit and not new["wins"] and winners:
                 new.update(status="DEPRECATED", why=f"{new['tests_done']} test senza un WIN, mentre {winners[0]} ha già vinto")
             if new["status"] != entry["status"]:
-                changes.append(f"{entry['name']}: {entry['status']} → {new['status']} ({new['why'] or 'serie interrotta'})")
+                changes.append(f"{entry['name']}: {entry['status']} → {new['status']} ({new['why'] or 'ha perso una prova'})")
             entry.update({k: new[k] for k in ("status", "fail_streak", "tests_done", "wins")})
     return changes
 

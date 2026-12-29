@@ -9,16 +9,16 @@ Un test è un format per una settimana: circa 4 video e 12 post, una variabile s
 1. **`PLANNED`**, con l'ipotesi e il numero che la può smentire già scritti prima di uscire.
 2. **Lettura** 72 ore dopo l'ultimo post, nel giorno indicato da `readout`.
 3. **`WIN`, `ITERATE`, `KILL`** oppure `INSUFFICIENT` se i post o le persone sono troppo pochi. Le soglie sono in [goals.md](../goals.md#quando-si-chiude-e-quando-si-raddoppia).
-4. **Il format cambia stato:** tre `KILL` di fila lo portano a `DEPRECATED`, e i suoi slot futuri passano al format con il segnale migliore. Due `WIN` negli ultimi tre lo portano a `SCALE`, con un video in più al giorno dal diciottesimo giorno.
+4. **Il format cambia stato:** tre `KILL` di fila lo portano a `DEPRECATED`, e i suoi slot futuri passano al format con il segnale migliore. Due `WIN` in tre test lo portano a `SCALE`, con un video in più al giorno dal diciottesimo giorno. Ci resta finché non perde una prova: con più slot la mediana dell'account diventa la sua, e l'indice torna intorno a 1 anche se rende come prima.
 
-Un format che dopo cinque test non ha mai vinto chiude anche senza tre `KILL`, ma solo se un altro ha già vinto e può prendersi i suoi slot. Chi è chiuso resta chiuso.
+Un format che dopo cinque test non ha mai vinto chiude anche senza tre `KILL`, ma solo se un altro ha già vinto e può prendersi i suoi slot. Chi è chiuso resta chiuso, a meno che non riparta con un argomento nuovo.
 
 ## Che cosa viene dopo
 
 Tutto questo lo fa `pipelines/next_tests.py`, a ogni giro e solo con dati veri.
 
 - **La prova successiva nasce da sola**, dieci giorni prima che finiscano quelle in programma. Per ogni format prende il difetto che gli è costato di più nelle ultime due settimane, e ne fa una prova con il numero che la può smentire. Non ripete mai una delle ultime due mosse. Le mosse possibili sono nel campo `week` di `pipelines/diagnostic_rules_extra.json`.
-- **La riserva entra da sola** se tutti i format sono chiusi, oppure se dopo tre verdetti nessuno ha vinto e le views sono sotto il passo. Il format resta e cambia l'argomento: «IA e lavoro», 18 argomenti già in `growth/scripts/backlog.json`. La sua prima prova fa da base alle altre.
+- **La riserva entra da sola** se tutti i format sono chiusi, se ne resta uno solo, oppure se dopo tre verdetti nessuno ha vinto e le views sono sotto il passo. Il format resta e cambia l'argomento: «IA e lavoro», 18 argomenti già in `growth/scripts/backlog.json`. La sua prima prova fa da base alle altre.
 - **Chi entra negli slot:** nei primi due giorni solo uno script già pronto, perché non ci sarebbe il tempo di farne uno; se non c'è, esce il video che era già in programma.
 
 ## I campi di un test

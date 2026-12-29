@@ -168,6 +168,11 @@ def load_backlog() -> dict:
     return {t["id"]: t for t in read_json(P.backlog)["topics"]} if P.backlog.exists() else {}
 
 
+def content_info(ident: str, scripts: dict, backlog: dict) -> dict:
+    """Che cosa si sa di un contenuto: lo script, più quello che resta scritto solo nel catalogo, per esempio che è nato da un commento."""
+    return {**backlog.get(ident, {}), **scripts.get(ident, {})}
+
+
 def load_thresholds() -> dict:
     return read_json(P.thresholds)
 

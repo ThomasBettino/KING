@@ -61,7 +61,7 @@ def prepare(dataset: str) -> tuple:
     scripts, backlog = c.load_scripts(), c.load_backlog()
     for r in rows:
         r["payoff_loss_per_s"] = retention_drop.payoff_loss(r, scripts.get(r["content_id"]))
-        info = scripts.get(r["content_id"]) or backlog.get(r["content_id"]) or {}
+        info = c.content_info(r["content_id"], scripts, backlog)
         r["niche"], r["guest"] = info.get("niche", HOME[r["content_id"][:2]]), bool(info.get("born_from") or info.get("from_comment"))
     med = medians(rows, thresholds)
     for r in rows:

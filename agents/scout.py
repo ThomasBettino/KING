@@ -382,7 +382,7 @@ def run(ctx: Context) -> Result:
     if raw["unknown"]:
         human.append(f"Canali non trovati per nome, metti l'handle con la @ in watchlist.json: {', '.join(raw['unknown'])}")
     soon = (c.now().date() + timedelta(days=21)).isoformat()
-    human += [f"Da ricontrollare, «{e['title']}»: {e['check']}" for e in events if not e["sure"] and e["first"] <= soon]
+    human += [f"Da ricontrollare, «{e['title']}»: {e['check']} Fatto: «\"sure\": true» in {c.rel(c.P.intel / 'events.json')}" for e in events if not e["sure"] and e["first"] <= soon]
     known = set(scripts) | set(backlog)
     kpis = [
         Kpi("fonti attive", len(on), 4),

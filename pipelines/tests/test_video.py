@@ -369,7 +369,9 @@ class Stock(ToneSandbox):
         self.assertIsNone(found.frame(30))
 
 
-class Render(ToneSandbox):
+class ShortScript(ToneSandbox):
+    """Un copione corto, per non montare 25 secondi a ogni prova."""
+
     def short_script(self) -> dict:
         script = copy.deepcopy(c.load_scripts()["QR-001"])
         drops = [b for b in script["body"] if b["role"] == "drop"][:2]
@@ -377,6 +379,8 @@ class Render(ToneSandbox):
         script["data"]["end"] = script["data"]["start"] + sum(b["amount"] for b in drops)
         return script
 
+
+class RealRender(ShortScript):
     def test_da_script_a_file_pubblicabile(self):
         script = self.short_script()
         with mock.patch.object(validate, "check_script", return_value=validate.Report()):
@@ -396,6 +400,8 @@ class Render(ToneSandbox):
         changed["payoff"]["voice"] += " Davvero."
         self.assertFalse(factory.is_current(changed, "A"), "script cambiato: il video va rifatto")
 
+
+class Render(ShortScript):
     def test_voce_di_prova_non_pubblicabile(self):
         with mock.patch.object(Tone, "draft", True), mock.patch.object(validate, "check_script", return_value=validate.Report()), mock.patch.object(factory, "encode", self.fake_encode):
             meta = factory.build(self.short_script(), "A", use_stock=False)

@@ -59,14 +59,16 @@ def check_scripts(say) -> int:
 
 
 def lengthen() -> tuple:
-    """Tiene il calendario pieno per i prossimi giorni. Finiti gli argomenti, continua con i seguiti dei video andati meglio.
-    Ritorna (date aggiunte, seguiti creati)."""
+    """Tiene il calendario pieno per i prossimi giorni. Un format che finisce gli argomenti continua con i seguiti dei suoi video andati
+    meglio; finché non ci sono numeri, i suoi slot vanno a chi ne ha ancora. Ritorna (date aggiunte, seguiti creati)."""
     today, added, sequels = c.now().date(), [], []
+    since = (today + timedelta(days=LEAD_DAYS)).isoformat()
     while not covered(today + timedelta(days=AHEAD_DAYS)):
-        new = build_calendar.extend((today + timedelta(days=LEAD_DAYS)).isoformat())
+        new = build_calendar.extend(since, swap=False)
         if not new:
-            made = [] if sequels else add_sequels()  # una volta per giro: se non bastano nemmeno loro, si aspetta domani
-            if not made:
+            made = [] if sequels else add_sequels()  # una volta per giro
+            new = [] if made else build_calendar.extend(since)
+            if not made and not new:
                 break
             sequels += made
         added += new
@@ -74,11 +76,12 @@ def lengthen() -> tuple:
 
 
 def add_sequels() -> list:
-    """Una settimana di seguiti dei video più forti di ogni format vivo. Serve qualche numero vero: senza, non si sa di quali."""
+    """Seguiti dei video più forti, finché ogni format vivo ha argomenti per una settimana. Serve qualche numero vero: senza, non si sa di quali."""
     rows, registry = compare_median.prepare("REAL")[0], build_calendar.load_registry()
     topics = Topics([{"days": c.calendar_days()}], rows, registry)
     live = [f for f in next_tests.alive(registry) if topics.sources[f]] if rows else []
-    made = [topics.sequel(fmt) for _ in range(math.ceil(BRIEF_DAYS * build_calendar.pace() / len(live))) for fmt in live] if live else []
+    week = math.ceil(BRIEF_DAYS * build_calendar.pace() / len(live)) if live else 0
+    made = [topics.sequel(fmt) for fmt in live for _ in range(week - len(topics.free[fmt]))]
     topics.save()
     return made
 

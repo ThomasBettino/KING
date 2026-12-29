@@ -57,7 +57,7 @@ def test_for(registry: dict, fmt: str, day: str) -> str | None:
 
 
 def make_slot(n: int, content: str, order: int, day: str, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
-    info = scripts.get(content) or backlog[content]
+    info = c.content_info(content, scripts, backlog)
     slot = {
         "slot": n,
         "content_id": content,
@@ -81,7 +81,7 @@ def make_slot(n: int, content: str, order: int, day: str, plan: dict, registry: 
 def make_stories(day: date, slots: list, plan: dict, scripts: dict, backlog: dict) -> list:
     """Teaser del primo Reel, sondaggio sul secondo, domanda che alimenta le idee."""
     first, second = slots[0], slots[1] if len(slots) > 1 else slots[0]
-    poll = (scripts.get(second["content_id"]) or backlog[second["content_id"]])["poll"]
+    poll = c.content_info(second["content_id"], scripts, backlog)["poll"]
     ask = plan["question_stories"][day.toordinal() % len(plan["question_stories"])]
     times = plan["story_times"]
     return [
@@ -171,9 +171,10 @@ def save(days: list, plan: dict) -> None:
             path.unlink()
 
 
-def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, kept: dict | None = None, since: str = "", first_up: tuple = ()) -> dict:
+def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, kept: dict | None = None, since: str = "", first_up: tuple = (), swap: bool = True) -> dict:
     """Il mese, dal giorno 1 fin dove arrivano gli argomenti. `kept` sono le giornate da non toccare, di solito quelle con uno script
-    già scritto; le altre nascono solo da `since` in poi. `first_up` sono gli argomenti da usare per primi."""
+    già scritto; le altre nascono solo da `since` in poi. `first_up` sono gli argomenti da usare per primi. Lo slot di un format che ha
+    finito gli argomenti va a un altro; con `swap` a False il calendario si ferma lì, così il format può avere prima i suoi seguiti."""
     live = live_formats(registry)
     if not live:
         raise ValueError("tutti i format sono DEPRECATED: scegliere la prossima nicchia in niche_matrix.md")
@@ -181,7 +182,7 @@ def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, 
     placed = {**past, **{s["content_id"]: s["order"] for d in kept.values() for s in d["slots"] if s.get("content_id")}}
     taken = {*placed, *sum(plan["fixed"].values(), [])}
     topics = dict.fromkeys([*first_up, *scripts, *backlog])  # chi ha già uno script resta anche nel catalogo: una volta sola
-    queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken and in_play(scripts.get(i) or backlog[i], registry)] for f in c.FORMATS}
+    queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken and in_play(c.content_info(i, scripts, backlog), registry)] for f in c.FORMATS}
     order = {f: max([o for i, o in past.items() if i.startswith(f)], default=-1) + 1 for f in c.FORMATS}
     days, (first, last) = [], bounds(month)
     for day in c.day_range(first, (last - first).days + 1):
@@ -196,7 +197,7 @@ def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, 
         if not chosen:
             chosen = []
             for fmt in formats_of(day, plan):
-                options = [fmt] if fmt in live and queue[fmt] else sorted((f for f in live if queue[f]), key=lambda f: -len(queue[f]))
+                options = [fmt] if fmt in live and queue[fmt] else sorted((f for f in live if queue[f] and (swap or fmt not in live)), key=lambda f: -len(queue[f]))
                 if options:
                     chosen.append(queue[options[0]].pop(0))
         if len(chosen) < pace(plan):
@@ -213,14 +214,14 @@ def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, 
     return month_file(month, days, plan)
 
 
-def extend(since: str) -> list:
+def extend(since: str, swap: bool = True) -> list:
     """Allunga il calendario: finisce il mese rimasto a metà, oppure comincia il prossimo. Ritorna le date aggiunte, nessuna se mancano argomenti."""
     days = c.calendar_days()
     start = max(since, (c.parse_day(days[-1]["date"]) + timedelta(days=1)).isoformat() if days else since)
     month = start[:7]
     kept = {d["date"]: d for d in days if d["date"][:7] == month}
     try:
-        data = build(month, load_plan(), load_registry(), c.load_scripts(), c.load_backlog(), kept, start)
+        data = build(month, load_plan(), load_registry(), c.load_scripts(), c.load_backlog(), kept, start, swap=swap)
     except ValueError:
         return []
     added = [d["date"] for d in data["days"] if d["date"] not in kept]

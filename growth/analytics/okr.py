@@ -78,7 +78,7 @@ def tables() -> dict:
     outcomes = [
         ["KILL", f"indice sotto {fail}, oppure quota guardata sotto il limite su {guard} piattaforme", f"{streak} di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore"],
         ["ITERATE", f"indice fra {fail} e {win}", f"si cambia una variabile sola e si riprova; {life['zombie_tests_without_win']} test senza un WIN chiudono il format, se un altro ha già vinto"],
-        ["WIN", f"indice da {win} in su", f"{life['scale_wins']} negli ultimi {life['scale_window']} portano il format in `SCALE`: prende il terzo video al giorno"],
+        ["WIN", f"indice da {win} in su", f"{life['scale_wins']} in {life['scale_window']} test portano il format in `SCALE`: prende il terzo video al giorno, finché non perde una prova"],
         ["INSUFFICIENT", f"meno di {sample['min_posts_test']} post, di {c.num_it(sample['min_reach_test'])} persone raggiunte o di {sample['min_platforms_test']} piattaforme", "non conta e non azzera la serie"],
     ]
     return {

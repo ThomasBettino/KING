@@ -6,7 +6,9 @@ import io
 from datetime import date
 from unittest import mock
 
-from agents import architect
+from agents import architect, critic
+from agents.base import Context
+from growth.analytics import compare_median
 from pipelines import build_calendar, kill_switch, launch, next_tests, rules
 from pipelines import common as c
 from pipelines.tests.helpers import FedSandbox, Sandbox
@@ -48,7 +50,9 @@ class NextTests(FedSandbox):
         self.run_switch()
         self.assertEqual(len(build_calendar.load_registry()["tests"]), 15, "fino al 31 ce n'è già")
         self.at("2027-01-22T22:00:00")
-        self.assertIn("Prova nuova: T-QR-6, dal 1° febbraio al 6 febbraio", self.run_switch())
+        done = "\n".join(critic.run(Context("2027-01-22", False, lambda *a: None)).done)  # passa dal Critico: è lui che lo lancia ogni notte
+        self.assertIn("Prova nuova: T-QR-6, dal 1° febbraio al 6 febbraio", done)
+        self.assertNotIn("T-QR-6: PLANNED", done)
         tests = {t["id"]: t for t in build_calendar.load_registry()["tests"]}
         for fmt in c.FORMATS:
             new = tests[f"T-{fmt}-6"]
@@ -112,6 +116,15 @@ class NextTests(FedSandbox):
         base = next(t for t in before["tests"] if t["niche"] == "ai_tool")
         self.assertEqual((base["from"], base["check"]["versus"], base["variable"]), ("2027-01-25", "account", "argomento"))
 
+    def test_un_format_da_solo_riceve_uno_sfidante(self):
+        """L'indice è relativo alla mediana dell'account: con un format solo vale sempre 1, e non può più né vincere né perdere."""
+        registry = self.registry(QR="WWI", SM="KKK", CR="KKK")
+        self.assertEqual(next_tests.alive(registry), ["QR"])
+        said = next_tests.open_reserve(registry, c.load_backlog(), False, TODAY)
+        self.assertEqual(said, ["Entra la riserva «IA e lavoro» con «Su 1.000»: restava solo «Quanto resta», e senza un confronto l'indice vale sempre 1"])
+        self.assertEqual((set(next_tests.alive(registry)), registry["formats"]["QR"]["niche"]), ({"QR", "SM"}, "soldi_lavoro"), "chi sta vincendo non cambia")
+        self.assertEqual(next_tests.open_reserve(registry, c.load_backlog(), False, TODAY), [], "in due il confronto c'è")
+
     def test_tutti_chiusi_riparte_la_riserva(self):
         self.feed("2027-01-19", QR=0.35, SM=0.35, CR=0.35)
         said = self.run_switch()
@@ -158,6 +171,34 @@ class NextTests(FedSandbox):
         for fmt, free in topics.free.items():
             self.assertEqual(len(free), len(set(free)), fmt)
             self.assertFalse([i for i in free if topics.info(i)["niche"] == "ai_tool"], "la riserva aspetta il suo turno")
+
+
+class FromComments(FedSandbox):
+    """Un argomento chiesto nei commenti porta la nicchia del video commentato: resta valido anche dopo che lo script è scritto."""
+
+    now = "2027-01-22T22:00:00"
+
+    def test_uno_script_nato_da_un_commento_resta_in_calendario(self):
+        self.feed("2027-01-19")
+        book, path = c.read_json(c.P.backlog), c.P.calendar / "2027-01.json"
+        calendar = c.read_json(path)
+        slot = next(s for d in calendar["days"] if d["date"] == "2027-01-28" for s in d["slots"] if s.get("content_id"))
+        topic = next(t for t in book["topics"] if t["id"] == slot["content_id"])
+        topic.update(from_comment=True, idea_id="tema-prova", niche=next(n for n in ("soldi_lavoro", "dilemmi_soldi") if n != topic["niche"]))
+        c.write_json(c.P.backlog, book)
+        c.write_json(c.P.scripts / f"{topic['id']}.json", {**self.scripts[topic["id"]], "niche": topic["niche"]})  # scritto a mano: nello script il commento non c'è
+        self.run_switch()
+        self.assertIn(topic["id"], {s["content_id"] for s in contents("2027-01-28", "2027-01-28")})
+
+    def test_e_conta_nella_prova_del_suo_format(self):
+        self.feed("2027-01-19")
+        book = c.read_json(c.P.backlog)
+        next(t for t in book["topics"] if t["id"] == "CR-008").update(from_comment=True, niche="soldi_lavoro")
+        c.write_json(c.P.backlog, book)
+        c.write_json(c.P.scripts / "CR-008.json", {**self.scripts["CR-008"], "niche": "soldi_lavoro"})
+        rows = [r for r in compare_median.prepare("REAL")[0] if r["content_id"] == "CR-008"]
+        self.assertTrue(rows and all(r["guest"] for r in rows))
+        self.assertTrue(all(kill_switch.belongs(r, {"format": "CR", "niche": "dilemmi_soldi", "from": "2027-01-14", "to": "2027-01-19"}) for r in rows))
 
 
 class Pace(Sandbox):

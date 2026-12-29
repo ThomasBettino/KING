@@ -30,7 +30,7 @@ Non è una previsione: sono 2.000 account simulati con numeri pubblici, quasi tu
 | Fase | Cancello | Serve | Oggi |  |
 |---|---|---|---|---|
 | 1. Validazione | follower combinati | 10.000 | da misurare | chiuso |
-| 1. Validazione | format in SCALE (2 WIN negli ultimi 3 test) | 1 | 0 | chiuso |
+| 1. Validazione | format in SCALE (2 WIN in 3 test, poi mai un KILL) | 1 | 0 | chiuso |
 | 1. Validazione | views mediane per post a 14 giorni, sulla piattaforma migliore | 3.000 | da misurare | chiuso |
 | 1. Validazione | retention mediana diviso il target, sulla piattaforma migliore | 1,0 | da misurare | chiuso |
 | 1. Validazione | nuovi follower ogni 1.000 views | 1,0 | da misurare | chiuso |

@@ -10,7 +10,7 @@
       "to": 10000,
       "gates": [
         {"metric": "followers", "min": 10000, "label": "follower combinati"},
-        {"metric": "formats_in_scale", "min": 1, "label": "format in SCALE (2 WIN negli ultimi 3 test)"},
+        {"metric": "formats_in_scale", "min": 1, "label": "format in SCALE (2 WIN in 3 test, poi mai un KILL)"},
         {"metric": "median_views", "min": 3000, "label": "views mediane per post a 14 giorni, sulla piattaforma migliore"},
         {"metric": "retention_vs_target", "min": 1.0, "label": "retention mediana diviso il target, sulla piattaforma migliore"},
         {"metric": "follows_per_1000_views", "min": 1.0, "label": "nuovi follower ogni 1.000 views"}

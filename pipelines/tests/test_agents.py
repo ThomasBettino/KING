@@ -200,8 +200,23 @@ class Architect(Sandbox):
             best.setdefault(row["content_id"][:2], []).append(row["content_id"].rstrip("T"))
         for ident in sequels:
             self.assertIn(backlog[ident]["sequel_of"], list(dict.fromkeys(best[ident[:2]]))[:3], "il seguito nasce da uno dei tre video più forti del format")
+        for fmt in c.FORMATS:
+            mine = [backlog[i]["sequel_of"] for i in sequels if i[:2] == fmt]
+            self.assertEqual(max(map(mine.count, mine)) - min(map(mine.count, set(mine))) <= 1 and len(set(mine)), 3, f"{fmt}: i seguiti si dividono fra tre video, non sempre lo stesso")
         self.assertEqual({s["content_id"] for d in c.calendar_days() if d["date"] in more for s in d["slots"] if s.get("content_id")} - set(sequels), set())
         self.assertEqual(architect.check_calendars(quiet), 0)
+
+    def test_chi_finisce_gli_argomenti_tiene_i_suoi_slot(self):
+        real_rows()
+        book = c.read_json(c.P.backlog)
+        placed = {s["content_id"] for d in c.calendar_days() for s in d["slots"] if s.get("content_id")}
+        book["topics"] = [t for t in book["topics"] if t["format"] != "SM" or t["id"] in placed]
+        c.write_json(c.P.backlog, book)
+        self.at("2027-01-22T04:00:00")
+        added, sequels = architect.lengthen()
+        slots = [s for d in c.calendar_days() if d["date"] in added for s in d["slots"] if s.get("content_id")]
+        self.assertGreater(sum(i[:2] == "SM" for i in sequels), len(sequels) / 2, "gli altri due hanno ancora argomenti loro")
+        self.assertGreaterEqual(sum(s["format"] == "SM" for s in slots), len(added) * 2 // 3 - 1, "la rotazione resta quella: due giorni su tre")
 
     def test_senza_memoria_non_si_crea_niente(self):
         (c.P.growth / "learnings.md").unlink()

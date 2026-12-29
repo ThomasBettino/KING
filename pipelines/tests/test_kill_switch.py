@@ -32,7 +32,9 @@ class KillSwitch(FedSandbox):
 
     def test_scale_e_format_fermi(self):
         self.assertEqual(self.life("WIN", "ITERATE", "WIN")["status"], "SCALE")
-        self.assertEqual(self.life("WIN", "WIN", "ITERATE", "KILL")["status"], "ACTIVE")
+        self.assertEqual(self.life("WIN", "WIN", "ITERATE", "ITERATE", "ITERATE")["status"], "SCALE", "con più slot la mediana diventa la sua: tornare a 1 non è un passo indietro")
+        self.assertEqual(self.life("WIN", "WIN", "KILL")["status"], "ACTIVE", "una prova persa toglie lo slot in più")
+        self.assertEqual(self.life("WIN", "WIN", "KILL", "WIN")["status"], "SCALE")
         self.assertEqual(self.life(*["ITERATE"] * 7)["status"], "ACTIVE", "nella media non è un fallimento")
 
     def test_un_format_debole_viene_chiuso_e_i_suoi_slot_passano_al_migliore(self):

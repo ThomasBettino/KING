@@ -58,7 +58,7 @@ L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, o
 |---|---|---|
 | KILL | indice sotto 0,85, oppure quota guardata sotto il limite su 2 piattaforme | 3 di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore |
 | ITERATE | indice fra 0,85 e 1,15 | si cambia una variabile sola e si riprova; 5 test senza un WIN chiudono il format, se un altro ha già vinto |
-| WIN | indice da 1,15 in su | 2 negli ultimi 3 portano il format in `SCALE`: prende il terzo video al giorno |
+| WIN | indice da 1,15 in su | 2 in 3 test portano il format in `SCALE`: prende il terzo video al giorno, finché non perde una prova |
 | INSUFFICIENT | meno di 3 post, di 1.000 persone raggiunte o di 2 piattaforme | non conta e non azzera la serie |
 <!-- /AUTO:esiti -->
 
@@ -68,11 +68,11 @@ L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, o
 |---|---|---|
 | 0,60 volte | 87,7% | 0% |
 | 0,75 volte | 41,0% | 0% |
-| 1,00, cioè nella media | 0,5% | 4,1% |
-| 1,30 volte | 0% | 53,5% |
-| 1,50 volte | 0% | 86,8% |
+| 1,00, cioè nella media | 0,5% | 7,8% |
+| 1,30 volte | 0% | 74,9% |
+| 1,50 volte | 0% | 96,8% |
 
-Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre test. Per questo dopo cinque senza vittorie un format chiude comunque, se un altro ha già vinto: i voti sono relativi alla media dell'account, e tre format buoni uguali fra loro stanno tutti intorno a 1. Si rifà con `python3 -m pipelines.kill_switch --simula`.
+Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre test. Per questo dopo cinque senza vittorie un format chiude comunque, se un altro ha già vinto: i voti sono relativi alla media dell'account, e tre format buoni uguali fra loro stanno tutti intorno a 1. Per lo stesso motivo chi arriva in `SCALE` ci resta finché non perde una prova: quando ha la maggior parte degli slot, la media è la sua. Si rifà con `python3 -m pipelines.kill_switch --simula`.
 
 ## Settimana per settimana
 
@@ -92,6 +92,7 @@ I giorni si contano dal primo del piano. Finché non è uscito niente, `python3 
 Deciso adesso, prima di vedere i numeri:
 
 - **Nessun WIN al terzo verdetto, giorno 22, e views sotto il passo.** Il format ultimo in classifica cambia argomento e riparte: entra «IA e lavoro», la riserva. Lo fa il kill switch da solo, e il brief chiede subito gli script nuovi.
+- **Resta un solo format.** Il migliore dei chiusi riparte con l'argomento di riserva: senza qualcuno con cui confrontarlo, l'indice di chi è rimasto vale sempre 1.
 - **Tutti e tre i format chiusi.** Ripartono i due con il segnale migliore, con lo stesso argomento di riserva.
 - **Scorrimento o quota guardata oltre l'allarme su tutte le piattaforme, mediana di due settimane.** Non è un format, è quello che i video hanno in comune. Il Critico lo scrive fra le cose da fare: prima la voce registrata, poi primo fotogramma e copertine.
 - **Meno di 48 video usciti.** Il collo di bottiglia è la scrittura. Si scende a un video al giorno, meglio uno finito che due tirati via: `python3 -m pipelines.build_calendar --ritmo 1`. Le prove durano il doppio, così hanno sempre abbastanza video.

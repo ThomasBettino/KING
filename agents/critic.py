@@ -143,7 +143,7 @@ def run(ctx: Context) -> Result:
     done.append(("" if real else "prova sui dati finti: ") + f"{len(found['posts'])} post giudicati, {len(weak)} deboli, {sum(bool(p['stage']) for p in weak)} con una causa. Report in {where}")
     if real:
         before = {t["id"]: t["status"] for t in registry_before["tests"]}
-        fresh = [t for t in registry["tests"] if t["status"] != before[t["id"]]]
+        fresh = [t for t in registry["tests"] if t["status"] != before.get(t["id"], "PLANNED")]  # le prove nate in questo giro non hanno un prima
         done += [f"{t['id']}: {t['status']}, {t['result']['reason']}" for t in fresh]
         done += [x["event"] for x in registry["log"][len(registry_before["log"]) :]]
     book = hook_book(rows if real else [], medians, scripts)
@@ -154,8 +154,10 @@ def run(ctx: Context) -> Result:
         done.append("i verdetti veri partono 72 ore dopo l'ultimo post di ogni test")
     today = c.now().date().isoformat()
     due = [t for t in registry["tests"] if t["readout"] <= today]
-    if real and not next_tests.alive(registry):
-        human.append(f"Tutti i format sono chiusi e non ci sono riserve con argomenti pronti: serve una nicchia nuova in {c.rel(c.P.intel / 'niche_scores.json')}, nel registro dei test e in {c.rel(c.P.backlog)}")
+    live = next_tests.alive(registry)
+    if real and len(live) < 2:
+        alone = f"Resta un solo format, «{c.FORMATS[live[0]]}», e senza un confronto i verdetti valgono poco" if live else "Tutti i format sono chiusi"
+        human.append(f"{alone}. Le riserve con argomenti pronti sono finite: serve una nicchia nuova in {c.rel(c.P.intel / 'niche_scores.json')}, nel registro dei test e in {c.rel(c.P.backlog)}")
     if real and alarm(medians, thresholds):
         human.append(alarm(medians, thresholds))
     kpis = [
