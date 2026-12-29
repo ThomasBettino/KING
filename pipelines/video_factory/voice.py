@@ -21,13 +21,12 @@ from pathlib import Path
 import numpy as np
 
 from pipelines import common as c
+from pipelines.video_factory.presets import AUDIO
 from pipelines.video_factory.qa import sha256
 
 RATE = 48000
-MAX_PAUSE = 0.28  # le pause interne più lunghe si accorciano a KEEP_PAUSE
-KEEP_PAUSE = 0.16
-TARGET_SPEED = 6.4  # sillabe al secondo: sotto, la voce viene accelerata
-MAX_TEMPO = 1.35
+MAX_PAUSE, KEEP_PAUSE = AUDIO["max_pause_s"], AUDIO["keep_pause_s"]  # le pause interne più lunghe della prima si accorciano alla seconda
+TARGET_SPEED, MAX_TEMPO = AUDIO["syllables_per_s"], AUDIO["max_tempo"]  # sotto questa velocità la voce viene accelerata, fino al massimo
 
 
 @dataclass

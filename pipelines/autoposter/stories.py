@@ -17,6 +17,7 @@ from PIL import Image, ImageDraw
 
 from pipelines import common as c
 from pipelines.video_factory import factory, qa, scenes, sound, voice
+from pipelines.video_factory.presets import safe_area
 from pipelines.video_factory.scenes import ACCENT, H, INK, SIDE, SURFACE, W, ease, fit, font, pop
 
 SECONDS = 7.0
@@ -107,7 +108,7 @@ def _overlay(lines: list, dark: bool) -> Image.Image:
     img = Image.new("RGBA", (W, H), (*SURFACE, 205) if dark else (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
     if not dark:
-        Card._pill(draw, lines[0], 1570)
+        Card._pill(draw, lines[0], safe_area("storie")[3] - 90)
         return img
     y = 700
     for i, line in enumerate(lines):

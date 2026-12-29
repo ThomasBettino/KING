@@ -1,0 +1,60 @@
+{
+  "schema_version": "2026.1",
+  "note": "Unica fonte dei valori di montaggio: li leggono pipelines/video_factory e tools/. Se ne cambia uno, i video non ancora usciti risultano da rifare.",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "x264_preset": "medium",
+    "crf": 21,
+    "maxrate": "5M",
+    "bufsize": "10M",
+    "profile": "high",
+    "keyframe_s": 2,
+    "audio_bitrate": "192k"
+  },
+  "audio": {
+    "lufs": -14.0,
+    "true_peak_db": -1.5,
+    "bpm": 104,
+    "syllables_per_s": 6.4,
+    "max_tempo": 1.35,
+    "max_pause_s": 0.28,
+    "keep_pause_s": 0.16
+  },
+  "rhythm": {
+    "gap_s": 0.09,
+    "hold_s": {"payoff": 0.45, "cta": 0.75},
+    "min_beat_s": {"hook": 1.5, "drop": 1.25, "stage": 1.6},
+    "long_beat_s": 3.6,
+    "cover_at_s": 1.4,
+    "max_freeze_s": 4.0,
+    "max_silence_s": 1.2
+  },
+  "captions": {
+    "max_words": 3,
+    "max_chars": 17
+  },
+  "palette": {
+    "surface": "#0E0F12",
+    "ink": "#F5F5F5",
+    "muted": "#B0B3BC",
+    "off": "#2E313A",
+    "accent": "#FBB315",
+    "loss": "#DC3C3D",
+    "side_a": "#338CED",
+    "side_b": "#E76624"
+  },
+  "safe_zones": {
+    "note": "Pixel coperti dai comandi dell'app su 1080x1920. Le app non pubblicano misure ufficiali per i post organici: sono quelle dei modelli MIT citati in source, le fonti non coincidono al pixel.",
+    "source": "https://github.com/dearxiao1008/tiktok-reels-shorts-safe-zone-templates",
+    "checked": "2026-12-29",
+    "platforms": {
+      "tiktok": {"top": 240, "bottom": 440, "left": 60, "right": 180},
+      "instagram": {"top": 250, "bottom": 420, "left": 60, "right": 180},
+      "youtube": {"top": 288, "bottom": 560, "left": 48, "right": 192}
+    },
+    "stories": {"top": 250, "bottom": 340, "left": 60, "right": 60},
+    "grid_crop": {"ratio": "3:4", "top": 240, "bottom": 240}
+  }
+}

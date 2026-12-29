@@ -23,13 +23,14 @@ from pathlib import Path
 from pipelines import common as c
 from pipelines import validate
 from pipelines.video_factory import captions, qa, scenes, sound, stock, voice
+from pipelines.video_factory.presets import DIGEST, RHYTHM, VIDEO
 
-GAP = 0.09  # respiro fra un beat e il successivo
-HOLD = {"payoff": 0.45, "cta": 0.75}  # tempo in più per leggere
-MIN_BEAT = {"drop": 1.25, "stage": 1.6, "hook": 1.5}
-COVER_AT = 1.4  # secondi: tutte le righe dell'hook sono entrate
+GAP = RHYTHM["gap_s"]  # respiro fra un beat e il successivo
+HOLD = RHYTHM["hold_s"]  # tempo in più per leggere
+MIN_BEAT = RHYTHM["min_beat_s"]
+COVER_AT = RHYTHM["cover_at_s"]  # tutte le righe dell'hook sono entrate
 VOICE_ROLE = {"side_a": "a", "side_b": "b"}
-FORMAT_VERSION = 4  # cambia quando cambia la grafica: i video vecchi risultano da rifare
+FORMAT_VERSION = 5  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
 def video_id(content_id: str, hook: str) -> str:
@@ -43,7 +44,7 @@ def folder(content_id: str, hook: str) -> Path:
 def script_hash(script: dict) -> str:
     """Impronta di ciò che finisce nel video: se cambia, il video va rifatto."""
     seen = {k: script.get(k) for k in ("format", "topic", "hooks", "body", "payoff", "cta", "cast", "data", "source_line")}
-    return hashlib.sha256(json.dumps([FORMAT_VERSION, seen], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+    return hashlib.sha256(json.dumps([FORMAT_VERSION, DIGEST, seen], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
 # --- voce e tempi ----------------------------------------------------------------
@@ -113,9 +114,9 @@ def encode(make, args: tuple, total: float, fps: int, audio, out) -> None:
     frames = int(round(total * fps))
     cmd = [
         "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{scenes.W}x{scenes.H}", "-r", str(fps), "-i", "pipe:0", "-i", str(audio),
-        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M", "-profile:v", "high", "-g", str(fps * 2),
-        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
-        "-c:a", "aac", "-b:a", "192k", "-ar", str(voice.RATE), "-t", f"{total:.3f}", "-movflags", "+faststart", str(out),
+        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", VIDEO["x264_preset"], "-crf", str(VIDEO["crf"]), "-maxrate", VIDEO["maxrate"], "-bufsize", VIDEO["bufsize"],
+        "-profile:v", VIDEO["profile"], "-g", str(fps * VIDEO["keyframe_s"]), "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-c:a", "aac", "-b:a", VIDEO["audio_bitrate"], "-ar", str(voice.RATE), "-t", f"{total:.3f}", "-movflags", "+faststart", str(out),
     ]  # fmt: skip
     workers = max(1, min(os.cpu_count() or 1, 8))
     ffmpeg = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -148,7 +149,7 @@ def with_credit(platforms: dict, clip: dict | None) -> dict:
     return out
 
 
-def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True, fps: int = 30, out_dir=None) -> dict:
+def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True, fps: int = VIDEO["fps"], out_dir=None) -> dict:
     """Produce la cartella del video e restituisce i metadati."""
     report = validate.check_script(script)
     if not report.ok:
@@ -246,7 +247,7 @@ def main(argv=None) -> int:
     ap.add_argument("ids", nargs="*", help="id degli script, per esempio QR-001")
     ap.add_argument("--hook", default="A", choices=["A", "B", "C", "tutti"])
     ap.add_argument("--voce", default="auto", choices=["auto", "umana", *voice.ENGINES])
-    ap.add_argument("--fps", type=int, default=30, choices=[30, 60])
+    ap.add_argument("--fps", type=int, default=VIDEO["fps"], choices=[30, 60])
     ap.add_argument("--senza-stock", action="store_true")
     ap.add_argument("--rifai", action="store_true", help="rigenera anche i video già pronti")
     ap.add_argument("--test", action="store_true", help="genera growth/media_ready/test_001.mp4")

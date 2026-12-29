@@ -8,9 +8,9 @@ import subprocess
 from pathlib import Path
 
 from pipelines.validate import DURATION_RANGE
+from pipelines.video_factory.presets import AUDIO, RHYTHM, H, W
 
-MAX_FREEZE_S = 4.0
-MAX_SILENCE_S = 1.2
+MAX_FREEZE_S, MAX_SILENCE_S = RHYTHM["max_freeze_s"], RHYTHM["max_silence_s"]
 
 
 def sha256(path) -> str:
@@ -51,8 +51,8 @@ def _longest(path, option: str, filt: str, name: str, total: float) -> float:
 
 def check(path, fmt: str, loudness: dict | None = None) -> dict:
     info, errors, warnings = probe(path), [], []
-    if (info["width"], info["height"]) != (1080, 1920):
-        errors.append(f"risoluzione {info['width']}x{info['height']}, serve 1080x1920")
+    if (info["width"], info["height"]) != (W, H):
+        errors.append(f"risoluzione {info['width']}x{info['height']}, serve {W}x{H}")
     if info["video_codec"] != "h264" or info["pixel_format"] != "yuv420p":
         errors.append(f"video {info['video_codec']}/{info['pixel_format']}, serve h264/yuv420p")
     if info["audio_codec"] != "aac":
@@ -69,8 +69,8 @@ def check(path, fmt: str, loudness: dict | None = None) -> dict:
     if silence > MAX_SILENCE_S:
         errors.append(f"silenzio di {silence:.1f} s, massimo {MAX_SILENCE_S}")
     if loudness:
-        if abs(loudness["lufs"] + 14) > 1.5:
-            errors.append(f"loudness {loudness['lufs']} LUFS, serve -14 ± 1,5")
+        if abs(loudness["lufs"] - AUDIO["lufs"]) > 1.5:
+            errors.append(f"loudness {loudness['lufs']} LUFS, serve {AUDIO['lufs']:g} ± 1,5")
         if loudness["true_peak_db"] > -0.5:
             warnings.append(f"true peak {loudness['true_peak_db']} dBFS, rischio distorsione")
     return {**info, "longest_freeze_s": round(freeze, 2), "longest_silence_s": round(silence, 2), "sha256": sha256(path), "ok": not errors, "errors": errors, "warnings": warnings}

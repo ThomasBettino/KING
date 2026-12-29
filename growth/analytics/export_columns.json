@@ -1,0 +1,47 @@
+{
+  "note": "Nomi delle colonne negli export delle piattaforme, che cambiano con la lingua dell'account. Se tools/exports.py non riconosce una colonna, si aggiunge qui il suo nome. «verificate»: viste in export reali pubblicati da altri. Le altre sono traduzioni probabili, da confermare al primo export.",
+  "youtube": {
+    "id": {"verificate": ["Content", "Video ID"], "probabili": ["Contenuti", "Contenido", "ID video"]},
+    "title": {"verificate": ["Video title"], "probabili": ["Titolo del video", "Titolo video", "Título del vídeo"]},
+    "published_at": {"verificate": ["Video publish time"], "probabili": ["Ora di pubblicazione del video", "Hora de publicación del vídeo"]},
+    "duration_s": {"verificate": ["Duration"], "probabili": ["Durata", "Duración"]},
+    "views": {"verificate": ["Views"], "probabili": ["Visualizzazioni", "Visualizaciones"]},
+    "likes": {"verificate": [], "probabili": ["Likes", "Mi piace", "Me gusta"]},
+    "comments": {"verificate": [], "probabili": ["Comments added", "Comments", "Commenti aggiunti", "Commenti", "Comentarios añadidos"]},
+    "shares": {"verificate": [], "probabili": ["Shares", "Condivisioni", "Veces compartido"]},
+    "follows": {"verificate": ["Subscribers"], "probabili": ["Iscritti", "Suscriptores"]},
+    "avg_watch_s": {"verificate": [], "probabili": ["Average view duration", "Durata media della visualizzazione", "Durata visualizzazione media", "Duración media de las visualizaciones"]},
+    "avg_watch_pct": {"verificate": [], "probabili": ["Average percentage viewed (%)", "Percentuale media visualizzata (%)", "Porcentaje medio visto (%)"]},
+    "stayed_pct": {"verificate": ["Stayed to watch (%)"], "probabili": ["Viewed (vs. swiped away) (%)", "Hanno continuato a guardare (%)", "Visualizzato (rispetto a ignorato) (%)"]},
+    "impressions": {"verificate": ["Impressions", "Thumbnail impressions"], "probabili": ["Impressioni", "Impressioni delle miniature", "Impresiones"]},
+    "ctr_pct": {"verificate": ["Impressions click-through rate (%)", "Thumbnail click-through rate (%)"], "probabili": ["Percentuale di clic delle impressioni (%)", "Tasa de clics de las impresiones (%)"]}
+  },
+  "instagram": {
+    "id": {"verificate": ["Identificador de la publicación"], "probabili": ["Post ID", "ID post", "ID del post"]},
+    "link": {"verificate": ["Enlace permanente", "Permalink"], "probabili": ["Link permanente", "Permalink del post"]},
+    "title": {"verificate": ["Descripción", "Description"], "probabili": ["Descrizione"]},
+    "published_at": {"verificate": ["Hora de publicación", "Publish time"], "probabili": ["Ora di pubblicazione", "Orario di pubblicazione"]},
+    "duration_s": {"verificate": ["Duración (segundos)", "Duration (seconds)"], "probabili": ["Duration (sec)", "Durata (secondi)", "Durata (sec)"]},
+    "views": {"verificate": ["Visualizaciones", "Views"], "probabili": ["Visualizzazioni"]},
+    "reach": {"verificate": ["Alcance", "Reach"], "probabili": ["Copertura"]},
+    "likes": {"verificate": ["Me gusta", "Likes"], "probabili": ["Mi piace"]},
+    "comments": {"verificate": ["Comentarios", "Comments"], "probabili": ["Commenti"]},
+    "shares": {"verificate": ["Veces que se ha compartido", "Shares"], "probabili": ["Condivisioni"]},
+    "saves": {"verificate": ["Veces guardado", "Saves"], "probabili": ["Salvataggi"]},
+    "follows": {"verificate": ["Seguidores", "Followers"], "probabili": ["Follows", "Follower", "Nuovi follower"]}
+  },
+  "tiktok": {
+    "id": {"verificate": ["Video ID"], "probabili": ["ID video"]},
+    "link": {"verificate": ["Video link"], "probabili": ["Link video", "Link al video"]},
+    "title": {"verificate": ["Video title", "Video name"], "probabili": ["Titolo del video", "Titolo video"]},
+    "published_at": {"verificate": ["Post time"], "probabili": ["Ora di pubblicazione", "Orario del post"]},
+    "duration_s": {"verificate": ["Duration"], "probabili": ["Durata"]},
+    "views": {"verificate": ["Total views"], "probabili": ["Views", "Video views", "Visualizzazioni totali", "Visualizzazioni"]},
+    "likes": {"verificate": ["Total likes"], "probabili": ["Likes", "Mi piace totali", "Mi piace"]},
+    "comments": {"verificate": ["Total comments"], "probabili": ["Comments", "Commenti totali", "Commenti"]},
+    "shares": {"verificate": ["Total shares"], "probabili": ["Shares", "Condivisioni totali", "Condivisioni"]},
+    "saves": {"verificate": [], "probabili": ["Total saves", "Favorites", "Salvataggi", "Preferiti"]},
+    "avg_watch_s": {"verificate": [], "probabili": ["Average watch time", "Tempo di visualizzazione medio"]},
+    "completion_rate_pct": {"verificate": [], "probabili": ["Watched full video", "Watched full video (%)", "Full video watched rate", "Hanno guardato il video completo"]}
+  }
+}

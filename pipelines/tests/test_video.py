@@ -10,12 +10,13 @@ from types import SimpleNamespace
 from unittest import mock
 
 import numpy as np
-from PIL import ImageDraw
 
 from pipelines import common as c
 from pipelines import validate
 from pipelines.tests.helpers import FakeApi, Sandbox
 from pipelines.video_factory import captions, factory, qa, scenes, sound, stock, voice
+from pipelines.video_factory.presets import safe_area
+from tools import safezone
 
 
 class Tone(voice.Engine):
@@ -138,7 +139,7 @@ class Captions(ToneSandbox):
                 self.assertEqual(" ".join(w["text"] for w in beat["words"]), " ".join(beat["voice"].split()), sid)
                 for chunk in beat["chunks"]:
                     self.assertLessEqual(len(chunk["words"]), 3)
-                    self.assertTrue(len(chunk["text"]) <= 19 or len(chunk["words"]) == 1, chunk["text"])
+                    self.assertTrue(len(chunk["text"]) <= captions.MAX_CHARS or len(chunk["words"]) == 1, chunk["text"])
                     self.assertLessEqual(chunk["end"], beat["end"] + 0.001)
                 for a, b in zip(beat["chunks"], beat["chunks"][1:]):
                     self.assertEqual(a["end"], b["start"], "niente sfarfallio")
@@ -162,37 +163,32 @@ class Captions(ToneSandbox):
 
 class SafeZone(ToneSandbox):
     def test_ogni_testo_sta_nella_zona_sicura(self):
-        """Tutti i testi di tutti gli script, tutti gli hook: dentro x 60-960 e y 160-1540."""
-        left, top, right, bottom = scenes.SAFE[0], scenes.SAFE[1], scenes.SAFE[2], 1540
-        seen, real = [], ImageDraw.ImageDraw.text
+        """Tutti i testi di tutti gli script e di tutti gli hook: fuori dai comandi delle tre app e mai uno sull'altro."""
+        for sid, script in c.load_scripts().items():
+            for hook in c.HOOKS:
+                self.assertEqual(safezone.check_script(script, hook), [], (sid, hook))
 
-        def spy(draw, xy, text, *args, **kwargs):
-            if draw._image.size == (scenes.W, scenes.H):
-                seen.append((draw.textbbox(xy, text, font=kwargs["font"], anchor=kwargs.get("anchor")), text))
-            return real(draw, xy, text, *args, **kwargs)
+    def test_il_controllo_vede_i_difetti(self):
+        script = c.load_scripts()["QR-001"]
+        with mock.patch.object(safezone, "safe_area", lambda platform="tutte": (60, 288, 700, 1360)):
+            self.assertIn("a destra", " ".join(safezone.check_script(script)))
+        with mock.patch.object(scenes, "CAPTION_Y", scenes.STAGE[0] + 112):
+            self.assertIn("si sovrappone", " ".join(safezone.check_script(script)))
 
-        shots = 0
-        with mock.patch.object(ImageDraw.ImageDraw, "text", spy), mock.patch.object(scenes.Scene, "_finish", lambda self, img, t: img):
-            for sid, script in c.load_scripts().items():
-                for hook in c.HOOKS:
-                    beats = self.beats(script, hook)
-                    scene = scenes.Scene(script, hook, beats)
-                    for beat in beats if hook == "A" else beats[:1]:
-                        seen.clear()
-                        scene.frame(beat["end"] - 0.6 if beat["role"] == "cta" else beat["end"] - 0.05)
-                        shots += 1
-                        self.assertTrue(seen)
-                        for (x0, y0, x1, y1), text in seen:
-                            self.assertTrue(x0 >= left - 12 and x1 <= right + 12 and y0 >= top - 12 and y1 <= bottom, (sid, hook, beat["role"], text, (x0, y0, x1, y1)))
-        self.assertGreater(shots, 120)
+    def test_la_zona_libera_e_dentro_quella_di_ogni_app(self):
+        left, top, right, bottom = safe_area()
+        self.assertEqual((left, top, right, bottom), scenes.SAFE)
+        for platform in c.PLATFORMS:
+            x0, y0, x1, y1 = safe_area(platform)
+            self.assertTrue(left >= x0 and top >= y0 and right <= x1 and bottom <= y1, platform)
 
     def test_primo_fotogramma_gia_leggibile(self):
-        """Al fotogramma 0 la prima riga dell'hook c'è già: niente dissolvenze dal nero."""
-        for sid in ("QR-001", "SM-001", "CR-001"):
-            script = c.load_scripts()[sid]
-            scene = scenes.Scene(script, "A", self.beats(script))
-            image = np.asarray(scene.frame(0.0).convert("L"), dtype=float)
-            self.assertGreater((image[240:900, 60:960] > 200).mean(), 0.03, sid)
+        """Al fotogramma 0 la prima riga dell'hook c'è già, grande: niente dissolvenze dal nero."""
+        for sid, script in c.load_scripts().items():
+            for hook in c.HOOKS:
+                seen = safezone.Measured(script, hook, safezone.rehearse(script, hook)).boxes(0.0)
+                first = script["hooks"][hook]["screen"][0]
+                self.assertGreater(max((box[3] - box[1] for box, text in seen if text == first), default=0), 55, (sid, hook, first))
 
     def test_il_contatore_arriva_al_payoff(self):
         for sid, script in c.load_scripts().items():

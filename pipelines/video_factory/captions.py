@@ -3,13 +3,15 @@ from __future__ import annotations
 
 import re
 
-MAX_WORDS, MAX_CHARS = 3, 19
+from pipelines.video_factory.presets import CAPTIONS
+
+MAX_WORDS, MAX_CHARS = CAPTIONS["max_words"], CAPTIONS["max_chars"]
 
 
 def chunk_words(words: list, end: float) -> list:
     """Raggruppa le parole (con .text .start .end) in blocchi da leggere in un colpo.
 
-    Un blocco si chiude a fine frase, a 3 parole o a 19 caratteri, e resta a schermo
+    Un blocco si chiude a fine frase, a MAX_WORDS parole o a MAX_CHARS caratteri, e resta a schermo
     fino al successivo: niente sfarfallio nelle pause brevi.
     """
     groups, current = [], []

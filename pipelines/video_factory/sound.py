@@ -8,10 +8,10 @@ from functools import lru_cache
 
 import numpy as np
 
+from pipelines.video_factory.presets import AUDIO
 from pipelines.video_factory.voice import RATE, VoiceError, write_wav
 
-TARGET_LUFS, TRUE_PEAK = -14.0, -1.5
-BPM = 104
+TARGET_LUFS, TRUE_PEAK, BPM = AUDIO["lufs"], AUDIO["true_peak_db"], AUDIO["bpm"]
 
 
 def _t(seconds: float) -> np.ndarray:
