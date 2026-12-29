@@ -12,6 +12,7 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 148 frasi)*
 - Dire i numeri grandi in una frase tutta loro: «2.100» in mezzo a una battuta è stato capito «210».
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
+- Calcolare le durate sulla voce vera, mai a occhio: con la vecchia stima i video duravano 3 secondi in più e 23 aperture su 87 superavano i 3,4 secondi. *(286 frasi sintetizzate; ora l'errore è di un decimo di secondo a frase)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
 
 ## Da non rifare
@@ -21,6 +22,7 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Mettere cifre o titoli sotto i comandi delle app: nella prima versione grafica quattro elementi finivano coperti. Ora `tools/safezone.py` ferma il render.
 - Allungare un video per riempire: nei dati pubblici la durata sposta poco le views, un secondo morto dopo il payoff costa completamento.
 - Svelare nell'hook o in didascalia il numero finale: toglie il motivo per restare.
+- Mettere in prova una modifica che i video di confronto hanno già, o giudicarla con un numero che non la può vedere: cinque prove su quindici erano così, riscritte prima di partire.
 - Pubblicare lo stesso file su tre piattaforme: ognuna riceve un hook diverso e una didascalia scritta per lei.
 
 ## Ancora da dimostrare

@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "CONFLITTO_DIRETTO",
-      "dur": 2.7,
       "voice": "«Da oggi paghi 300 euro.» «Ma sono tuo figlio!»",
       "screen": [
         "«DA OGGI PAGHI 300 €»",
@@ -32,7 +31,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.7,
       "voice": "A 28 anni vivi dai tuoi e non paghi niente?",
       "screen": [
         "28 ANNI, DAI TUOI",
@@ -41,7 +39,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.0,
       "voice": "A 28 anni dai tuoi: l'affitto si paga, sì o no?",
       "screen": [
         "28 ANNI, A CASA DEI TUOI",
@@ -52,8 +49,7 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.0,
-      "voice": "Guadagna 1.600 euro. A casa non mette niente.",
+      "voice": "Guadagna 1.600 euro. A casa mette zero.",
       "screen": [
         "GUADAGNA 1.600 € AL MESE",
         "A CASA METTE ZERO"
@@ -61,7 +57,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.0,
       "voice": "Luce, gas e spesa: ne voglio 300.",
       "screen": [
         "LUCE, GAS, SPESA: 300 €"
@@ -69,7 +64,6 @@
     },
     {
       "role": "side_b",
-      "dur": 1.7,
       "voice": "Ma allora vado in affitto!",
       "screen": [
         "ALLORA VADO IN AFFITTO!"
@@ -77,7 +71,6 @@
     },
     {
       "role": "twist",
-      "dur": 2.7,
       "voice": "Però quei 300 li mette su un libretto per lui.",
       "screen": [
         "LEI LI METTE DA PARTE",
@@ -86,7 +79,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.6,
     "voice": "In due anni sono 7.200 euro: la caparra di casa sua. Lui non lo sa.",
     "screen": [
       "IN 2 ANNI: 7.200 €",
@@ -94,8 +86,7 @@
     ]
   },
   "cta": {
-    "dur": 2.0,
-    "voice": "Doveva dirglielo o ha fatto bene?",
+    "voice": "Doveva dirglielo, o ha fatto bene?",
     "screen": [
       "DOVEVA DIRGLIELO?"
     ]

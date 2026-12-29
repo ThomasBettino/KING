@@ -12,6 +12,7 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 - Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 148 frasi)*
 - Dire i numeri grandi in una frase tutta loro: «2.100» in mezzo a una battuta è stato capito «210».
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
+- Calcolare le durate sulla voce vera, mai a occhio: con la vecchia stima i video duravano 3 secondi in più e 23 aperture su 87 superavano i 3,4 secondi. *(286 frasi sintetizzate; ora l'errore è di un decimo di secondo a frase)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
 
 **Da non rifare**
@@ -21,15 +22,16 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 - Mettere cifre o titoli sotto i comandi delle app: nella prima versione grafica quattro elementi finivano coperti. Ora `tools/safezone.py` ferma il render.
 - Allungare un video per riempire: nei dati pubblici la durata sposta poco le views, un secondo morto dopo il payoff costa completamento.
 - Svelare nell'hook o in didascalia il numero finale: toglie il motivo per restare.
+- Mettere in prova una modifica che i video di confronto hanno già, o giudicarla con un numero che non la può vedere: cinque prove su quindici erano così, riscritte prima di partire.
 - Pubblicare lo stesso file su tre piattaforme: ognuna riceve un hook diverso e una didascalia scritta per lei.
 
 ## Ossature
 
-**CR, Chi ha ragione?** (18-38 s): hook 2,0-3,4 s, conflict 2,8-3,8 s, side_a 1,6-3,3 s, side_b 1,6-3,3 s, numbers 3,6-4,5 s (da 0 a 1), twist 2,6-4,1 s, payoff 4,6-5,4 s, cta 1,8-2,6 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
+**CR, Chi ha ragione?** (18-38 s): hook 2,0-3,4 s, conflict 2,4-4,0 s, side_a 1,2-3,5 s, side_b 1,2-3,5 s, numbers 3,4-4,6 s (da 0 a 1), twist 2,4-4,2 s, payoff 4,2-5,8 s, cta 1,6-3,0 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
 
-**SM, Su 1.000** (18-34 s): hook 1,8-3,4 s, setup 2,0-3,8 s, stage 1,6-3,5 s (da 2 a 5), note 1,6-3,3 s (da 0 a 2), payoff 3,2-5,0 s, cta 2,4-3,8 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
+**SM, Su 1.000** (18-34 s): hook 1,8-3,4 s, setup 1,8-4,0 s, stage 1,6-3,5 s (da 2 a 5), note 1,4-3,6 s (da 0 a 2), payoff 3,4-5,6 s, cta 2,2-3,8 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
 
-**QR, Quanto resta** (18-36 s): hook 2,0-3,4 s, setup 2,0-3,4 s, drop 1,6-3,8 s (da 2 a 6), note 1,6-3,4 s (da 0 a 1), payoff 2,8-5,2 s, cta 1,8-4,2 s. Una cifra che scende: si resta per vedere il saldo.
+**QR, Quanto resta** (18-36 s): hook 2,0-3,4 s, setup 2,0-3,6 s, drop 1,2-3,9 s (da 2 a 6), note 1,6-3,4 s (da 0 a 1), payoff 3,0-5,6 s, cta 1,8-3,8 s. Una cifra che scende: si resta per vedere il saldo.
 
 ## CR-008: Il primo appuntamento da 90 €
 
@@ -50,12 +52,12 @@ Esce venerdì 15 gennaio, slot 1.
 
 **Prova della settimana, T-CR-3:** Prima battuta alla posizione meno difendibile.
 
-## SM-010: 1.000 € di tasse: dove vanno
+## SM-017: 1.000 under 35: chi ha comprato casa
 
 Esce venerdì 15 gennaio, slot 2.
-**Angolo:** I puntini cambiano gruppo: pensioni, sanità, scuola, interessi. Prima si indovina, poi si vede.
+**Angolo:** Restano accesi i proprietari, poi quelli senza aiuto dei genitori.
 
-**Dati da trovare:** Spesa pubblica per funzione (Ragioneria dello Stato o Eurostat COFOG)
+**Dati da trovare:** Banca d'Italia o Istat: proprietà per età del capofamiglia
 
 **Hook A, SMENTITA:** «[frase fatta].» [Smentita secca]. Primo fotogramma: la frase fatta tra virgolette sulla prima riga, barrata in rosso entro 1 secondo. Sotto, la smentita.
 
@@ -63,9 +65,9 @@ Esce venerdì 15 gennaio, slot 2.
 
 **Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
 
-**Spunto per l'hook:** «1.000 euro di tasse. Indovina la fetta più grande.»
+**Spunto per l'hook:** «1.000 under 35. Chi ha comprato casa?»
 
-**Domanda finale:** «Dove ne metteresti di più?» **Da mandare a:** chi dice «non si sa dove vanno»
+**Domanda finale:** «Aiuto dei genitori: sì o no?» **Da mandare a:** il gruppo delle superiori
 
 **Prova della settimana, T-SM-3:** Solo argomenti in cui chi guarda può contarsi.
 
@@ -246,7 +248,7 @@ Esce mercoledì 20 gennaio, slot 1.
 
 **Domanda finale:** «Avresti detto più o meno di 50?» **Da mandare a:** chi cerca i sintomi su internet
 
-**Prova della settimana, T-SM-4:** Riaccensione dei puntini agganciata alla prima parola dell'hook.
+**Prova della settimana, T-SM-4:** L'ultima frase invita a ritrovare il proprio puntino («riguarda dov'era il tuo»). I puntini che si riaccendono ci sono già in tutti i video.
 
 ## QR-008: Un pacchetto al giorno per 10 anni
 
@@ -265,7 +267,7 @@ Esce mercoledì 20 gennaio, slot 2.
 
 **Domanda finale:** «Tu con quei soldi cosa avresti preso?» **Da mandare a:** l'amico che «smette lunedì»
 
-**Prova della settimana, T-QR-4:** CTA di tipo COSA_MANCA su metà lotto, STIMA_PERSONALE sull'altra.
+**Prova della settimana, T-QR-4:** La domanda finale chiede che cosa manca dal conto, in tutto il lotto.
 
 ## CR-011: La colletta per il capo
 
@@ -284,7 +286,7 @@ Esce giovedì 21 gennaio, slot 1.
 
 **Domanda finale:** «Tu li metti?» **Da mandare a:** il gruppo dell'ufficio
 
-**Prova della settimana, T-CR-4:** Payoff con legge o numero su tutto il lotto.
+**Prova della settimana, T-CR-4:** Il payoff finisce con la frase già pronta da dire in quella situazione, fra «».
 
 ## SM-013: Il gioco delle tre porte
 
@@ -303,4 +305,4 @@ Esce giovedì 21 gennaio, slot 2.
 
 **Domanda finale:** «Tu cambieresti?» **Da mandare a:** chi dice «è 50 e 50»
 
-**Prova della settimana, T-SM-4:** Riaccensione dei puntini agganciata alla prima parola dell'hook.
+**Prova della settimana, T-SM-4:** L'ultima frase invita a ritrovare il proprio puntino («riguarda dov'era il tuo»). I puntini che si riaccendono ci sono già in tutti i video.

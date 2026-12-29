@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "SMENTITA",
-      "dur": 2.3,
       "voice": "«Un matrimonio su due finisce.» Non è vero.",
       "screen": [
         "«UN MATRIMONIO SU 2 FINISCE»",
@@ -20,7 +19,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.7,
       "voice": "1.000 coppie dicono sì. Dieci anni dopo, guarda.",
       "screen": [
         "1.000 COPPIE DICONO SÌ",
@@ -30,7 +28,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.7,
       "voice": "Dopo dieci anni si separa una coppia su due?",
       "screen": [
         "10 ANNI DI MATRIMONIO",
@@ -42,7 +39,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.8,
       "voice": "Sposate nel 2005. In sette anni se ne separano 93.",
       "screen": [
         "1 PUNTINO = 1 COPPIA",
@@ -52,7 +48,6 @@
     },
     {
       "role": "note",
-      "dur": 2.5,
       "voice": "La crisi del settimo anno. Adesso crollano.",
       "screen": [
         "CRISI DEL SETTIMO ANNO?"
@@ -61,14 +56,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.8,
       "voice": "Invece no. Tre anni dopo, solo altre 17.",
       "label": "DOPO 10 ANNI",
       "remain": 890
     },
     {
       "role": "note",
-      "dur": 3.3,
       "voice": "Quel conto mescola separazioni e nozze di coppie diverse.",
       "screen": [
         "SEPARAZIONI DI OGGI, NOZZE DI OGGI",
@@ -78,7 +71,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.0,
     "voice": "Dopo dieci anni ne restano 890. Quasi nove su dieci.",
     "screen": [
       "DOPO 10 ANNI: 890 SU 1.000",
@@ -86,7 +78,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Secondo te qual è l'anno più difficile?",
     "screen": [
       "L'ANNO PIÙ DIFFICILE?"

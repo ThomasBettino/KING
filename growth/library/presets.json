@@ -17,10 +17,16 @@
     "lufs": -14.0,
     "true_peak_db": -1.5,
     "bpm": 104,
-    "syllables_per_s": 6.4,
+    "syllables_per_s": 7.0,
     "max_tempo": 1.35,
     "max_pause_s": 0.28,
     "keep_pause_s": 0.16
+  },
+  "estimate": {
+    "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 29 dicembre 2026 su 286 frasi con la voce Kokoro: errore medio 0,09 s. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
+    "syllable_s": 0.16,
+    "stop_s": 0.12,
+    "comma_s": 0.05
   },
   "rhythm": {
     "gap_s": 0.09,

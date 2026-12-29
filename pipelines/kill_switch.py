@@ -23,7 +23,7 @@ if __package__ in (None, ""):
 from growth.analytics import compare_median
 from pipelines import build_calendar
 from pipelines import common as c
-from pipelines import diagnose, rules
+from pipelines import diagnose, rules, validate
 
 DECIDED = ("WIN", "ITERATE", "KILL")
 SCALE_DAYS = 7  # lo slot in più si riempie una settimana alla volta
@@ -69,18 +69,24 @@ def verdict(test: dict, rows: list, thresholds: dict) -> dict:
     return {"status": status, "index": index, "platforms": platforms, "reason": f"indice {c.num_it(index, 2)}: KILL sotto {c.num_it(limits['fail_below'], 2)}, WIN da {c.num_it(limits['win_from'], 2)}"}
 
 
-def same_openings(test: dict, base: dict, rows: list) -> tuple:
-    """(post del test, post del riferimento, lasciati fuori): solo quelli con un tipo di apertura presente in tutti e due.
+def comparable(test: dict, base: dict, rows: list) -> tuple:
+    """(post del test, post del riferimento, lasciati fuori): solo quelli con un tipo di apertura presente in tutti e due,
+    e nel test solo i video che applicano davvero la modifica.
 
     Le aperture cambiano da un lotto all'altro: senza questo filtro il confronto misurerebbe loro, non la modifica in prova."""
     scripts = c.load_scripts()
+
+    def applied(row: dict, t: dict) -> bool:
+        script = scripts.get(row["content_id"])
+        return not (script and "rule" in t and validate.test_problems(script, row["hook"], t["rule"]))
 
     def opening(row: dict) -> str:
         return scripts.get(row["content_id"], {}).get("hooks", {}).get(row["hook"], {}).get("pattern", "")
 
     groups = [[r for r in rows if r["content_id"][:2] == t["format"] and t["from"] <= r["published_at"][:10] <= t["to"] and not r["eligibility_flags"]] for t in (test, base)]
-    shared = {opening(r) for r in groups[0]} & {opening(r) for r in groups[1]}
-    kept = [[r for r in group if opening(r) in shared] for group in groups]
+    valid = [[r for r in group if applied(r, t)] for group, t in zip(groups, (test, base))]
+    shared = {opening(r) for r in valid[0]} & {opening(r) for r in valid[1]}
+    kept = [[r for r in group if opening(r) in shared] for group in valid]
     return *kept, sum(map(len, groups)) - sum(map(len, kept))
 
 
@@ -90,7 +96,7 @@ def hypothesis_result(test: dict, tests: dict, rows: list, index: float | None) 
     if check["versus"] == "account":
         ratio = index
     else:
-        *pair, left_out = same_openings(test, tests[check["versus"]], rows)
+        *pair, left_out = comparable(test, tests[check["versus"]], rows)
         ratios = []
         for platform in c.PLATFORMS:
             now, before = (c.median(r[check["metric"]] for r in group if r["platform"] == platform) for group in pair)
@@ -100,7 +106,7 @@ def hypothesis_result(test: dict, tests: dict, rows: list, index: float | None) 
     if ratio is None:
         return "non valutabile"
     held = ratio <= check["ratio"] if check["direction"] == "giù" else ratio >= check["ratio"]
-    fair = f", a parità di apertura ({left_out} post fuori dal confronto)" if left_out else ""
+    fair = f", a parità di apertura e di modifica ({left_out} post fuori dal confronto)" if left_out else ""
     return f"{'confermata' if held else 'smentita'}: {c.num_it(ratio, 2)} volte il riferimento, serviva {'al massimo' if check['direction'] == 'giù' else 'almeno'} {c.num_it(check['ratio'], 2)}{fair}"
 
 

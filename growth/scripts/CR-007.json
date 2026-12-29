@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "CONFLITTO_DIRETTO",
-      "dur": 3.0,
       "voice": "«E i miei 500 euro?» «Appena torno dalla neve.»",
       "screen": [
         "«E I MIEI 500 EURO?»",
@@ -32,7 +31,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.0,
       "voice": "Hai prestato 500 euro e non osi richiederli.",
       "screen": [
         "HAI PRESTATO 500 €",
@@ -41,8 +39,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.3,
-      "voice": "Presti 500 euro a un amico: li rivedi, sì o no?",
+      "voice": "500 euro a un amico: li rivedi, sì o no?",
       "screen": [
         "500 € A UN AMICO",
         "LI RIVEDI, SÌ O NO?"
@@ -52,7 +49,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 2.8,
       "voice": "Tre mesi di silenzio. Poi, le foto dalla neve.",
       "screen": [
         "3 MESI DI SILENZIO",
@@ -61,7 +57,6 @@
     },
     {
       "role": "side_a",
-      "dur": 1.6,
       "voice": "Per la neve i soldi li hai.",
       "screen": [
         "PER LA NEVE I SOLDI LI HAI"
@@ -69,7 +64,6 @@
     },
     {
       "role": "side_b",
-      "dur": 1.6,
       "voice": "Dai, te li ridò. Con calma.",
       "screen": [
         "TE LI RIDÒ. CON CALMA"
@@ -77,7 +71,6 @@
     },
     {
       "role": "twist",
-      "dur": 3.2,
       "voice": "Però la settimana bianca gliel'ha regalata la ragazza.",
       "screen": [
         "LA SETTIMANA BIANCA?",
@@ -86,7 +79,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.7,
     "voice": "A 50 euro al mese te li ridà in dieci mesi. Nessuno dei due l'ha proposto.",
     "screen": [
       "50 € AL MESE: 10 MESI",
@@ -94,7 +86,6 @@
     ]
   },
   "cta": {
-    "dur": 1.8,
     "voice": "Glieli chiedi o lasci perdere?",
     "screen": [
       "GLIELI CHIEDI",

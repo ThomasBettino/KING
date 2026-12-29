@@ -61,7 +61,7 @@
       "script": "CR-001",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Affitto in coppia: metà e metà, o in base allo stipendio?",
+      "voice": "Affitto in coppia: a metà, o in base allo stipendio?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -70,7 +70,7 @@
       "script": "CR-002",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Ti regalano un biglietto da 5 euro. Vinci 5 milioni.",
+      "voice": "Un regalo da 5 euro ne vale 5 milioni.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -214,7 +214,7 @@
       "script": "CR-006",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Agli sposi costi 238 euro. Tu ne dai 100.",
+      "voice": "Agli sposi costi 238 euro. Ne dai 100.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -250,7 +250,7 @@
       "script": "CR-007",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Presti 500 euro a un amico: li rivedi, sì o no?",
+      "voice": "500 euro a un amico: li rivedi, sì o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -367,7 +367,7 @@
       "script": "QR-004",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.500 euro al mese a Milano. Guarda quanto resta.",
+      "voice": "1.500 euro a Milano. Guarda quanto resta.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -421,7 +421,7 @@
       "script": "QR-006",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 380. Meno 302. Era la tredicesima.",
+      "voice": "Meno 380. Meno 302. Addio.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -448,7 +448,7 @@
       "script": "QR-010",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 407. Meno 173. Non sono tuoi.",
+      "voice": "Meno 407. E hai appena fatturato.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -475,7 +475,7 @@
       "script": "QR-011",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 18. Meno 60. Erano i tuoi straordinari.",
+      "voice": "Meno 18. Meno 60. Ne valeva la pena?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -529,7 +529,7 @@
       "script": "QR-014",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 48, meno 16. E lo chiamano tasso zero.",
+      "voice": "Meno 48, meno 16. A tasso zero.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -538,7 +538,7 @@
       "script": "QR-014",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Divano a tasso zero. Ma paghi 67 euro in più.",
+      "voice": "Tasso zero. Ma paghi 67 euro in più.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -637,7 +637,7 @@
       "script": "SM-004",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 uffici da 23 persone. Stesso compleanno: quanti?",
+      "voice": "1.000 uffici, 23 persone. Stesso compleanno: quanti?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -727,7 +727,7 @@
       "script": "SM-008",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 matricole, primo giorno. Quante si laureano in tempo?",
+      "voice": "1.000 matricole. Quante si laureano in tempo?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -799,7 +799,7 @@
       "script": "SM-023",
       "hook": "A",
       "pattern": "SMENTITA",
-      "voice": "«Metà dei pensionati prende meno di 1.000 euro.» Non è così.",
+      "voice": "«Metà dei pensionati sta sotto i 1.000 euro.» Non è così.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -808,7 +808,7 @@
       "script": "SM-023",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 pensionati. Guarda quanti prendono meno di 1.000 euro.",
+      "voice": "1.000 pensionati. Guarda quanti stanno sotto i 1.000 euro.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

@@ -12,17 +12,12 @@ import re
 from pipelines import common as c
 
 
-def seconds(voice: str, low: float, high: float) -> float:
-    """Durata dalla lunghezza della frase, a un passo che la voce regge."""
-    return round(min(max(c.syllables(voice) / 6.0, low), high), 1)
-
-
-def beat(role: str, voice: str, low=1.6, high=5.0, **extra) -> dict:
-    return {"role": role, "dur": seconds(voice, low, high), "voice": voice, **extra}
+def beat(role: str, voice: str, **extra) -> dict:
+    return {"role": role, "voice": voice, **extra}
 
 
 def hook(pattern: str, voice: str, *screen) -> dict:
-    return {"pattern": pattern, "dur": seconds(voice, 2.2, 3.4), "voice": voice, "screen": list(screen)}
+    return {"pattern": pattern, "voice": voice, "screen": list(screen)}
 
 
 def month_name(stamp: str) -> str:
@@ -53,19 +48,19 @@ def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
     s = copy.deepcopy(base)
     s.update(id=sid, title=f"{money} € al mese a {city}, da solo", topic=f"{money} € AL MESE A {big}", born_from="commenti", variant_of=base["id"])
     s["hooks"] = {
-        "A": hook("NUMERO_SHOCK", f"{money} euro al mese a {city}. Guarda quanto resta.", f"{money} € A {big}", "QUANTO RESTA?"),
+        "A": hook("NUMERO_SHOCK", f"{money} euro a {city}. Guarda quanto resta.", f"{money} € A {big}", "QUANTO RESTA?"),
         "B": hook("COMMENTO_IN_FACCIA", f"«E a {city}?» Stessi {money} euro, vediamo.", f"«E A {big}?»", f"STESSI {money} €"),
         "C": hook("SFIDA_CHIUSA", f"{money} euro al mese: meglio Milano o {city}?", f"CON {money} €", f"MILANO O {big}?"),
     }
     s["body"] = [
-        beat("setup", f"Stipendio netto: {money}. Vivi da solo.", 2.6, screen=["STIPENDIO NETTO, VIVI DA SOLO"]),
-        beat("drop", f"Una stanza, non una casa: {room}.", 2.6, label="STANZA SINGOLA", amount=-room),
-        beat("drop", f"Abbonamento ai mezzi: {fare}.", 2.0, label=data["pass_label"], amount=-fare),
-        beat("drop", f"Spesa al supermercato: {food}.", 2.6, label="SPESA ALIMENTARE", amount=-food),
-        beat("drop", f"Qualche cena fuori: {out}.", 2.2, label="BAR E RISTORANTI", amount=-out),
+        beat("setup", f"Stipendio netto: {money}. Vivi da solo.", screen=["STIPENDIO NETTO, VIVI DA SOLO"]),
+        beat("drop", f"Una stanza, non una casa: {room}.", label="STANZA SINGOLA", amount=-room),
+        beat("drop", f"Abbonamento ai mezzi: {fare}.", label=data["pass_label"], amount=-fare),
+        beat("drop", f"Spesa al supermercato: {food}.", label="SPESA ALIMENTARE", amount=-food),
+        beat("drop", f"Qualche cena fuori: {out}.", label="BAR E RISTORANTI", amount=-out),
     ]
-    s["payoff"] = beat("payoff", f"Restano {end} euro: {gap} {more} che a Milano. E mancano le bollette.", 4.2, screen=[f"RESTANO {end} €", f"{gap} € {more.upper()} CHE A MILANO", "BOLLETTE ESCLUSE"])
-    s["cta"] = beat("cta", "E dove vivi tu, quanto costa una stanza?", 2.4, screen=["DA TE QUANTO COSTA UNA STANZA?"])
+    s["payoff"] = beat("payoff", f"Restano {end} euro: {gap} {more} che a Milano. E mancano le bollette.", screen=[f"RESTANO {end} €", f"{gap} € {more.upper()} CHE A MILANO", "BOLLETTE ESCLUSE"])
+    s["cta"] = beat("cta", "E dove vivi tu, quanto costa una stanza?", screen=["DA TE QUANTO COSTA UNA STANZA?"])
     s["data"] = {
         "start": start, "end": end, "unit": "€",
         "checks": [
@@ -110,25 +105,25 @@ def count_script(sid: str, base: dict, votes: dict, url: str, day: str) -> dict:
     lost, other = round(1000 * votes[loser] / total), round(1000 * votes["altro"] / total)
     left, end = 1000 - other, 1000 - other - lost
     first, second = names["a"], names["b"]
-    stages = [beat("stage", f"Via chi ha un'altra regola: restano {left}.", 2.6, label="SENZA LE ALTRE REGOLE", remain=left)] if other else []
+    stages = [beat("stage", f"Via chi ha un'altra regola: restano {left}.", label="SENZA LE ALTRE REGOLE", remain=left)] if other else []
     close = " Di poco." if votes[winner] - votes[loser] < 0.1 * total else ""
     return {
         "id": sid, "format": "SM", "niche": base["niche"], "title": f"Vi ho contati: {first} o {second}?", "status": "pronto", "language": "it",
         "topic": f"{total} COMMENTI CONTATI", "born_from": "commenti", "variant_of": base["id"],
         "hooks": {
-            "A": hook("NUMERO_SHOCK", f"{total} commenti, contati uno per uno. Guarda chi vince.", f"{total} COMMENTI", "GUARDA CHI VINCE"),
+            "A": hook("NUMERO_SHOCK", f"{total} commenti. Guarda chi vince.", f"{total} COMMENTI", "GUARDA CHI VINCE"),
             "B": hook("ACCUSA_DIRETTA", "Qualcuno di voi ha torto. Vi ho contati tutti.", "QUALCUNO DI VOI HA TORTO", "VI HO CONTATI"),
             "C": hook("SFIDA_CHIUSA", f"{first.capitalize()} o {second}? Avete deciso.", first.upper(), f"O {second.upper()}?"),
         },
         "body": [
-            beat("setup", "Mille puntini: siete voi, in proporzione ai commenti.", 2.8, screen=["OGNI PUNTINO È UNO DI VOI"], remain=1000),
-            beat("note", f"La domanda: {base['poll']['question'].rstrip('?').lower()}?", 2.4, screen=[base["poll"]["question"].upper()], remain=1000),
+            beat("setup", "Mille puntini: siete voi, in proporzione ai commenti.", screen=["OGNI PUNTINO È UNO DI VOI"], remain=1000),
+            beat("note", f"La domanda: {base['poll']['question'].rstrip('?').lower()}?", screen=[base["poll"]["question"].upper()], remain=1000),
             *stages,
-            beat("note", f"Ora spengo chi dice: {names[loser]}.", 2.8, screen=[f"VIA CHI DICE: {names[loser].upper()}"], remain=left),
-            beat("stage", f"Se ne spengono {lost}.", 2.6, label=f"SENZA «{names[loser].upper()}»", remain=end),
+            beat("note", f"Ora spengo chi dice: {names[loser]}.", screen=[f"VIA CHI DICE: {names[loser].upper()}"], remain=left),
+            beat("stage", f"Se ne spengono {lost}.", label=f"SENZA «{names[loser].upper()}»", remain=end),
         ],
-        "payoff": beat("payoff", f"Ne restano {end}. La più votata: {names[winner]}.{close}", 3.6, screen=[f"NE RESTANO {end}", names[winner].upper()]),
-        "cta": beat("cta", "Tu da che parte stavi? E adesso?", 2.4, screen=["TU DA CHE PARTE STAVI?"]),
+        "payoff": beat("payoff", f"Ne restano {end}. La più votata: {names[winner]}.{close}", screen=[f"NE RESTANO {end}", names[winner].upper()]),
+        "cta": beat("cta", "Tu da che parte stavi? E adesso?", screen=["TU DA CHE PARTE STAVI?"]),
         "loop": "I mille puntini si riaccendono tutti insieme e la domanda torna aperta.",
         "data": {
             "start": 1000, "end": end, "direction": "down",

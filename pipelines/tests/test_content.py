@@ -42,9 +42,10 @@ class Scripts(Sandbox):
             ("QR-001", put(["body", 1, "amount"], -1), "contatore arriva a"),
             ("SM-001", put(["data", "end"], 41), "puntini finiscono a"),
             ("QR-001", put(["hooks", "A", "voice"], "Ciao ragazzi, oggi parliamo di 100 euro"), "apertura lenta"),
+            ("QR-001", put(["hooks", "A", "voice"], "1.500 euro al mese a Firenze. Guarda quanto resta."), "hook A: 3,6 s, massimo 3,4"),
             ("QR-001", put(["hooks", "B", "pattern"], self.scripts["QR-001"]["hooks"]["A"]["pattern"]), "stesso pattern"),
             ("QR-001", put(["cta", "voice"], "Tagga un amico che spende troppo?"), "richiesta esplicita di interazione"),
-            ("QR-001", put(["cta"], {"voice": "Ecco fatto.", "dur": 2.0, "screen": ["ECCO FATTO"]}), "non fa una domanda"),
+            ("QR-001", put(["cta"], {"voice": "Ecco fatto.", "screen": ["ECCO FATTO"]}), "non fa una domanda"),
             ("CR-001", put(["replies", "sides", "b"], "si divide in proporzione allo stipendio"), "da una a quattro parole"),
             ("QR-001", put(["payoff", "voice"], "Ti restano 7.777 euro, forse."), "numero senza origine"),
             ("QR-001", put(["platforms", "youtube", "title"], "x" * 101), "titolo di 101"),
@@ -61,17 +62,17 @@ class Scripts(Sandbox):
     def test_aperture_con_la_loro_immagine(self):
         """SMENTITA, CONTO_IN_CORSO e CONFLITTO_DIRETTO disegnano ciò che la frase dice: se manca, il video non avrebbe senso."""
         def hook(pattern, voice, screen):
-            return lambda s: s["hooks"].update(A={**s["hooks"]["A"], "pattern": pattern, "voice": voice, "screen": screen, "dur": 3.0})
+            return lambda s: s["hooks"].update(A={**s["hooks"]["A"], "pattern": pattern, "voice": voice, "screen": screen})
 
-        drops = [-b["amount"] for b in self.scripts["QR-001"]["body"] if b["role"] == "drop"]
+        drops = [-b["amount"] for b in self.scripts["QR-002"]["body"] if b["role"] == "drop"]
         quarrel = ["«TOCCA A TE»", "«E PERCHÉ?»"]
         cases = [
             ("SM-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["UNO SU DUE", "NON È COSÌ"]), "frase fatta"),
             ("SM-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"]), ""),
             ("QR-001", hook("SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"]), "solo nel format SM"),
-            ("QR-001", hook("CONTO_IN_CORSO", f"Via {drops[0]} euro. Di già.", ["DI GIÀ"]), ""),
-            ("QR-001", hook("CONTO_IN_CORSO", "I tuoi soldi se ne vanno.", ["SE NE VANNO"]), "cali veri del conto"),
-            ("QR-001", hook("CONTO_IN_CORSO", " ".join(f"{d}." for d in drops), ["TUTTI"]), "mai tutti"),
+            ("QR-002", hook("CONTO_IN_CORSO", f"Via {drops[0]} euro. Di già.", ["DI GIÀ"]), ""),
+            ("QR-002", hook("CONTO_IN_CORSO", "I tuoi soldi se ne vanno.", ["SE NE VANNO"]), "cali veri del conto"),
+            ("QR-002", hook("CONTO_IN_CORSO", " ".join(f"{d}." for d in drops), ["TUTTI"]), "mai tutti"),
             ("CR-001", hook("CONFLITTO_DIRETTO", "«Tocca a te.» «E perché?»", quarrel), ""),
             ("CR-001", hook("CONFLITTO_DIRETTO", "Lei dice: «Tocca a te.» «E perché?»", quarrel), "due battute"),
             ("CR-001", hook("CONFLITTO_DIRETTO", "«Tocca a te. E perché?»", quarrel), "due battute"),
@@ -79,6 +80,37 @@ class Scripts(Sandbox):
         for sid, change, expected in cases:
             found = self.broken(sid, change)
             self.assertRegex(found, expected) if expected else self.assertEqual(found, "", (sid, expected))
+
+    def test_ogni_script_applica_la_prova_della_sua_settimana(self):
+        tests = c.tests_by_content()
+        self.assertGreaterEqual(len([sid for sid in self.scripts if "rule" in tests.get(sid, {})]), 12)
+        for sid, script in self.scripts.items():
+            self.assertEqual(validate.off_test(script, tests.get(sid)), [], sid)
+
+    def test_prova_non_applicata(self):
+        """Ogni regola del registro ferma uno script che non la rispetta, e chi la rispetta passa."""
+        rules = {t["id"]: t for t in c.read_json(c.P.registry)["tests"] if "rule" in t}
+        quoted = copy.deepcopy(self.scripts["CR-001"])
+        quoted["payoff"]["voice"] = "Prova con: «la differenza la metto io»."
+        cases = [
+            ("T-QR-2", "QR-001", "drop: dura 2,8 s, massimo 2,0", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
+            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", "drop: 5 volte.*serve fra 18 e 20", None),
+            ("T-SM-2", "SM-001", "hook A: i puntini non si spengono", "SM-008"), ("T-SM-5", "SM-001", "stage: 2 volte, ne servono da 4 a 5", None),
+            ("T-CR-2", "CR-001", "twist: comincia al secondo 16", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
+        ]  # fmt: skip
+        self.assertEqual(sorted(rules), sorted(row[0] for row in cases), "ogni regola ha il suo caso")
+        for tid, wrong, expected, right in cases:
+            self.assertRegex(" | ".join(validate.off_test(self.scripts[wrong], rules[tid])), expected)
+            if right:
+                self.assertEqual(validate.off_test(self.scripts.get(right, right) if isinstance(right, str) else right, rules[tid]), [])
+
+    def test_tempi_veri_con_un_po_di_tolleranza(self):
+        script, rule = self.scripts["QR-010"], {"part": "drop", "max_seconds": 2.0}
+        beats = c.timeline(script, "A")
+        drop = next(b for b in beats if b["role"] == "drop")
+        for length, problems in ((2.1, 0), (2.3, 1)):
+            drop["end"] = drop["start"] + length
+            self.assertEqual(len(validate.test_problems(script, "A", rule, beats)), problems)
 
     def test_puntini_gia_in_moto_nell_apertura(self):
         """Con remain in ogni hook il primo passaggio è l'apertura stessa: basta un altro stage."""

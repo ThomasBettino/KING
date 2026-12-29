@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "dur": 3.3,
-      "voice": "Meno 18. Meno 60. Erano i tuoi straordinari.",
+      "voice": "Meno 18. Meno 60. Ne valeva la pena?",
       "screen": [
         "I TUOI STRAORDINARI",
         "10 ORE, 200 € LORDI"
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.5,
       "voice": "10 ore in più, 200 euro. Lordi, però.",
       "screen": [
         "10 ORE IN PIÙ: 200 €",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.8,
       "voice": "Dici sempre sì agli straordinari? Guarda la busta.",
       "screen": [
         "SEMPRE SÌ AGLI STRAORDINARI?",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.3,
       "voice": "Reddito da 30.000 euro, 10 ore a 20 l'una.",
       "screen": [
         "IMPONIBILE: 30.000 €",
@@ -48,21 +44,18 @@
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Contributi: 18.",
       "label": "CONTRIBUTI INPS",
       "amount": -18
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "L'Irpef ne prende 60.",
       "label": "IRPEF AL 33%",
       "amount": -60
     },
     {
       "role": "note",
-      "dur": 2.2,
       "voice": "Perché si somma in cima al tuo reddito.",
       "screen": [
         "SI SOMMA IN CIMA AL REDDITO"
@@ -70,21 +63,18 @@
     },
     {
       "role": "drop",
-      "dur": 1.8,
       "voice": "La detrazione che cala: 16.",
       "label": "DETRAZIONE CHE SCENDE",
       "amount": -16
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Comune e regione: 4.",
       "label": "ADDIZIONALI",
       "amount": -4
     }
   ],
   "payoff": {
-    "dur": 3.2,
     "voice": "In tasca 102 euro su 200. Dieci euro l'ora.",
     "screen": [
       "IN TASCA: 102 €",
@@ -92,8 +82,7 @@
     ]
   },
   "cta": {
-    "dur": 2.2,
-    "voice": "Un'ora in più: a quanto diresti di sì?",
+    "voice": "Un'ora in più: quanto vuoi?",
     "screen": [
       "UN'ORA IN PIÙ: A QUANTO?"
     ]

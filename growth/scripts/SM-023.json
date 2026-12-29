@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "SMENTITA",
-      "dur": 3.3,
-      "voice": "«Metà dei pensionati prende meno di 1.000 euro.» Non è così.",
+      "voice": "«Metà dei pensionati sta sotto i 1.000 euro.» Non è così.",
       "screen": [
         "«METÀ SOTTO I 1.000 €»",
         "NON È COSÌ"
@@ -20,8 +19,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.3,
-      "voice": "1.000 pensionati. Guarda quanti prendono meno di 1.000 euro.",
+      "voice": "1.000 pensionati. Guarda quanti stanno sotto i 1.000 euro.",
       "screen": [
         "1.000 PENSIONATI",
         "QUANTI SOTTO I 1.000 €?"
@@ -30,7 +28,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.0,
       "voice": "Sotto i 1.000 euro: un pensionato su due o su quattro?",
       "screen": [
         "PENSIONE SOTTO I 1.000 €",
@@ -42,7 +39,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.7,
       "voice": "I primi 29 a spegnersi prendono più di 5.000 euro.",
       "screen": [
         "1 PUNTINO = 1 PENSIONATO",
@@ -52,14 +48,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.3,
       "voice": "Altri 521 stanno sopra i 1.500.",
       "label": "SOTTO I 1.500 €",
       "remain": 450
     },
     {
       "role": "note",
-      "dur": 2.0,
       "voice": "Scegline uno. È ancora acceso?",
       "screen": [
         "SCEGLINE UNO: È ACCESO?"
@@ -68,14 +62,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.5,
       "voice": "Altri 175 passano i 1.000.",
       "label": "SOTTO I 1.000 €",
       "remain": 275
     },
     {
       "role": "note",
-      "dur": 3.3,
       "voice": "La metà sono gli assegni. Ma uno su tre ne prende più di uno.",
       "screen": [
         "SOTTO I 1.000 €: METÀ DEGLI ASSEGNI",
@@ -85,7 +77,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.0,
     "voice": "Restano 275: poco più di uno su quattro, non la metà.",
     "screen": [
       "POCO PIÙ DI 1 SU 4",
@@ -93,7 +84,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Tu ci conti sulla pensione?",
     "screen": [
       "TU CI CONTI SULLA PENSIONE?"

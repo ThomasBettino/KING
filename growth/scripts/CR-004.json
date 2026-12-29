@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.9,
       "voice": "Stesso lavoro. Il tuo collega prende 300 euro in più.",
       "screen": [
         "STESSO LAVORO",
@@ -32,7 +31,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.6,
       "voice": "Il tuo collega guadagna più di te e non te lo dice.",
       "screen": [
         "IL TUO COLLEGA",
@@ -41,7 +39,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.6,
       "voice": "Scopri che prendi 300 euro in meno: parli o no?",
       "screen": [
         "300 € IN MENO DI LUI",
@@ -52,7 +49,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.5,
       "voice": "Per 13 mensilità sono 3.900 euro l'anno.",
       "screen": [
         "300 € × 13 = 3.900 € L'ANNO"
@@ -60,7 +56,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.3,
       "voice": "Faccio le stesse cose. Voglio la stessa cifra.",
       "screen": [
         "VOGLIO LA STESSA CIFRA"
@@ -68,7 +63,6 @@
     },
     {
       "role": "side_b",
-      "dur": 1.6,
       "voice": "Lui l'ha chiesto. Tu no.",
       "screen": [
         "LUI L'HA CHIESTO. TU NO"
@@ -76,7 +70,6 @@
     },
     {
       "role": "twist",
-      "dur": 2.8,
       "voice": "E il collega te l'aveva detto in confidenza.",
       "screen": [
         "TE L'AVEVA DETTO",
@@ -85,7 +78,6 @@
     }
   ],
   "payoff": {
-    "dur": 5.2,
     "voice": "Non serve fare il suo nome: puoi chiedere per iscritto la paga media del tuo ruolo. Hanno due mesi.",
     "screen": [
       "NON SERVE FARE IL SUO NOME",
@@ -94,7 +86,6 @@
     ]
   },
   "cta": {
-    "dur": 1.9,
     "voice": "Tu parli o stai zitto?",
     "screen": [
       "PARLI O STAI ZITTO?"

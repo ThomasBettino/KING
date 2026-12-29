@@ -1189,10 +1189,10 @@
         },
         {
           "slot": 2,
-          "content_id": "SM-010",
+          "content_id": "SM-017",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 € di tasse: dove vanno",
+          "title": "1.000 under 35: chi ha comprato casa",
           "status": "TO_WRITE",
           "test_id": "T-SM-3",
           "order": 10,
@@ -1222,10 +1222,10 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "SM-010",
-          "question": "Più soldi a?",
-          "a": "SANITÀ",
-          "b": "SCUOLA"
+          "content_id": "SM-017",
+          "question": "Casa a 30 anni?",
+          "a": "MIA",
+          "b": "IN AFFITTO"
         },
         {
           "type": "question",
@@ -2260,10 +2260,10 @@
         },
         {
           "slot": 2,
-          "content_id": "SM-017",
+          "content_id": "SM-010",
           "format": "SM",
           "niche": "statistica_sociale",
-          "title": "1.000 under 35: chi ha comprato casa",
+          "title": "1.000 € di tasse: dove vanno",
           "status": "TO_WRITE",
           "test_id": "T-SM-5",
           "order": 18,
@@ -2304,10 +2304,10 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "SM-017",
-          "question": "Casa a 30 anni?",
-          "a": "MIA",
-          "b": "IN AFFITTO"
+          "content_id": "SM-010",
+          "question": "Più soldi a?",
+          "a": "SANITÀ",
+          "b": "SCUOLA"
         },
         {
           "type": "question",

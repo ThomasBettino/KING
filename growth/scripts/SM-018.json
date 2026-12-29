@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "SMENTITA",
-      "dur": 2.8,
       "voice": "«Sei mesi l'anno li lavori per lo Stato.» Non proprio.",
       "screen": [
         "«6 MESI L'ANNO PER LO STATO»",
@@ -20,7 +19,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.7,
       "voice": "1.000 ore di lavoro. Guarda quante restano tue.",
       "screen": [
         "1.000 ORE DI LAVORO",
@@ -30,7 +28,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.3,
       "voice": "Da che mese lavori per te: marzo o giugno?",
       "screen": [
         "DA CHE MESE LAVORI PER TE?",
@@ -42,7 +39,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.5,
       "voice": "Le prime 241 vanno nei contributi dell'azienda.",
       "screen": [
         "1 PUNTINO = 1 ORA",
@@ -52,14 +48,12 @@
     },
     {
       "role": "stage",
-      "dur": 1.8,
       "voice": "I contributi tuoi: altre 70.",
       "label": "DOPO I CONTRIBUTI TUOI",
       "remain": 689
     },
     {
       "role": "note",
-      "dur": 2.3,
       "voice": "Qui dentro c'è soprattutto la tua pensione.",
       "screen": [
         "SOPRATTUTTO PENSIONE: LA TUA"
@@ -68,14 +62,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.3,
       "voice": "Allo Stato, in Irpef: 147.",
       "label": "DOPO L'IRPEF",
       "remain": 542
     },
     {
       "role": "note",
-      "dur": 1.8,
       "voice": "Adesso mettile sul calendario.",
       "screen": [
         "METTILE SUL CALENDARIO"
@@ -84,7 +76,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.3,
     "voice": "Fino al 16 giugno lavori per tasse e contributi. Dal 17 per te.",
     "screen": [
       "FINO AL 16 GIUGNO: TASSE E CONTRIBUTI",
@@ -92,7 +83,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Per te quale sarebbe la data giusta?",
     "screen": [
       "QUALE SAREBBE LA DATA GIUSTA?"

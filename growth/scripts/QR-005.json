@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.8,
       "voice": "Mutuo da 200.000 euro. Guarda dopo dieci anni.",
       "screen": [
         "MUTUO DA 200.000 €",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.8,
       "voice": "Hai un mutuo? All'inizio paghi soprattutto interessi.",
       "screen": [
         "HAI UN MUTUO?",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.5,
       "voice": "Dopo dieci anni di mutuo, quanto devi ancora?",
       "screen": [
         "10 ANNI DI MUTUO",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.2,
       "voice": "Trent'anni a tasso fisso. Rata: 917 euro.",
       "screen": [
         "30 ANNI, TASSO FISSO 3,67%"
@@ -47,7 +43,6 @@
     },
     {
       "role": "drop",
-      "dur": 3.7,
       "voice": "Primo anno: paghi 11.000 euro, ne togli 3.700.",
       "screen": [
         "PAGATI: 11.006 €"
@@ -57,7 +52,6 @@
     },
     {
       "role": "drop",
-      "dur": 2.6,
       "voice": "Cinque anni: ne hai pagati 55.000.",
       "screen": [
         "PAGATI: 55.031 €"
@@ -67,7 +61,6 @@
     },
     {
       "role": "drop",
-      "dur": 1.7,
       "voice": "Otto anni: 88.000.",
       "screen": [
         "PAGATI: 88.049 €"
@@ -77,7 +70,6 @@
     },
     {
       "role": "drop",
-      "dur": 2.5,
       "voice": "Dieci anni: 110.000 euro pagati.",
       "screen": [
         "PAGATI: 110.061 €"
@@ -87,7 +79,6 @@
     }
   ],
   "payoff": {
-    "dur": 5.1,
     "voice": "Devi ancora 156.000 euro. Quasi 66.000 erano interessi.",
     "screen": [
       "DEVI ANCORA 155.788 €",
@@ -95,7 +86,6 @@
     ]
   },
   "cta": {
-    "dur": 2.1,
     "voice": "Allora: affitto o mutuo?",
     "screen": [
       "AFFITTO O MUTUO?"

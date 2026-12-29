@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.3,
       "voice": "1.000 imprese aprono lo stesso anno. Guarda.",
       "screen": [
         "1.000 IMPRESE",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.5,
       "voice": "Vuoi metterti in proprio? Ti hanno detto una bugia.",
       "screen": [
         "VUOI METTERTI IN PROPRIO?",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.9,
       "voice": "Su 1.000 nuove imprese, quante arrivano a 5 anni?",
       "screen": [
         "1.000 NUOVE IMPRESE",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.2,
       "voice": "Dicono tutti: nove su dieci chiudono.",
       "screen": [
         "«9 SU 10 CHIUDONO»"
@@ -48,14 +44,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.1,
       "voice": "Dopo un anno ne restano 812.",
       "label": "DOPO 1 ANNO",
       "remain": 812
     },
     {
       "role": "note",
-      "dur": 1.7,
       "voice": "Ecco, dici: adesso crollano.",
       "screen": [
         "ADESSO CROLLANO?"
@@ -64,7 +58,6 @@
     },
     {
       "role": "note",
-      "dur": 2.2,
       "voice": "E in mezzo c'è stata una pandemia.",
       "screen": [
         "CON UNA PANDEMIA IN MEZZO"
@@ -73,14 +66,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.1,
       "voice": "Cinque anni dopo: 472.",
       "label": "DOPO 5 ANNI",
       "remain": 472
     }
   ],
   "payoff": {
-    "dur": 3.4,
     "voice": "Quasi una su due è ancora aperta. Non una su dieci.",
     "screen": [
       "QUASI 1 SU 2 È APERTA",
@@ -88,7 +79,6 @@
     ]
   },
   "cta": {
-    "dur": 3.0,
     "voice": "Oggi in Italia tu l'apriresti un'attività?",
     "screen": [
       "TU L'APRIRESTI UN'ATTIVITÀ?"

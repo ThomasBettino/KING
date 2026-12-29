@@ -1,8 +1,11 @@
 """Fabbrica video: tempi, sottotitoli, zone sicure, clip di sfondo e un render vero in miniatura."""
 from __future__ import annotations
 
+import contextlib
 import copy
 import hashlib
+import io
+import json
 import os
 import subprocess
 import unittest
@@ -16,7 +19,7 @@ from pipelines import validate
 from pipelines.tests.helpers import FakeApi, Sandbox
 from pipelines.video_factory import captions, factory, qa, scenes, sound, stock, voice
 from pipelines.video_factory.presets import safe_area
-from tools import safezone
+from tools import calibrate, safezone
 
 
 class Tone(voice.Engine):
@@ -25,13 +28,14 @@ class Tone(voice.Engine):
     name = "prova"
     licence = "suono generato dal test"
     voices = {"n": "n", "f": "f", "m": "m"}
+    pace = voice.TARGET_SPEED * 1.03  # già al passo giusto: niente ffmpeg a ogni frase
 
     def speak(self, text, role):
         parts, events, clock = [], [], 0.0
         for word in text.split():
-            length = c.syllables(word) / 6.6
+            length = c.syllables(word) / self.pace
             t = np.arange(int(length * voice.RATE)) / voice.RATE
-            parts.append(np.sin(2 * np.pi * {"n": 180, "f": 240, "m": 120}[role] * t) * 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 6.6 * t)))
+            parts.append(np.sin(2 * np.pi * {"n": 180, "f": 240, "m": 120}[role] * t) * 0.5 * (0.6 + 0.4 * np.sin(2 * np.pi * self.pace * t)))
             events.append((word, clock, clock + length))
             clock += len(t) / voice.RATE
         return np.concatenate(parts).astype(np.float32), events
@@ -101,6 +105,15 @@ class Voice(ToneSandbox):
             with self.assertRaises(voice.VoiceError):
                 engine.download(lambda text: None)
         self.assertEqual(sorted(p.name for p in engine.folder.iterdir()), sorted(good), "nessun file parziale in giro")
+
+    def test_durate_rimisurate_quando_cambia_la_voce(self):
+        """Una voce che nemmeno accelerata tiene il passo: lo strumento lo dice e salva solo i tre coefficienti."""
+        with mock.patch.object(Tone, "pace", 4.0), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(calibrate.main(["--frasi", "12", "--scrivi"]), 0)
+        self.assertRegex(out.getvalue(), "s in più del previsto")
+        old, new = (json.loads((root / "growth" / "library" / "presets.json").read_text(encoding="utf-8")) for root in (c.REPO_ROOT, c.P.root))
+        self.assertAlmostEqual(new["estimate"]["syllable_s"], 1 / (4 * voice.MAX_TEMPO), delta=0.01)
+        self.assertEqual({**old, "estimate": 0}, {**new, "estimate": 0})
 
     def test_motore_che_si_blocca(self):
         class Broken(Tone):
@@ -248,7 +261,7 @@ class Openings(ToneSandbox):
 
     def scene(self, sid: str, pattern: str, spoken: str, screen: list, **over):
         script = copy.deepcopy(c.load_scripts()[sid])
-        script["hooks"]["A"] = {"pattern": pattern, "dur": 3.0, "voice": spoken, "screen": screen, **over}
+        script["hooks"]["A"] = {"pattern": pattern, "voice": spoken, "screen": screen, **over}
         beats = self.beats(script)
         return scenes.Scene(script, "A", beats), beats
 
@@ -388,6 +401,15 @@ class Render(ToneSandbox):
             meta = factory.build(self.short_script(), "A", use_stock=False)
         self.assertFalse(meta["publishable"])
         self.assertIn("voce di prova", " ".join(meta["blockers"]))
+        self.assertIsNone(meta["test"], "la prima settimana è il confronto: niente da applicare")
+
+    def test_la_prova_della_settimana_si_ricontrolla_sul_video(self):
+        script = copy.deepcopy(c.load_scripts()["QR-010"])
+        script["body"][1]["voice"] = "Contributi Inps, che ti piaccia oppure no: 407."
+        for sid, change, said in (("QR-010", script, "prova T-QR-2 NON applicata: drop: dura"), ("QR-006", None, "prova T-QR-2 applicata")):
+            with mock.patch.object(factory, "encode", self.fake_encode):
+                meta = factory.build(change or c.load_scripts()[sid], "B", use_stock=False)
+            self.assertIn(said, factory.describe(meta))
 
     @staticmethod
     def fake_encode(make, args, total, fps, audio, out):

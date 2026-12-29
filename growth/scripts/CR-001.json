@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.9,
       "voice": "Lei 2.600, lui 1.300. Affitto a metà?",
       "screen": [
         "LEI 2.600 €, LUI 1.300 €",
@@ -32,7 +31,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.0,
       "voice": "Se dividete l'affitto a metà, uno dei due ci rimette.",
       "screen": [
         "AFFITTO A METÀ?",
@@ -41,8 +39,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.0,
-      "voice": "Affitto in coppia: metà e metà, o in base allo stipendio?",
+      "voice": "Affitto in coppia: a metà, o in base allo stipendio?",
       "screen": [
         "METÀ E METÀ",
         "O IN BASE ALLO STIPENDIO?"
@@ -52,7 +49,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 2.9,
       "voice": "Affitto: 1.000 euro. Giulia dice: 500 a testa.",
       "screen": [
         "GIULIA: 500 € A TESTA"
@@ -60,7 +56,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.0,
       "voice": "Stessa casa, stesse stanze, stessa quota.",
       "screen": [
         "STESSA CASA, STESSA QUOTA"
@@ -68,7 +63,6 @@
     },
     {
       "role": "side_b",
-      "dur": 3.2,
       "voice": "Sì, ma a te restano 2.100 euro. A me 800.",
       "screen": [
         "A TE RESTANO 2.100 €. A ME 800"
@@ -76,7 +70,6 @@
     },
     {
       "role": "numbers",
-      "dur": 3.8,
       "voice": "In proporzione sarebbe: 667 lei, 333 lui.",
       "screen": [
         "IN PROPORZIONE:",
@@ -85,7 +78,6 @@
     },
     {
       "role": "twist",
-      "dur": 4.0,
       "voice": "Però la casa l'ha scelta lei. Lui ne aveva trovata una da 800.",
       "screen": [
         "LA CASA L'HA SCELTA LEI.",
@@ -94,7 +86,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.9,
     "voice": "Allora 400 a testa, e i 200 in più li mette lei. 600 e 400.",
     "screen": [
       "400 € A TESTA",
@@ -103,7 +94,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Chi ha ragione? E voi come dividete?",
     "screen": [
       "CHI HA RAGIONE?"

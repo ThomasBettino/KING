@@ -18,7 +18,8 @@ if __package__ in (None, ""):
 from pipelines import common as c
 
 DURATION_RANGE = {"QR": (18, 36), "SM": (18, 34), "CR": (18, 38)}
-MAX_SYLLABLES_PER_S = 7.2
+MAX_HOOK_S = 3.4
+MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
 PAYOFF_RANGE = (0.55, 0.92)
 
@@ -97,8 +98,9 @@ def _check_hooks(script, rep):
             rep.error(f"hook {key}: pattern {hook['pattern']} non è nel catalogo")
         if words > 12:
             rep.error(f"hook {key}: {words} parole, massimo 12")
-        if hook["dur"] > 3.4:
-            rep.error(f"hook {key}: {hook['dur']} s, massimo 3,4")
+        length = c.beat_seconds("hook", hook["voice"])
+        if length > MAX_HOOK_S:
+            rep.error(f"hook {key}: {c.num_it(length, 1)} s, massimo {c.num_it(MAX_HOOK_S, 1)}: accorciare la frase")
         if SLOW_OPENERS.search(hook["voice"]):
             rep.error(f"hook {key}: apertura lenta («{hook['voice'][:30]}»)")
         if not (c.numbers_in(hook["voice"]) or "?" in hook["voice"] or SECOND_PERSON.search(hook["voice"]) or QUOTED.search(hook["voice"])):
@@ -138,12 +140,10 @@ def _check_pacing(script, rep):
         where = payoff["start"] / total
         if not PAYOFF_RANGE[0] <= where <= PAYOFF_RANGE[1]:
             rep.error(f"payoff al {where:.0%} con hook {key}: deve stare fra 55% e 92%")
-    for part in c.timeline(script, "A") + [dict(script["hooks"][h], role=f"hook {h}") for h in "BC"]:
-        rate = c.syllables(part["voice"]) / part["dur"]
-        if rate > MAX_SYLLABLES_PER_S:
-            rep.error(f"{part['role']}: {rate:.1f} sillabe al secondo, la voce non ci sta («{part['voice'][:40]}»)")
-        if part["dur"] > MAX_STILL_S and len(_lines(part)) < 2:
-            rep.error(f"{part['role']}: {part['dur']} s senza cambi a schermo, massimo {MAX_STILL_S}")
+    for part in c.timeline(script, "A") + [dict(script["hooks"][h], role="hook") for h in "BC"]:
+        length = c.beat_seconds(part["role"], part["voice"])
+        if length > MAX_STILL_S and len(_lines(part)) < 2:
+            rep.error(f"{part['role']}: {c.num_it(length, 1)} s senza cambi a schermo, massimo {MAX_STILL_S:g}")
         for line in _lines(part):
             if len(line) > 48:
                 rep.warn(f"{part['role']}: riga a schermo lunga ({len(line)} caratteri): «{line}»")
@@ -178,8 +178,46 @@ def structure_problems(script: dict) -> list:
         low -= started and beat["role"] == "stage"
         if beat["role"] != "hook" and not low <= len(mine) <= high:
             out.append(f"{beat['role']}: {len(mine)} volte, ne servono da {low} a {high}")
-        out += [f"{beat['role']}: {p['dur']} s, il format ne prevede da {beat['seconds'][0]} a {beat['seconds'][1]}" for p in mine if not beat["seconds"][0] <= p["dur"] <= beat["seconds"][1]]
+        for part in mine:
+            length = round(c.beat_seconds(beat["role"], part["voice"]), 1)
+            if not beat["seconds"][0] <= length <= beat["seconds"][1]:
+                out.append(f"{beat['role']}: {c.num_it(length, 1)} s, il format ne prevede da {c.num_it(beat['seconds'][0], 1)} a {c.num_it(beat['seconds'][1], 1)} («{part['voice'][:40]}»)")
     return out
+
+
+def test_problems(script: dict, hook: str, rule: dict, beats: list | None = None) -> list:
+    """Perché un video non applica la modifica in prova: rule è il campo del registro che la descrive.
+
+    Senza beats valgono i tempi previsti dal testo, con beats quelli del video montato, con un po' di tolleranza."""
+    spare, out = 0.15 if beats else 0.0, []
+    beats, name = beats or c.timeline(script, hook), rule.get("part")
+    mine, total = [b for b in beats if b["role"] == name], beats[-1]["end"]
+    low, high = rule.get("times", (0, len(mine)))
+    if not low <= len(mine) <= high:
+        out.append(f"{name}: {len(mine)} volte, ne servono da {low} a {high}")
+    longest = max((b["end"] - b["start"] for b in mine), default=0)
+    if longest > rule.get("max_seconds", longest) + spare:
+        out.append(f"{name}: dura {c.num_it(longest, 1)} s, massimo {c.num_it(rule['max_seconds'], 1)}")
+    if "starts" in rule and mine and not rule["starts"][0] - 2 * spare <= mine[0]["start"] <= rule["starts"][1] + 2 * spare:
+        out.append(f"{name}: comincia al secondo {c.num_it(mine[0]['start'], 1)}, serve fra {rule['starts'][0]} e {rule['starts'][1]}")
+    if "video_seconds" in rule and not rule["video_seconds"][0] - 2 * spare <= total <= rule["video_seconds"][1] + 2 * spare:
+        out.append(f"dura {c.num_it(total, 1)} s, serve fra {rule['video_seconds'][0]} e {rule['video_seconds'][1]}")
+    amounts = [abs(b["amount"]) for b in script["body"] if b["role"] == "drop"] if rule.get("largest_first") else []
+    if amounts != sorted(amounts, reverse=True):
+        out.append("i cali non vanno dal più grande al più piccolo")
+    if rule.get("moving_hook") and "remain" not in script["hooks"][hook]:
+        out.append(f"hook {hook}: i puntini non si spengono già nell'apertura")
+    if rule.get("comment_trigger", script["comment_trigger"]["pattern"]) != script["comment_trigger"]["pattern"]:
+        out.append(f"la domanda è di tipo {script['comment_trigger']['pattern']}, serve {rule['comment_trigger']}")
+    if rule.get("quoted_payoff") and not QUOTED.search(script["payoff"]["voice"]):
+        out.append("nel payoff manca la frase da dire, fra «»")
+    return out
+
+
+def off_test(script: dict, test: dict | None) -> list:
+    """Avvisi per uno script che non applica la prova della settimana in cui esce."""
+    found = [text for hook in c.HOOKS for text in test_problems(script, hook, test["rule"])] if test and "rule" in test else []
+    return [f"prova {test['id']} non applicata: {text}" for text in dict.fromkeys(found)]
 
 
 # --- numeri -----------------------------------------------------------------
@@ -308,10 +346,9 @@ def _check_replies(script, known, rep):
     if any("?" not in text for text in bank["open"]):
         rep.error("le risposte aperte devono finire con una domanda")
     if script["format"] == "CR":
-        for side in ("a", "b"):
-            name = bank.get("sides", {}).get(side, "")
-            if not name or len(name.split()) > 4 or len(name) > 24:
-                rep.error(f"sides.{side} «{name}»: servono da una a quattro parole, finiscono nell'hook del video che conta i commenti")
+        names = [bank.get("sides", {}).get(side, "") for side in "ab"]
+        if not all(1 <= len(name.split()) <= 4 for name in names) or sum(map(c.syllables, names)) > MAX_SIDES:
+            rep.error(f"sides «{names[0]}» e «{names[1]}»: da una a quattro parole, al massimo {MAX_SIDES} sillabe in due: finiscono nell'hook del video che conta i commenti")
 
 
 def _check_spoiler(script, rep):
@@ -475,11 +512,13 @@ def main(argv=None) -> int:
     if unknown:
         print(f"Script non trovati: {', '.join(unknown)}")
         return 2
-    failed, output = 0, {}
+    failed, output, tests = 0, {}, c.tests_by_content()
     for sid, script in scripts.items():
         if args.ids and sid not in args.ids:
             continue
         rep = check_script(script)
+        if rep.ok:
+            rep.warnings += off_test(script, tests.get(sid))
         failed += not rep.ok
         output[sid] = {"ok": rep.ok, "errors": rep.errors, "warnings": rep.warnings, "facts_to_confirm": [f["claim"] for f in facts_pending(script)]}
         if not args.json:

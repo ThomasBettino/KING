@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.9,
       "voice": "1.000 euro per il tuo lavoro. Guarda quanti ne arrivano.",
       "screen": [
         "1.000 € PER IL TUO LAVORO",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.2,
       "voice": "Il tuo stipendio vero non è quello che pensi.",
       "screen": [
         "IL TUO STIPENDIO VERO",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.0,
       "voice": "Su 1.000 euro che costi, quanti ne prendi?",
       "screen": [
         "COSTI 1.000 €",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.3,
       "voice": "Questo è quello che l'azienda spende per te.",
       "screen": [
         "QUANTO COSTI ALL'AZIENDA"
@@ -47,14 +43,12 @@
     },
     {
       "role": "drop",
-      "dur": 3.1,
       "voice": "Prima ancora della busta paga, via 241.",
       "label": "CONTRIBUTI DELL'AZIENDA",
       "amount": -241
     },
     {
       "role": "note",
-      "dur": 3.1,
       "voice": "Restano 759: è il famoso lordo.",
       "screen": [
         "759 € = IL TUO LORDO"
@@ -62,14 +56,12 @@
     },
     {
       "role": "drop",
-      "dur": 2.6,
       "voice": "Irpef e contributi tuoi: via 217.",
       "label": "IRPEF E CONTRIBUTI TUOI",
       "amount": -217
     }
   ],
   "payoff": {
-    "dur": 3.6,
     "voice": "In tasca: 542. E non li hai ancora spesi.",
     "screen": [
       "IN TASCA: 542 €",
@@ -77,8 +69,7 @@
     ]
   },
   "cta": {
-    "dur": 4.2,
-    "voice": "I contributi sono pensione, le tasse servizi. Per te è giusto o è troppo?",
+    "voice": "In cambio hai pensione e servizi. È giusto o è troppo?",
     "screen": [
       "PENSIONE E SERVIZI:",
       "GIUSTO O TROPPO?"

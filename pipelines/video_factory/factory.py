@@ -195,6 +195,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
         if voice_info["draft"]:
             blockers.append(f"voce di prova ({voice_info['engine']}): rifare con Kokoro, ElevenLabs, OpenAI o voce registrata")
         cut_times = scenes.cuts(beats) + [total]
+        test = c.tests_by_content().get(script["id"], {})
         meta = {
             "schema_version": "2026.1",
             "video_id": vid,
@@ -207,6 +208,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
             "script_hash": script_hash(script),
             "publishable": not blockers,
             "blockers": blockers,
+            "test": {"id": test["id"], "problems": validate.test_problems(script, hook, test["rule"], beats)} if "rule" in test else None,
             "ai_generated": voice_info["synthetic"],
             "cover_ms": int(min(COVER_AT, beats[0]["end"] - 0.1) * 1000),
             "voice": voice_info,
@@ -251,6 +253,8 @@ def make_test(engine: str = "auto") -> dict:
 def describe(meta: dict) -> str:
     f = meta["file"]
     state = "pubblicabile" if meta["publishable"] else "NON pubblicabile: " + "; ".join(meta["blockers"])
+    if meta["test"]:
+        state += f", prova {meta['test']['id']} " + (f"NON applicata: {'; '.join(meta['test']['problems'])}" if meta["test"]["problems"] else "applicata")
     return (
         f"{meta['video_id']}: {f['width']}x{f['height']} {f['fps']:g} fps, {f['duration_s']} s, {f['size_bytes'] / 1e6:.1f} MB, "
         f"{meta['loudness']['lufs']} LUFS, inquadratura più lunga {meta['longest_shot_s']} s, voce {meta['voice']['engine']}, {state}"

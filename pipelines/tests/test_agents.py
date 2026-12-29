@@ -219,8 +219,13 @@ class Writer(LiveSandbox):
         for script in c.load_scripts().values():
             topic = {"id": script["id"], "format": script["format"], "niche": script["niche"]}
             again = writer.to_script(writer.to_draft(script), topic, script["facts"])
-            good += not writer.problems(again, [h["pattern"] for h in script["hooks"].values()])
-        self.assertGreaterEqual(good, 12, "gli altri tre hanno limiti di piattaforma o durate scritte a mano")
+            with mock.patch.object(writer.safezone, "check_script", return_value=[]):  # le stesse righe le controlla test_video, una per una
+                good += not writer.problems(again, [h["pattern"] for h in script["hooks"].values()])
+        self.assertGreaterEqual(good, len(c.load_scripts()) - 2, "restano fuori solo gli script con limiti di piattaforma")
+
+    def test_la_prova_della_settimana_vale_anche_per_claude(self):
+        test = next(t for t in c.read_json(c.P.registry)["tests"] if t["id"] == "T-QR-2")
+        self.assertIn("prova T-QR-2 non applicata", " ".join(writer.problems(self.source, self.row["patterns"], test)))
 
     def test_ricerca_stesura_e_correzione(self):
         invented = {**self.facts[0], "claim": "Un fatto mai visto", "url": "https://inventato.example/pagina"}

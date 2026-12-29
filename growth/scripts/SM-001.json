@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.5,
       "voice": "Questi 1.000 si sono iscritti in palestra oggi.",
       "screen": [
         "1.000",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 1.9,
       "voice": "A marzo tu in palestra non ci vai più.",
       "screen": [
         "A MARZO",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.6,
       "voice": "1.000 iscritti in palestra: quanti durano un anno?",
       "screen": [
         "1.000 ISCRITTI",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.2,
       "voice": "Scegli un puntino. Quello sei tu.",
       "screen": [
         "SCEGLI UN PUNTINO"
@@ -48,14 +44,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.2,
       "voice": "Dopo tre mesi se ne spengono 630.",
       "label": "DOPO 3 MESI",
       "remain": 370
     },
     {
       "role": "note",
-      "dur": 1.9,
       "voice": "Vuol dire sette persone al giorno.",
       "screen": [
         "7 AL GIORNO SMETTONO"
@@ -64,7 +58,6 @@
     },
     {
       "role": "note",
-      "dur": 1.6,
       "voice": "Il tuo è ancora acceso?",
       "screen": [
         "IL TUO È ANCORA ACCESO?"
@@ -73,14 +66,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.6,
       "voice": "Adesso arriviamo a un anno.",
       "label": "DOPO UN ANNO",
       "remain": 40
     }
   ],
   "payoff": {
-    "dur": 3.6,
     "voice": "Ne restano meno di 40. Meno di uno su 25.",
     "screen": [
       "MENO DI 40",
@@ -88,7 +79,6 @@
     ]
   },
   "cta": {
-    "dur": 2.9,
     "voice": "Tu quanti mesi hai resistito l'ultima volta?",
     "screen": [
       "TU QUANTI MESI HAI RESISTITO?"

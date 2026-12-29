@@ -25,6 +25,8 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+_PRESETS = json.loads((REPO_ROOT / "growth" / "library" / "presets.json").read_text(encoding="utf-8"))
+ESTIMATE, RHYTHM = _PRESETS["estimate"], _PRESETS["rhythm"]
 
 PLATFORMS = ("tiktok", "instagram", "youtube")
 PLATFORM_NAMES = {"tiktok": "TikTok", "instagram": "Instagram Reels", "youtube": "YouTube Shorts"}
@@ -182,12 +184,31 @@ def iter_posts(calendar: dict):
                 yield day, slot, platform, post
 
 
+def tests_by_content() -> dict:
+    """{contenuto: prova in corso nella settimana in cui il calendario lo fa uscire}."""
+    tests = {t["id"]: t for t in read_json(P.registry)["tests"]}
+    return {slot["content_id"]: tests[slot["test_id"]] for path in calendar_files() for day in read_json(path)["days"] for slot in day["slots"] if slot.get("test_id") in tests}
+
+
 def post_id(day: str, platform: str, content_id: str, hook: str) -> str:
     return f"{day}_{platform}_{content_id}_{hook}"
 
 
+def pauses(voice: str) -> tuple:
+    """(pause lunghe, pause brevi) dentro una frase: la punteggiatura finale non conta."""
+    return tuple(len(re.findall(rf"[{marks}](?=[»\s]*\s\S)", voice)) for marks in (".?!", ",;:"))
+
+
+def beat_seconds(role: str, voice: str) -> float:
+    """Durata prevista di una parte: sillabe e pause della frase, più il respiro e il tempo di lettura che aggiunge il montaggio.
+    I coefficienti li misura tools/calibrate.py sulla voce in uso; nel video la durata vera la dà l'audio."""
+    stops, commas = pauses(voice)
+    speech = syllables(voice) * ESTIMATE["syllable_s"] + stops * ESTIMATE["stop_s"] + commas * ESTIMATE["comma_s"]
+    return round(max(speech + RHYTHM["gap_s"] + RHYTHM["hold_s"].get(role, 0.0), RHYTHM["min_beat_s"].get(role, 1.0)), 2)
+
+
 def timeline(script: dict, hook: str) -> list:
-    """Hook scelto + corpo + payoff + cta, con secondi di inizio e fine."""
+    """Hook scelto + corpo + payoff + cta, con i secondi previsti di inizio e fine."""
     parts = [dict(script["hooks"][hook], role="hook")]
     parts += [dict(b) for b in script["body"]]
     parts.append(dict(script["payoff"], role="payoff"))
@@ -196,7 +217,7 @@ def timeline(script: dict, hook: str) -> list:
     for i, part in enumerate(parts):
         part["index"] = i
         part["start"] = round(t, 3)
-        t += part["dur"]
+        t += beat_seconds(part["role"], part["voice"])
         part["end"] = round(t, 3)
     return parts
 

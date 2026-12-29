@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.0,
-      "voice": "1.000 uffici da 23 persone. Stesso compleanno: quanti?",
+      "voice": "1.000 uffici, 23 persone. Stesso compleanno: quanti?",
       "screen": [
         "1.000 UFFICI",
         "23 PERSONE L'UNO"
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 1.9,
       "voice": "Sui compleanni il tuo istinto sbaglia.",
       "screen": [
         "SUI COMPLEANNI",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.8,
       "voice": "23 persone: due con lo stesso compleanno, sì o no?",
       "screen": [
         "23 PERSONE",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.7,
       "voice": "23 persone, 365 giorni. Sembra impossibile.",
       "screen": [
         "23 PERSONE, 365 GIORNI"
@@ -48,14 +44,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.4,
       "voice": "Accendo gli uffici dove succede: 507.",
       "label": "CON 23 PERSONE",
       "remain": 507
     },
     {
       "role": "note",
-      "dur": 2.2,
       "voice": "Non contare le persone: conta le coppie.",
       "screen": [
         "NON CONTARE LE PERSONE: CONTA LE COPPIE"
@@ -64,7 +58,6 @@
     },
     {
       "role": "note",
-      "dur": 3.1,
       "voice": "Con 23 persone le coppie sono 253.",
       "screen": [
         "23 PERSONE = 253 COPPIE"
@@ -73,21 +66,18 @@
     },
     {
       "role": "stage",
-      "dur": 2.2,
       "voice": "Con 41 persone: 903.",
       "label": "CON 41 PERSONE",
       "remain": 903
     },
     {
       "role": "stage",
-      "dur": 2.2,
       "voice": "Con 60: 994.",
       "label": "CON 60 PERSONE",
       "remain": 994
     }
   ],
   "payoff": {
-    "dur": 3.7,
     "voice": "Se siete in 60, due compleanni uguali sono quasi certi.",
     "screen": [
       "SE SIETE IN 60",
@@ -95,7 +85,6 @@
     ]
   },
   "cta": {
-    "dur": 3.2,
     "voice": "Qui sotto, dopo quanti commenti esce il primo doppione?",
     "screen": [
       "DOPO QUANTI COMMENTI ESCE IL PRIMO DOPPIONE?"

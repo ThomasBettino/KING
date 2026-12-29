@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "dur": 3.3,
-      "voice": "Meno 407. Meno 173. Non sono tuoi.",
+      "voice": "Meno 407. E hai appena fatturato.",
       "screen": [
         "LA TUA FATTURA",
         "NON È TUTTA TUA"
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.7,
       "voice": "2.000 euro fatturati. Fermo: quanti sono tuoi?",
       "screen": [
         "2.000 € FATTURATI",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.0,
       "voice": "Se hai la partita IVA, non guadagni quello che fatturi.",
       "screen": [
         "HAI LA PARTITA IVA?",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.8,
       "voice": "Forfettario, 2.000 euro fatturati in un mese.",
       "screen": [
         "REGIME FORFETTARIO",
@@ -48,21 +44,18 @@
     },
     {
       "role": "drop",
-      "dur": 1.8,
       "voice": "Contributi Inps: 407.",
       "label": "CONTRIBUTI INPS",
       "amount": -407
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Imposta: 173.",
       "label": "IMPOSTA AL 15%",
       "amount": -173
     },
     {
       "role": "note",
-      "dur": 2.2,
       "voice": "E se ad agosto ti fermi, non fatturi.",
       "screen": [
         "AD AGOSTO TI FERMI? NON FATTURI"
@@ -70,14 +63,12 @@
     },
     {
       "role": "drop",
-      "dur": 1.8,
       "voice": "Un mese di ferie: 118.",
       "label": "UN MESE DI FERIE ALL'ANNO",
       "amount": -118
     }
   ],
   "payoff": {
-    "dur": 4.5,
     "voice": "Restano 1.302. Senza tredicesima, ferie pagate e liquidazione.",
     "screen": [
       "RESTANO 1.302 €",
@@ -85,8 +76,7 @@
     ]
   },
   "cta": {
-    "dur": 3.5,
-    "voice": "Dipendente a 1.400 o partita IVA a 2.000?",
+    "voice": "Dipendente a 1.400, o così?",
     "screen": [
       "DIPENDENTE A 1.400 €",
       "O PARTITA IVA A 2.000 €?"

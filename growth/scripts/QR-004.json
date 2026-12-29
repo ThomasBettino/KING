@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.2,
-      "voice": "1.500 euro al mese a Milano. Guarda quanto resta.",
+      "voice": "1.500 euro a Milano. Guarda quanto resta.",
       "screen": [
         "1.500 € A MILANO",
         "QUANTO RESTA?"
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.0,
       "voice": "Con 1.500 euro a Milano non sei tu il problema.",
       "screen": [
         "1.500 € A MILANO",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.8,
       "voice": "Vivere a Milano con 1.500 euro: si può?",
       "screen": [
         "MILANO CON 1.500 €",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.6,
       "voice": "Stipendio netto: 1.500. Vivi da solo.",
       "screen": [
         "STIPENDIO NETTO, VIVI DA SOLO"
@@ -47,35 +43,30 @@
     },
     {
       "role": "drop",
-      "dur": 3.2,
       "voice": "Affitto. Di una stanza, non di una casa: 704.",
       "label": "STANZA SINGOLA",
       "amount": -704
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Metro e tram: 39.",
       "label": "METRO E TRAM",
       "amount": -39
     },
     {
       "role": "drop",
-      "dur": 2.6,
       "voice": "Spesa al supermercato: 344.",
       "label": "SPESA ALIMENTARE",
       "amount": -344
     },
     {
       "role": "drop",
-      "dur": 2.2,
       "voice": "Qualche cena fuori: 175.",
       "label": "BAR E RISTORANTI",
       "amount": -175
     }
   ],
   "payoff": {
-    "dur": 4.9,
     "voice": "Restano 238 euro. E mancano bollette, telefono, vestiti e dentista.",
     "screen": [
       "RESTANO 238 €",
@@ -83,7 +74,6 @@
     ]
   },
   "cta": {
-    "dur": 1.8,
     "voice": "Tu cosa taglieresti?",
     "screen": [
       "TU COSA TAGLIERESTI?"

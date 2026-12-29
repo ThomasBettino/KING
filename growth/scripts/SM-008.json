@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "SMENTITA",
-      "dur": 2.2,
       "voice": "«La triennale dura tre anni.» Sulla carta.",
       "screen": [
         "«LA TRIENNALE DURA 3 ANNI»",
@@ -20,8 +19,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.3,
-      "voice": "1.000 matricole, primo giorno. Quante si laureano in tempo?",
+      "voice": "1.000 matricole. Quante si laureano in tempo?",
       "screen": [
         "1.000 MATRICOLE",
         "QUANTE IN TEMPO?"
@@ -30,7 +28,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.0,
       "voice": "Laurea in tre anni: una matricola su tre o su due?",
       "screen": [
         "LAUREA IN 3 ANNI",
@@ -42,7 +39,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.7,
       "voice": "In sei anni 264 hanno lasciato. Una su quattro.",
       "screen": [
         "1 PUNTINO = 1 MATRICOLA",
@@ -52,14 +48,12 @@
     },
     {
       "role": "stage",
-      "dur": 3.2,
       "voice": "Altre 109 dopo sei anni sono ancora iscritte.",
       "label": "LAUREATE IN 6 ANNI",
       "remain": 627
     },
     {
       "role": "note",
-      "dur": 2.5,
       "voice": "Le altre ce l'hanno fatta. Ma in quanto tempo?",
       "screen": [
         "LAUREA PRESA. IN QUANTO TEMPO?"
@@ -68,14 +62,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.3,
       "voice": "In tre anni precisi: 362.",
       "label": "LAUREATE IN 3 ANNI",
       "remain": 362
     }
   ],
   "payoff": {
-    "dur": 4.2,
     "voice": "Poco più di una su tre. Altre 265 ci hanno messo di più.",
     "screen": [
       "IN 3 ANNI: 1 SU 3",
@@ -83,7 +75,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Tu sei in corso o fuori corso?",
     "screen": [
       "IN CORSO O FUORI CORSO?"

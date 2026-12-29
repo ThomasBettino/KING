@@ -40,11 +40,11 @@ Le legge la fabbrica e le controlla il validatore. Stanno in [structures.json](.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,0-3,4 s | una volta | La cifra di partenza e chi la perde. Il saldo finale non si nomina. |
-| premessa | 2,0-3,4 s | una volta | Le condizioni del conto in una frase: chi, dove, quanto tempo. |
-| calo | 1,6-3,8 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. |
+| premessa | 2,0-3,6 s | una volta | Le condizioni del conto in una frase: chi, dove, quanto tempo. |
+| calo | 1,2-3,9 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. |
 | nota | 1,6-3,4 s | facoltativa | Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato. |
-| finale | 2,8-5,2 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
-| domanda | 1,8-4,2 s | una volta | Una domanda che si risponde con una cifra o un oggetto. |
+| finale | 3,0-5,6 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
+| domanda | 1,8-3,8 s | una volta | Una domanda che si risponde con una cifra o un oggetto. |
 
 Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
@@ -52,12 +52,12 @@ Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
-| hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain nell'hook i puntini si spengono dal primo fotogramma. |
-| premessa | 2,0-3,8 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. |
+| hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma. |
+| premessa | 1,8-4,0 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. |
 | passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
-| nota | 1,6-3,3 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
-| finale | 3,2-5,0 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
-| domanda | 2,4-3,8 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
+| nota | 1,4-3,6 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
+| finale | 3,4-5,6 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
+| domanda | 2,2-3,8 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
 
 Loop: i puntini si riaccendono tutti insieme.
 
@@ -66,13 +66,13 @@ Loop: i puntini si riaccendono tutti insieme.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,0-3,4 s | una volta | La lite è già iniziata: una cifra e un'ingiustizia. |
-| la lite | 2,8-3,8 s | una volta | I fatti, con i numeri, senza prendere parte. |
-| parla uno | 1,6-3,3 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
-| parla l'altro | 1,6-3,3 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
-| il conto | 3,6-4,5 s | facoltativa | Il conto che nessuno dei due ha fatto. |
-| colpo di scena | 2,6-4,1 s | una volta | Il fatto nuovo che sposta la ragione dall'altra parte. |
-| finale | 4,6-5,4 s | una volta | Un numero, una legge o una terza soluzione. Mai «dipende». |
-| domanda | 1,8-2,6 s | una volta | Le due posizioni, una per riga. Senza dire la nostra. |
+| la lite | 2,4-4,0 s | una volta | I fatti, con i numeri, senza prendere parte. |
+| parla uno | 1,2-3,5 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
+| parla l'altro | 1,2-3,5 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
+| il conto | 3,4-4,6 s | facoltativa | Il conto che nessuno dei due ha fatto. |
+| colpo di scena | 2,4-4,2 s | una volta | Il fatto nuovo che sposta la ragione dall'altra parte. |
+| finale | 4,2-5,8 s | una volta | Un numero, una legge o una terza soluzione. Mai «dipende». |
+| domanda | 1,6-3,0 s | una volta | Le due posizioni, una per riga. Senza dire la nostra. |
 
 Loop: arriva un altro conto: stessa frase, stessa faccia.
 <!-- /AUTO:ossature -->

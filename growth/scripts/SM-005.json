@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.5,
       "voice": "1.000 euro di benzina. Adesso spengo le tasse.",
       "screen": [
         "1.000 € DI BENZINA",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 1.8,
       "voice": "Il pieno non lo paghi al benzinaio.",
       "screen": [
         "IL PIENO",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.3,
       "voice": "Su 1.000 euro di benzina, quanti sono tasse?",
       "screen": [
         "1.000 € DI BENZINA",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.6,
       "voice": "Ogni puntino è un euro che lasci alla pompa.",
       "screen": [
         "OGNI PUNTINO È 1 €"
@@ -48,21 +44,18 @@
     },
     {
       "role": "stage",
-      "dur": 2.7,
       "voice": "Via le accise: 360 euro spenti.",
       "label": "SENZA LE ACCISE",
       "remain": 640
     },
     {
       "role": "stage",
-      "dur": 2.3,
       "voice": "Via l'Iva: altri 180.",
       "label": "SENZA L'IVA",
       "remain": 460
     },
     {
       "role": "note",
-      "dur": 3.2,
       "voice": "79 sono Iva sulle accise: tassa sulla tassa.",
       "screen": [
         "79 €: TASSA SULLA TASSA"
@@ -71,7 +64,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.9,
     "voice": "Restano 460: petrolio, raffineria, trasporto e benzinaio. Tutti insieme.",
     "screen": [
       "460 € DI BENZINA",
@@ -79,7 +71,6 @@
     ]
   },
   "cta": {
-    "dur": 2.6,
     "voice": "Via le accise: e quei soldi chi ce li mette?",
     "screen": [
       "VIA LE ACCISE?",

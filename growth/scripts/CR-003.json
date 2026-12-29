@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.8,
       "voice": "Hai mangiato per 18 euro. Te ne chiedono 40.",
       "screen": [
         "HAI MANGIATO PER 18 €",
@@ -32,7 +31,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.3,
       "voice": "Chi ti dice «dividiamo» ha preso la tagliata.",
       "screen": [
         "CHI DICE «DIVIDIAMO»",
@@ -41,7 +39,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.6,
       "voice": "Conto alla romana: paghi 40 o paghi il tuo?",
       "screen": [
         "ALLA ROMANA",
@@ -52,7 +49,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.4,
       "voice": "Sei amici, 240 euro di conto: 40 a testa.",
       "screen": [
         "240 € IN 6 = 40 € A TESTA"
@@ -60,7 +56,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.3,
       "voice": "Io ho preso una margherita e l'acqua.",
       "screen": [
         "MARGHERITA E ACQUA: 18 €"
@@ -68,7 +63,6 @@
     },
     {
       "role": "side_b",
-      "dur": 2.0,
       "voice": "Dai, non fare i conti. Siamo amici.",
       "screen": [
         "DAI, SIAMO AMICI"
@@ -76,7 +70,6 @@
     },
     {
       "role": "numbers",
-      "dur": 4.3,
       "voice": "Sono 22 euro in più. A cena ogni mese: 264 l'anno.",
       "screen": [
         "+22 € A CENA",
@@ -85,7 +78,6 @@
     },
     {
       "role": "twist",
-      "dur": 3.1,
       "voice": "Però l'ultima volta la tagliata l'avevi presa tu.",
       "screen": [
         "L'ULTIMA VOLTA",
@@ -94,7 +86,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.9,
     "voice": "Quella sera avevi risparmiato 15 euro. Su due cene ci perdi 7, non 22.",
     "screen": [
       "QUELLA SERA: 15 € RISPARMIATI",
@@ -102,7 +93,6 @@
     ]
   },
   "cta": {
-    "dur": 2.1,
     "voice": "Paghi e zitto, o ognuno il suo?",
     "screen": [
       "PAGHI E ZITTO",
@@ -201,8 +191,8 @@
   "replies": {
     "source": "Storia inventata, conti veri: 240 euro in sei fanno 40 a testa, contro i 18 della margherita. Nel tuo gruppo come fate?",
     "sides": {
-      "a": "ognuno paga il suo",
-      "b": "si divide alla romana"
+      "a": "ognuno il suo",
+      "b": "alla romana"
     },
     "when": [
       {

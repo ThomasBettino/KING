@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "dur": 2.8,
       "voice": "Via il caffè, meno 18. Via l'olio, meno 7.",
       "screen": [
         "IL TUO CARRELLO",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.2,
       "voice": "130 euro di carrello. Guarda cosa devi lasciare.",
       "screen": [
         "130 € DI CARRELLO",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.2,
       "voice": "La tua spesa è la stessa. Lo scontrino no.",
       "screen": [
         "STESSA SPESA",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.8,
       "voice": "Alla cassa fanno 130 euro. Togli qualcosa.",
       "screen": [
         "ALLA CASSA: 130 €",
@@ -48,28 +44,24 @@
     },
     {
       "role": "drop",
-      "dur": 3.0,
       "voice": "Un chilo di caffè: costava 12, adesso 18.",
       "label": "1 CHILO DI CAFFÈ",
       "amount": -18
     },
     {
       "role": "drop",
-      "dur": 2.3,
       "voice": "Un litro d'olio: da 5 a 7 euro.",
       "label": "1 LITRO D'OLIO",
       "amount": -7
     },
     {
       "role": "drop",
-      "dur": 2.0,
       "voice": "Mancano altri 5 euro: scegli tu.",
       "label": "SCEGLI TU",
       "amount": -5
     }
   ],
   "payoff": {
-    "dur": 4.2,
     "voice": "Adesso sono 100. Nel 2021 con 100 euro portavi via tutto.",
     "screen": [
       "ADESSO SONO 100 €",
@@ -77,7 +69,6 @@
     ]
   },
   "cta": {
-    "dur": 1.8,
     "voice": "Che cosa hai smesso di comprare?",
     "screen": [
       "CHE COSA HAI SMESSO DI COMPRARE?"

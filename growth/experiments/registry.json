@@ -78,6 +78,10 @@
       "variable": "durata di ogni calo",
       "hypothesis": "Se ogni calo dura al massimo 2,0 secondi, più persone arrivano alla fine.",
       "change": "Cali da 2,0 s al massimo, una sola frase per calo.",
+      "rule": {
+        "part": "drop",
+        "max_seconds": 2.0
+      },
       "check": {
         "metric": "completion_rate",
         "versus": "T-QR-1",
@@ -95,13 +99,16 @@
       "to": "2027-01-19",
       "readout": "2027-01-22",
       "variable": "posizione del calo più grande",
-      "hypothesis": "Il calo più grande al primo posto abbassa chi scorre via nei primi 3 secondi.",
+      "hypothesis": "Se il calo più grande arriva per primo, il conto fa male subito e si guarda di più.",
       "change": "Prima il calo maggiore, poi gli altri in ordine.",
+      "rule": {
+        "largest_first": true
+      },
       "check": {
-        "metric": "skip_rate_3s",
+        "metric": "retention",
         "versus": "T-QR-1",
-        "direction": "giù",
-        "ratio": 0.9
+        "direction": "su",
+        "ratio": 1.1
       },
       "status": "PLANNED",
       "result": null
@@ -114,8 +121,11 @@
       "to": "2027-01-25",
       "readout": "2027-01-28",
       "variable": "domanda finale",
-      "hypothesis": "Chiedere la voce che manca porta più commenti che chiedere una stima.",
-      "change": "CTA di tipo COSA_MANCA su metà lotto, STIMA_PERSONALE sull'altra.",
+      "hypothesis": "Chiedere la voce che manca dal conto porta più commenti di qualunque altra domanda.",
+      "change": "La domanda finale chiede che cosa manca dal conto, in tutto il lotto.",
+      "rule": {
+        "comment_trigger": "COSA_MANCA"
+      },
       "check": {
         "metric": "comments_per_reach",
         "versus": "T-QR-1",
@@ -135,6 +145,17 @@
       "variable": "durata totale",
       "hypothesis": "Sotto i 20 secondi aumenta la quota guardata senza perdere condivisioni.",
       "change": "Script da 18-20 secondi, massimo 4 cali.",
+      "rule": {
+        "video_seconds": [
+          18,
+          20
+        ],
+        "part": "drop",
+        "times": [
+          2,
+          4
+        ]
+      },
       "check": {
         "metric": "retention",
         "versus": "T-QR-1",
@@ -173,6 +194,9 @@
       "variable": "partenza",
       "hypothesis": "Se i puntini si spengono già al primo fotogramma, meno persone scorrono via.",
       "change": "Via il beat «scegli un puntino» dall'inizio: arriva dopo il primo spegnimento.",
+      "rule": {
+        "moving_hook": true
+      },
       "check": {
         "metric": "skip_rate_3s",
         "versus": "T-SM-1",
@@ -208,9 +232,9 @@
       "from": "2027-01-20",
       "to": "2027-01-25",
       "readout": "2027-01-28",
-      "variable": "loop",
-      "hypothesis": "Se l'ultimo fotogramma coincide con il primo, la quota guardata sale.",
-      "change": "Riaccensione dei puntini agganciata alla prima parola dell'hook.",
+      "variable": "chiusura",
+      "hypothesis": "Se la chiusura rimanda all'inizio, chi arriva in fondo riguarda e la quota guardata sale.",
+      "change": "L'ultima frase invita a ritrovare il proprio puntino («riguarda dov'era il tuo»). I puntini che si riaccendono ci sono già in tutti i video.",
       "check": {
         "metric": "retention",
         "versus": "T-SM-1",
@@ -230,6 +254,14 @@
       "variable": "numero di passaggi",
       "hypothesis": "Quattro spegnimenti brevi trattengono più di due lunghi.",
       "change": "Almeno 4 passaggi, massimo 2,5 secondi l'uno.",
+      "rule": {
+        "part": "stage",
+        "times": [
+          4,
+          5
+        ],
+        "max_seconds": 2.5
+      },
       "check": {
         "metric": "completion_rate",
         "versus": "T-SM-1",
@@ -268,6 +300,13 @@
       "variable": "posizione del colpo di scena",
       "hypothesis": "Il colpo di scena entro il secondo 10 aumenta chi arriva alla fine.",
       "change": "Colpo di scena al secondo 8-10, una battuta in meno prima.",
+      "rule": {
+        "part": "twist",
+        "starts": [
+          8,
+          10
+        ]
+      },
       "check": {
         "metric": "completion_rate",
         "versus": "T-CR-1",
@@ -303,9 +342,12 @@
       "from": "2027-01-20",
       "to": "2027-01-25",
       "readout": "2027-01-28",
-      "variable": "tipo di payoff",
-      "hypothesis": "Un payoff con una regola o un conto si inoltra più di un'opinione.",
-      "change": "Payoff con legge o numero su tutto il lotto.",
+      "variable": "forma del payoff",
+      "hypothesis": "Un payoff che regala la frase da dire si inoltra più di un numero o di una legge.",
+      "change": "Il payoff finisce con la frase già pronta da dire in quella situazione, fra «».",
+      "rule": {
+        "quoted_payoff": true
+      },
       "check": {
         "metric": "shares_per_reach",
         "versus": "T-CR-1",
@@ -324,7 +366,7 @@
       "readout": "2027-02-03",
       "variable": "verdetto",
       "hypothesis": "Senza verdetto si litiga di più.",
-      "change": "Finale aperto su metà lotto, terza soluzione sull'altra.",
+      "change": "Finale senza verdetto in tutto il lotto: il payoff porta un fatto, non una soluzione.",
       "check": {
         "metric": "comments_per_reach",
         "versus": "T-CR-1",

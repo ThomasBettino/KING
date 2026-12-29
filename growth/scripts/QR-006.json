@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "dur": 3.4,
-      "voice": "Meno 380. Meno 302. Era la tredicesima.",
+      "voice": "Meno 380. Meno 302. Addio.",
       "screen": [
         "LA TREDICESIMA",
         "SE NE VA COSÌ"
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.2,
       "voice": "1.000 euro di tredicesima. Guarda dove sono finiti.",
       "screen": [
         "1.000 € DI TREDICESIMA",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.5,
       "voice": "La tredicesima non l'hai spesa in regali.",
       "screen": [
         "LA TREDICESIMA?",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.0,
       "voice": "Su 1.000 euro di tredicesima, a dicembre va così.",
       "screen": [
         "OGNI 1.000 € DI TREDICESIMA"
@@ -47,21 +43,18 @@
     },
     {
       "role": "drop",
-      "dur": 2.0,
-      "voice": "Casa e famiglia: 380.",
+      "voice": "Spese di casa: 380.",
       "label": "CASA, BOLLETTE, FAMIGLIA",
       "amount": -380
     },
     {
       "role": "drop",
-      "dur": 1.8,
       "voice": "Mutuo e arretrati: 302.",
       "label": "MUTUI E CONTI IN SOSPESO",
       "amount": -302
     },
     {
       "role": "note",
-      "dur": 2.0,
       "voice": "E non hai ancora fatto un regalo.",
       "screen": [
         "E ANCORA NESSUN REGALO"
@@ -69,14 +62,12 @@
     },
     {
       "role": "drop",
-      "dur": 1.7,
       "voice": "I regali: 143.",
       "label": "REGALI DI NATALE",
       "amount": -143
     }
   ],
   "payoff": {
-    "dur": 4.3,
     "voice": "Restano 175 euro. I regali erano la voce più piccola.",
     "screen": [
       "RESTANO 175 €",
@@ -84,7 +75,6 @@
     ]
   },
   "cta": {
-    "dur": 2.2,
     "voice": "La tua è ancora lì o è già finita?",
     "screen": [
       "ANCORA LÌ O GIÀ FINITA?"

@@ -26,8 +26,7 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.2,
-      "voice": "Ti regalano un biglietto da 5 euro. Vinci 5 milioni.",
+      "voice": "Un regalo da 5 euro ne vale 5 milioni.",
       "screen": [
         "REGALO DA 5 €",
         "VINCI 5 MILIONI"
@@ -35,7 +34,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.2,
       "voice": "Me l'hai regalato tu: la vincita è mia.",
       "screen": [
         "ME L'HAI REGALATO.",
@@ -44,7 +42,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.9,
       "voice": "Biglietto regalato, 5 milioni vinti: dividi o no?",
       "screen": [
         "5 MILIONI VINTI",
@@ -55,7 +52,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.7,
       "voice": "Luca regala a Sara un biglietto della Lotteria Italia. Lei vince.",
       "screen": [
         "LUCA LO REGALA A SARA.",
@@ -64,7 +60,6 @@
     },
     {
       "role": "side_b",
-      "dur": 2.9,
       "voice": "Senza di me avevi zero. Un milione è il minimo.",
       "screen": [
         "SENZA DI ME AVEVI ZERO: 1 MILIONE"
@@ -72,7 +67,6 @@
     },
     {
       "role": "side_a",
-      "dur": 3.1,
       "voice": "Un regalo è un regalo. Se perdeva, te lo riportavo?",
       "screen": [
         "SE PERDEVA, TE LO RIPORTAVO?"
@@ -80,7 +74,6 @@
     },
     {
       "role": "twist",
-      "dur": 3.2,
       "voice": "Però gliel'ha dato perché si era scordato il suo compleanno.",
       "screen": [
         "ERA UN RIPIEGO:",
@@ -89,7 +82,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.9,
     "voice": "Di norma incassa chi l'ha ricevuto. Luca ha speso 5 euro e chiede un milione.",
     "screen": [
       "DI NORMA INCASSA SARA",
@@ -97,7 +89,6 @@
     ]
   },
   "cta": {
-    "dur": 1.9,
     "voice": "Tu quanto gli daresti?",
     "screen": [
       "QUANTO GLI DARESTI?"

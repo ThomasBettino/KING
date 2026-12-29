@@ -10,8 +10,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "dur": 3.3,
-      "voice": "Meno 48, meno 16. E lo chiamano tasso zero.",
+      "voice": "Meno 48, meno 16. A tasso zero.",
       "screen": [
         "DIVANO A TASSO ZERO",
         "IN 12 RATE"
@@ -19,8 +18,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 3.3,
-      "voice": "Divano a tasso zero. Ma paghi 67 euro in più.",
+      "voice": "Tasso zero. Ma paghi 67 euro in più.",
       "screen": [
         "DIVANO A TASSO ZERO",
         "MA PAGHI 67 € IN PIÙ"
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.0,
       "voice": "Hai firmato a tasso zero? Allora perché paghi di più?",
       "screen": [
         "HAI FIRMATO A TASSO ZERO?",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.4,
       "voice": "In 12 rate paghi 2.567 euro.",
       "screen": [
         "12 RATE, INTERESSI ZERO",
@@ -48,14 +44,12 @@
     },
     {
       "role": "drop",
-      "dur": 1.8,
       "voice": "Incasso delle rate: 48.",
       "label": "INCASSO: 4 € A RATA",
       "amount": -48
     },
     {
       "role": "note",
-      "dur": 1.7,
       "voice": "Il tasso è zero. Le spese no.",
       "screen": [
         "IL TASSO È ZERO. LE SPESE NO"
@@ -63,29 +57,25 @@
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Imposta di bollo: 16.",
       "label": "IMPOSTA DI BOLLO",
       "amount": -16
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "E tre di comunicazioni.",
       "label": "COMUNICAZIONI",
       "amount": -3
     }
   ],
   "payoff": {
-    "dur": 5.2,
-    "voice": "Costava 2.500. Con 67 euro di spese, il tasso vero è il 5%.",
+    "voice": "Costava 2.500. Con le spese, il tasso vero è il 5%.",
     "screen": [
       "IL DIVANO COSTAVA 2.500 €",
       "TASSO VERO (TAEG): 5%"
     ]
   },
   "cta": {
-    "dur": 2.0,
     "voice": "Leggi mai il TAEG prima di firmare?",
     "screen": [
       "LEGGI MAI IL TAEG?"

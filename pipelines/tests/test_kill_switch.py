@@ -81,8 +81,8 @@ class KillSwitch(Sandbox):
         self.assertGreaterEqual(len(list(c.P.reports.glob("postmortem_*.md"))), 3)
         self.assertEqual(self.run_switch().count("esce, entra"), 0, "la seconda passata non sposta altro")
 
-    def test_confronto_a_parita_di_apertura(self):
-        """Un'apertura nuova che va forte non deve far sembrare riuscita la modifica in prova."""
+    def test_confronto_a_parita_di_apertura_e_di_modifica(self):
+        """Un'apertura nuova che va forte non deve far sembrare riuscita la modifica in prova, e un video che non la applica non conta."""
         self.write_scripts()
         old, new = ("NUMERO_SHOCK", "ACCUSA_DIRETTA", "SFIDA_CHIUSA"), ("SMENTITA", "NUMERO_SHOCK", "SFIDA_CHIUSA")
         for sid, patterns in (("SM-001", old), ("SM-023", new)):
@@ -95,7 +95,11 @@ class KillSwitch(Sandbox):
         ]  # fmt: skip
         tests = {t["id"]: t for t in c.read_json(c.P.registry)["tests"]}
         said = kill_switch.hypothesis_result(tests["T-SM-2"], tests, rows, None)
-        self.assertEqual(said, "smentita: 1,00 volte il riferimento, serviva al massimo 0,85, a parità di apertura (6 post fuori dal confronto)")
+        self.assertEqual(said, "smentita: 1,00 volte il riferimento, serviva al massimo 0,85, a parità di apertura e di modifica (6 post fuori dal confronto)")
+        still = c.load_scripts()["SM-023"]
+        del still["hooks"]["B"]["remain"]  # con questa apertura i puntini partono fermi: la prova T-SM-2 non è applicata
+        c.write_json(c.P.scripts / "SM-023.json", still)
+        self.assertIn("(12 post fuori dal confronto)", kill_switch.hypothesis_result(tests["T-SM-2"], tests, rows, None))
 
     def test_prova_non_scrive(self):
         self.feed("2027-01-19", SM=0.45)

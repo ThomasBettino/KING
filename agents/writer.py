@@ -15,7 +15,6 @@ from urllib.parse import urlsplit
 from pipelines import claude, validate
 from pipelines import common as c
 from pipelines.claude import NUMBER, TEXT, WHOLE, closed, many, one_of
-from pipelines.community.followups import seconds
 from tools import safezone
 
 ATTEMPTS = 3
@@ -40,7 +39,7 @@ RULES = """Scrivi lo script di un video verticale italiano, letto da una voce so
 
 Voce
 - Frasi parlate e corte, dando del tu. Una sola frase per calo o per passaggio.
-- Circa 6 sillabe al secondo: ogni frase deve stare nel tempo massimo della sua parte, indicato nell'ossatura.
+- Circa 6 sillabe al secondo, pause comprese: ogni frase deve stare nel tempo massimo della sua parte, indicato nell'ossatura.
 - Mai due cifre attaccate: fra «1.000 euro» e un altro numero ci va almeno una parola.
 
 Hook
@@ -67,7 +66,7 @@ Testi
 Risposte pronte ai commenti
 - Da 4 a 6 regole in when: match è un'espressione regolare minuscola e senza accenti sulle parole che la gente scriverebbe, say ha una o due risposte.
 - source risponde a «dove l'hai preso?». open ha tre domande. Tutte sotto i 200 caratteri, nessuna sceglie una parte.
-- Nei dilemmi sides dà un nome alle due posizioni, al massimo quattro parole ciascuna: «metà e metà», «in proporzione»."""
+- Nei dilemmi sides dà un nome alle due posizioni, al massimo quattro parole ciascuna e 12 sillabe in due: «metà e metà», «in proporzione»."""
 
 
 def enabled() -> bool:
@@ -90,12 +89,13 @@ def shape(fmt: str) -> dict:
     roles = [b["role"] for b in structure(fmt)["beats"] if b["role"] not in ("hook", "payoff", "cta")]
     extra = {"QR": {"label": TEXT, "amount": WHOLE}, "SM": {"label": TEXT, "remain": WHOLE}, "CR": {}}[fmt]
     ends = {"QR": {"start": WHOLE, "end": WHOLE, "unit": TEXT}, "SM": {"start": WHOLE, "end": WHOLE, "direction": one_of("down", "up")}, "CR": {}}[fmt]
+    moving = {"remain": WHOLE} if fmt == "SM" else {}  # diverso da start: i puntini cambiano già nell'apertura
     person = closed(name=TEXT, voice=one_of("f", "m"), tag=TEXT)
     reply = {"about": TEXT, "match": TEXT, "say": lines, **({"side": one_of(*SIDES)} if fmt == "CR" else {})}
     only = {"cast": closed(a=person, b=person), "sides": closed(a=TEXT, b=TEXT)} if fmt == "CR" else {}
     copy = closed(caption=TEXT, hashtags=lines)
     return closed(
-        title=TEXT, topic=TEXT, stock_query=TEXT, **only, hooks=many(closed(pattern=one_of(*catalog["hook_patterns"]), **spoken)),
+        title=TEXT, topic=TEXT, stock_query=TEXT, **only, hooks=many(closed(pattern=one_of(*catalog["hook_patterns"]), **spoken, **moving)),
         body=many(closed(role=one_of(*roles), **spoken, **extra)), payoff=closed(**spoken), cta=closed(**spoken), loop=TEXT, **ends,
         checks=many(closed(label=TEXT, expr=TEXT, equals=NUMBER)), premises=many(NUMBER), used_facts=many(WHOLE), source_line=TEXT,
         comment_trigger=closed(pattern=one_of(*catalog["comment_triggers"]), question=TEXT, pinned=TEXT), share_trigger=closed(send_to=TEXT, why=TEXT),
@@ -117,7 +117,7 @@ def to_draft(script: dict) -> dict:
         return {"voice": beat["voice"], "screen": list(beat.get("screen", []))}
 
     out = {k: script[k] for k in ("title", "topic", "stock_query", "cast", "loop", "source_line", "poll", "risk_flags") if k in fields}
-    out["hooks"] = [{"pattern": h["pattern"], **part(h)} for h in (script["hooks"][k] for k in c.HOOKS)]
+    out["hooks"] = [{"pattern": h["pattern"], **part(h), **({"remain": h.get("remain", data["start"])} if fmt == "SM" else {})} for h in (script["hooks"][k] for k in c.HOOKS)]
     blank = {"label": "", "amount": 0, "remain": 0}
     out["body"] = [{"role": b["role"], **part(b), **{k: b.get(k, blank[k]) for k in fields["body"]["items"]["properties"] if k in blank}} for b in script["body"]]
     out.update(payoff=part(script["payoff"]), cta=part(script["cta"]), used_facts=list(range(len(script["facts"]))), premises=data.get("premises", []))
@@ -135,11 +135,11 @@ def to_draft(script: dict) -> dict:
 
 
 def to_script(draft: dict, topic: dict, facts: list) -> dict:
-    """Dallo schema al file di growth/scripts, con le durate calcolate dal testo."""
-    fmt, ranges = topic["format"], {b["role"]: b["seconds"] for b in structure(topic["format"])["beats"]}
+    """Dallo schema al file di growth/scripts."""
+    fmt = topic["format"]
 
     def part(role: str, source: dict, **more) -> dict:
-        return {**({"role": role} if role not in ("hook", "payoff", "cta") else {}), **more, "dur": seconds(source["voice"], *ranges[role]), "voice": source["voice"].strip(), **({"screen": [x.strip() for x in source["screen"] if x.strip()]} if source["screen"] else {})}
+        return {**({"role": role} if role not in ("hook", "payoff", "cta") else {}), **more, "voice": source["voice"].strip(), **({"screen": [x.strip() for x in source["screen"] if x.strip()]} if source["screen"] else {})}
 
     body = []
     for beat in draft["body"]:
@@ -151,7 +151,7 @@ def to_script(draft: dict, topic: dict, facts: list) -> dict:
     script = {
         "id": topic["id"], "format": fmt, "niche": topic["niche"], "title": draft["title"].strip(), "status": "pronto", "language": "it", "topic": draft["topic"].strip(), "stock_query": draft["stock_query"], "born_from": "brief",
         **({"cast": draft["cast"]} if fmt == "CR" else {}), **({"scenario": True} if "inventat" in draft["source_line"].lower() else {}),
-        "hooks": {key: part("hook", h, pattern=h["pattern"]) for key, h in zip(c.HOOKS, draft["hooks"])},
+        "hooks": {key: part("hook", h, pattern=h["pattern"], **({"remain": h["remain"]} if h.get("remain", draft.get("start")) != draft.get("start") else {})) for key, h in zip(c.HOOKS, draft["hooks"])},
         "body": body, "payoff": part("payoff", draft["payoff"]), "cta": part("cta", draft["cta"]), "loop": draft["loop"],
         "data": {**{k: draft[k] for k in ("start", "end", "unit", "direction") if k in draft}, "checks": [{**x, "tol": 0.5} for x in draft["checks"]], "premises": draft["premises"]},
         "facts": [{**f, "recheck": True} for f in used], "comment_trigger": draft["comment_trigger"], "share_trigger": draft["share_trigger"], "source_line": draft["source_line"],
@@ -208,13 +208,13 @@ def guide(fmt: str, memory: dict) -> str:
     return "\n".join(f"<{name}>\n{json.dumps(value, ensure_ascii=False)}\n</{name}>" for name, value in parts)
 
 
-def problems(script: dict, patterns: list) -> list:
-    """Tutto quello che impedisce allo script di uscire."""
+def problems(script: dict, patterns: list, test: dict | None = None) -> list:
+    """Tutto quello che impedisce allo script di uscire, compresa la modifica in prova quella settimana."""
     try:
         found = list(validate.check_script(script).errors)
         if [h["pattern"] for h in script["hooks"].values()] != patterns:
             found.append(f"gli hook devono usare, nell'ordine, {', '.join(patterns)}")
-        found += validate.structure_problems(script)
+        found += validate.structure_problems(script) + validate.off_test(script, test)
         if not found:
             found += [f"hook {key}: {text}" for key in c.HOOKS for text in safezone.check_script(script, key)]
     except (KeyError, TypeError, ValueError, IndexError) as exc:
@@ -240,7 +240,7 @@ def write(row: dict, memory: dict, say, client=None) -> dict | None:
         if draft is None:
             return None
         script = to_script(draft, topic, facts)
-        wrong = problems(script, row["patterns"])
+        wrong = problems(script, row["patterns"], row["test"])
         if not wrong:
             return script
         say(f"    {topic['id']}, prova {n + 1}: {len(wrong)} errori, il primo è «{wrong[0][:110]}»")

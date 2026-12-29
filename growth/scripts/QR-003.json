@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.5,
       "voice": "Meno 50 per cento. Guarda quanto sconto resta.",
       "screen": [
         "SCONTO 50%",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.3,
       "voice": "Da oggi quel meno 50 prova a fregarti.",
       "screen": [
         "QUEL −50%",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.2,
       "voice": "Questo meno 50 è vero o è falso?",
       "screen": [
         "SCONTO 50%",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 3.1,
       "voice": "Esempio: giacca da 120 euro, in saldo a 60.",
       "screen": [
         "ESEMPIO: GIACCA DA 120 € A 60 €"
@@ -47,35 +43,30 @@
     },
     {
       "role": "drop",
-      "dur": 3.7,
       "voice": "Per legge conta il prezzo più basso dei 30 giorni prima: 79.",
       "label": "30 GIORNI PRIMA: 79 €",
       "amount": -26
     },
     {
       "role": "drop",
-      "dur": 1.9,
       "voice": "Aggiungi 6 euro di spedizione.",
       "label": "SPEDIZIONE: 6 €",
       "amount": -8
     },
     {
       "role": "drop",
-      "dur": 2.2,
       "voice": "E al Black Friday stava a 69.",
       "label": "AL BLACK FRIDAY: 69 €",
       "amount": -12
     },
     {
       "role": "drop",
-      "dur": 1.6,
       "voice": "Se poi non ti serviva...",
       "label": "NON TI SERVIVA",
       "amount": -4
     }
   ],
   "payoff": {
-    "dur": 3.0,
     "voice": "Lo sconto è zero. E hai speso 66 euro.",
     "screen": [
       "SCONTO VERO: ZERO",
@@ -83,7 +74,6 @@
     ]
   },
   "cta": {
-    "dur": 2.6,
     "voice": "Cosa hai comprato in saldo e mai usato?",
     "screen": [
       "COSA HAI COMPRATO IN SALDO E MAI USATO?"

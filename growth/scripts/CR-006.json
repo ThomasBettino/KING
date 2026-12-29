@@ -23,7 +23,6 @@
   "hooks": {
     "A": {
       "pattern": "CONFLITTO_DIRETTO",
-      "dur": 3.2,
       "voice": "«Solo cento euro in busta?» «È un regalo, non un biglietto.»",
       "screen": [
         "«SOLO 100 € IN BUSTA?»",
@@ -32,8 +31,7 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 3.2,
-      "voice": "Agli sposi costi 238 euro. Tu ne dai 100.",
+      "voice": "Agli sposi costi 238 euro. Ne dai 100.",
       "screen": [
         "AGLI SPOSI COSTI 238 €",
         "TU NE DAI 100"
@@ -41,7 +39,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.0,
       "voice": "Nella busta degli sposi: 100 euro o quanto gli costi?",
       "screen": [
         "NELLA BUSTA: 100 €",
@@ -52,7 +49,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.0,
       "voice": "Ogni invitato è costato 238 euro.",
       "screen": [
         "238 € A INVITATO",
@@ -61,7 +57,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.0,
       "voice": "Ci rimettiamo 138 euro.",
       "screen": [
         "CI RIMETTIAMO 138 €"
@@ -69,7 +64,6 @@
     },
     {
       "role": "side_b",
-      "dur": 1.6,
       "voice": "E il viaggio? E l'albergo?",
       "screen": [
         "E IL VIAGGIO? E L'ALBERGO?"
@@ -77,7 +71,6 @@
     },
     {
       "role": "twist",
-      "dur": 3.0,
       "voice": "Però il posto l'hanno scelto loro: il più caro dei tre.",
       "screen": [
         "IL POSTO L'HANNO SCELTO LORO",
@@ -86,7 +79,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.8,
     "voice": "Se la busta copre il conto, tre matrimoni in due fanno 1.428 euro.",
     "screen": [
       "SE LA BUSTA COPRE IL CONTO",
@@ -94,7 +86,6 @@
     ]
   },
   "cta": {
-    "dur": 1.8,
     "voice": "Quanto si mette nella busta?",
     "screen": [
       "QUANTO SI METTE?"

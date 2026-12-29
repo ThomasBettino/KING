@@ -26,7 +26,6 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.6,
       "voice": "Trovi 1.000 euro e li restituisci. Lui dice: grazie.",
       "screen": [
         "RESTITUISCI 1.000 €",
@@ -35,7 +34,6 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "dur": 2.6,
       "voice": "Se restituisci un portafoglio, ti devono dei soldi.",
       "screen": [
         "HAI RESTITUITO UN PORTAFOGLIO?",
@@ -44,7 +42,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 2.6,
       "voice": "Restituisci 1.000 euro: ti spetta una ricompensa?",
       "screen": [
         "1.000 € RESTITUITI",
@@ -55,7 +52,6 @@
   "body": [
     {
       "role": "conflict",
-      "dur": 3.1,
       "voice": "Dentro ci sono 1.000 euro e un documento. Lo riporti.",
       "screen": [
         "1.000 € E UN DOCUMENTO"
@@ -63,7 +59,6 @@
     },
     {
       "role": "side_a",
-      "dur": 2.3,
       "voice": "Ho perso mezza giornata. Un grazie e basta?",
       "screen": [
         "MEZZA GIORNATA PERSA PER UN GRAZIE?"
@@ -71,7 +66,6 @@
     },
     {
       "role": "side_b",
-      "dur": 2.0,
       "voice": "Era il tuo dovere, non un lavoro.",
       "screen": [
         "ERA IL TUO DOVERE"
@@ -79,7 +73,6 @@
     },
     {
       "role": "twist",
-      "dur": 3.4,
       "voice": "Però l'hai tenuto in casa tre settimane prima di chiamare.",
       "screen": [
         "L'HAI TENUTO IN CASA",
@@ -88,7 +81,6 @@
     }
   ],
   "payoff": {
-    "dur": 4.8,
     "voice": "Il codice civile dice che, se lo chiedi, il premio ti spetta: su 1.000 euro, 50.",
     "screen": [
       "CODICE CIVILE, ART. 930",
@@ -96,7 +88,6 @@
     ]
   },
   "cta": {
-    "dur": 1.8,
     "voice": "Tu li chiederesti?",
     "screen": [
       "TU LI CHIEDERESTI?"
@@ -158,8 +149,8 @@
   "replies": {
     "source": "Storia inventata. La regola è l'articolo 930 del codice civile: su 1.000 euro il premio è 50, se lo chiedi. Lo sapevi?",
     "sides": {
-      "a": "chiede la ricompensa",
-      "b": "la restituisce e basta"
+      "a": "con ricompensa",
+      "b": "gratis"
     },
     "when": [
       {

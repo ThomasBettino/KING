@@ -4,7 +4,7 @@ I pezzi che ogni video nuovo riusa. Stanno in file, non nella testa di qualcuno:
 
 | File | Che cosa contiene | Chi lo legge | Chi lo scrive |
 |---|---|---|---|
-| `presets.json` | montaggio: formato, x264, volume, ritmo, sottotitoli, colori, zone sicure | fabbrica, storie, `tools/` | una persona |
+| `presets.json` | montaggio: formato, x264, volume, ritmo, durata prevista delle frasi, sottotitoli, colori, zone sicure | fabbrica, storie, `tools/` | una persona |
 | `structures.json` | ossature dei tre format: ogni parte, quanto dura, che cosa deve fare, come si chiude il loop | Architetto, validatore, chi scrive | una persona |
 | `hooks.json` | tutte le aperture scritte e, quando sono uscite, quanto hanno fermato lo scroll | Architetto, per scegliere le tre aperture dei prossimi script | il Critico, solo con dati veri |
 
@@ -20,5 +20,6 @@ Cataloghi collegati, in `growth/market_intel/`: `hook_patterns.json` (gli schemi
 ## Se cambi qualcosa
 
 - **`presets.json`:** i video già prodotti ma non ancora usciti risultano vecchi, e il giro dopo li rifà. Prima conviene guardarne uno: `python3 -m pipelines.video_factory QR-001 --hook A --rifai`.
-- **`structures.json`:** vale per gli script nuovi. Un test controlla che il primo lotto la rispetti ancora.
+- **La voce, o la sua velocità:** `python3 -m tools.calibrate --scrivi` rimisura quanto durano le frasi. Senza, il validatore giudica i tempi sulla voce vecchia.
+- **`structures.json`:** un test controlla che tutti gli script la rispettino ancora.
 - **Un format nuovo** è lavoro di codice: sigla e nicchia in `pipelines/common.py`, ossatura qui, regole in `pipelines/validate.py`, disegno in `pipelines/video_factory/scenes.py` e in `tools/thumbnails.py`, un posto in `calendar/plan.json` e un test nel [registro](../experiments/README.md). Un argomento nuovo dentro un format che c'è già costa invece un solo file.

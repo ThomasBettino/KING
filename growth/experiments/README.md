@@ -19,9 +19,12 @@ Se chiudono tutti e tre, il kill switch indica la prima nicchia di riserva.
 |---|---|
 | `variable`, `change` | che cosa cambia rispetto a prima, e solo quello |
 | `hypothesis` | che cosa ci aspettiamo |
+| `rule` | la modifica scritta in modo che la controlli il codice (durata massima di una parte, secondo in cui comincia, ordine dei cali…). C'è solo dove si può misurare |
 | `check` | il numero che decide: metrica, rispetto a quale test, in che direzione, di quanto |
 | `from`, `to`, `readout` | uscite e giorno della lettura |
 | `status`, `result` | verdetto, indice, esito dell'ipotesi, dettaglio per piattaforma |
+
+Una prova vale solo se i video la applicano. `python3 -m pipelines.validate` avvisa quando uno script esce in una settimana di prova e non rispetta `rule`, la fabbrica lo ricontrolla sui tempi veri del montaggio, e nel confronto finale quei post restano fuori.
 
 `formats` e `niches` tengono la serie di fallimenti, `log` i cambi di stato con la data, `proposed` i test che la diagnosi propone.
 

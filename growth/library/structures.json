@@ -1,6 +1,6 @@
 {
   "schema_version": "2026.1",
-  "note": "Ossature dei video che la fabbrica sa già montare. L'Architetto le mette nel brief, chi scrive le segue, pipelines/validate.py le controlla. seconds = minimo e massimo per beat nel primo lotto; un test verifica che gli script le rispettino.",
+  "note": "Ossature dei video che la fabbrica sa già montare. L'Architetto le mette nel brief, chi scrive le segue, pipelines/validate.py le controlla. seconds = minimo e massimo di ogni parte con la voce della fabbrica (coefficienti in presets.json, estimate); un test verifica che gli script li rispettino.",
   "formats": {
     "QR": {
       "name": "Quanto resta",
@@ -8,11 +8,11 @@
       "video_seconds": [18, 36],
       "beats": [
         {"role": "hook", "seconds": [2.0, 3.4], "times": [1, 1], "job": "La cifra di partenza e chi la perde. Il saldo finale non si nomina."},
-        {"role": "setup", "seconds": [2.0, 3.4], "times": [1, 1], "job": "Le condizioni del conto in una frase: chi, dove, quanto tempo."},
-        {"role": "drop", "seconds": [1.6, 3.8], "times": [2, 6], "job": "Una spesa per volta, con nome e importo. Una sola frase per calo."},
+        {"role": "setup", "seconds": [2.0, 3.6], "times": [1, 1], "job": "Le condizioni del conto in una frase: chi, dove, quanto tempo."},
+        {"role": "drop", "seconds": [1.2, 3.9], "times": [2, 6], "job": "Una spesa per volta, con nome e importo. Una sola frase per calo."},
         {"role": "note", "seconds": [1.6, 3.4], "times": [0, 1], "job": "Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato."},
-        {"role": "payoff", "seconds": [2.8, 5.2], "times": [1, 1], "job": "Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città)."},
-        {"role": "cta", "seconds": [1.8, 4.2], "times": [1, 1], "job": "Una domanda che si risponde con una cifra o un oggetto."}
+        {"role": "payoff", "seconds": [3.0, 5.6], "times": [1, 1], "job": "Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città)."},
+        {"role": "cta", "seconds": [1.8, 3.8], "times": [1, 1], "job": "Una domanda che si risponde con una cifra o un oggetto."}
       ],
       "loop": "Il contatore torna pieno e riparte dalla prima parola dell'hook.",
       "picture": "100 banconote in griglia: a ogni calo quelle perse diventano rosse e cadono in un mucchio che cresce fino alla fine.",
@@ -24,12 +24,12 @@
       "promise": "Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.",
       "video_seconds": [18, 34],
       "beats": [
-        {"role": "hook", "seconds": [1.8, 3.4], "times": [1, 1], "job": "Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain nell'hook i puntini si spengono dal primo fotogramma."},
-        {"role": "setup", "seconds": [2.0, 3.8], "times": [1, 1], "job": "Che cos'è un puntino, oppure la frase fatta da smentire."},
+        {"role": "hook", "seconds": [1.8, 3.4], "times": [1, 1], "job": "Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma."},
+        {"role": "setup", "seconds": [1.8, 4.0], "times": [1, 1], "job": "Che cos'è un puntino, oppure la frase fatta da smentire."},
         {"role": "stage", "seconds": [1.6, 3.5], "times": [2, 5], "job": "Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno."},
-        {"role": "note", "seconds": [1.6, 3.3], "times": [0, 2], "job": "Anticipa il pensiero di chi guarda e lo ribalta."},
-        {"role": "payoff", "seconds": [3.2, 5.0], "times": [1, 1], "job": "Quanti restano, detto anche in parole semplici: quasi uno su due."},
-        {"role": "cta", "seconds": [2.4, 3.8], "times": [1, 1], "job": "Tu dove ti saresti spento? Una soglia, mai un dato intimo."}
+        {"role": "note", "seconds": [1.4, 3.6], "times": [0, 2], "job": "Anticipa il pensiero di chi guarda e lo ribalta."},
+        {"role": "payoff", "seconds": [3.4, 5.6], "times": [1, 1], "job": "Quanti restano, detto anche in parole semplici: quasi uno su due."},
+        {"role": "cta", "seconds": [2.2, 3.8], "times": [1, 1], "job": "Tu dove ti saresti spento? Una soglia, mai un dato intimo."}
       ],
       "loop": "I puntini si riaccendono tutti insieme.",
       "picture": "Griglia di 1.000 puntini: quelli che si spengono cadono e fanno mucchio, il numero in alto scende con loro.",
@@ -42,13 +42,13 @@
       "video_seconds": [18, 38],
       "beats": [
         {"role": "hook", "seconds": [2.0, 3.4], "times": [1, 1], "job": "La lite è già iniziata: una cifra e un'ingiustizia."},
-        {"role": "conflict", "seconds": [2.8, 3.8], "times": [1, 1], "job": "I fatti, con i numeri, senza prendere parte."},
-        {"role": "side_a", "seconds": [1.6, 3.3], "times": [1, 1], "job": "La battuta di chi si sente derubato. Frase che si direbbe davvero."},
-        {"role": "side_b", "seconds": [1.6, 3.3], "times": [1, 1], "job": "La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto."},
-        {"role": "numbers", "seconds": [3.6, 4.5], "times": [0, 1], "job": "Il conto che nessuno dei due ha fatto."},
-        {"role": "twist", "seconds": [2.6, 4.1], "times": [1, 1], "job": "Il fatto nuovo che sposta la ragione dall'altra parte."},
-        {"role": "payoff", "seconds": [4.6, 5.4], "times": [1, 1], "job": "Un numero, una legge o una terza soluzione. Mai «dipende»."},
-        {"role": "cta", "seconds": [1.8, 2.6], "times": [1, 1], "job": "Le due posizioni, una per riga. Senza dire la nostra."}
+        {"role": "conflict", "seconds": [2.4, 4.0], "times": [1, 1], "job": "I fatti, con i numeri, senza prendere parte."},
+        {"role": "side_a", "seconds": [1.2, 3.5], "times": [1, 1], "job": "La battuta di chi si sente derubato. Frase che si direbbe davvero."},
+        {"role": "side_b", "seconds": [1.2, 3.5], "times": [1, 1], "job": "La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto."},
+        {"role": "numbers", "seconds": [3.4, 4.6], "times": [0, 1], "job": "Il conto che nessuno dei due ha fatto."},
+        {"role": "twist", "seconds": [2.4, 4.2], "times": [1, 1], "job": "Il fatto nuovo che sposta la ragione dall'altra parte."},
+        {"role": "payoff", "seconds": [4.2, 5.8], "times": [1, 1], "job": "Un numero, una legge o una terza soluzione. Mai «dipende»."},
+        {"role": "cta", "seconds": [1.6, 3.0], "times": [1, 1], "job": "Le due posizioni, una per riga. Senza dire la nostra."}
       ],
       "loop": "Arriva un altro conto: stessa frase, stessa faccia.",
       "picture": "Due carte con i volti che parlano: chi ha la parola si accende, l'altro reagisce.",

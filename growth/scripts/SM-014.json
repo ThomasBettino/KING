@@ -10,7 +10,6 @@
   "hooks": {
     "A": {
       "pattern": "SMENTITA",
-      "dur": 2.8,
       "voice": "«Cinque minuti e metto via il telefono.» Sì, certo.",
       "screen": [
         "«5 MINUTI E LO METTO VIA»",
@@ -19,7 +18,6 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "dur": 2.5,
       "voice": "1.000 giorni tuoi. Guarda quanti ne passi online.",
       "screen": [
         "1.000 GIORNI TUOI",
@@ -28,7 +26,6 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "dur": 3.2,
       "voice": "Su 1.000 giorni, online ne passi 50 o più di 100?",
       "screen": [
         "SU 1.000 GIORNI, ONLINE",
@@ -39,7 +36,6 @@
   "body": [
     {
       "role": "setup",
-      "dur": 2.7,
       "voice": "Ogni puntino è un giorno dei tuoi. Scegline uno.",
       "screen": [
         "1 PUNTINO = 1 GIORNO TUO",
@@ -49,21 +45,18 @@
     },
     {
       "role": "stage",
-      "dur": 2.2,
       "voice": "Via quelli in cui dormi: 333.",
       "label": "SENZA IL SONNO: 8 ORE",
       "remain": 667
     },
     {
       "role": "stage",
-      "dur": 2.2,
       "voice": "Via il lavoro: altri 238.",
       "label": "SENZA IL LAVORO: 40 ORE",
       "remain": 429
     },
     {
       "role": "note",
-      "dur": 2.3,
       "voice": "Quelli accesi sono il tuo tempo libero.",
       "screen": [
         "QUESTO È IL TUO TEMPO LIBERO"
@@ -72,14 +65,12 @@
     },
     {
       "role": "stage",
-      "dur": 2.5,
       "voice": "Adesso togli quelli online: 115.",
       "label": "SENZA 2 ORE E 46 ONLINE",
       "remain": 314
     }
   ],
   "payoff": {
-    "dur": 4.8,
     "voice": "Più di un giorno libero su quattro lo passi così. Per tutto il resto: 314.",
     "screen": [
       "ONLINE: PIÙ DI 1 GIORNO LIBERO SU 4",
@@ -87,7 +78,6 @@
     ]
   },
   "cta": {
-    "dur": 2.4,
     "voice": "Quante ore ti segna il telefono?",
     "screen": [
       "QUANTE ORE TI SEGNA IL TELEFONO?"
