@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 € PER IL TUO LAVORO",
+  "clear": {
+    "about": "azienda",
+    "why": "contributi"
+  },
   "stock_query": "office worker laptop night",
   "hooks": {
     "A": {
@@ -36,14 +40,14 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Questo è quello che l'azienda spende per te.",
+      "voice": "Questi 1.000 euro l'azienda li spende per te.",
       "screen": [
         "QUANTO COSTI ALL'AZIENDA"
       ]
     },
     {
       "role": "drop",
-      "voice": "Prima ancora della busta paga, via 241.",
+      "voice": "Prima della busta paga, 241 di contributi.",
       "label": "CONTRIBUTI DELL'AZIENDA",
       "amount": -241
     },

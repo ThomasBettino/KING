@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "CONTRIBUENTI SU 1.000",
+  "clear": {
+    "about": "contribuent",
+    "why": "dichiara"
+  },
   "stock_query": "crowd walking city from above",
   "hooks": {
     "A": {

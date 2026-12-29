@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "28 ANNI, ANCORA IN CASA",
+  "clear": {
+    "about": "figlio"
+  },
   "stock_query": "mother adult son kitchen table",
   "cast": {
     "a": {
@@ -49,7 +52,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Guadagna 1.600 euro. A casa mette zero.",
+      "voice": "Il figlio prende 1.600 euro. A casa, zero.",
       "screen": [
         "GUADAGNA 1.600 € AL MESE",
         "A CASA METTE ZERO"

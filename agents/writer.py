@@ -43,6 +43,12 @@ Voce
 - Mai due cifre attaccate: fra «1.000 euro» e un altro numero ci va almeno una parola.
 - Il testo deve valere in qualunque giorno esca: mai «domani», «ieri», «da oggi», «questa settimana», nemmeno nelle didascalie. Fra «» un personaggio può dirli.
 
+Chiarezza
+- Chi vede il video una volta sola, senza aver letto niente, deve capirlo. Il video parte con uno dei tre hook a caso, quindi la prima frase del corpo deve reggere da sola con ognuno.
+- clear.about: la parola che dice di che cosa si parla. Si deve sentire entro la prima frase del corpo, qualunque sia l'hook. Mai una parola vaga come «euro» o «soldi».
+- clear.why: la parola che dice perché la cifra cambia («prezzi», «affitto», «contributi»). Si deve sentire entro il primo calo o passaggio.
+- La domanda finale si capisce da sola: chi legge solo quella sa già che cosa rispondere.
+
 Hook
 - Tre hook, nell'ordine A, B, C, ognuno con il pattern assegnato. Al massimo 12 parole.
 - Ognuno ha un numero, una domanda, la seconda persona o una battuta fra «». Niente saluti, niente premesse, mai la cifra del payoff.
@@ -95,8 +101,9 @@ def shape(fmt: str) -> dict:
     reply = {"about": TEXT, "match": TEXT, "say": lines, **({"side": one_of(*SIDES)} if fmt == "CR" else {})}
     only = {"cast": closed(a=person, b=person), "sides": closed(a=TEXT, b=TEXT)} if fmt == "CR" else {}
     copy = closed(caption=TEXT, hashtags=lines)
+    clear = closed(about=TEXT, **({} if fmt == "CR" else {"why": TEXT}))
     return closed(
-        title=TEXT, topic=TEXT, stock_query=TEXT, **only, hooks=many(closed(pattern=one_of(*catalog["hook_patterns"]), **spoken, **moving)),
+        title=TEXT, topic=TEXT, clear=clear, stock_query=TEXT, **only, hooks=many(closed(pattern=one_of(*catalog["hook_patterns"]), **spoken, **moving)),
         body=many(closed(role=one_of(*roles), **spoken, **extra)), payoff=closed(**spoken), cta=closed(**spoken), loop=TEXT, **ends,
         checks=many(closed(label=TEXT, expr=TEXT, equals=NUMBER)), premises=many(NUMBER), used_facts=many(WHOLE), source_line=TEXT,
         comment_trigger=closed(pattern=one_of(*catalog["comment_triggers"]), question=TEXT, pinned=TEXT), share_trigger=closed(send_to=TEXT, why=TEXT),
@@ -117,7 +124,7 @@ def to_draft(script: dict) -> dict:
     def part(beat: dict) -> dict:
         return {"voice": beat["voice"], "screen": list(beat.get("screen", []))}
 
-    out = {k: script[k] for k in ("title", "topic", "stock_query", "cast", "loop", "source_line", "poll", "risk_flags") if k in fields}
+    out = {k: script[k] for k in ("title", "topic", "clear", "stock_query", "cast", "loop", "source_line", "poll", "risk_flags") if k in fields}
     out["hooks"] = [{"pattern": h["pattern"], **part(h), **({"remain": h.get("remain", data["start"])} if fmt == "SM" else {})} for h in (script["hooks"][k] for k in c.HOOKS)]
     blank = {"label": "", "amount": 0, "remain": 0}
     out["body"] = [{"role": b["role"], **part(b), **{k: b.get(k, blank[k]) for k in fields["body"]["items"]["properties"] if k in blank}} for b in script["body"]]
@@ -150,7 +157,7 @@ def to_script(draft: dict, topic: dict, facts: list) -> dict:
         body.append(part(beat["role"], beat, **extra))
     used = [facts[n] for n in dict.fromkeys(draft["used_facts"]) if 0 <= n < len(facts)]
     script = {
-        "id": topic["id"], "format": fmt, "niche": topic["niche"], "title": draft["title"].strip(), "status": "pronto", "language": "it", "topic": draft["topic"].strip(), "stock_query": draft["stock_query"], "born_from": "brief",
+        "id": topic["id"], "format": fmt, "niche": topic["niche"], "title": draft["title"].strip(), "status": "pronto", "language": "it", "topic": draft["topic"].strip(), "clear": draft["clear"], "stock_query": draft["stock_query"], "born_from": "brief",
         **({"cast": draft["cast"]} if fmt == "CR" else {}), **({"scenario": True} if "inventat" in draft["source_line"].lower() else {}),
         "hooks": {key: part("hook", h, pattern=h["pattern"], **({"remain": h["remain"]} if h.get("remain", draft.get("start")) != draft.get("start") else {})) for key, h in zip(c.HOOKS, draft["hooks"])},
         "body": body, "payoff": part("payoff", draft["payoff"]), "cta": part("cta", draft["cta"]), "loop": draft["loop"],

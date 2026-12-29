@@ -9,6 +9,7 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Giudicare un format su tre test, mai su un video: su TikTok l'1% dei video raccoglie il 67% delle views, quindi un flop singolo non dice niente e un colpo fortunato nemmeno. *(1.500 video pubblici, ricalcolati da noi)*
 - Costruire ogni video attorno a una persona a cui mandarlo: le condivisioni pesano il 40% del kill switch e la metà dei video pubblici su TikTok non arriva allo 0,2% delle views.
 - Scrivere la cifra già sul primo fotogramma, alta almeno 55 pixel: chi guarda senza audio capisce il tema prima della voce. *(controllato a ogni render)*
+- Dire subito perché la cifra cambia: «poi i prezzi salgono», e solo dopo «ne hai persi 311». Ogni apertura deve portare allo stesso punto di partenza, perché il corpo è lo stesso. *(controllato dal validatore, campo `clear`)*
 - Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 282 frasi)*
 - Dare aria alla cifra: «2.100 euro» a metà battuta è stato capito «210», «Altre 109» è diventato «19». Funziona a fine frase, o dopo una virgola.
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
@@ -21,6 +22,8 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Chiedere «tagga un amico» o «commenta sì»: Meta lo declassa e il validatore lo blocca.
 - Mettere cifre o titoli sotto i comandi delle app: nella prima versione grafica quattro elementi finivano coperti. Ora `tools/safezone.py` ferma il render.
 - Allungare un video per riempire: nei dati pubblici la durata sposta poco le views, un secondo morto dopo il payoff costa completamento.
+- Dare per scontato quello che sa solo chi ha scritto lo script: nel primo video di prova 10.000 euro diventavano 8.065 senza che nessuno dicesse «prezzi», e la prima persona che l'ha visto non ha capito né il senso né che cosa fare. Lo stesso difetto era in 16 script su 29.
+- Usare a voce una sigla che a orecchio si perde: «TAEG» è stato capito «tag». La sigla va a schermo, a voce si dice «il tasso vero».
 - Svelare nell'hook o in didascalia il numero finale: toglie il motivo per restare.
 - Mettere in prova una modifica che i video di confronto hanno già, o giudicarla con un numero che non la può vedere: cinque prove su quindici erano così, riscritte prima di partire.
 - Pubblicare lo stesso file su tre piattaforme: ognuna riceve un hook diverso e una didascalia scritta per lei.

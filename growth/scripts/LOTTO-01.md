@@ -4,25 +4,25 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
-| [QR-001](#qr-001-10000--fermi-sul-conto-dal-2021) | 10.000 € fermi sul conto dal 2021 | Quanto resta | 24,6 s |
-| [SM-001](#sm-001-1000-iscritti-in-palestra-quanti-durano-un-anno) | 1.000 iscritti in palestra: quanti durano un anno | Su 1.000 | 19,4 s |
+| [QR-001](#qr-001-10000--fermi-sul-conto-dal-2021) | 10.000 € fermi sul conto dal 2021 | Quanto resta | 25,1 s |
+| [SM-001](#sm-001-1000-iscritti-in-palestra-quanti-durano-un-anno) | 1.000 iscritti in palestra: quanti durano un anno | Su 1.000 | 20,8 s |
 | [CR-001](#cr-001-affitto-di-coppia-metà-e-metà-o-in-base-allo-stipendio) | Affitto di coppia: metà e metà o in base allo stipendio? | Chi ha ragione? | 28,4 s |
-| [SM-004](#sm-004-compleanni-uguali-1000-uffici-da-23-persone) | Compleanni uguali: 1.000 uffici da 23 persone | Su 1.000 | 27,8 s |
+| [SM-004](#sm-004-compleanni-uguali-1000-uffici-da-23-persone) | Compleanni uguali: 1.000 uffici da 23 persone | Su 1.000 | 27,5 s |
 | [CR-003](#cr-003-conto-alla-romana-18--mangiati-40--pagati) | Conto alla romana: 18 € mangiati, 40 € pagati | Chi ha ragione? | 26,9 s |
-| [QR-005](#qr-005-mutuo-da-200000--quanto-devi-ancora-dopo-10-anni) | Mutuo da 200.000 €: quanto devi ancora dopo 10 anni | Quanto resta | 25,2 s |
-| [QR-002](#qr-002-1000--che-lazienda-spende-per-te) | 1.000 € che l'azienda spende per te | Quanto resta | 22,4 s |
+| [QR-005](#qr-005-mutuo-da-200000--quanto-devi-ancora-dopo-10-anni) | Mutuo da 200.000 €: quanto devi ancora dopo 10 anni | Quanto resta | 23,5 s |
+| [QR-002](#qr-002-1000--che-lazienda-spende-per-te) | 1.000 € che l'azienda spende per te | Quanto resta | 22,7 s |
 | [SM-002](#sm-002-1000-contribuenti-quanti-dichiarano-più-di-te) | 1.000 contribuenti: quanti dichiarano più di te | Su 1.000 | 26,1 s |
 | [CR-002](#cr-002-il-biglietto-regalato-vince-5-milioni) | Il biglietto regalato vince 5 milioni | Chi ha ragione? | 23,6 s |
-| [CR-002T](#cr-002t-restituisci-1000--trovati-ti-spetta-qualcosa) | Restituisci 1.000 € trovati: ti spetta qualcosa? | Chi ha ragione? | 21,2 s |
+| [CR-002T](#cr-002t-restituisci-1000--trovati-ti-spetta-qualcosa) | Restituisci 1.000 € trovati: ti spetta qualcosa? | Chi ha ragione? | 21,6 s |
 | [QR-003](#qr-003-saldi-quanto-resta-di-un-50) | Saldi: quanto resta di un −50% | Quanto resta | 21,4 s |
 | [QR-004](#qr-004-1500--al-mese-a-milano-da-solo) | 1.500 € al mese a Milano, da solo | Quanto resta | 23,1 s |
-| [SM-003](#sm-003-1000-imprese-nate-nel-2017-quante-sono-vive) | 1.000 imprese nate nel 2017: quante sono vive | Su 1.000 | 21,1 s |
-| [CR-004](#cr-004-il-collega-prende-300--in-più) | Il collega prende 300 € in più | Chi ha ragione? | 21,1 s |
+| [SM-003](#sm-003-1000-imprese-nate-nel-2017-quante-sono-vive) | 1.000 imprese nate nel 2017: quante sono vive | Su 1.000 | 21,9 s |
+| [CR-004](#cr-004-il-collega-prende-300--in-più) | Il collega prende 300 € in più | Chi ha ragione? | 21,0 s |
 | [SM-005](#sm-005-1000--di-benzina-quanti-sono-tasse) | 1.000 € di benzina: quanti sono tasse | Su 1.000 | 21,8 s |
 
 ## QR-001. 10.000 € fermi sul conto dal 2021
 
-«Quanto resta», 24,6 secondi. Esce venerdì 1° gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-QR-1.
+«Quanto resta», 25,1 secondi. Esce venerdì 1° gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-QR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -32,32 +32,30 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,9-5,9 | premessa | Gennaio 2021. Li lasci lì e non li tocchi. | GENNAIO 2021 |
-| 5,9-7,8 | calo | Primo anno: meno 311. |  |
-| 7,8-10,3 | calo | Secondo anno: meno 983. |  |
-| 10,3-12,0 | calo | Poi si calma: meno 52. |  |
-| 12,0-14,4 | calo | Altri due anni: meno 185. |  |
-| 14,4-17,2 | calo | E nel 2026? Meno 404. |  |
-| 17,2-21,7 | finale | Il saldo dice ancora 10.000. Ma vale 8.065. | IL SALDO DICE 10.000 € / MA VALE 8.065 € |
-| 21,7-24,6 | domanda | Qual è la cosa che oggi paghi il doppio? | COSA PAGHI IL DOPPIO RISPETTO AL 2021? |
+| 2,9-6,3 | premessa | Li lasci sul conto nel 2021. Poi i prezzi salgono. | GENNAIO 2021 / POI I PREZZI SALGONO |
+| 6,3-8,7 | calo | Dopo un anno ne hai persi 311. |  |
+| 8,7-11,4 | calo | Il secondo anno, altri 983. |  |
+| 11,4-14,3 | calo | Poi si calma: in tre anni, meno 237. |  |
+| 14,3-17,1 | calo | E nel 2026? Meno 404. |  |
+| 17,1-22,2 | finale | Il saldo dice ancora 10.000. Ma è come averne 8.065. | IL SALDO DICE 10.000 € / MA È COME AVERNE 8.065 |
+| 22,2-25,1 | domanda | Qual è la cosa che oggi paghi il doppio? | COSA PAGHI IL DOPPIO RISPETTO AL 2021? |
 
 - **Loop.** Il contatore risale di scatto da 8.065 a 10.000 e ricade sulla prima frase dell'hook.
 - **Commenti.** Qual è la cosa che oggi paghi il doppio rispetto al 2021? (`STIMA_PERSONALE`). Primo commento: Io dico l'olio d'oliva. Tu?
 - **A chi si manda.** Chi dice «io non rischio, li tengo sul conto»: mostra il costo di non fare niente, senza consigliargli niente.
 - **TikTok.** Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi. #inflazione #risparmio #soldi #contocorrente
-- **Instagram Reels.** Il saldo non si muove. Quello che ci compri sì. Calcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi. Quale prezzo ti ha dato più fastidio in questi anni? #inflazione #risparmio #finanzapersonale #soldi
+- **Instagram Reels.** Si chiama inflazione: il saldo non si muove, quello che ci compri sì. Calcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi. Quale prezzo ti ha dato più fastidio in questi anni? #inflazione #risparmio #finanzapersonale #soldi
 - **YouTube Shorts.** 10.000 € fermi sul conto dal 2021: quanto valgono oggi? — Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026. Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.
 - **Numeri e fonti.**
   - Indice FOI senza tabacchi, gennaio 2021: 102,9 (base 2015) ([Camera di commercio di Genova su dati Istat](https://www.ge.camcom.gov.it/it/tutela/prezzi-e-tariffe/foi/gennaio-2021.pdf), 2021-01)
   - Indice FOI: 106,2 a dicembre 2021 e 118,2 a dicembre 2022 ([ANCE su dati Istat](https://ance.it/2023/01/legge-29-maggio-1982-n-297-tfr-indice-istat-relativo-al-mese-di-dicembre-2022), 2022-12)
-  - Indice FOI: 118,9 a dicembre 2023 ([ANCE su dati Istat](https://ance.it/?p=241702), 2023-12)
   - Indice FOI: 121,5 a dicembre 2025 ([Euroconference Lavoro su dati Istat](https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/tfr-indice-rivalutazione-dicembre-2025/), 2025-12)
   - Indice FOI: 105,1 a novembre 2026 (base 2025), raccordo con la base 2015 pari a 1,214 ([Rivaluta.it su dati Istat](https://www.rivaluta.it/inflazione-novembre-2026-dati-definitivi/), 2026-11)
 - **Attenzione.** Non suggerire investimenti: si mostra solo la perdita di potere d'acquisto.
 
 ## SM-001. 1.000 iscritti in palestra: quanti durano un anno
 
-«Su 1.000», 19,4 secondi. Esce venerdì 1° gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
+«Su 1.000», 20,8 secondi. Esce venerdì 1° gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -67,13 +65,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,6-4,5 | premessa | Scegli un puntino. Quello sei tu. | SCEGLI UN PUNTINO |
-| 4,5-7,0 | passaggio | Dopo tre mesi se ne spengono 630. |  |
-| 7,0-8,8 | nota | Vuol dire sette persone al giorno. | 7 AL GIORNO SMETTONO |
-| 8,8-10,3 | nota | Il tuo è ancora acceso? | IL TUO È ANCORA ACCESO? |
-| 10,3-12,2 | passaggio | Adesso arriviamo a un anno. |  |
-| 12,2-16,0 | finale | Ne restano meno di 40. Meno di uno su 25. | MENO DI 40 / SU 1.000 |
-| 16,0-19,4 | domanda | Tu quanti mesi hai resistito l'ultima volta? | TU QUANTI MESI HAI RESISTITO? |
+| 2,6-5,6 | premessa | Ogni puntino è un iscritto. Scegline uno: sei tu. | 1 PUNTINO = 1 ISCRITTO / SCEGLI IL TUO |
+| 5,6-8,3 | passaggio | Dopo tre mesi hanno già smesso in 630. |  |
+| 8,3-10,1 | nota | Vuol dire sette persone al giorno. | 7 AL GIORNO SMETTONO |
+| 10,1-11,7 | nota | Il tuo è ancora acceso? | IL TUO È ANCORA ACCESO? |
+| 11,7-13,5 | passaggio | Adesso arriviamo a un anno. |  |
+| 13,5-17,4 | finale | Ne restano meno di 40. Meno di uno su 25. | MENO DI 40 / SU 1.000 |
+| 17,4-20,8 | domanda | Tu quanti mesi hai resistito l'ultima volta? | TU QUANTI MESI HAI RESISTITO? |
 
 - **Loop.** I puntini si riaccendono tutti insieme: chi ha perso il suo ne sceglie un altro e riguarda.
 - **Commenti.** Tu quanti mesi hai resistito l'ultima volta? (`CONFESSIONE`). Primo commento: Se hai superato i 12 mesi: cosa ti ha fatto restare?
@@ -114,7 +112,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-004. Compleanni uguali: 1.000 uffici da 23 persone
 
-«Su 1.000», 27,8 secondi. Esce sabato 2 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-SM-1.
+«Su 1.000», 27,5 secondi. Esce sabato 2 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-SM-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -124,17 +122,17 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,4-7,3 | premessa | 23 persone, 365 giorni. Sembra impossibile. | 23 PERSONE, 365 GIORNI |
-| 7,3-10,3 | passaggio | Accendo gli uffici dove succede: 507. |  |
-| 10,3-12,5 | nota | Non contare le persone: conta le coppie. | NON CONTARE LE PERSONE: CONTA LE COPPIE |
-| 12,5-15,7 | nota | Con 23 persone le coppie sono 253. | 23 PERSONE = 253 COPPIE |
-| 15,7-17,9 | passaggio | Con 41 persone: 903. |  |
-| 17,9-20,1 | passaggio | Con 60: 994. |  |
-| 20,1-24,1 | finale | Se siete in 60, due compleanni uguali sono quasi certi. | SE SIETE IN 60 / È QUASI CERTO |
-| 24,1-27,8 | domanda | Qui sotto, dopo quanti commenti esce il primo doppione? | DOPO QUANTI COMMENTI ESCE IL PRIMO DOPPIONE? |
+| 3,4-7,1 | premessa | In ogni ufficio sono in 23. Cerco due compleanni uguali. | 1 PUNTINO = 1 UFFICIO DA 23 / CERCO DUE COMPLEANNI UGUALI |
+| 7,1-10,1 | passaggio | Accendo gli uffici dove succede: 507. |  |
+| 10,1-12,3 | nota | Non contare le persone: conta le coppie. | NON CONTARE LE PERSONE: CONTA LE COPPIE |
+| 12,3-15,4 | nota | Con 23 persone le coppie sono 253. | 23 PERSONE = 253 COPPIE |
+| 15,4-17,7 | passaggio | Con 41 persone: 903. |  |
+| 17,7-19,9 | passaggio | Con 60: 994. |  |
+| 19,9-23,8 | finale | Se siete in 60, due compleanni uguali sono quasi certi. | SE SIETE IN 60 / È QUASI CERTO |
+| 23,8-27,5 | domanda | Tu quando compi gli anni? Aspetto il primo doppione. | TU QUANDO COMPI GLI ANNI? / ASPETTO IL PRIMO DOPPIONE |
 
 - **Loop.** Tutti gli uffici si spengono e la domanda riparte da zero.
-- **Commenti.** Dopo quanti commenti esce il primo doppione? (`ESPERIMENTO_LIVE`). Primo commento: Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.
+- **Commenti.** Tu quando compi gli anni? (`ESPERIMENTO_LIVE`). Primo commento: Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.
 - **A chi si manda.** La chat dell'ufficio o della classe: si può provare subito, in gruppo.
 - **TikTok.** Paradosso del compleanno: in quante persone servono due date uguali? L'esperimento è nei commenti. #matematica #compleanno #probabilita #curiosita
 - **Instagram Reels.** Mille uffici, 23 persone ciascuno. Si accendono quelli con due compleanni uguali. Calcolo: 365 giorni equiprobabili. La cosa strana è perché succede, non quanto. #matematica #compleanno #curiosita #probabilita
@@ -173,7 +171,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-005. Mutuo da 200.000 €: quanto devi ancora dopo 10 anni
 
-«Quanto resta», 25,2 secondi. Esce domenica 3 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-QR-1.
+«Quanto resta», 23,5 secondi. Esce domenica 3 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-QR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -183,13 +181,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,1-6,5 | premessa | Trent'anni a tasso fisso. Rata: 917 euro. | 30 ANNI, TASSO FISSO 3,67% |
-| 6,5-10,4 | calo | Primo anno: paghi 11.000 euro, ne togli 3.700. | PAGATI: 11.006 € |
-| 10,4-13,1 | calo | Cinque anni: ne hai pagati 55.000. | PAGATI: 55.031 € |
-| 13,1-14,9 | calo | Otto anni: 88.000. | PAGATI: 88.049 € |
-| 14,9-17,4 | calo | Dieci anni: 110.000 euro pagati. | PAGATI: 110.061 € |
-| 17,4-22,9 | finale | Devi ancora 156.000 euro. Quasi 66.000 erano interessi. | DEVI ANCORA 155.788 € / 65.849 € ERANO INTERESSI |
-| 22,9-25,2 | domanda | Allora: affitto o mutuo? | AFFITTO O MUTUO? |
+| 3,1-5,6 | premessa | Le rate fanno 11.000 euro l'anno. | RATA: 917 € AL MESE / 30 ANNI, TASSO FISSO 3,67% |
+| 5,6-8,7 | calo | Dopo un anno il debito cala di 3.700. | PAGATI: 11.006 € |
+| 8,7-11,4 | calo | Cinque anni: ne hai pagati 55.000. | PAGATI: 55.031 € |
+| 11,4-13,2 | calo | Otto anni: 88.000. | PAGATI: 88.049 € |
+| 13,2-15,7 | calo | Dieci anni: 110.000 euro pagati. | PAGATI: 110.061 € |
+| 15,7-21,1 | finale | Devi ancora 156.000 euro. Quasi 66.000 erano interessi. | DEVI ANCORA 155.788 € / 65.849 € ERANO INTERESSI |
+| 21,1-23,5 | domanda | Allora: affitto o mutuo? | AFFITTO O MUTUO? |
 
 - **Loop.** Il debito torna a 200.000 con lo stesso suono dell'apertura: nuova firma, si ricomincia.
 - **Commenti.** Affitto o mutuo? (`SCHIERAMENTO`). Primo commento: A 20 anni la rata sale a 1.177 €, ma in tutto paghi 47.591 € in meno. Cambia la tua risposta?
@@ -204,7 +202,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-002. 1.000 € che l'azienda spende per te
 
-«Quanto resta», 22,4 secondi. Esce lunedì 4 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-1.
+«Quanto resta», 22,7 secondi. Esce lunedì 4 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -214,12 +212,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,2-5,6 | premessa | Questo è quello che l'azienda spende per te. | QUANTO COSTI ALL'AZIENDA |
-| 5,6-8,8 | calo | Prima ancora della busta paga, via 241. |  |
-| 8,8-11,9 | nota | Restano 759: è il famoso lordo. | 759 € = IL TUO LORDO |
-| 11,9-14,6 | calo | Irpef e contributi tuoi: via 217. |  |
-| 14,6-18,6 | finale | In tasca: 542. E non li hai ancora spesi. | IN TASCA: 542 € / E NON LI HAI ANCORA SPESI |
-| 18,6-22,4 | domanda | In cambio hai pensione e servizi. È giusto o è troppo? | PENSIONE E SERVIZI: / GIUSTO O TROPPO? |
+| 3,2-5,7 | premessa | Questi 1.000 euro l'azienda li spende per te. | QUANTO COSTI ALL'AZIENDA |
+| 5,7-9,1 | calo | Prima della busta paga, 241 di contributi. |  |
+| 9,1-12,3 | nota | Restano 759: è il famoso lordo. | 759 € = IL TUO LORDO |
+| 12,3-15,0 | calo | Irpef e contributi tuoi: via 217. |  |
+| 15,0-18,9 | finale | In tasca: 542. E non li hai ancora spesi. | IN TASCA: 542 € / E NON LI HAI ANCORA SPESI |
+| 18,9-22,7 | domanda | In cambio hai pensione e servizi. È giusto o è troppo? | PENSIONE E SERVIZI: / GIUSTO O TROPPO? |
 
 - **Loop.** Il contatore torna a 1.000 mentre parte di nuovo l'hook: il netto diventa il lordo del giro dopo.
 - **Commenti.** È giusto o è troppo? (`COSA_MANCA`). Primo commento: Nel conto manca una voce: l'IVA su quello che compri con quei 542. Secondo te quanto resta dopo?
@@ -296,7 +294,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-002T. Restituisci 1.000 € trovati: ti spetta qualcosa?
 
-«Chi ha ragione?», 21,2 secondi. Esce martedì 5 gennaio: TikTok 19:15 con l'hook C. Test T-CR-1.
+«Chi ha ragione?», 21,6 secondi. Esce martedì 5 gennaio: TikTok 19:15 con l'hook C. Test T-CR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -306,12 +304,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,0-6,2 | la lite | Dentro ci sono 1.000 euro e un documento. Lo riporti. | 1.000 € E UN DOCUMENTO |
-| 6,2-8,7 | parla uno | Ho perso mezza giornata. Un grazie e basta? | MEZZA GIORNATA PERSA PER UN GRAZIE? |
-| 8,7-10,7 | parla l'altro | Era il tuo dovere, non un lavoro. | ERA IL TUO DOVERE |
-| 10,7-14,2 | colpo di scena | Però l'hai tenuto in casa tre settimane prima di chiamare. | L'HAI TENUTO IN CASA / TRE SETTIMANE |
-| 14,2-19,4 | finale | Il codice civile dice che, se lo chiedi, il premio ti spetta: 50 euro su 1.000. | CODICE CIVILE, ART. 930 / SE LO CHIEDI: 50 € |
-| 19,4-21,2 | domanda | Tu li chiederesti? | TU LI CHIEDERESTI? |
+| 3,0-6,7 | la lite | Nel portafoglio ci sono 1.000 euro e un documento. Lo riporti. | 1.000 € E UN DOCUMENTO |
+| 6,7-9,2 | parla uno | Ho perso mezza giornata. Un grazie e basta? | MEZZA GIORNATA PERSA PER UN GRAZIE? |
+| 9,2-11,2 | parla l'altro | Era il tuo dovere, non un lavoro. | ERA IL TUO DOVERE |
+| 11,2-14,7 | colpo di scena | Però l'hai tenuto in casa tre settimane prima di chiamare. | L'HAI TENUTO IN CASA / TRE SETTIMANE |
+| 14,7-19,8 | finale | Il codice civile dice che, se lo chiedi, il premio ti spetta: 50 euro su 1.000. | CODICE CIVILE, ART. 930 / SE LO CHIEDI: 50 € |
+| 19,8-21,6 | domanda | Tu li chiederesti? | TU LI CHIEDERESTI? |
 
 - **Loop.** Dal silenzio della domanda si torna al portafoglio per terra.
 - **Commenti.** Tu li chiederesti? (`REGOLA_DI_CASA`). Primo commento: E se il portafoglio fosse stato di un pensionato?
@@ -384,7 +382,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-003. 1.000 imprese nate nel 2017: quante sono vive
 
-«Su 1.000», 21,1 secondi. Esce mercoledì 6 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
+«Su 1.000», 21,9 secondi. Esce mercoledì 6 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -394,13 +392,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,6-4,8 | premessa | Dicono tutti: nove su dieci chiudono. | «9 SU 10 CHIUDONO» |
-| 4,8-7,5 | passaggio | Dopo un anno ne restano 812. |  |
-| 7,5-9,3 | nota | Ecco, dici: adesso crollano. | ADESSO CROLLANO? |
-| 9,3-11,4 | nota | E in mezzo c'è stata una pandemia. | CON UNA PANDEMIA IN MEZZO |
-| 11,4-13,8 | passaggio | Cinque anni dopo: 472. |  |
-| 13,8-17,5 | finale | Quasi una su due è ancora aperta. Non una su dieci. | QUASI 1 SU 2 È APERTA / NON 1 SU 10 |
-| 17,5-21,1 | domanda | Oggi in Italia tu l'apriresti un'attività? | TU L'APRIRESTI UN'ATTIVITÀ? |
+| 2,6-5,7 | premessa | Dicono tutti: su dieci imprese nuove, nove chiudono. | «9 SU 10 CHIUDONO» |
+| 5,7-8,3 | passaggio | Dopo un anno ne restano 812. |  |
+| 8,3-10,1 | nota | Ecco, dici: adesso crollano. | ADESSO CROLLANO? |
+| 10,1-12,3 | nota | E in mezzo c'è stata una pandemia. | CON UNA PANDEMIA IN MEZZO |
+| 12,3-14,7 | passaggio | Cinque anni dopo: 472. |  |
+| 14,7-18,4 | finale | Quasi una su due è ancora aperta. Non una su dieci. | QUASI 1 SU 2 È APERTA / NON 1 SU 10 |
+| 18,4-21,9 | domanda | Oggi in Italia tu l'apriresti un'attività? | TU L'APRIRESTI UN'ATTIVITÀ? |
 
 - **Loop.** Riaprono tutte: nuovo anno, altre mille serrande.
 - **Commenti.** Oggi in Italia tu l'apriresti un'attività? (`SCHIERAMENTO`). Primo commento: 528 hanno chiuso in 5 anni. Se tu hai aperto o chiuso: qual è stato il costo che non avevi previsto?
@@ -414,22 +412,22 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-004. Il collega prende 300 € in più
 
-«Chi ha ragione?», 21,1 secondi. Esce giovedì 7 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-CR-1.
+«Chi ha ragione?», 21,0 secondi. Esce giovedì 7 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-CR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
 | A | Stesso lavoro. Il tuo collega prende 300 euro in più. | STESSO LAVORO / LUI: +300 € AL MESE | `NUMERO_SHOCK` |
 | B | Il tuo collega guadagna più di te e non te lo dice. | IL TUO COLLEGA / GUADAGNA PIÙ DI TE | `ACCUSA_DIRETTA` |
-| C | Scopri che prendi 300 euro in meno: parli o no? | 300 € IN MENO DI LUI / PARLI O NO? | `SFIDA_CHIUSA` |
+| C | Prendi 300 euro in meno del collega: parli o no? | 300 € IN MENO DI LUI / PARLI O NO? | `SFIDA_CHIUSA` |
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,2-6,9 | la lite | Per 13 mensilità sono 3.900 euro l'anno. | 300 € × 13 = 3.900 € L'ANNO |
-| 6,9-9,3 | parla uno | Faccio le stesse cose. Voglio la stessa cifra. | VOGLIO LA STESSA CIFRA |
-| 9,3-10,6 | parla l'altro | Lui l'ha chiesto. Tu no. | LUI L'HA CHIESTO. TU NO |
-| 10,6-13,4 | colpo di scena | E il collega te l'aveva detto in confidenza. | TE L'AVEVA DETTO / IN CONFIDENZA |
-| 13,4-19,1 | finale | Non serve fare il suo nome: puoi chiedere per iscritto la paga media del tuo ruolo. Hanno due mesi. | NON SERVE FARE IL SUO NOME / CHIEDI PER ISCRITTO LA PAGA MEDIA / RISPOSTA ENTRO 2 MESI |
-| 19,1-21,1 | domanda | Tu parli o stai zitto? | PARLI O STAI ZITTO? |
+| 3,2-6,8 | la lite | Sono 300 euro al mese: 3.900 in un anno. | 300 € × 13 = 3.900 € L'ANNO |
+| 6,8-9,2 | parla uno | Faccio le stesse cose. Voglio la stessa cifra. | VOGLIO LA STESSA CIFRA |
+| 9,2-10,5 | parla l'altro | Lui l'ha chiesto. Tu no. | LUI L'HA CHIESTO. TU NO |
+| 10,5-13,3 | colpo di scena | E il collega te l'aveva detto in confidenza. | TE L'AVEVA DETTO / IN CONFIDENZA |
+| 13,3-19,0 | finale | Non serve fare il suo nome: puoi chiedere per iscritto la paga media del tuo ruolo. Hanno due mesi. | NON SERVE FARE IL SUO NOME / CHIEDI PER ISCRITTO LA PAGA MEDIA / RISPOSTA ENTRO 2 MESI |
+| 19,0-21,0 | domanda | Tu parli o stai zitto? | PARLI O STAI ZITTO? |
 
 - **Loop.** La porta dell'ufficio si chiude e riparte: «Stesso lavoro...».
 - **Commenti.** Tu parli o stai zitto? (`SCHIERAMENTO`). Primo commento: La media che ti danno è divisa per sesso e riguarda chi fa lo stesso lavoro. Nella tua azienda lo sapevate?

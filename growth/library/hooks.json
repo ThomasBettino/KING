@@ -169,7 +169,7 @@
       "script": "CR-004",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Scopri che prendi 300 euro in meno: parli o no?",
+      "voice": "Prendi 300 euro in meno del collega: parli o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

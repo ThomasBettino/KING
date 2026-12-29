@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "200 € DI STRAORDINARI",
+  "clear": {
+    "about": "straordinari",
+    "why": "contributi"
+  },
   "stock_query": "worker evening office overtime",
   "hooks": {
     "A": {
@@ -36,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Reddito da 30.000 euro, 10 ore a 20 l'una.",
+      "voice": "Fai 10 ore di straordinario, a 20 euro l'una.",
       "screen": [
         "IMPONIBILE: 30.000 €",
         "10 ORE A 20 € = 200 €"

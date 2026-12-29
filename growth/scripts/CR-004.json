@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "STESSO LAVORO, PAGA DIVERSA",
+  "clear": {
+    "about": "collega"
+  },
   "stock_query": "colleagues office desk talking",
   "cast": {
     "a": {
@@ -39,7 +42,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Scopri che prendi 300 euro in meno: parli o no?",
+      "voice": "Prendi 300 euro in meno del collega: parli o no?",
       "screen": [
         "300 € IN MENO DI LUI",
         "PARLI O NO?"
@@ -49,7 +52,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Per 13 mensilità sono 3.900 euro l'anno.",
+      "voice": "Sono 300 euro al mese: 3.900 in un anno.",
       "screen": [
         "300 € × 13 = 3.900 € L'ANNO"
       ]

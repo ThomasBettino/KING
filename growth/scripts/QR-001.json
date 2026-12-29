@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "10.000 € SUL CONTO",
+  "clear": {
+    "about": "conto",
+    "why": "prezzi"
+  },
   "stock_query": "euro banknotes close up dark",
   "hooks": {
     "A": {
@@ -36,34 +40,29 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Gennaio 2021. Li lasci lì e non li tocchi.",
+      "voice": "Li lasci sul conto nel 2021. Poi i prezzi salgono.",
       "screen": [
-        "GENNAIO 2021"
+        "GENNAIO 2021",
+        "POI I PREZZI SALGONO"
       ]
     },
     {
       "role": "drop",
-      "voice": "Primo anno: meno 311.",
+      "voice": "Dopo un anno ne hai persi 311.",
       "label": "2021",
       "amount": -311
     },
     {
       "role": "drop",
-      "voice": "Secondo anno: meno 983.",
+      "voice": "Il secondo anno, altri 983.",
       "label": "2022",
       "amount": -983
     },
     {
       "role": "drop",
-      "voice": "Poi si calma: meno 52.",
-      "label": "2023",
-      "amount": -52
-    },
-    {
-      "role": "drop",
-      "voice": "Altri due anni: meno 185.",
-      "label": "2024 E 2025",
-      "amount": -185
+      "voice": "Poi si calma: in tre anni, meno 237.",
+      "label": "DAL 2023 AL 2025",
+      "amount": -237
     },
     {
       "role": "drop",
@@ -73,10 +72,10 @@
     }
   ],
   "payoff": {
-    "voice": "Il saldo dice ancora 10.000. Ma vale 8.065.",
+    "voice": "Il saldo dice ancora 10.000. Ma è come averne 8.065.",
     "screen": [
       "IL SALDO DICE 10.000 €",
-      "MA VALE 8.065 €"
+      "MA È COME AVERNE 8.065"
     ]
   },
   "cta": {
@@ -104,12 +103,6 @@
         "tol": 0.5
       },
       {
-        "label": "dicembre 2023",
-        "expr": "10000*102.9/118.9",
-        "equals": 8654,
-        "tol": 0.5
-      },
-      {
         "label": "dicembre 2025",
         "expr": "10000*102.9/121.5",
         "equals": 8469,
@@ -134,15 +127,9 @@
         "tol": 0.5
       },
       {
-        "label": "perdita 2023",
-        "expr": "8706-8654",
-        "equals": 52,
-        "tol": 0.5
-      },
-      {
-        "label": "perdita 2024 e 2025",
-        "expr": "8654-8469",
-        "equals": 185,
+        "label": "perdita dal 2023 al 2025",
+        "expr": "8706-8469",
+        "equals": 237,
         "tol": 0.5
       },
       {
@@ -170,14 +157,6 @@
       "source": "ANCE su dati Istat",
       "url": "https://ance.it/2023/01/legge-29-maggio-1982-n-297-tfr-indice-istat-relativo-al-mese-di-dicembre-2022",
       "as_of": "2022-12",
-      "confidence": "alta",
-      "recheck": false
-    },
-    {
-      "claim": "Indice FOI: 118,9 a dicembre 2023",
-      "source": "ANCE su dati Istat",
-      "url": "https://ance.it/?p=241702",
-      "as_of": "2023-12",
       "confidence": "alta",
       "recheck": false
     },
@@ -220,7 +199,7 @@
       ]
     },
     "instagram": {
-      "caption": "Il saldo non si muove. Quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nQuale prezzo ti ha dato più fastidio in questi anni?",
+      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nQuale prezzo ti ha dato più fastidio in questi anni?",
       "hashtags": [
         "#inflazione",
         "#risparmio",

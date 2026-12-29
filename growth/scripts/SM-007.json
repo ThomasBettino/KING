@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "MATRIMONI DEL 2005",
+  "clear": {
+    "about": "coppie",
+    "why": "separano"
+  },
   "stock_query": "wedding rings couple hands",
   "hooks": {
     "A": {
@@ -39,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Sposate nel 2005. In sette anni se ne separano 93.",
+      "voice": "Coppie del 2005: in sette anni se ne separano 93.",
       "screen": [
         "1 PUNTINO = 1 COPPIA",
         "IN 7 ANNI: VIA 93"

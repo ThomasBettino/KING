@@ -54,8 +54,8 @@
     {
       "id": "ESPERIMENTO_LIVE",
       "what": "I commenti sono l'esperimento.",
-      "question": "Dopo quanti commenti esce il primo doppione?",
-      "why_it_works": "Ogni commento cambia il risultato: si torna a controllare.",
+      "question": "Tu quando compi gli anni? Aspetto il primo doppione.",
+      "why_it_works": "Ogni commento cambia il risultato: si torna a controllare. La domanda dice che cosa scrivere, il conteggio lo facciamo noi.",
       "risk": "Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione.",
       "test": "Il risultato si vede entro 50 commenti."
     },

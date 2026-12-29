@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "EURO DI BENZINA",
+  "clear": {
+    "about": "pompa",
+    "why": "accise"
+  },
   "stock_query": "gas station fuel pump night",
   "hooks": {
     "A": {

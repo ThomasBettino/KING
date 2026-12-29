@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "IMPRESE ANCORA APERTE",
+  "clear": {
+    "about": "impres",
+    "why": "chiud"
+  },
   "stock_query": "shop closed shutter street",
   "hooks": {
     "A": {
@@ -36,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Dicono tutti: nove su dieci chiudono.",
+      "voice": "Dicono tutti: su dieci imprese nuove, nove chiudono.",
       "screen": [
         "«9 SU 10 CHIUDONO»"
       ],

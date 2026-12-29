@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "SCONTO 50%",
+  "clear": {
+    "about": "saldo",
+    "why": "prezzo"
+  },
   "stock_query": "shopping window sale street",
   "hooks": {
     "A": {

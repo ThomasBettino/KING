@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "CON O SENZA FATTURA",
+  "clear": {
+    "about": "fattura"
+  },
   "stock_query": "plumber fixing bathroom pipes",
   "cast": {
     "a": {
@@ -49,10 +52,10 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Rifai i tubi del bagno. Il prezzo ha due versioni.",
+      "voice": "Tubi del bagno: 500 euro con la fattura.",
       "screen": [
         "TUBI DEL BAGNO DA RIFARE",
-        "STESSO LAVORO, DUE PREZZI"
+        "CON LA FATTURA: 500 €"
       ]
     },
     {

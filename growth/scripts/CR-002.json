@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "VINCITA: 5.000.000 €",
+  "clear": {
+    "about": "biglietto"
+  },
   "stock_query": "scratching ticket hand",
   "cast": {
     "a": {

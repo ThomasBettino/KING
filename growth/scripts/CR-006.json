@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "LA BUSTA AGLI SPOSI",
+  "clear": {
+    "about": "matrimonio"
+  },
   "stock_query": "wedding table guests dinner",
   "cast": {
     "a": {
@@ -49,7 +52,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Ogni invitato è costato 238 euro.",
+      "voice": "Al matrimonio, 238 euro per invitato.",
       "screen": [
         "238 € A INVITATO",
         "100 € NELLA BUSTA"

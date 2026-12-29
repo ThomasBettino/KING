@@ -7,15 +7,15 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | [QR-006](#qr-006-1000--di-tredicesima-dove-sono-finiti) | 1.000 € di tredicesima: dove sono finiti | Quanto resta | 21,2 s |
 | [SM-023](#sm-023-1000-pensionati-quanti-sotto-i-1000-euro) | 1.000 pensionati: quanti sotto i 1.000 euro | Su 1.000 | 25,1 s |
 | [CR-014](#cr-014-lidraulico-500--con-la-fattura-400-senza) | L'idraulico: 500 € con la fattura, 400 senza | Chi ha ragione? | 19,9 s |
-| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 22,5 s |
+| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 22,7 s |
 | [CR-005](#cr-005-il-figlio-di-28-anni-in-casa-deve-pagare) | Il figlio di 28 anni in casa: deve pagare? | Chi ha ragione? | 20,0 s |
-| [QR-014](#qr-014-il-divano-a-tasso-zero-quanto-lo-paghi) | Il divano a tasso zero: quanto lo paghi | Quanto resta | 20,9 s |
-| [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 20,6 s |
-| [SM-007](#sm-007-1000-matrimoni-quanti-reggono-dieci-anni) | 1.000 matrimoni: quanti reggono dieci anni | Su 1.000 | 23,0 s |
+| [QR-014](#qr-014-il-divano-a-tasso-zero-quanto-lo-paghi) | Il divano a tasso zero: quanto lo paghi | Quanto resta | 21,3 s |
+| [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 20,5 s |
+| [SM-007](#sm-007-1000-matrimoni-quanti-reggono-dieci-anni) | 1.000 matrimoni: quanti reggono dieci anni | Su 1.000 | 22,7 s |
 | [CR-006](#cr-006-la-busta-agli-sposi-100--bastano) | La busta agli sposi: 100 € bastano? | Chi ha ragione? | 20,5 s |
-| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 21,3 s |
-| [CR-007](#cr-007-500--prestati-a-un-amico) | 500 € prestati a un amico | Chi ha ragione? | 19,5 s |
-| [QR-010](#qr-010-2000--fatturati-quanti-sono-tuoi) | 2.000 € fatturati: quanti sono tuoi | Quanto resta | 21,6 s |
+| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 21,4 s |
+| [CR-007](#cr-007-500--prestati-a-un-amico) | 500 € prestati a un amico | Chi ha ragione? | 20,3 s |
+| [QR-010](#qr-010-2000--fatturati-quanti-sono-tuoi) | 2.000 € fatturati: quanti sono tuoi | Quanto resta | 22,2 s |
 | [QR-012](#qr-012-130--di-carrello-che-cosa-lasci-giù) | 130 € di carrello: che cosa lasci giù | Quanto resta | 20,6 s |
 | [SM-014](#sm-014-1000-giorni-tuoi-quanti-li-passi-online) | 1.000 giorni tuoi: quanti li passi online | Su 1.000 | 23,2 s |
 
@@ -61,13 +61,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,2-6,9 | premessa | I primi 29 a spegnersi prendono più di 5.000 euro. | 1 PUNTINO = 1 PENSIONATO / VIA 29: OLTRE 5.000 € |
+| 3,2-6,9 | premessa | Su 1.000 pensionati, via i 29 sopra i 5.000 euro. | 1 PUNTINO = 1 PENSIONATO / VIA 29: OLTRE 5.000 € |
 | 6,9-10,2 | passaggio | Altri 521 stanno sopra i 1.500. |  |
 | 10,2-12,3 | nota | Scegline uno. È ancora acceso? | SCEGLINE UNO: È ACCESO? |
 | 12,3-14,8 | passaggio | Altri 175 passano i 1.000. |  |
-| 14,8-18,3 | nota | La metà sono gli assegni. Ma uno su tre ne prende più di uno. | SOTTO I 1.000 €: METÀ DEGLI ASSEGNI / MA 1 SU 3 NE PRENDE PIÙ DI UNO |
-| 18,3-22,8 | finale | Restano 275: poco più di uno su quattro, non la metà. | POCO PIÙ DI 1 SU 4 / NON 1 SU 2 |
-| 22,8-25,1 | domanda | Tu ci conti sulla pensione? | TU CI CONTI SULLA PENSIONE? |
+| 14,8-18,4 | nota | La metà sono gli assegni. Ma uno su tre ne prende più di uno. | SOTTO I 1.000 €: METÀ DEGLI ASSEGNI / MA 1 SU 3 NE PRENDE PIÙ DI UNO |
+| 18,4-22,9 | finale | Restano 275: poco più di uno su quattro, non la metà. | POCO PIÙ DI 1 SU 4 / NON 1 SU 2 |
+| 22,9-25,1 | domanda | Tu ci conti sulla pensione? | TU CI CONTI SULLA PENSIONE? |
 
 - **Loop.** I puntini si riaccendono tutti: altri mille pensionati, stessa domanda.
 - **Commenti.** Tu ci conti sulla pensione? (`SCHIERAMENTO`). Primo commento: Sono importi lordi e contano tutti gli assegni di una persona. Chi non è ancora in pensione: quanto pensi di prendere?
@@ -93,12 +93,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,5-5,2 | la lite | Rifai i tubi del bagno. Il prezzo ha due versioni. | TUBI DEL BAGNO DA RIFARE / STESSO LAVORO, DUE PREZZI |
-| 5,2-6,8 | parla uno | Senza, ti faccio 400. | SENZA: 400 € |
-| 6,8-8,9 | parla l'altro | Cento euro in meno: affare fatto. | 100 € IN MENO: AFFARE FATTO |
-| 8,9-12,2 | colpo di scena | Però con la fattura il fisco te ne ridà 250. | CON LA FATTURA / IL FISCO TE NE RIDÀ 250 |
-| 12,2-17,3 | finale | 25 euro l'anno per dieci anni: ne paghi 250, non 400. | 25 € L'ANNO PER 10 ANNI / ALLA FINE PAGHI 250 €, NON 400 |
-| 17,3-19,9 | domanda | Tu cosa scegli, fattura o sconto? | FATTURA O SCONTO? |
+| 2,5-5,2 | la lite | Tubi del bagno: 500 euro con la fattura. | TUBI DEL BAGNO DA RIFARE / CON LA FATTURA: 500 € |
+| 5,2-6,7 | parla uno | Senza, ti faccio 400. | SENZA: 400 € |
+| 6,7-8,8 | parla l'altro | Cento euro in meno: affare fatto. | 100 € IN MENO: AFFARE FATTO |
+| 8,8-12,1 | colpo di scena | Però con la fattura il fisco te ne ridà 250. | CON LA FATTURA / IL FISCO TE NE RIDÀ 250 |
+| 12,1-17,2 | finale | 25 euro l'anno per dieci anni: ne paghi 250, non 400. | 25 € L'ANNO PER 10 ANNI / ALLA FINE PAGHI 250 €, NON 400 |
+| 17,2-19,9 | domanda | Tu cosa scegli, fattura o sconto? | FATTURA O SCONTO? |
 
 - **Loop.** Suona il campanello: altro idraulico, stessa domanda.
 - **Commenti.** Tu cosa scegli, fattura o sconto? (`SCHIERAMENTO`). Primo commento: Vale per la prima casa, se rifai l'impianto, paghi con bonifico e hai abbastanza Irpef da scalare. A te quante volte hanno chiesto «con o senza»?
@@ -113,7 +113,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-018. 1.000 ore di lavoro: quante sono tue
 
-«Su 1.000», 22,5 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-SM-2.
+«Su 1.000», 22,7 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -123,13 +123,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,9-6,4 | premessa | Le prime 241 vanno nei contributi dell'azienda. | 1 PUNTINO = 1 ORA / CONTRIBUTI DELL'AZIENDA: 241 |
-| 6,4-8,3 | passaggio | I contributi tuoi: altre 70. |  |
-| 8,3-10,6 | nota | Qui dentro c'è soprattutto la tua pensione. | SOPRATTUTTO PENSIONE: LA TUA |
-| 10,6-13,0 | passaggio | Allo Stato, in Irpef: 147. |  |
-| 13,0-14,9 | nota | Adesso mettile sul calendario. | METTILE SUL CALENDARIO |
-| 14,9-19,7 | finale | Fino al 16 giugno lavori per tasse e contributi. Dal 17 per te. | FINO AL 16 GIUGNO: TASSE E CONTRIBUTI / DAL 17 GIUGNO: PER TE |
-| 19,7-22,5 | domanda | Per te quale sarebbe la data giusta? | QUALE SAREBBE LA DATA GIUSTA? |
+| 2,9-6,6 | premessa | Mille ore: 241 vanno in contributi dell'azienda. | 1 PUNTINO = 1 ORA / CONTRIBUTI DELL'AZIENDA: 241 |
+| 6,6-8,5 | passaggio | I contributi tuoi: altre 70. |  |
+| 8,5-10,8 | nota | Qui dentro c'è soprattutto la tua pensione. | SOPRATTUTTO PENSIONE: LA TUA |
+| 10,8-13,2 | passaggio | Allo Stato, in Irpef: 147. |  |
+| 13,2-15,1 | nota | Adesso mettile sul calendario. | METTILE SUL CALENDARIO |
+| 15,1-19,9 | finale | Fino al 16 giugno lavori per tasse e contributi. Dal 17 per te. | FINO AL 16 GIUGNO: TASSE E CONTRIBUTI / DAL 17 GIUGNO: PER TE |
+| 19,9-22,7 | domanda | Per te quale sarebbe la data giusta? | QUALE SAREBBE LA DATA GIUSTA? |
 
 - **Loop.** Riparte l'anno: primo gennaio, mille ore da rifare.
 - **Commenti.** Per te quale sarebbe la data giusta? (`STIMA_PERSONALE`). Primo commento: Nelle 311 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?
@@ -155,10 +155,10 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,8-5,7 | la lite | Guadagna 1.600 euro. A casa mette zero. | GUADAGNA 1.600 € AL MESE / A CASA METTE ZERO |
-| 5,7-7,8 | parla uno | Luce, gas e spesa: ne voglio 300. | LUCE, GAS, SPESA: 300 € |
-| 7,8-9,5 | parla l'altro | Ma allora vado in affitto! | ALLORA VADO IN AFFITTO! |
-| 9,5-12,2 | colpo di scena | Però quei 300 li mette su un libretto per lui. | LEI LI METTE DA PARTE / SU UN LIBRETTO. PER LUI |
+| 2,8-5,8 | la lite | Il figlio prende 1.600 euro. A casa, zero. | GUADAGNA 1.600 € AL MESE / A CASA METTE ZERO |
+| 5,8-7,9 | parla uno | Luce, gas e spesa: ne voglio 300. | LUCE, GAS, SPESA: 300 € |
+| 7,9-9,6 | parla l'altro | Ma allora vado in affitto! | ALLORA VADO IN AFFITTO! |
+| 9,6-12,2 | colpo di scena | Però quei 300 li mette su un libretto per lui. | LEI LI METTE DA PARTE / SU UN LIBRETTO. PER LUI |
 | 12,2-17,2 | finale | In due anni sono 7.200 euro: la caparra di casa sua. Lui non lo sa. | IN 2 ANNI: 7.200 € / LUI NON LO SA |
 | 17,2-20,0 | domanda | Doveva dirglielo, o ha fatto bene? | DOVEVA DIRGLIELO? |
 
@@ -173,7 +173,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-014. Il divano a tasso zero: quanto lo paghi
 
-«Quanto resta», 20,9 secondi. Esce domenica 10 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-QR-2.
+«Quanto resta», 21,3 secondi. Esce domenica 10 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -183,13 +183,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,8-6,4 | premessa | In 12 rate paghi 2.567 euro. | 12 RATE, INTERESSI ZERO / IN TUTTO: 2.567 € |
-| 6,4-8,3 | calo | Incasso delle rate: 48. |  |
-| 8,3-10,1 | nota | Il tasso è zero. Le spese no. | IL TASSO È ZERO. LE SPESE NO |
-| 10,1-11,7 | calo | Imposta di bollo: 16. |  |
-| 11,7-13,2 | calo | E tre di comunicazioni. |  |
-| 13,2-18,1 | finale | Costava 2.500. Con le spese, il tasso vero è il 5%. | IL DIVANO COSTAVA 2.500 € / TASSO VERO (TAEG): 5% |
-| 18,1-20,9 | domanda | Leggi mai il TAEG prima di firmare? | LEGGI MAI IL TAEG? |
+| 2,8-6,3 | premessa | Un divano a rate: 2.567 euro. | 12 RATE, INTERESSI ZERO / IN TUTTO: 2.567 € |
+| 6,3-8,2 | calo | Incasso delle rate: 48. |  |
+| 8,2-10,0 | nota | Il tasso è zero. Le spese no. | IL TASSO È ZERO. LE SPESE NO |
+| 10,0-11,6 | calo | Imposta di bollo: 16. |  |
+| 11,6-13,1 | calo | E tre di comunicazioni. |  |
+| 13,1-18,0 | finale | Costava 2.500. Con le spese, il tasso vero è il 5%. | IL DIVANO COSTAVA 2.500 € / TASSO VERO (TAEG): 5% |
+| 18,0-21,3 | domanda | Tu il tasso vero lo leggi, prima di firmare? | IL TASSO VERO (TAEG) / LO LEGGI PRIMA DI FIRMARE? |
 
 - **Loop.** Nuovo cartello in vetrina, stesso zero gigante: si ricomincia.
 - **Commenti.** Leggi mai il TAEG prima di firmare? (`CONFESSIONE`). Primo commento: Il tasso zero vero esiste: TAN e TAEG tutti e due a zero. Qual è l'ultima cosa che hai preso a rate?
@@ -203,7 +203,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-011. 10 ore di straordinario: quanto resta
 
-«Quanto resta», 20,6 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-QR-2.
+«Quanto resta», 20,5 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -213,14 +213,14 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,0-6,4 | premessa | Reddito da 30.000 euro, 10 ore a 20 l'una. | IMPONIBILE: 30.000 € / 10 ORE A 20 € = 200 € |
-| 6,4-7,7 | calo | Contributi: 18. |  |
-| 7,7-9,2 | calo | L'Irpef ne prende 60. |  |
-| 9,2-11,3 | nota | Perché si somma in cima al tuo reddito. | SI SOMMA IN CIMA AL REDDITO |
-| 11,3-13,2 | calo | La detrazione cala di 16. |  |
-| 13,2-14,8 | calo | Comune e regione: 4. |  |
-| 14,8-18,5 | finale | In tasca 102 euro su 200. Dieci euro l'ora. | IN TASCA: 102 € / 10 € L'ORA, NON 20 € |
-| 18,5-20,6 | domanda | Un'ora in più: quanto vuoi? | UN'ORA IN PIÙ: A QUANTO? |
+| 3,0-6,2 | premessa | Fai 10 ore di straordinario, a 20 euro l'una. | IMPONIBILE: 30.000 € / 10 ORE A 20 € = 200 € |
+| 6,2-7,5 | calo | Contributi: 18. |  |
+| 7,5-9,0 | calo | L'Irpef ne prende 60. |  |
+| 9,0-11,2 | nota | Perché si somma in cima al tuo reddito. | SI SOMMA IN CIMA AL REDDITO |
+| 11,2-13,0 | calo | La detrazione cala di 16. |  |
+| 13,0-14,6 | calo | Comune e regione: 4. |  |
+| 14,6-18,3 | finale | In tasca 102 euro su 200. Dieci euro l'ora. | IN TASCA: 102 € / 10 € L'ORA, NON 20 € |
+| 18,3-20,5 | domanda | Un'ora in più: quanto vuoi? | UN'ORA IN PIÙ: A QUANTO? |
 
 - **Loop.** Il capo si affaccia alla porta: «Ti fermi un'altra ora?».
 - **Commenti.** Un'ora in più: a quanto diresti di sì? (`STIMA_PERSONALE`). Primo commento: Conto senza figli e senza bonus. Su notte, festivi e turni c'è un'imposta ridotta al 15%: lì resta di più. Tu a quanto l'ora diresti di sì?
@@ -237,7 +237,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-007. 1.000 matrimoni: quanti reggono dieci anni
 
-«Su 1.000», 23,0 secondi. Esce lunedì 11 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-SM-2.
+«Su 1.000», 22,7 secondi. Esce lunedì 11 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -247,12 +247,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,5-6,5 | premessa | Sposate nel 2005. In sette anni se ne separano 93. | 1 PUNTINO = 1 COPPIA / IN 7 ANNI: VIA 93 |
-| 6,5-9,1 | nota | La crisi del settimo anno. Adesso crollano. | CRISI DEL SETTIMO ANNO? |
-| 9,1-12,1 | passaggio | Invece no. Tre anni dopo, solo altre 17. |  |
-| 12,1-15,4 | nota | Quel conto mescola separazioni e nozze di coppie diverse. | SEPARAZIONI DI OGGI, NOZZE DI OGGI / NON SONO LE STESSE COPPIE |
-| 15,4-19,9 | finale | Dopo dieci anni ne restano 890. Quasi nove su dieci. | DOPO 10 ANNI: 890 SU 1.000 / QUASI 9 SU 10 |
-| 19,9-23,0 | domanda | Secondo te qual è l'anno più difficile? | L'ANNO PIÙ DIFFICILE? |
+| 2,5-6,3 | premessa | Coppie del 2005: in sette anni se ne separano 93. | 1 PUNTINO = 1 COPPIA / IN 7 ANNI: VIA 93 |
+| 6,3-8,9 | nota | La crisi del settimo anno. Adesso crollano. | CRISI DEL SETTIMO ANNO? |
+| 8,9-11,9 | passaggio | Invece no. Tre anni dopo, solo altre 17. |  |
+| 11,9-15,2 | nota | Quel conto mescola separazioni e nozze di coppie diverse. | SEPARAZIONI DI OGGI, NOZZE DI OGGI / NON SONO LE STESSE COPPIE |
+| 15,2-19,6 | finale | Dopo dieci anni ne restano 890. Quasi nove su dieci. | DOPO 10 ANNI: 890 SU 1.000 / QUASI 9 SU 10 |
+| 19,6-22,7 | domanda | Secondo te qual è l'anno più difficile? | L'ANNO PIÙ DIFFICILE? |
 
 - **Loop.** Mille coppie nuove davanti all'altare: tutti i puntini accesi, stessa domanda.
 - **Commenti.** Secondo te qual è l'anno più difficile? (`STIMA_PERSONALE`). Primo commento: La frase nasce da qui: nel 2024, 75.014 separazioni e 173.272 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?
@@ -280,11 +280,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,3-6,3 | la lite | Ogni invitato è costato 238 euro. | 238 € A INVITATO / 100 € NELLA BUSTA |
+| 3,3-6,3 | la lite | Al matrimonio, 238 euro per invitato. | 238 € A INVITATO / 100 € NELLA BUSTA |
 | 6,3-8,3 | parla uno | Ci rimettiamo 138 euro. | CI RIMETTIAMO 138 € |
-| 8,3-9,9 | parla l'altro | E il viaggio? E l'albergo? | E IL VIAGGIO? E L'ALBERGO? |
-| 9,9-12,9 | colpo di scena | Però il posto l'hanno scelto loro: il più caro dei tre. | IL POSTO L'HANNO SCELTO LORO / IL PIÙ CARO DEI TRE |
-| 12,9-18,2 | finale | Se la busta copre il conto, tre matrimoni in due fanno 1.428 euro. | SE LA BUSTA COPRE IL CONTO / 3 MATRIMONI IN DUE: 1.428 € |
+| 8,3-10,0 | parla l'altro | E il viaggio? E l'albergo? | E IL VIAGGIO? E L'ALBERGO? |
+| 10,0-13,0 | colpo di scena | Però il posto l'hanno scelto loro: il più caro dei tre. | IL POSTO L'HANNO SCELTO LORO / IL PIÙ CARO DEI TRE |
+| 13,0-18,2 | finale | Se la busta copre il conto, tre matrimoni in due fanno 1.428 euro. | SE LA BUSTA COPRE IL CONTO / 3 MATRIMONI IN DUE: 1.428 € |
 | 18,2-20,5 | domanda | Quanto si mette nella busta? | QUANTO SI METTE? |
 
 - **Loop.** Arriva un altro invito nella buca delle lettere: stessa busta, stessa domanda.
@@ -298,7 +298,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-008. 1.000 matricole: quante si laureano in tre anni
 
-«Su 1.000», 21,3 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-SM-2.
+«Su 1.000», 21,4 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -308,12 +308,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,3-6,0 | premessa | In sei anni 264 hanno lasciato. Una su quattro. | 1 PUNTINO = 1 MATRICOLA / HANNO LASCIATO: 264 |
-| 6,0-9,2 | passaggio | Dopo sei anni, altre 109 sono ancora iscritte. |  |
-| 9,2-11,8 | nota | Le altre ce l'hanno fatta. Ma in quanto tempo? | LAUREA PRESA. IN QUANTO TEMPO? |
-| 11,8-14,2 | passaggio | In tre anni precisi: 362. |  |
-| 14,2-18,9 | finale | Poco più di una su tre. Altre 265 ci hanno messo di più. | IN 3 ANNI: 1 SU 3 / ALTRE 265: CI È VOLUTO DI PIÙ |
-| 18,9-21,3 | domanda | Tu sei in corso o fuori corso? | IN CORSO O FUORI CORSO? |
+| 2,3-6,1 | premessa | Mille matricole: in sei anni 264 hanno lasciato. | 1 PUNTINO = 1 MATRICOLA / HANNO LASCIATO: 264 |
+| 6,1-9,3 | passaggio | Dopo sei anni, altre 109 sono ancora iscritte. |  |
+| 9,3-11,9 | nota | Le altre ce l'hanno fatta. Ma in quanto tempo? | LAUREA PRESA. IN QUANTO TEMPO? |
+| 11,9-14,3 | passaggio | In tre anni precisi: 362. |  |
+| 14,3-18,9 | finale | Poco più di una su tre. Altre 265 ci hanno messo di più. | IN 3 ANNI: 1 SU 3 / ALTRE 265: CI È VOLUTO DI PIÙ |
+| 18,9-21,4 | domanda | Tu sei in corso o fuori corso? | IN CORSO O FUORI CORSO? |
 
 - **Loop.** Primo giorno, aula piena: i mille puntini si riaccendono.
 - **Commenti.** Tu sei in corso o fuori corso? (`AUTO_COLLOCAZIONE`). Primo commento: «In tre anni» vuol dire entro la durata normale del corso. A te quanto ci è voluto, o quanto manca?
@@ -328,7 +328,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-007. 500 € prestati a un amico
 
-«Chi ha ragione?», 19,5 secondi. Esce mercoledì 13 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-CR-2.
+«Chi ha ragione?», 20,3 secondi. Esce mercoledì 13 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-CR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -338,12 +338,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,1-5,8 | la lite | Tre mesi di silenzio. Poi, le foto dalla neve. | 3 MESI DI SILENZIO / POI LE FOTO DALLA NEVE |
-| 5,8-7,3 | parla uno | Per la neve i soldi li hai. | PER LA NEVE I SOLDI LI HAI |
-| 7,3-8,8 | parla l'altro | Dai, te li ridò. Con calma. | TE LI RIDÒ. CON CALMA |
-| 8,8-11,9 | colpo di scena | Però la settimana bianca gliel'ha regalata la ragazza. | LA SETTIMANA BIANCA? / GLIEL'HA REGALATA LA RAGAZZA |
-| 11,9-17,1 | finale | A 50 euro al mese te li ridà in dieci mesi. Nessuno dei due l'ha proposto. | 50 € AL MESE: 10 MESI / NESSUNO DEI DUE L'HA PROPOSTO |
-| 17,1-19,5 | domanda | Glieli chiedi o lasci perdere? | GLIELI CHIEDI / O LASCI PERDERE? |
+| 3,1-6,5 | la lite | Prestito di tre mesi fa. Silenzio. Poi, le foto dalla neve. | 3 MESI DI SILENZIO / POI LE FOTO DALLA NEVE |
+| 6,5-8,0 | parla uno | Per la neve i soldi li hai. | PER LA NEVE I SOLDI LI HAI |
+| 8,0-9,6 | parla l'altro | Dai, te li ridò. Con calma. | TE LI RIDÒ. CON CALMA |
+| 9,6-12,7 | colpo di scena | Però la settimana bianca gliel'ha regalata la ragazza. | LA SETTIMANA BIANCA? / GLIEL'HA REGALATA LA RAGAZZA |
+| 12,7-17,9 | finale | A 50 euro al mese te li ridà in dieci mesi. Nessuno dei due l'ha proposto. | 50 € AL MESE: 10 MESI / NESSUNO DEI DUE L'HA PROPOSTO |
+| 17,9-20,3 | domanda | Glieli chiedi o lasci perdere? | GLIELI CHIEDI / O LASCI PERDERE? |
 
 - **Loop.** Arriva un altro messaggio: «Mi presti qualcosa?».
 - **Commenti.** Glieli chiedi o lasci perdere? (`SCHIERAMENTO`). Primo commento: Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo dal mese prossimo?» Voi l'avete mai mandato?
@@ -356,7 +356,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-010. 2.000 € fatturati: quanti sono tuoi
 
-«Quanto resta», 21,6 secondi. Esce mercoledì 13 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-2.
+«Quanto resta», 22,2 secondi. Esce mercoledì 13 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -366,13 +366,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,9-5,8 | premessa | Forfettario, 2.000 euro fatturati in un mese. | REGIME FORFETTARIO / 2.000 € FATTURATI IN UN MESE |
-| 5,8-7,7 | calo | Contributi Inps: 407. |  |
-| 7,7-9,3 | calo | Imposta: 173. |  |
-| 9,3-11,5 | nota | E se ad agosto ti fermi, non fatturi. | AD AGOSTO TI FERMI? NON FATTURI |
-| 11,5-13,4 | calo | Un mese di ferie: 118. |  |
-| 13,4-18,4 | finale | Restano 1.302. Senza tredicesima, ferie pagate e liquidazione. | RESTANO 1.302 € / SENZA TREDICESIMA, FERIE, LIQUIDAZIONE |
-| 18,4-21,6 | domanda | Dipendente a 1.400, o così? | DIPENDENTE A 1.400 € / O PARTITA IVA A 2.000 €? |
+| 2,9-6,4 | premessa | Partita IVA forfettaria: fatturi 2.000 euro in un mese. | REGIME FORFETTARIO / 2.000 € FATTURATI IN UN MESE |
+| 6,4-8,3 | calo | Contributi Inps: 407. |  |
+| 8,3-9,9 | calo | Imposta: 173. |  |
+| 9,9-12,1 | nota | E se ad agosto ti fermi, non fatturi. | AD AGOSTO TI FERMI? NON FATTURI |
+| 12,1-14,0 | calo | Un mese di ferie: 118. |  |
+| 14,0-19,1 | finale | Restano 1.302. Senza tredicesima, ferie pagate e liquidazione. | RESTANO 1.302 € / SENZA TREDICESIMA, FERIE, LIQUIDAZIONE |
+| 19,1-22,2 | domanda | Dipendente a 1.400, o così? | DIPENDENTE A 1.400 € / O PARTITA IVA A 2.000 €? |
 
 - **Loop.** Nuova fattura, di nuovo 2.000: il contatore risale e il mese ricomincia.
 - **Commenti.** Dipendente a 1.400 o partita IVA a 2.000? (`SCHIERAMENTO`). Primo commento: Professionista in gestione separata INPS. Nei primi cinque anni l'imposta può scendere al 5%. Voi quanto mettete via di ogni fattura?
@@ -397,7 +397,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,0-6,0 | premessa | Alla cassa fanno 130 euro. Togli qualcosa. | ALLA CASSA: 130 € / TOGLI QUALCOSA |
+| 3,0-6,0 | premessa | Alla cassa fanno 130 euro. Tu ne hai 100. | ALLA CASSA: 130 € / IN TASCA: 100 € |
 | 6,0-9,0 | calo | Un chilo di caffè: costava 12, adesso 18. |  |
 | 9,0-11,4 | calo | Un litro d'olio: da 5 a 7 euro. |  |
 | 11,4-13,5 | calo | Mancano altri 5 euro: scegli tu. |  |

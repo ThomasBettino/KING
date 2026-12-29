@@ -286,6 +286,17 @@ class Openings(ToneSandbox):
         shown = [{text for _, text in measured.boxes(t)} for t in (answer - 0.1, answer + 0.3)]
         self.assertEqual(["«E ALLORA?»" in texts for texts in shown], [False, True], "la risposta si legge quando si sente")
 
+    def test_la_domanda_finale_tocca_a_chi_guarda(self):
+        """Durante la domanda l'etichetta della serie diventa «Tocca a te»; negli ultimi istanti torna com'era, per il loop."""
+        for sid in ("QR-001", "SM-001", "CR-001"):
+            script = c.load_scripts()[sid]
+            beats = self.beats(script)
+            scene, ask = scenes.Scene(script, "A", beats), beats[-1]
+            tag = (scenes.LEFT + 12, scenes.HEADER_Y - 24, scenes.LEFT + 150, scenes.HEADER_Y + 18)
+            before, during, last = (np.asarray(scene.frame(t).crop(tag)) for t in (0.5, ask["start"] + 0.5, scene.total - 0.1))
+            self.assertTrue(np.array_equal(before, last), sid)
+            self.assertFalse(np.array_equal(before, during), sid)
+
     def test_frase_fatta_barrata(self):
         scene, _ = self.scene("SM-001", "SMENTITA", "«Uno su due ce la fa.» Non è così.", ["«UNO SU DUE»", "NON È COSÌ"])
         red = [int((np.abs(np.asarray(scene.frame(t).crop((0, scenes.STAGE[0], 1080, scene.DOTS_TOP - 14)), dtype=int) - scenes.LOSS).sum(axis=2) < 30).sum()) for t in (0.3, 1.2)]

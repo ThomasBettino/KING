@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "PORTAFOGLIO CON 1.000 €",
+  "clear": {
+    "about": "portafoglio"
+  },
   "stock_query": "wallet on the ground street",
   "cast": {
     "a": {
@@ -52,7 +55,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Dentro ci sono 1.000 euro e un documento. Lo riporti.",
+      "voice": "Nel portafoglio ci sono 1.000 euro e un documento. Lo riporti.",
       "screen": [
         "1.000 € E UN DOCUMENTO"
       ]

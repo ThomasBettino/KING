@@ -46,7 +46,7 @@ def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
     big, money = city.upper(), c.num_it(start)
 
     s = copy.deepcopy(base)
-    s.update(id=sid, title=f"{money} € al mese a {city}, da solo", topic=f"{money} € AL MESE A {big}", born_from="commenti", variant_of=base["id"])
+    s.update(id=sid, title=f"{money} € al mese a {city}, da solo", topic=f"{money} € AL MESE A {big}", clear={"about": city, "why": "stanza"}, born_from="commenti", variant_of=base["id"])
     s["hooks"] = {
         "A": hook("NUMERO_SHOCK", f"{money} euro a {city}. Guarda quanto resta.", f"{money} € A {big}", "QUANTO RESTA?"),
         "B": hook("COMMENTO_IN_FACCIA", f"«E a {city}?» Stessi {money} euro, vediamo.", f"«E A {big}?»", f"STESSI {money} €"),
@@ -109,7 +109,7 @@ def count_script(sid: str, base: dict, votes: dict, url: str, day: str) -> dict:
     close = " Di poco." if votes[winner] - votes[loser] < 0.1 * total else ""
     return {
         "id": sid, "format": "SM", "niche": base["niche"], "title": f"Vi ho contati: {first} o {second}?", "status": "pronto", "language": "it",
-        "topic": f"{total} COMMENTI CONTATI", "born_from": "commenti", "variant_of": base["id"],
+        "topic": f"{total} COMMENTI CONTATI", "clear": {"about": "commenti", "why": "regola" if other else "spengo"}, "born_from": "commenti", "variant_of": base["id"],
         "hooks": {
             "A": hook("NUMERO_SHOCK", f"{total} commenti. Guarda chi vince.", f"{total} COMMENTI", "GUARDA CHI VINCE"),
             "B": hook("ACCUSA_DIRETTA", "Qualcuno di voi ha torto. Vi ho contati tutti.", "QUALCUNO DI VOI HA TORTO", "VI HO CONTATI"),

@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "TASSO ZERO, 12 RATE",
+  "clear": {
+    "about": "divano",
+    "why": "incasso"
+  },
   "stock_query": "sofa living room furniture store",
   "hooks": {
     "A": {
@@ -36,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "In 12 rate paghi 2.567 euro.",
+      "voice": "Un divano a rate: 2.567 euro.",
       "screen": [
         "12 RATE, INTERESSI ZERO",
         "IN TUTTO: 2.567 €"
@@ -76,9 +80,10 @@
     ]
   },
   "cta": {
-    "voice": "Leggi mai il TAEG prima di firmare?",
+    "voice": "Tu il tasso vero lo leggi, prima di firmare?",
     "screen": [
-      "LEGGI MAI IL TAEG?"
+      "IL TASSO VERO (TAEG)",
+      "LO LEGGI PRIMA DI FIRMARE?"
     ]
   },
   "loop": "Nuovo cartello in vetrina, stesso zero gigante: si ricomincia.",

@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 € DI TREDICESIMA",
+  "clear": {
+    "about": "tredicesima",
+    "why": "spese"
+  },
   "stock_query": "christmas gifts shopping bags",
   "hooks": {
     "A": {

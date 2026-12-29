@@ -360,6 +360,7 @@ def spoken(text: str) -> str:
         out = words_it(int(m.group(1).replace(".", "")))
         return out + (" virgola " + words_it(int(m.group(2))) if m.group(2) else "")
 
+    text = re.sub(r"\bIVA\b", "Iva", text)  # tutta maiuscola la voce la compita: «i vu a»
     return NUMBER.sub(expand, text).replace("%", " per cento").replace("€", " euro")
 
 

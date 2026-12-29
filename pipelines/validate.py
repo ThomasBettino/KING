@@ -23,6 +23,7 @@ SPARE_S = 0.15  # quanto la voce vera può scostarsi dal previsto prima che valg
 MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
 PAYOFF_RANGE = (0.55, 0.92)
+VAGUE = ("cosa", "cose", "euro", "puntini", "puntino", "quanto", "soldi")  # detti in ogni video: non dicono di che cosa parla questo
 
 SLOW_OPENERS = re.compile(
     r"^\W*(ciao|salve|buongiorno|ehi|ragazzi|oggi (parliamo|vediamo|ti)|in questo video|benvenut|eccoci|allora|sapevi che|lo sapevi)", re.I
@@ -153,6 +154,31 @@ def _check_pacing(script, rep):
         for line in _lines(part):
             if len(line) > 48:
                 rep.warn(f"{part['role']}: riga a schermo lunga ({len(line)} caratteri): «{line}»")
+
+
+def _heard(word: str, *voices) -> bool:
+    """Una parola di voices comincia con word, senza badare a maiuscole e accenti."""
+    plain = lambda text: text.lower().translate(str.maketrans("àèéìòóù", "aeeioou"))
+    return bool(re.search(rf"\b{re.escape(plain(word))}", plain(" ".join(voices))))
+
+
+def _check_clear(script, rep):
+    """Chi vede il video una volta sola, con qualunque apertura, sente di che cosa si parla e perché la cifra cambia.
+
+    Le due parole le dichiara chi scrive, in clear: qui si controlla che la voce le dica in tempo. I sottotitoli seguono la voce."""
+    clear, body = script["clear"], script["body"]
+    needed = ("about",) if script["format"] == "CR" else ("about", "why")
+    for key in needed:
+        if len(clear.get(key, "")) < 3 or clear[key].lower() in VAGUE:
+            rep.error(f"clear.{key}: serve una parola precisa, non «{clear.get(key, '')}»")
+            return
+    for key, hook in script["hooks"].items():
+        if not _heard(clear["about"], hook["voice"], body[0]["voice"]):
+            rep.error(f"hook {key}: nelle prime due frasi non si sente «{clear['about']}», chi arriva adesso non sa di che cosa si parla")
+    if "why" in needed:
+        first = next((n for n, b in enumerate(body) if b["role"] in ("drop", "stage")), len(body) - 1)
+        if not _heard(clear["why"], *(b["voice"] for b in body[: first + 1])):
+            rep.error(f"la cifra cambia e nessuno dice perché: «{clear['why']}» va detto entro il primo calo")
 
 
 def _check_ending(script, rep):
@@ -453,7 +479,7 @@ def _check_platforms(script, rep):
         rep.error("stesso testo su due piattaforme: vanno adattati")
 
 
-REQUIRED = ("id", "format", "niche", "title", "topic", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
+REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
 
 
 def check_script(script: dict) -> Report:
@@ -473,6 +499,7 @@ def check_script(script: dict) -> Report:
         return rep
     _check_pictures(script, rep)
     _check_pacing(script, rep)
+    _check_clear(script, rep)
     _check_ending(script, rep)
     known = _check_math(script, rep)
     _check_facts(script, rep)

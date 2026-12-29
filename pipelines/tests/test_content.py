@@ -68,9 +68,27 @@ class Scripts(Sandbox):
             ("QR-001", put(["share_trigger"], {}), "motivo di condivisione"),
             ("QR-001", put(["facts"], []), "nessuna fonte|numero senza origine"),
             ("CR-002", put(["blocked_platforms"], []), "gioco o lotterie|mancano i testi"),
+            ("SM-001", put(["clear", "about"], "puntini"), "serve una parola precisa, non «puntini»"),
+            ("QR-001", put(["clear"], {"about": "conto"}), "clear.why: serve una parola precisa"),
         ]
         for sid, change, expected in cases:
             self.assertRegex(self.broken(sid, change), expected)
+
+    def test_si_capisce_vedendolo_una_volta_sola(self):
+        """La prima versione di QR-001: i soldi calavano e nessuno diceva che era colpa dei prezzi. Chi l'ha vista non l'ha capita."""
+        def first_version(script):
+            script["body"][0]["voice"] = "Gennaio 2021. Li lasci lì e non li tocchi."
+
+        found = self.broken("QR-001", first_version)
+        self.assertRegex(found, "nessuno dice perché: «prezzi»")
+        self.assertRegex(found, "hook C: nelle prime due frasi non si sente «conto»")
+        self.assertNotRegex(found, "hook [AB]:", "queste due aperture il conto lo nominano")
+
+        def late(script):  # il motivo arriva quando la cifra è già scesa
+            script["body"][0]["voice"], script["body"][2]["voice"] = "Li lasci sul conto nel 2021.", "Colpa dei prezzi: altri 983."
+
+        self.assertRegex(self.broken("QR-001", late), "va detto entro il primo calo")
+        self.assertEqual(self.broken("CR-001", lambda s: s.update(clear={"about": "AFFÌTTO"})), "", "maiuscole e accenti non contano, e un dilemma non ha un perché")
 
     def test_aperture_con_la_loro_immagine(self):
         """SMENTITA, CONTO_IN_CORSO e CONFLITTO_DIRETTO disegnano ciò che la frase dice: se manca, il video non avrebbe senso."""
@@ -107,7 +125,7 @@ class Scripts(Sandbox):
         quoted["payoff"]["voice"] = "Prova con: «la differenza la metto io»."
         cases = [
             ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,0", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
-            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", "drop: 5 volte.*serve fra 18 e 20", None),
+            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", r"dura 2\d,\d s, serve fra 18 e 20", None),
             ("T-SM-2", "SM-001", "hook A: i puntini non si spengono", "SM-008"), ("T-SM-5", "SM-001", "stage: 2 volte, ne servono da 4 a 5", None),
             ("T-CR-2", "CR-001", r"twist: comincia al secondo 1\d", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
         ]  # fmt: skip

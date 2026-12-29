@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "2.000 € FATTURATI",
+  "clear": {
+    "about": "fattur",
+    "why": "contributi"
+  },
   "stock_query": "freelancer laptop home desk",
   "hooks": {
     "A": {
@@ -36,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Forfettario, 2.000 euro fatturati in un mese.",
+      "voice": "Partita IVA forfettaria: fatturi 2.000 euro in un mese.",
       "screen": [
         "REGIME FORFETTARIO",
         "2.000 € FATTURATI IN UN MESE"

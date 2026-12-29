@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 MATRICOLE",
+  "clear": {
+    "about": "matricol",
+    "why": "lasciato"
+  },
   "stock_query": "university students lecture hall",
   "hooks": {
     "A": {
@@ -39,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "In sei anni 264 hanno lasciato. Una su quattro.",
+      "voice": "Mille matricole: in sei anni 264 hanno lasciato.",
       "screen": [
         "1 PUNTINO = 1 MATRICOLA",
         "HANNO LASCIATO: 264"

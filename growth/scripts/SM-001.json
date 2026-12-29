@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "ISCRITTI IN PALESTRA",
+  "clear": {
+    "about": "iscritt",
+    "why": "smesso"
+  },
   "stock_query": "empty gym treadmill",
   "hooks": {
     "A": {
@@ -36,15 +40,16 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Scegli un puntino. Quello sei tu.",
+      "voice": "Ogni puntino è un iscritto. Scegline uno: sei tu.",
       "screen": [
-        "SCEGLI UN PUNTINO"
+        "1 PUNTINO = 1 ISCRITTO",
+        "SCEGLI IL TUO"
       ],
       "remain": 1000
     },
     {
       "role": "stage",
-      "voice": "Dopo tre mesi se ne spengono 630.",
+      "voice": "Dopo tre mesi hanno già smesso in 630.",
       "label": "DOPO 3 MESI",
       "remain": 370
     },

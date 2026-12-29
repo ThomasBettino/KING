@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "500 € A UN AMICO",
+  "clear": {
+    "about": "prestit"
+  },
   "stock_query": "friends snow mountain ski",
   "cast": {
     "a": {
@@ -49,7 +52,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Tre mesi di silenzio. Poi, le foto dalla neve.",
+      "voice": "Prestito di tre mesi fa. Silenzio. Poi, le foto dalla neve.",
       "screen": [
         "3 MESI DI SILENZIO",
         "POI LE FOTO DALLA NEVE"

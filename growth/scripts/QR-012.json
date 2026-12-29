@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "LA SPESA DEL 2021, OGGI",
+  "clear": {
+    "about": "cassa",
+    "why": "costava"
+  },
   "stock_query": "supermarket cart groceries checkout",
   "hooks": {
     "A": {
@@ -36,10 +40,10 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Alla cassa fanno 130 euro. Togli qualcosa.",
+      "voice": "Alla cassa fanno 130 euro. Tu ne hai 100.",
       "screen": [
         "ALLA CASSA: 130 €",
-        "TOGLI QUALCOSA"
+        "IN TASCA: 100 €"
       ]
     },
     {

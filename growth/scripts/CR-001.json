@@ -6,6 +6,9 @@
   "status": "pronto",
   "language": "it",
   "topic": "AFFITTO: 1.000 €",
+  "clear": {
+    "about": "affitto"
+  },
   "stock_query": "couple moving apartment boxes",
   "cast": {
     "a": {

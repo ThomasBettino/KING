@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 ORE DI LAVORO",
+  "clear": {
+    "about": "ore",
+    "why": "contributi"
+  },
   "stock_query": "clock office worker typing",
   "hooks": {
     "A": {
@@ -39,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Le prime 241 vanno nei contributi dell'azienda.",
+      "voice": "Mille ore: 241 vanno in contributi dell'azienda.",
       "screen": [
         "1 PUNTINO = 1 ORA",
         "CONTRIBUTI DELL'AZIENDA: 241"

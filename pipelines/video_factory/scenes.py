@@ -21,6 +21,7 @@ FPS = VIDEO["fps"]
 BROLL_ROLES = ("hook", "setup", "conflict")  # la clip sta sotto all'inizio, poi parla il grafico
 LONG_BEAT = RHYTHM["long_beat_s"]  # oltre, si aggiunge un taglio a metà: mai più di 4 s senza cambio
 STRIKE_AT = 0.55  # secondi prima di barrare la frase fatta: il tempo di leggerla
+LOOP_S = 0.55  # gli ultimi istanti: tutto torna com'era al primo fotogramma
 SAFE = LEFT, TOP, RIGHT, BOTTOM = safe_area()
 CX = (LEFT + RIGHT) // 2
 WIDTH = RIGHT - LEFT
@@ -214,10 +215,13 @@ class Scene:
     def pen(self, img: Image.Image) -> ImageDraw.ImageDraw:
         return ImageDraw.Draw(img)
 
-    def _header(self, draw) -> None:
-        name = c.FORMATS[self.format].upper()
+    def _header(self, draw, asking: bool = False) -> None:
+        """Il nome della serie. Durante la domanda finale diventa un fumetto: adesso parla chi guarda."""
+        name = "TOCCA A TE" if asking else c.FORMATS[self.format].upper()
         ft = font("bold", 32)
         w = ft.getlength(name) + 36
+        if asking:
+            draw.polygon([(LEFT + 26, HEADER_Y + 20), (LEFT + 66, HEADER_Y + 20), (LEFT + 28, HEADER_Y + 40)], fill=ACCENT)
         draw.rounded_rectangle((LEFT, HEADER_Y - 25, LEFT + w, HEADER_Y + 25), 12, fill=ACCENT)
         draw.text((LEFT + w / 2, HEADER_Y), name, font=ft, fill=(11, 11, 11), anchor="mm")
         size, lines = fit(self.script["topic"], "bold", int(WIDTH - w - 24), 40, 24)
@@ -300,7 +304,7 @@ class Scene:
             if flash > 0:
                 img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), flash)
         draw = self.pen(img)
-        self._header(draw)
+        self._header(draw, asking=b["role"] == "cta" and t < self.total - LOOP_S)
         self._source(draw)
         self._captions(draw, t)
         self._progress(draw, t)
@@ -387,7 +391,7 @@ class Scene:
         return b["from"] + (b["to"] - b["from"]) * ease((t - b["start"] - 0.12) / 0.70)
 
     def _grid(self, img, t: float, b: dict) -> None:
-        back = (t - (self.total - 0.55)) / 0.40  # loop: le banconote tornano al loro posto
+        back = (t - (self.total - LOOP_S)) / 0.40  # loop: le banconote tornano al loro posto
         racing = self.race and b["index"] == 0
         before, after = (self.script["data"]["start"], self.race[-1][2]) if racing else (b["from"], b["to"])
         if self.race and b["index"] == 1:
@@ -411,7 +415,7 @@ class Scene:
                 img.paste(piece, (x, y - lift), piece)
 
     def _falling(self, img, t: float) -> None:
-        back = clamp((t - (self.total - 0.55)) / 0.40)  # loop: il mucchio si svuota mentre la griglia si riempie
+        back = clamp((t - (self.total - LOOP_S)) / 0.40)  # loop: il mucchio si svuota mentre la griglia si riempie
         falls = self.early if t < self.beats[0]["end"] else self.falls
         for n, (at, cell, end_x, end_y, length, spin) in enumerate(falls):
             age = t - at
@@ -431,7 +435,7 @@ class Scene:
     def _draw_qr(self, img, draw, t):
         data, b = self.script["data"], self.beat(t)
         lines = b.get("screen", [])
-        if b["role"] == "cta" and t < self.total - 0.55:
+        if b["role"] == "cta" and t < self.total - LOOP_S:
             self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.grid_top - 24), 150)
             self._receipt(draw, t)
             self._falling(img, t)

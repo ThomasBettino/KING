@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "UFFICI CON DUE COMPLEANNI UGUALI",
+  "clear": {
+    "about": "uffici",
+    "why": "uguali"
+  },
   "stock_query": "birthday candles office",
   "hooks": {
     "A": {
@@ -36,9 +40,10 @@
   "body": [
     {
       "role": "setup",
-      "voice": "23 persone, 365 giorni. Sembra impossibile.",
+      "voice": "In ogni ufficio sono in 23. Cerco due compleanni uguali.",
       "screen": [
-        "23 PERSONE, 365 GIORNI"
+        "1 PUNTINO = 1 UFFICIO DA 23",
+        "CERCO DUE COMPLEANNI UGUALI"
       ],
       "remain": 0
     },
@@ -85,9 +90,10 @@
     ]
   },
   "cta": {
-    "voice": "Qui sotto, dopo quanti commenti esce il primo doppione?",
+    "voice": "Tu quando compi gli anni? Aspetto il primo doppione.",
     "screen": [
-      "DOPO QUANTI COMMENTI ESCE IL PRIMO DOPPIONE?"
+      "TU QUANDO COMPI GLI ANNI?",
+      "ASPETTO IL PRIMO DOPPIONE"
     ]
   },
   "loop": "Tutti gli uffici si spengono e la domanda riparte da zero.",
@@ -142,9 +148,9 @@
   ],
   "comment_trigger": {
     "pattern": "ESPERIMENTO_LIVE",
-    "question": "Dopo quanti commenti esce il primo doppione?",
+    "question": "Tu quando compi gli anni?",
     "pinned": "Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.",
-    "pinned_instagram": "Io dico entro il ventesimo commento. Secondo te?"
+    "pinned_instagram": "Giorno e mese, senza anno. Io dico che il doppione esce entro il ventesimo commento."
   },
   "share_trigger": {
     "send_to": "la chat dell'ufficio o della classe",

@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "MUTUO DA 200.000 €",
+  "clear": {
+    "about": "mutuo",
+    "why": "debito"
+  },
   "stock_query": "house keys hand apartment",
   "hooks": {
     "A": {
@@ -36,14 +40,15 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Trent'anni a tasso fisso. Rata: 917 euro.",
+      "voice": "Le rate fanno 11.000 euro l'anno.",
       "screen": [
+        "RATA: 917 € AL MESE",
         "30 ANNI, TASSO FISSO 3,67%"
       ]
     },
     {
       "role": "drop",
-      "voice": "Primo anno: paghi 11.000 euro, ne togli 3.700.",
+      "voice": "Dopo un anno il debito cala di 3.700.",
       "screen": [
         "PAGATI: 11.006 €"
       ],

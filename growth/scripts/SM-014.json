@@ -6,6 +6,10 @@
   "status": "pronto",
   "language": "it",
   "topic": "1.000 GIORNI TUOI",
+  "clear": {
+    "about": "giorno",
+    "why": "dormi"
+  },
   "stock_query": "person scrolling phone sofa",
   "hooks": {
     "A": {

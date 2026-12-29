@@ -40,11 +40,11 @@ Le legge la fabbrica e le controlla il validatore. Stanno in [structures.json](.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,0-3,4 s | una volta | La cifra di partenza e chi la perde. Il saldo finale non si nomina. |
-| premessa | 2,0-3,6 s | una volta | Le condizioni del conto in una frase: chi, dove, quanto tempo. |
-| calo | 1,2-3,9 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. |
+| premessa | 2,0-3,6 s | una volta | Di che cosa si parla e perché la cifra sta per scendere, in una frase che regge con qualunque apertura. |
+| calo | 1,2-3,9 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. Se il motivo è sempre lo stesso, lo ha già detto il setup. |
 | nota | 1,6-3,4 s | facoltativa | Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato. |
 | finale | 3,0-5,6 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
-| domanda | 1,8-3,8 s | una volta | Una domanda che si risponde con una cifra o un oggetto. |
+| domanda | 1,8-3,8 s | una volta | Una domanda che si risponde con una cifra o un oggetto, e che si capisce da sola. |
 
 Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
@@ -53,8 +53,8 @@ Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma. |
-| premessa | 1,8-4,0 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. |
-| passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
+| premessa | 1,8-4,0 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. Regge con qualunque apertura. |
+| passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra, e che cosa è successo a chi si è spento. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
 | nota | 1,4-3,6 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
 | finale | 3,4-5,6 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
 | domanda | 2,2-3,8 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
@@ -66,7 +66,7 @@ Loop: i puntini si riaccendono tutti insieme.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,0-3,4 s | una volta | La lite è già iniziata: una cifra e un'ingiustizia. |
-| la lite | 2,4-4,0 s | una volta | I fatti, con i numeri, senza prendere parte. |
+| la lite | 2,4-4,0 s | una volta | I fatti, con i numeri, senza prendere parte. Chi arriva da qualunque apertura capisce che cosa c'è in ballo. |
 | parla uno | 1,2-3,5 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
 | parla l'altro | 1,2-3,5 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
 | il conto | 3,4-4,6 s | facoltativa | Il conto che nessuno dei due ha fatto. |
@@ -106,7 +106,7 @@ Il commento nasce dal contenuto. Le richieste esplicite, «tagga un amico» o «
 | `AUTO_COLLOCAZIONE` | Chi guarda trova sé stesso nel grafico. | Il tuo puntino a che cifra si è spento? | Troppo intimo su salute o reddito esatto. | La risposta deve essere una soglia, mai un dato preciso su di sé. |
 | `COSA_MANCA` | Errore controllato e dichiarato: nel conto manca una voce, e lo diciamo. | Quale voce ho dimenticato? | Mai sbagliare un dato vero per finta: chi corregge avrebbe ragione e il canale perde fiducia. | La voce mancante è dichiarata nel video o nel commento fissato. |
 | `CONFESSIONE` | Ammettere una piccola debolezza comune. | Cosa hai comprato in saldo e mai usato? | Se fa sentire stupidi, si tace. | Lo racconteresti a cena? |
-| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Dopo quanti commenti esce il primo doppione? | Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
+| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Tu quando compi gli anni? Aspetto il primo doppione. | Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
 | `PREVISIONE` | Si dice come finirà prima della parte 2. | Fra un mese quanto costerà? | Se la parte 2 non esce, si perde fiducia. | La parte 2 è già in calendario. |
 <!-- /AUTO:inneschi -->
 
