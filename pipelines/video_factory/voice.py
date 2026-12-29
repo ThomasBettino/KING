@@ -1,0 +1,471 @@
+"""Voce narrante: motori, taglio dei silenzi, tempi parola per parola.
+
+Ogni beat è un file audio a sé: la durata del montaggio la decide la voce, quindi
+immagini e parole non possono andare fuori sincrono.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import tempfile
+import urllib.request
+import wave
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import numpy as np
+
+from pipelines import common as c
+
+RATE = 48000
+MAX_PAUSE = 0.28  # le pause interne più lunghe si accorciano a KEEP_PAUSE
+KEEP_PAUSE = 0.16
+TARGET_SPEED = 6.4  # sillabe al secondo: sotto, la voce viene accelerata
+MAX_TEMPO = 1.35
+
+
+@dataclass
+class Word:
+    text: str
+    start: float
+    end: float
+
+
+@dataclass
+class Speech:
+    samples: np.ndarray
+    words: list = field(default_factory=list)
+    timing: str = "stimati"  # motore | whisper | stimati
+    cut: float = 0.0  # secondi di silenzio tolti
+
+    @property
+    def seconds(self) -> float:
+        return len(self.samples) / RATE
+
+
+class VoiceError(RuntimeError):
+    pass
+
+
+# --- audio di base ------------------------------------------------------------
+
+def ffmpeg_pcm(source, filters: str | None = None) -> np.ndarray:
+    """Decodifica qualunque audio (file o byte) in mono float32 a 48 kHz."""
+    cmd = ["ffmpeg", "-v", "error", "-i", "pipe:0" if isinstance(source, bytes) else str(source)]
+    if filters:
+        cmd += ["-af", filters]
+    cmd += ["-ac", "1", "-ar", str(RATE), "-f", "f32le", "pipe:1"]
+    run = subprocess.run(cmd, input=source if isinstance(source, bytes) else None, capture_output=True)
+    if run.returncode or not run.stdout:
+        raise VoiceError(f"ffmpeg non legge l'audio: {run.stderr.decode(errors='replace')[:200]}")
+    return np.frombuffer(run.stdout, dtype="<f4").copy()
+
+
+def write_wav(path, samples: np.ndarray) -> None:
+    data = (np.clip(samples, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as fh:
+        fh.setnchannels(1 if data.ndim == 1 else data.shape[1])
+        fh.setsampwidth(2)
+        fh.setframerate(RATE)
+        fh.writeframes(data.tobytes())
+
+
+def _wav_bytes(samples: np.ndarray) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "a.wav"
+        write_wav(path, samples)
+        return path.read_bytes()
+
+
+def stretch(samples: np.ndarray, tempo: float = 1.0, pitch: float = 1.0) -> np.ndarray:
+    """Cambia velocità senza cambiare tono (tempo) e tono senza cambiare durata (pitch)."""
+    filters = []
+    if abs(pitch - 1) > 0.01:
+        filters += [f"asetrate={int(RATE * pitch)}", f"aresample={RATE}"]
+        tempo /= pitch
+    if abs(tempo - 1) > 0.01:
+        filters.append(f"atempo={tempo:.4f}")
+    return ffmpeg_pcm(_wav_bytes(samples), ",".join(filters)) if filters else samples
+
+
+# --- parole -------------------------------------------------------------------
+
+def tokens(text: str) -> list:
+    """(come si scrive, come si legge) per ogni parola: '8.065' / 'ottomilasessantacinque'."""
+    return [(tok, c.spoken(tok)) for tok in text.split()]
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.lower().translate(str.maketrans("àèéìòóù", "aeeioou")))
+
+
+def map_events(text: str, events: list) -> list:
+    """Riporta i tempi del motore (parole lette) sulle parole scritte."""
+    chars, spans = 0, []
+    for shown, read in tokens(text):
+        size = len(_norm(read))
+        if size:
+            spans.append((shown, chars, chars + size))
+            chars += size
+        elif spans:  # punteggiatura isolata
+            spans[-1] = (spans[-1][0] + " " + shown, spans[-1][1], spans[-1][2])
+    timeline, pos = [], 0
+    for heard, start, end in events:
+        size = len(_norm(heard))
+        if size:
+            timeline.append((pos, pos + size, start, end))
+            pos += size
+    if not timeline or abs(pos - chars) > max(3, chars * 0.1):
+        return []
+
+    def at(char: float) -> float:
+        for a, b, start, end in timeline:
+            if char <= b:
+                return start + (end - start) * max(0.0, char - a) / (b - a)
+        return timeline[-1][3]
+
+    scale = pos / chars
+    return [Word(shown, at(a * scale + 0.01), at(b * scale)) for shown, a, b in spans]
+
+
+def _voiced_mask(samples: np.ndarray, hop: int) -> np.ndarray:
+    usable = len(samples) // hop * hop
+    if not usable:
+        return np.zeros(0, dtype=bool)
+    rms = np.sqrt(np.mean(samples[:usable].reshape(-1, hop) ** 2, axis=1))
+    return rms > max(rms.max() * 0.02, 1e-4)
+
+
+def estimate_words(text: str, samples: np.ndarray) -> list:
+    """Senza tempi dal motore: sillabe distribuite solo sui tratti con voce."""
+    hop = RATE // 100
+    mask = _voiced_mask(samples, hop)
+    voiced = np.flatnonzero(mask)
+    items = tokens(text)
+    if not len(voiced) or not items:
+        return []
+    weights = np.array([c.syllables(read) + (0.6 if re.search(r"[.,:;?!]$", shown) else 0.0) for shown, read in items], dtype=float)
+    edges = np.concatenate([[0.0], np.cumsum(weights) / weights.sum()])
+    words = []
+    for i, (shown, _) in enumerate(items):
+        a = voiced[min(int(edges[i] * len(voiced)), len(voiced) - 1)]
+        b = voiced[min(max(int(edges[i + 1] * len(voiced)) - 1, 0), len(voiced) - 1)]
+        words.append(Word(shown, a / 100, (b + 1) / 100))
+    return words
+
+
+_WHISPER = {}
+
+
+def whisper_words(text: str, samples: np.ndarray) -> list:
+    """Allinea con faster-whisper se è installato e WHISPER_MODEL è impostato."""
+    name = os.environ.get("WHISPER_MODEL")
+    if not name:
+        return []
+    if name not in _WHISPER:
+        try:
+            from faster_whisper import WhisperModel
+
+            _WHISPER[name] = WhisperModel(name, device="cpu", compute_type="int8")
+        except Exception as exc:  # pacchetto assente o modello non scaricabile
+            print(f"  faster-whisper non disponibile ({type(exc).__name__}): tempi stimati dalle sillabe")
+            _WHISPER[name] = None
+    model = _WHISPER[name]
+    if model is None:
+        return []
+    audio = ffmpeg_pcm(_wav_bytes(samples), "aresample=16000")[:: RATE // 16000]
+    segments, _ = model.transcribe(audio.astype(np.float32), language="it", word_timestamps=True, initial_prompt=text)
+    events = [(w.word, w.start, w.end) for seg in segments for w in seg.words]
+    # Whisper può scrivere 'ottomila' in cifre: si confronta tutto in lettere
+    return map_events(text, [(c.spoken(word), a, b) for word, a, b in events])
+
+
+def trim_silence(speech: Speech) -> Speech:
+    """Toglie silenzio in testa e in coda e accorcia le pause lunghe, spostando le parole."""
+    hop = RATE // 100
+    mask = _voiced_mask(speech.samples, hop)
+    voiced = np.flatnonzero(mask)
+    if not len(voiced):
+        raise VoiceError("il motore ha prodotto solo silenzio")
+    first, last = max(voiced[0] - 3, 0), min(voiced[-1] + 6, len(mask) - 1)
+    keep = np.zeros(len(mask), dtype=bool)
+    keep[first : last + 1] = True
+    gap_start = None
+    for i in range(first, last + 1):
+        if not mask[i]:
+            gap_start = i if gap_start is None else gap_start
+        elif gap_start is not None:
+            if (i - gap_start) / 100 > MAX_PAUSE:
+                spare = int(KEEP_PAUSE * 100) // 2
+                keep[gap_start + spare : i - spare] = False
+            gap_start = None
+    kept = np.cumsum(keep) / 100
+
+    def move(second: float) -> float:
+        return float(kept[min(int(second * 100), len(kept) - 1)])
+
+    samples = speech.samples[: len(mask) * hop].reshape(-1, hop)[keep].reshape(-1)
+    fade = min(240, len(samples) // 4)
+    samples = samples.copy()
+    samples[:fade] *= np.linspace(0, 1, fade)
+    samples[-fade:] *= np.linspace(1, 0, fade)
+    words = [Word(w.text, move(w.start), max(move(w.end), move(w.start) + 0.05)) for w in speech.words]
+    return Speech(samples, words, speech.timing, speech.seconds - len(samples) / RATE)
+
+
+# --- motori -------------------------------------------------------------------
+
+def _post(url: str, headers: dict, payload: dict) -> bytes:
+    req = urllib.request.Request(url, json.dumps(payload).encode(), {"Content-Type": "application/json", **headers})
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        return resp.read()
+
+
+class Engine:
+    """role: 'n' narratore, 'f' voce femminile, 'm' voce maschile."""
+
+    name = ""
+    draft = False  # True: solo per prove, la coda non pubblica
+    commercial = True  # False: nessun permesso scritto per l'uso commerciale
+    licence = ""
+    voices: dict = {}
+
+    def available(self) -> str | None:
+        """None se si può usare, altrimenti il motivo."""
+        return None
+
+    def speak(self, text: str, role: str) -> tuple:
+        """Restituisce (campioni a 48 kHz, eventi [(parola, inizio, fine)])."""
+        raise NotImplementedError
+
+
+class ElevenLabs(Engine):
+    name = "elevenlabs"
+    licence = "Uso commerciale solo con piano a pagamento ElevenLabs"
+
+    def __init__(self):
+        default = os.environ.get("ELEVENLABS_VOICE_ID", "")
+        self.voices = {"n": default, "f": os.environ.get("ELEVENLABS_VOICE_ID_F") or default, "m": os.environ.get("ELEVENLABS_VOICE_ID_M") or default}
+
+    def available(self):
+        if not os.environ.get("ELEVENLABS_API_KEY"):
+            return "manca ELEVENLABS_API_KEY"
+        return None if self.voices["n"] else "manca ELEVENLABS_VOICE_ID"
+
+    def speak(self, text, role):
+        url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voices[role]}/with-timestamps?output_format=mp3_44100_128"
+        raw = _post(url, {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, {"text": text, "model_id": os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")})
+        data = json.loads(raw)
+        align, events, word, begin = data["alignment"], [], "", 0.0
+        for ch, start, end in zip(align["characters"], align["character_start_times_seconds"], align["character_end_times_seconds"]):
+            if ch.isspace():
+                if word:
+                    events.append((word, begin, end))
+                word = ""
+            else:
+                begin = begin if word else start
+                word += ch
+                last = end
+        if word:
+            events.append((word, begin, last))
+        return ffmpeg_pcm(base64.b64decode(data["audio_base64"])), events
+
+
+class OpenAI(Engine):
+    name = "openai"
+    licence = "Uso commerciale ammesso dai termini API OpenAI; va dichiarato che la voce è sintetica"
+    voices = {"n": "ash", "f": "coral", "m": "onyx"}
+
+    def available(self):
+        return None if os.environ.get("OPENAI_API_KEY") else "manca OPENAI_API_KEY"
+
+    def speak(self, text, role):
+        payload = {
+            "model": os.environ.get("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
+            "voice": self.voices[role],
+            "input": text,
+            "instructions": "Italiano parlato, ritmo veloce e deciso da video breve, senza enfasi pubblicitaria.",
+            "response_format": "wav",
+        }
+        return ffmpeg_pcm(_post("https://api.openai.com/v1/audio/speech", {"Authorization": f"Bearer {os.environ['OPENAI_API_KEY']}"}, payload)), []
+
+
+class Edge(Engine):
+    name = "edge"
+    commercial = False
+    licence = "Libreria non ufficiale sul servizio di Microsoft Edge: nessun permesso scritto per l'uso commerciale"
+    voices = {"n": "it-IT-GiuseppeMultilingualNeural", "f": "it-IT-IsabellaNeural", "m": "it-IT-DiegoNeural"}
+
+    def __init__(self):
+        self.voices = {k: os.environ.get(f"EDGE_VOICE_{k.upper()}", v) for k, v in self.voices.items()}
+
+    def available(self):
+        try:
+            import edge_tts  # noqa: F401
+        except ImportError:
+            return "pacchetto edge-tts non installato"
+        return None
+
+    def speak(self, text, role):
+        import edge_tts
+
+        audio, events = b"", []
+        talk = edge_tts.Communicate(text, self.voices[role], rate=os.environ.get("EDGE_RATE", "+10%"), boundary="WordBoundary", proxy=os.environ.get("HTTPS_PROXY"))
+        for chunk in talk.stream_sync():
+            if chunk["type"] == "audio":
+                audio += chunk["data"]
+            elif chunk["type"] == "WordBoundary":
+                start = chunk["offset"] / 1e7
+                events.append((chunk["text"], start, start + chunk["duration"] / 1e7))
+        return ffmpeg_pcm(audio), events
+
+
+class Kokoro(Engine):
+    """Locale e gratuito. Modello Apache 2.0: vedi pipelines/README.md per scaricarlo."""
+
+    name = "kokoro"
+    licence = "Kokoro-82M, pesi Apache 2.0: uso commerciale ammesso"
+    voices = {"n": "im_nicola", "f": "if_sara", "m": "im_nicola"}
+    _model = None
+
+    def __init__(self):
+        folder = Path(os.environ.get("KOKORO_DIR", Path.home() / ".cache" / "kokoro"))
+        self.model, self.styles = folder / "kokoro-v1.0.onnx", folder / "voices-v1.0.bin"
+
+    def available(self):
+        try:
+            import kokoro_onnx  # noqa: F401
+        except ImportError:
+            return "pacchetto kokoro-onnx non installato"
+        return None if self.model.exists() and self.styles.exists() else f"modello assente in {self.model.parent}"
+
+    def speak(self, text, role):
+        import kokoro_onnx
+
+        if Kokoro._model is None:
+            Kokoro._model = kokoro_onnx.Kokoro(str(self.model), str(self.styles))
+        samples, rate = Kokoro._model.create(text, voice=self.voices[role], speed=1.05, lang="it")
+        return ffmpeg_pcm(_wav_at(samples, rate)), []
+
+
+class Pico(Engine):
+    """Voce di sistema (apt install libttspico-utils): serve solo a provare la pipeline."""
+
+    name = "pico"
+    draft = True
+    licence = "SVOX Pico, Apache 2.0"
+    voices = {"n": "it-IT", "f": "it-IT", "m": "it-IT"}
+    pitch = {"n": 0.92, "f": 1.06, "m": 0.80}
+
+    def available(self):
+        return None if shutil.which("pico2wave") else "pico2wave non installato"
+
+    def speak(self, text, role):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "p.wav"
+            run = subprocess.run(["pico2wave", "-l", "it-IT", "-w", str(path), text], capture_output=True)
+            if run.returncode or not path.exists():
+                raise VoiceError(f"pico2wave: {run.stderr.decode(errors='replace')[:200]}")
+            return stretch(ffmpeg_pcm(path), pitch=self.pitch[role]), []
+
+
+def _wav_at(samples, rate: int) -> bytes:
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "a.wav"
+        data = (np.clip(np.asarray(samples), -1, 1) * 32767).astype("<i2")
+        with wave.open(str(path), "wb") as fh:
+            fh.setnchannels(1)
+            fh.setsampwidth(2)
+            fh.setframerate(rate)
+            fh.writeframes(data.tobytes())
+        return path.read_bytes()
+
+
+# In ordine di preferenza. Kokoro prima di Edge: se il modello c'è, la licenza è più sicura.
+ENGINES = {"elevenlabs": ElevenLabs, "openai": OpenAI, "kokoro": Kokoro, "edge": Edge, "pico": Pico}
+
+
+def cache_dir() -> Path:
+    return c.P.media / ".cache"
+
+
+def candidates(wanted: str = "auto") -> list:
+    """Motori utilizzabili, in ordine di preferenza."""
+    if wanted != "auto":
+        if wanted not in ENGINES:
+            raise VoiceError(f"motore {wanted} sconosciuto: {', '.join(ENGINES)}")
+        engine = ENGINES[wanted]()
+        reason = engine.available()
+        if reason:
+            raise VoiceError(f"motore {wanted}: {reason}")
+        return [engine]
+    return [e for e in (cls() for cls in ENGINES.values()) if e.available() is None]
+
+
+def synth(engine: Engine, text: str, role: str) -> Speech:
+    """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole."""
+    read = c.spoken(text)
+    key = hashlib.sha256(f"3|{engine.name}|{engine.voices.get(role)}|{role}|{read}|{os.environ.get('EDGE_RATE', '')}".encode()).hexdigest()[:20]
+    path = cache_dir() / f"{key}.npz"
+    if path.exists():
+        with np.load(path, allow_pickle=False) as data:
+            samples, events = data["samples"], json.loads(str(data["events"]))
+    else:
+        samples, events = engine.speak(read, role)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        np.savez(path, samples=samples.astype(np.float32), events=json.dumps(events))
+    words, timing = map_events(text, events), "motore"
+    voiced = max(_voiced_mask(samples, RATE // 100).sum() / 100, 0.1)
+    speed = c.syllables(text) / voiced
+    if speed < TARGET_SPEED:
+        tempo = min(TARGET_SPEED / speed, MAX_TEMPO)
+        samples = stretch(samples, tempo)
+        words = [Word(w.text, w.start / tempo, w.end / tempo) for w in words]
+    if not words:
+        words, timing = whisper_words(text, samples), "whisper"
+    speech = trim_silence(Speech(samples, words, timing))
+    if not speech.words:
+        speech.words, speech.timing = estimate_words(text, speech.samples), "stimati"
+    return speech
+
+
+# --- voce registrata da una persona ---------------------------------------------
+
+def recorded(script_id: str, hook: str, texts: list) -> list | None:
+    """growth/scripts/vo/{id}_hook{A} e {id}_corpo (wav, mp3, m4a): vince su ogni motore.
+
+    texts: testi dei beat, il primo è l'hook. Il corpo viene diviso in base alle sillabe,
+    con il taglio spostato sulla pausa più vicina.
+    """
+
+    def find(stem):
+        return next((p for p in c.P.voice.glob(f"{script_id}_{stem}.*") if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".ogg")), None)
+
+    head, body = find(f"hook{hook}"), find("corpo")
+    if not (head and body):
+        return None
+    samples = trim_silence(Speech(ffmpeg_pcm(body))).samples
+    mask = _voiced_mask(samples, RATE // 100)
+    weights = np.array([c.syllables(t) for t in texts[1:]], dtype=float)
+    edges = [0]
+    for share in np.cumsum(weights)[:-1] / weights.sum():
+        guess = int(share * len(mask))
+        window = range(max(guess - 60, edges[-1] + 10), min(guess + 60, len(mask)))
+        silent = [i for i in window if not mask[i]]
+        edges.append(min(silent, key=lambda i: abs(i - guess)) if silent else guess)
+    edges.append(len(mask))
+    hop = RATE // 100
+    parts = [ffmpeg_pcm(head)] + [samples[a * hop : b * hop] for a, b in zip(edges, edges[1:])]
+    out = []
+    for text, part in zip(texts, parts):
+        speech = trim_silence(Speech(part))
+        speech.words = whisper_words(text, speech.samples)
+        speech.timing = "whisper" if speech.words else "stimati"
+        speech.words = speech.words or estimate_words(text, speech.samples)
+        out.append(speech)
+    return out

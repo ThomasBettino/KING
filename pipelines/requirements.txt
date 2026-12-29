@@ -1,0 +1,12 @@
+# Video: serve anche ffmpeg (apt install ffmpeg, brew install ffmpeg)
+Pillow>=10.0
+numpy>=1.26
+tzdata; platform_system == "Windows"
+
+# Voce gratuita in locale con licenza Apache 2.0 (i modelli si scaricano a parte: vedi README)
+kokoro-onnx>=0.4
+
+# Facoltativi
+# faster-whisper>=1.0   tempi parola per parola letti dall'audio (WHISPER_MODEL=small)
+# edge-tts>=7.0         voce online gratuita: Microsoft non dà un permesso d'uso commerciale
+# anthropic             risposte ai commenti scritte da Claude (ANTHROPIC_MODEL)

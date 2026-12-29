@@ -1,0 +1,259 @@
+"""Regia: script JSON + hook -> growth/media_ready/{video_id}/ con video, copertina, sottotitoli, metadati.
+
+    python3 -m pipelines.video_factory QR-001 --hook A
+    python3 -m pipelines.video_factory QR-001 --hook tutti --voce edge
+    python3 -m pipelines.video_factory --test          growth/media_ready/test_001.mp4
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import multiprocessing
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+from pipelines import common as c
+from pipelines import validate
+from pipelines.video_factory import captions, qa, scenes, sound, stock, voice
+
+GAP = 0.09  # respiro fra un beat e il successivo
+HOLD = {"payoff": 0.45, "cta": 0.75}  # tempo in più per leggere
+MIN_BEAT = {"drop": 1.25, "stage": 1.6, "hook": 1.5}
+COVER_AT = 1.4  # secondi: tutte le righe dell'hook sono entrate
+VOICE_ROLE = {"side_a": "a", "side_b": "b"}
+FORMAT_VERSION = 3  # cambia quando cambia la grafica: i video vecchi risultano da rifare
+
+
+def video_id(content_id: str, hook: str) -> str:
+    return f"{content_id}_{hook}"
+
+
+def folder(content_id: str, hook: str) -> Path:
+    return c.P.media / video_id(content_id, hook)
+
+
+def script_hash(script: dict) -> str:
+    """Impronta di ciò che finisce nel video: se cambia, il video va rifatto."""
+    seen = {k: script.get(k) for k in ("format", "topic", "hooks", "body", "payoff", "cta", "cast", "data", "source_line")}
+    return hashlib.sha256(json.dumps([FORMAT_VERSION, seen], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+# --- voce e tempi ----------------------------------------------------------------
+
+def speak(script: dict, hook: str, wanted: str):
+    """Voce di tutti i beat con lo stesso motore; se uno si blocca si passa al successivo."""
+    beats = c.timeline(script, hook)
+    texts = [b["voice"] for b in beats]
+    human = voice.recorded(script["id"], hook, texts) if wanted in ("auto", "umana") else None
+    if human:
+        return beats, human, {"engine": "voce registrata", "synthetic": False, "draft": False, "licence": "Voce propria", "voices": {}}
+    if wanted == "umana":
+        raise voice.VoiceError(f"manca la registrazione: growth/scripts/vo/{script['id']}_hook{hook}.wav e {script['id']}_corpo.wav")
+    errors = []
+    for engine in voice.candidates(wanted):
+        try:
+            said = []
+            for b in beats:
+                side = VOICE_ROLE.get(b["role"])
+                role = script["cast"][side].get("voice", "n") if side else "n"
+                said.append(voice.synth(engine, b["voice"], role))
+            info = {"engine": engine.name, "synthetic": True, "draft": engine.draft, "licence": engine.licence, "voices": engine.voices}
+            if errors:
+                info["skipped"] = errors
+            return beats, said, info
+        except Exception as exc:
+            errors.append(f"{engine.name}: {type(exc).__name__}: {str(exc)[:120]}")
+            print(f"  voce {errors[-1]}")
+    raise voice.VoiceError("nessun motore vocale utilizzabile. " + "; ".join(errors))
+
+
+def retime(beats: list, said: list) -> list:
+    """Durate reali prese dall'audio. Restituisce [(secondo, campioni)] per il mix."""
+    clock, track = 0.0, []
+    for b, speech in zip(beats, said):
+        length = max(speech.seconds + GAP + HOLD.get(b["role"], 0.0), MIN_BEAT.get(b["role"], 1.0))
+        b["start"], b["end"] = round(clock, 3), round(clock + length, 3)
+        shift = b["start"] + 0.02
+        words = [voice.Word(w.text, w.start + shift, w.end + shift) for w in speech.words]
+        b["words"] = [{"text": w.text, "start": round(w.start, 3), "end": round(w.end, 3)} for w in words]
+        b["chunks"] = captions.chunk_words(words, b["end"])
+        track.append((shift, speech.samples))
+        clock = b["end"]
+    return track
+
+
+# --- fotogrammi in parallelo -------------------------------------------------------
+
+_SCENE = None
+
+
+def _scene(script, hook, beats, broll_dir, fps):
+    return scenes.Scene(script, hook, beats, stock.Broll(broll_dir) if broll_dir else None, fps)
+
+
+def _start_worker(make, args):
+    global _SCENE
+    _SCENE = make(*args)
+
+
+def _render(second: float) -> bytes:
+    return _SCENE.frame(second).tobytes()
+
+
+def encode(make, args: tuple, total: float, fps: int, audio, out) -> None:
+    """make(*args) costruisce, in ogni processo, un oggetto con frame(secondo) -> immagine."""
+    frames = int(round(total * fps))
+    cmd = [
+        "ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{scenes.W}x{scenes.H}", "-r", str(fps), "-i", "pipe:0", "-i", str(audio),
+        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-maxrate", "5M", "-bufsize", "10M", "-profile:v", "high", "-g", str(fps * 2),
+        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+        "-c:a", "aac", "-b:a", "192k", "-ar", str(voice.RATE), "-t", f"{total:.3f}", "-movflags", "+faststart", str(out),
+    ]  # fmt: skip
+    workers = max(1, min(os.cpu_count() or 1, 8))
+    ffmpeg = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    try:
+        with multiprocessing.Pool(workers, _start_worker, (make, args)) as pool:
+            for first in range(0, frames, workers * 6):  # a blocchi: la memoria resta limitata
+                for data in pool.map(_render, [i / fps for i in range(first, min(first + workers * 6, frames))]):
+                    ffmpeg.stdin.write(data)
+        ffmpeg.stdin.close()
+        if ffmpeg.wait():
+            raise RuntimeError("ffmpeg non ha completato la codifica")
+    finally:
+        if ffmpeg.poll() is None:
+            ffmpeg.kill()
+
+
+# --- un video ------------------------------------------------------------------
+
+def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True, fps: int = 30, out_dir=None) -> dict:
+    """Produce la cartella del video e restituisce i metadati."""
+    report = validate.check_script(script)
+    if not report.ok:
+        raise ValueError(f"{script['id']} non valido: {report.errors[0]}")
+    started = time.time()
+    beats, said, voice_info = speak(script, hook, engine)
+    track = retime(beats, said)
+    total = beats[-1]["end"]
+    vid = video_id(script["id"], hook)
+    out_dir = Path(out_dir or folder(script["id"], hook))
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(dir=out_dir.parent, prefix=f".{vid}.") as tmp:
+        tmp = Path(tmp)
+        clip = stock.find_clip(script["stock_query"]) if use_stock and script.get("stock_query") else None
+        broll_dir = None
+        if clip:
+            until = max(b["end"] for b in beats if b["role"] in scenes.BROLL_ROLES)
+            stock.Broll.extract(clip["path"], tmp / "broll", until, fps)
+            broll_dir = str(tmp / "broll")
+        loudness = sound.master(sound.mix(track, beats, script["format"], total, scenes.cuts(beats)), tmp / "audio.wav")
+        encode(_scene, (script, hook, beats, broll_dir, fps), total, fps, tmp / "audio.wav", tmp / "video.mp4")
+        scenes.cover(script, hook).save(tmp / "cover.jpg", quality=92, subsampling=0)
+        (tmp / "captions.srt").write_text(captions.srt(beats), encoding="utf-8")
+        checks = qa.check(tmp / "video.mp4", script["format"], loudness)
+
+        blockers = list(checks["errors"])
+        if voice_info["draft"]:
+            blockers.append(f"voce di prova ({voice_info['engine']}): rifare con Kokoro, ElevenLabs, OpenAI o voce registrata")
+        cut_times = scenes.cuts(beats) + [total]
+        meta = {
+            "schema_version": "2026.1",
+            "video_id": vid,
+            "content_id": script["id"],
+            "hook": hook,
+            "format": script["format"],
+            "niche": script["niche"],
+            "title": script["title"],
+            "created_at": c.now().isoformat(),
+            "script_hash": script_hash(script),
+            "publishable": not blockers,
+            "blockers": blockers,
+            "ai_generated": voice_info["synthetic"],
+            "cover_ms": int(min(COVER_AT, beats[0]["end"] - 0.1) * 1000),
+            "voice": voice_info,
+            "captions": {"burned": True, "timing": sorted({s.timing for s in said}), "file": "captions.srt"},
+            "stock": {k: clip[k] for k in ("provider", "page", "author", "id")} if clip else None,
+            "longest_shot_s": round(max(b - a for a, b in zip(cut_times, cut_times[1:])), 2),
+            "silence_removed_s": round(sum(s.cut for s in said), 2),
+            "loudness": loudness,
+            "file": checks,
+            "beats": [{"role": b["role"], "start": b["start"], "end": b["end"], "voice": b["voice"], "words": b["words"]} for b in beats],
+            "platforms": script["platforms"],
+        }
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for name in ("video.mp4", "cover.jpg", "captions.srt"):
+            os.replace(tmp / name, out_dir / name)
+        c.write_json(out_dir / "metadata.json", meta)
+    meta["render_seconds"] = round(time.time() - started, 1)
+    return meta
+
+
+def is_current(script: dict, hook: str) -> bool:
+    """True se il video c'è già, è integro e corrisponde allo script di oggi."""
+    meta = qa.load_metadata(folder(script["id"], hook))
+    path = folder(script["id"], hook) / "video.mp4"
+    return bool(meta and path.exists() and meta["script_hash"] == script_hash(script) and path.stat().st_size == meta["file"]["size_bytes"])
+
+
+def make_test(engine: str = "auto") -> dict:
+    """Prova da idea a file: growth/media_ready/test_001.mp4, copertina e metadati."""
+    script = c.load_scripts()["QR-001"]
+    meta = build(script, "A", engine)
+    source = folder("QR-001", "A")
+    for name, target in (("video.mp4", "test_001.mp4"), ("cover.jpg", "test_001_cover.jpg"), ("metadata.json", "test_001_metadata.json")):
+        shutil.copyfile(source / name, c.P.media / target)
+    return meta
+
+
+def describe(meta: dict) -> str:
+    f = meta["file"]
+    state = "pubblicabile" if meta["publishable"] else "NON pubblicabile: " + "; ".join(meta["blockers"])
+    return (
+        f"{meta['video_id']}: {f['width']}x{f['height']} {f['fps']:g} fps, {f['duration_s']} s, {f['size_bytes'] / 1e6:.1f} MB, "
+        f"{meta['loudness']['lufs']} LUFS, inquadratura più lunga {meta['longest_shot_s']} s, voce {meta['voice']['engine']}, {state}"
+    )
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python3 -m pipelines.video_factory", description="Da script a video finito.")
+    ap.add_argument("ids", nargs="*", help="id degli script, per esempio QR-001")
+    ap.add_argument("--hook", default="A", choices=["A", "B", "C", "tutti"])
+    ap.add_argument("--voce", default="auto", choices=["auto", "umana", *voice.ENGINES])
+    ap.add_argument("--fps", type=int, default=30, choices=[30, 60])
+    ap.add_argument("--senza-stock", action="store_true")
+    ap.add_argument("--rifai", action="store_true", help="rigenera anche i video già pronti")
+    ap.add_argument("--test", action="store_true", help="genera growth/media_ready/test_001.mp4")
+    args = ap.parse_args(argv)
+    c.load_env()
+    if args.test:
+        print(describe(make_test(args.voce)))
+        return 0
+    if not args.ids:
+        ap.error("indica almeno uno script, oppure --test")
+    scripts, failed = c.load_scripts(), 0
+    for sid in args.ids:
+        if sid not in scripts:
+            print(f"{sid}: script non trovato")
+            failed += 1
+            continue
+        for hook in c.HOOKS if args.hook == "tutti" else [args.hook]:
+            if not args.rifai and is_current(scripts[sid], hook):
+                print(f"{video_id(sid, hook)}: già pronto")
+                continue
+            try:
+                print(describe(build(scripts[sid], hook, args.voce, not args.senza_stock, args.fps)))
+            except (ValueError, RuntimeError) as exc:
+                print(f"{video_id(sid, hook)}: {exc}")
+                failed += 1
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
