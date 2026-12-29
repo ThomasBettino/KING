@@ -30,3 +30,19 @@
 *.exe
 *.out
 *.app
+
+# Growth: il repo è pubblico. Segreti, dati veri e file pesanti restano fuori.
+.env
+/growth/analytics/data/
+/growth/experiments/reports/
+/growth/scripts/vo/
+/growth/media_ready/*
+!/growth/media_ready/test_001*
+/pipelines/state/*
+!/pipelines/state/queue.json
+!/pipelines/state/fact_checks.json
+/pipelines/models/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/

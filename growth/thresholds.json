@@ -1,0 +1,90 @@
+{
+  "schema_version": "2026.1",
+  "note": "Unica fonte delle soglie: la leggono goals.md, la diagnosi e il kill switch. Tassi come frazioni 0-1. Le regole relative (mediana 14 giorni) stanno in pipelines/diagnostic_rules.json; qui ci sono i limiti assoluti e i parametri che quel file non fissa.",
+  "window": { "start": "2027-01-01", "end": "2027-01-30" },
+  "platforms": {
+    "tiktok": {
+      "skip_rate_3s": { "target": 0.35, "limit": 0.55 },
+      "retention": { "target": 0.6, "limit": 0.4 },
+      "completion_rate": { "target": 0.3, "limit": 0.15 },
+      "comments_per_reach": { "target": 0.003, "limit": 0.0007 },
+      "shares_per_reach": { "target": 0.008, "limit": 0.003 }
+    },
+    "instagram": {
+      "skip_rate_3s": { "target": 0.5, "limit": 0.67 },
+      "retention": { "target": 0.5, "limit": 0.3 },
+      "completion_rate": { "target": 0.25, "limit": 0.12 },
+      "comments_per_reach": { "target": 0.0025, "limit": 0.0006 },
+      "shares_per_reach": { "target": 0.008, "limit": 0.003 }
+    },
+    "youtube": {
+      "skip_rate_3s": { "target": 0.3, "limit": 0.5 },
+      "retention": { "target": 0.75, "limit": 0.5 },
+      "completion_rate": { "target": 0.45, "limit": 0.25 },
+      "comments_per_reach": { "target": 0.0015, "limit": 0.0004 },
+      "shares_per_reach": { "target": 0.003, "limit": 0.001 }
+    }
+  },
+  "threshold_basis": {
+    "skip_rate_3s": "Instagram: media 65,5% per account 1-5K (Socialinsider via Retensis). YouTube: 70%+ di viewed è forte, 50% medio (Metricool, Everpop). TikTok: ipotesi, nessun dato pubblico affidabile.",
+    "shares_per_reach": "TikTok: media 0,41% delle views (TTCalculator, 1,4M video) e mediana 0,32% sopra 100K views (Revid). Instagram e YouTube: ipotesi, nessun dato trovato.",
+    "comments_per_reach": "TikTok: mediana 0,05-0,07% sopra 100K views (Revid); il target è circa 5 volte quella mediana. Instagram e YouTube: ipotesi.",
+    "retention": "Ipotesi: le fonti pubbliche si contraddicono (completamento medio 18-24% oppure 50-65%).",
+    "completion_rate": "Ipotesi, stesso motivo."
+  },
+  "sample": {
+    "median_window_days": 14,
+    "min_posts_for_median": 5,
+    "min_reach_post": 150,
+    "min_reach_test": 1000,
+    "min_posts_test": 3,
+    "min_platforms_test": 2,
+    "diagnosis_after_hours": 48,
+    "verdict_after_hours": 72
+  },
+  "target_metric": {
+    "weighted_retention_and_shares_per_reach": {
+      "weights": { "retention": 0.6, "shares_per_reach": 0.4 },
+      "ratio_cap": 2.0,
+      "prior_events": 3,
+      "note": "Pesi scelti da noi: il file delle regole dà il nome della metrica, non i pesi. Ogni voce è divisa per la mediana dell'account; prior_events tira verso 1 i rapporti calcolati su pochissime condivisioni."
+    }
+  },
+  "verdict": {
+    "fail_below": 0.85,
+    "win_from": 1.15,
+    "absolute_guard": {
+      "metric": "retention",
+      "platforms_under_limit": 2,
+      "note": "La mediana dell'account è relativa: se va male tutto, nessun format risulta sotto. Retention sotto il limite su 2 piattaforme = test fallito comunque."
+    }
+  },
+  "lifecycle": {
+    "scale_wins": 2,
+    "scale_window": 3,
+    "zombie_tests_without_win": 5
+  },
+  "community": {
+    "city_min_comments": 5,
+    "count_min_comments": 100,
+    "count_min_minority": 0.15,
+    "idea_min_comments": 3,
+    "idea_min_heat": 15,
+    "note": "Quando un'idea dei commenti diventa script: una città chiesta da 5 persone, oppure 100 commenti schierati con almeno il 15% dalla parte di minoranza. heat = like + risposte ricevute."
+  },
+  "output": {
+    "videos_per_day": 2,
+    "videos_per_day_scale": 3,
+    "scale_from": "2027-01-18",
+    "unique_videos": 60,
+    "posts": 180
+  },
+  "business": {
+    "views_total": 250000,
+    "best_video_views": 50000,
+    "link_clicks": 250,
+    "leads": 80,
+    "revenue_eur": 100,
+    "platform_payout_eur": 0
+  }
+}

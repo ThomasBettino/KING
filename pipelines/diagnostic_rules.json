@@ -1,0 +1,35 @@
+{
+  "schema_version": "2026.1",
+  "normalization": "relative_to_account_median_last_14d",
+  "eligibility_flags": ["has_watermark", "is_repost", "unlabeled_ai", "topic_mismatch"],
+  "diagnostic_rules": [
+    {
+      "id": "HOOK_KILL",
+      "condition": "skip_rate_3s > median_skip_rate_3s * 1.25",
+      "root_cause": "Primo frame o prima frase debole / ritardo sul payoff",
+      "action": "test_hook_variants_ab"
+    },
+    {
+      "id": "LOW_FORWARDABILITY",
+      "condition": "shares_per_reach < median_shares_per_reach * 0.7 AND likes_per_reach >= median",
+      "root_cause": "Contenuto approvabile ma non utile/divertente da inviare in DM",
+      "action": "add_utility_or_tag_trigger"
+    },
+    {
+      "id": "WEAK_DEPTH",
+      "condition": "completion_rate < median_completion_rate * 0.8",
+      "root_cause": "Pacing morto o struttura allungata oltre il payoff",
+      "action": "trim_length_and_add_pattern_interrupt"
+    },
+    {
+      "id": "COLD_START_STALL",
+      "condition": "non_follower_reach_share < 0.5",
+      "root_cause": "Blocco di eleggibilità o segnale debole sul primo campione",
+      "action": "audit_account_status_and_originality"
+    }
+  ],
+  "kill_switch": {
+    "consecutive_failures_to_deprecate": 3,
+    "target_metric": "weighted_retention_and_shares_per_reach"
+  }
+}

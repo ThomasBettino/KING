@@ -1,0 +1,115 @@
+{
+  "schema_version": "2026.1",
+  "note": "Aggiunte nostre a diagnostic_rules.json, che resta com'è. Stessa sintassi. Si spengono tutte con: python3 -m pipelines.diagnose --solo-base",
+  "stages": [
+    "idoneita",
+    "distribuzione",
+    "hook",
+    "ritmo",
+    "payoff",
+    "conflitto",
+    "condivisione"
+  ],
+  "stage_note": "Ordine in cui un video perde pubblico: la causa probabile è il primo passaggio che cede, perché i successivi ne risentono.",
+  "stage_of": {
+    "COLD_START_STALL": "distribuzione",
+    "HOOK_KILL": "hook",
+    "WEAK_DEPTH": "ritmo",
+    "LOW_FORWARDABILITY": "condivisione"
+  },
+  "stage_label": {
+    "idoneita": "video non idoneo alla distribuzione",
+    "distribuzione": "fermo sul primo campione di pubblico",
+    "hook": "hook debole nei primi 2 secondi",
+    "ritmo": "pacing lento",
+    "payoff": "payoff deludente",
+    "conflitto": "manca conflitto o curiosità",
+    "condivisione": "piace ma non si inoltra",
+    "piattaforma": "formato inadatto alla piattaforma",
+    "nicchia": "nicchia fredda"
+  },
+  "diagnostic_rules": [
+    {
+      "id": "LOW_DISTRIBUTION",
+      "stage": "distribuzione",
+      "condition": "reach < median_reach * 0.4 AND skip_rate_3s <= median_skip_rate_3s",
+      "root_cause": "Pochi l'hanno visto, e chi l'ha visto non è scappato: il problema viene prima del video",
+      "action": "audit_account_status_and_originality",
+      "why": "COLD_START_STALL guarda la quota di non follower: su un account nuovo è quasi sempre sopra il 50%, quindi non scatta mai."
+    },
+    {
+      "id": "HOOK_OVER_LIMIT",
+      "stage": "hook",
+      "condition": "skip_rate_3s > limit_skip_rate_3s",
+      "root_cause": "Troppi scorrono via, anche se la media dell'account è altrettanto bassa",
+      "action": "test_hook_variants_ab",
+      "why": "HOOK_KILL è relativa: se la mediana supera l'80%, mediana × 1,25 passa il 100% e la regola non può scattare."
+    },
+    {
+      "id": "WEAK_PAYOFF",
+      "stage": "payoff",
+      "condition": "payoff_loss_per_s > median_payoff_loss_per_s * 1.5 AND completion_rate < median_completion_rate",
+      "root_cause": "Il pubblico arriva al payoff e se ne va mentre lo ascolta",
+      "action": "rewrite_payoff",
+      "why": "WEAK_DEPTH non distingue un corpo lento da un finale debole."
+    },
+    {
+      "id": "NO_CONFLICT",
+      "stage": "conflitto",
+      "condition": "comments_per_reach < median_comments_per_reach * 0.6 AND completion_rate >= median_completion_rate * 0.9",
+      "root_cause": "Guardato fino in fondo ma senza niente da ribattere",
+      "action": "add_conflict_trigger",
+      "why": "Nessuna regola di base guarda i commenti."
+    }
+  ],
+  "playbook": {
+    "test_hook_variants_ab": {
+      "do": "Rifare i primi 2 secondi con un altro pattern del catalogo hook, tutto il resto identico.",
+      "metric": "skip_rate_3s",
+      "direction": "giù",
+      "ratio": 0.85
+    },
+    "add_utility_or_tag_trigger": {
+      "do": "Rendere riconoscibile una persona precisa («quello che divide sempre il conto») e chiudere con un conto da rimandare a qualcuno. Niente «tagga un amico»: Meta lo penalizza.",
+      "metric": "shares_per_reach",
+      "direction": "su",
+      "ratio": 1.3
+    },
+    "trim_length_and_add_pattern_interrupt": {
+      "do": "Togliere il beat in cui crolla la retention o dimezzarlo, e cambiare inquadratura entro 2 secondi da lì.",
+      "metric": "completion_rate",
+      "direction": "su",
+      "ratio": 1.2
+    },
+    "audit_account_status_and_originality": {
+      "do": "Controllare Stato dell'account (Instagram), Controllo account (TikTok), Restrizioni (YouTube Studio), filigrane e doppioni. Non toccare il contenuto finché non è chiarito.",
+      "metric": "reach",
+      "direction": "su",
+      "ratio": 1.5
+    },
+    "rewrite_payoff": {
+      "do": "Dire il numero finale nella prima metà del payoff e tagliare la spiegazione che lo segue.",
+      "metric": "completion_rate",
+      "direction": "su",
+      "ratio": 1.15
+    },
+    "add_conflict_trigger": {
+      "do": "Sostituire la domanda finale con due posizioni entrambe difendibili e mettere un dettaglio discutibile nel corpo.",
+      "metric": "comments_per_reach",
+      "direction": "su",
+      "ratio": 1.4
+    },
+    "adapt_to_platform": {
+      "do": "Su questa piattaforma cambiare durata e primo fotogramma, oppure lasciare lo slot a un altro format.",
+      "metric": "index",
+      "direction": "su",
+      "ratio": 1.2
+    },
+    "change_topic_cluster": {
+      "do": "Restare sul format e cambiare argomento: tre temi della stessa nicchia mai toccati.",
+      "metric": "index",
+      "direction": "su",
+      "ratio": 1.15
+    }
+  }
+}
