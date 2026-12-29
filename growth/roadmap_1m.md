@@ -52,7 +52,7 @@ Non è una previsione: sono 2.000 account simulati con numeri pubblici, quasi tu
 - Volume: 2 video diversi al giorno su 3 piattaforme, 6 post. Ogni piattaforma riceve un hook diverso, quindi ogni settimana prova 42 combinazioni.
 - Decide il kill switch: 3 test persi di fila e il format si chiude, 2 vinti su 3 e raddoppia. Nessun format resta perché piace.
 - Follower: la bio dice in una riga che cosa si trova qui, il commento fissato invita alla puntata dopo, le storie rimandano al Reel del giorno.
-- Soldi: solo il calcolatore, per raccogliere contatti. Vendere prima dei 10.000 follower costa più attenzione di quanto rende.
+- Soldi: il calcolatore raccoglie contatti; dopo 50.000 views in un mese ci entra un link affiliato per voce di spesa. Nei video non si vende niente.
 
 **Allarme:** 540 post usciti e meno di 2.000 follower. Allora si aprono le nicchie di riserva e si rifanno nome, bio e copertine prima di pubblicare altro.
 
@@ -63,7 +63,7 @@ Non è una previsione: sono 2.000 account simulati con numeri pubblici, quasi tu
 - Il format in SCALE prende il terzo slot giornaliero, poi quello del format più debole.
 - Ogni format vincente diventa una serie con un appuntamento: la stessa città ogni lunedì, la lite del venerdì, il conto chiesto nei commenti.
 - I commenti scrivono gli episodi: una città chiesta da 5 persone o un dilemma con 100 voti diventa uno script da solo.
-- Soldi: affiliazioni che tolgono una spesa, il foglio dei conti, i primi sponsor a pacchetti di tre video.
+- Soldi: il foglio dei conti ai contatti raccolti, affiliazioni su più voci di spesa, i primi sponsor a pacchetti di tre video.
 
 **Allarme:** 2.700 post e meno di 20.000 follower. Allora si taglia il format più debole anche se non è ancora chiuso.
 

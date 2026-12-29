@@ -76,7 +76,9 @@ nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .gate div:first-child { display: flex; gap: 12px; justify-content: space-between; }
 .gate b { flex: none; }
 .track { height: 6px; border-radius: 3px; background: var(--line); margin-top: 8px; }
+.track { position: relative; }
 .track i { display: block; height: 100%; border-radius: 3px; background: var(--good); }
+.track u { position: absolute; top: -4px; height: 14px; border-left: 2px solid var(--ink); }
 .lever { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--line); }
 .beam { display: flex; align-items: center; gap: 9px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .beam i { height: 18px; min-width: 2px; border-radius: 0 4px 4px 0; background: light-dark(#a3a6ad, #747985); }
@@ -88,7 +90,7 @@ nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .agent h3 { font: 400 21px/1.2 Anton, Impact, sans-serif; }
 .kpi b { display: flex; font-size: 21px; line-height: 1.25; }
 .kpi span { display: block; font-size: 13.5px; }
-.did { margin-top: 12px; font-size: 14.5px; }
+.did { margin-top: 12px; font-size: 14.5px; overflow-wrap: anywhere; }
 
 /* coda */
 .days { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-bottom: 26px; }
@@ -157,7 +159,8 @@ footer p + p { margin-top: 10px; }
   .posts { gap: 18px 10px; } .test { padding: 8px 7px; } .test span { display: none; } .test { min-height: 44px; }
   .lever { grid-template-columns: 1fr; } .race > div { grid-template-columns: 130px 1fr; }
   .stack thead { display: none; } .stack tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--line); } .stack td { border: 0; padding: 2px 0; text-align: left; }
-  .stack td::before { content: attr(data-l) " "; color: var(--muted); font-size: 13.5px; }
+  #quality tr { grid-template-columns: repeat(3, 1fr); } #quality td:first-child { grid-column: 1 / -1; font-weight: 600; } #quality td + td::before { display: block; }
+  .stack td::before { content: attr(data-l) " "; color: var(--muted); font-size: 13.5px; } #quality td:first-child::before { content: none; }
 }
 @media (pointer: coarse) { .cmd { padding-block: 9px; } }
 @media print { nav { position: static; } }
@@ -184,7 +187,7 @@ footer p + p { margin-top: 10px; }
 </div></header>
 
 <nav aria-label="Sezioni"><div>
-  <a href="#tocca">Tocca a te</a><a href="#leve">Fase e leve</a><a href="#agenti">Agenti</a><a href="#coda">Coda</a><a href="#esperimenti">Esperimenti</a><a href="#retention">Retention</a><a href="#calendario">Calendario</a><a href="#soldi">Soldi</a>
+  <a href="#tocca">Tocca a te</a><a href="#obiettivo">Obiettivo</a><a href="#leve">Fase e leve</a><a href="#agenti">Agenti</a><a href="#coda">Coda</a><a href="#esperimenti">Esperimenti</a><a href="#retention">Retention</a><a href="#calendario">Calendario</a><a href="#soldi">Soldi</a>
 </div></nav>
 
 <section id="tocca" class="band amber"><div class="wrap">
@@ -192,38 +195,43 @@ footer p + p { margin-top: 10px; }
   <ol id="todo"></ol>
 </div></section>
 
-<section id="leve" class="band"><div class="wrap two">
+<section id="obiettivo" class="band"><div class="wrap">
+  <div class="head"><h2 id="h-okr"></h2><p id="p-okr"></p></div>
+  <div class="two"><div id="counts"></div><div class="scroll"><table class="stack" id="quality"></table></div></div>
+</div></section>
+
+<section id="leve" class="band" style="background:var(--panel)"><div class="wrap two">
   <div><div class="head"><h2 id="h-phase"></h2></div><div id="gates"></div><div id="later"></div></div>
   <div><div class="head"><h2>Quale leva porta al milione</h2><p>Probabilità di arrivarci entro 24 mesi. Accanto, quella entro 12 e 36.</p></div><div id="levers"></div></div>
 </div></section>
 
-<section id="agenti" class="band" style="background:var(--panel)"><div class="wrap">
+<section id="agenti" class="band"><div class="wrap">
   <div class="head"><h2 id="h-agents"></h2><p id="p-agents"></p></div>
   <div id="agents"></div>
 </div></section>
 
-<section id="coda" class="band"><div class="wrap">
+<section id="coda" class="band" style="background:var(--panel)"><div class="wrap">
   <div class="head"><h2 id="h-queue"></h2><p id="p-queue"></p></div>
   <div class="days" id="days"></div>
   <div class="key" id="queuekey"></div>
   <div id="line"></div>
 </div></section>
 
-<section id="esperimenti" class="band" style="background:var(--panel)"><div class="wrap">
+<section id="esperimenti" class="band"><div class="wrap">
   <div class="head"><h2 id="h-tests"></h2><p id="p-tests"></p></div>
   <div id="lanes"></div>
-  <div class="two" style="margin-top:26px;align-items:start"><div class="box" id="test" style="background:var(--bg)"></div><div id="race"></div></div>
+  <div class="two" style="margin-top:26px;align-items:start"><div class="box" id="test"></div><div id="race"></div></div>
 </div></section>
 
-<section id="retention" class="band"><div class="wrap">
+<section id="retention" class="band" style="background:var(--panel)"><div class="wrap">
   <div class="head"><h2>Il secondo in cui se ne vanno</h2><p id="p-curve"></p></div>
   <div class="pick"><label for="post">Video</label><select id="post"></select><span id="causes" class="small muted"></span></div>
   <div class="curve"><div><svg id="curve" class="plot" tabindex="0" role="img"></svg></div><div id="readout"></div></div>
 </div></section>
 
-<section id="calendario" class="band" style="background:var(--panel)"><div class="wrap" id="months"></div></section>
+<section id="calendario" class="band"><div class="wrap" id="months"></div></section>
 
-<section id="soldi" class="band"><div class="wrap">
+<section id="soldi" class="band" style="background:var(--panel)"><div class="wrap">
   <div class="head"><h2 id="h-money"></h2><p>Un'offerta si apre quando tutti i suoi cancelli passano con dati veri: prima l'attenzione, poi la vendita.</p></div>
   <table class="stack" id="offers"></table>
 </div></section>
@@ -252,7 +260,7 @@ const icon = name => s("svg", {class: "i", "aria-hidden": "true"}, s("use", {hre
 const num = (v, d = 0) => v.toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: "always"});
 const pct = v => num(v * 100, v > 0 && v < .1 ? 1 : 0) + "%";
 const short = v => v >= 1e6 ? num(v / 1e6, v < 1e7 && v % 1e6 ? 1 : 0) + " mln" : v >= 1e4 ? num(v / 1e3) + " mila" : num(v);
-const day = (iso, o) => new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("it-IT", o);
+const day = (iso, o) => new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("it-IT", o).replace(/^1 (?=[a-z])/, "1° ");
 const small = {weekday: "short", day: "numeric", month: "short"};
 const big = t => t[0].toUpperCase() + t.slice(1);
 const one = (n, a, b) => `${num(n)} ${n === 1 ? a : b}`;
@@ -348,6 +356,16 @@ $("figures").append(
 // --- tocca a te
 $("h-todo").textContent = D.todo.length ? `Tocca a te: ${one(D.todo.length, "cosa", "cose")}` : "Niente in attesa di te";
 $("todo").append(...D.todo.map(t => h("li", {}, rich(t))));
+
+// --- obiettivo a 30 giorni
+const O = D.okr, signs = {raggiunto: ["ok", "ok"], "in linea": ["ok", "ok"], indietro: ["low", "low"], "non ancora": ["none", "draft"], "da misurare": ["none", "draft"]};
+$("h-okr").textContent = `Obiettivo al ${day(O.last, {day: "numeric", month: "long"})}`;
+$("p-okr").textContent = O.gone > 0 ? `È passato il ${pct(O.gone)} del tempo. La tacca segna dove si dovrebbe essere oggi.` : `Si comincia il ${day(O.first, {day: "numeric", month: "long"})}. Che cosa succede se non ci si arriva è già scritto in growth/goals.md.`;
+$("counts").append(...O.counts.map(x => h("div", {class: "gate"}, h("div", {}, h("span", {}, big(x.name)), h("b", {class: "state " + signs[x.state][0]}, icon(signs[x.state][1]), num(x.target) + x.unit)), h("div", {class: "small muted"}, x.value == null ? "oggi: da misurare" : `oggi: ${num(x.value)}${x.unit}, ${x.state}`),
+  x.value != null && h("div", {class: "track"}, h("i", {style: `width:${Math.min(100, 100 * x.value / x.target)}%`}), x.pace > 0 && h("u", {style: `left:${100 * x.pace / x.target}%`})))));
+const shares = (v, d) => (100 * v).toLocaleString("it-IT", {minimumFractionDigits: d, maximumFractionDigits: d}) + "%";
+$("quality").append(...grid(["Mediana a 14 giorni", ...Object.values(D.platforms).map(p => p.split(" ")[0])], O.quality.map(q => [big(q.name), ...Object.values(q.cells).map(x => [
+  h(x.ok == null ? "span" : "b", {class: "state " + (x.ok == null ? "none" : x.ok ? "ok" : "low"), style: "white-space:nowrap"}, icon(x.ok == null ? "draft" : x.ok ? "ok" : "low"), x.value == null ? "n.d." : shares(x.value, q.decimals)), h("div", {class: "small muted"}, `${q.low ? "al massimo" : "almeno"} ${shares(x.target, q.decimals)}`)])])));
 
 // --- cancelli e leve
 $("h-phase").textContent = `Per uscire dalla fase ${phase.id}`;

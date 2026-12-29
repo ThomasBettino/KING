@@ -1,4 +1,4 @@
-"""Un comando solo: Scout → Architect → Factory → Distributor → Community → Critic → Monetization, poi roadmap e dashboard.
+"""Un comando solo: Scout → Architect → Factory → Distributor → Community → Critic → Monetization, poi roadmap, pagine e dashboard.
 
     python3 -m agents                       giro completo, non pubblica niente
     python3 -m agents --senza-video         salta la produzione dei video mancanti
@@ -16,6 +16,7 @@ import sys
 from agents import cycle
 from apps import calculator, dashboard
 from pipelines import common as c
+from pipelines import pages
 from tools import projection
 
 
@@ -45,6 +46,7 @@ def main(argv=None) -> int:
     state = cycle.run(only, args.giorno and c.parse_day(args.giorno).isoformat(), not args.senza_video, lambda text: print(text, flush=True))
     found, phases = projection.report(), projection.phases()
     projection.write(found, phases)
+    pages.write()
     page = dashboard.build(state, found, phases)
     calculator.build()
 

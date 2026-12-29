@@ -16,7 +16,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from agents import cycle, monetization
-from growth.analytics import business, followers, retention_drop
+from growth.analytics import business, followers, okr, retention_drop
 from pipelines import common as c
 from pipelines import diagnose, kill_switch
 from pipelines.autoposter import post_queue, scheduler
@@ -131,7 +131,7 @@ def collect(state: dict, found: dict, phases: dict, real: bool) -> dict:
     scripts, queue = c.load_scripts(), post_queue.load()
     agents = [{"id": a.id, "name": a.name, "job": a.job, **state["agents"].get(a.id, {"outcome": "mai", "kpis": [], "done": [], "human": [], "seconds": None, "at": "", "mock": False})} for a in cycle.ORDER]
     return {
-        "at": c.now().isoformat(), "live": scheduler.is_live(), "real": real, "goal": phases["goal"], "phase": phases["current"], "phases": phases["phases"], "road": road(found), "agents": agents, "runs": len(state["runs"]),
+        "at": c.now().isoformat(), "live": scheduler.is_live(), "real": real, "goal": phases["goal"], "phase": phases["current"], "phases": phases["phases"], "okr": okr.progress(), "road": road(found), "agents": agents, "runs": len(state["runs"]),
         "todo": cycle.todo(state, [a.id for a in cycle.ORDER]), "queue": queue_days(queue, scripts), "experiments": experiments(), "curves": curves("REAL" if c.P.metrics_real.exists() else "MOCK_ONLY", scripts), "months": months(),
         "offers": monetization.offers(monetization.measures()), "written": len([s for s in scripts if not s.endswith("T")]), "formats": c.FORMATS, "platforms": c.PLATFORM_NAMES,
     }  # fmt: skip

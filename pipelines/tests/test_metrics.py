@@ -5,7 +5,7 @@ import contextlib
 import csv
 import io
 
-from growth.analytics import compare_median, fetch_metrics, import_metrics, retention_drop
+from growth.analytics import business, compare_median, fetch_metrics, import_metrics, okr, retention_drop
 from pipelines import common as c
 from pipelines.autoposter import post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
@@ -191,3 +191,32 @@ class Drop(Sandbox):
         wanted = beats[3]
         middle = (wanted["start"] + wanted["end"]) / 2 * 1.2
         self.assertEqual(retention_drop.beat_for(row, script, middle)["voice"], wanted["voice"], "il video vero dura il 20% in più: i secondi si riscalano")
+
+
+class Goals(Sandbox):
+    """goals.md dice le stesse soglie che usano diagnosi e kill switch, e il passo si misura solo sui dati veri."""
+
+    now = "2027-01-16T10:00:00"
+
+    def test_tabelle_allineate_alle_soglie(self):
+        text = c.P.goals.read_text(encoding="utf-8")
+        for name, body in okr.tables().items():
+            self.assertIn(body, text, f"tabella «{name}» vecchia: python3 growth/analytics/okr.py --scrivi")
+
+    def test_senza_dati_niente_e_zero(self):
+        found = okr.progress()
+        self.assertEqual({x["state"] for x in found["counts"]}, {"da misurare"})
+        self.assertEqual({cell["ok"] for q in found["quality"] for cell in q["cells"].values()}, {None})
+
+    def test_passo_a_meta_mese(self):
+        rows = [import_metrics.normalise({**ROW, "post_id": f"2027-01-0{d}_{p}_{sid}_A", "platform": p, "content_id": sid, "published_at": f"2027-01-0{d}T12:00:00", "captured_at": "2027-01-15T12:00:00", "views": views}) for d, p, sid, views in ((1, "tiktok", "CR-002T", 60_000), (1, "youtube", "CR-002", 70_000), (2, "youtube", "QR-001", 900))]
+        before = import_metrics.normalise({**ROW, "post_id": "2026-12-30_tiktok_SM-001_A", "published_at": "2026-12-30T12:00:00", "captured_at": "2027-01-15T12:00:00", "views": 500_000})
+        import_metrics.add_real([*rows, before])
+        business.record("calcolatore", "2027-01-05", clicks=300, leads=10)
+        business.record("calcolatore", "2026-12-20", leads=500)
+        found = okr.progress()
+        self.assertEqual(found["gone"], 0.5)
+        self.assertEqual({x["name"]: (x["value"], x["state"]) for x in found["counts"]}, {
+            "video diversi pubblicati": (2, "indietro"), "post pubblicati": (3, "indietro"), "views": (130_900, "in linea"), "views del post migliore": (70_000, "raggiunto"),
+            "clic sul calcolatore": (300, "raggiunto"), "contatti": (10, "indietro"), "incassi": (0, "indietro"),
+        })  # fmt: skip

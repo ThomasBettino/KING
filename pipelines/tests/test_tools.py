@@ -226,6 +226,10 @@ class Projection(Sandbox):
         self.assertTrue(state["phases"][0]["open"], state["phases"][0]["gates"])
         self.assertEqual(state["current"], 2)
         self.assertEqual(state["measured"]["revenue_per_1000_views"], 0.1)
+        page = projection.tables(projection.report(runs=100), state)["cancelli"]
+        self.assertIn("| 12.000 | aperto |", page)
+        self.assertIn("| nella dashboard | aperto |", page, "views e incassi nostri non finiscono nella roadmap, che è pubblica")
+        self.assertNotIn("| 20.000 | aperto |", page)
 
     def test_allarme_se_dopo_540_post_i_follower_sono_pochi(self):
         measured = {**projection.progress(), "posts": 540, "followers": 900}

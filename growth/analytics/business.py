@@ -52,13 +52,14 @@ def record(source: str, day: str | None = None, **counts) -> None:
         writer.writerows({**r, **{k: f"{r[k]:g}" for k in COUNTS}} for r in sorted(rows, key=lambda r: (r["date"], r["source"])))
 
 
-def totals(days: int | None = None) -> dict | None:
-    """Somme di sempre, o degli ultimi `days` giorni. None se il registro non c'è ancora."""
+def totals(days: int | None = None, first: str = "", last: str = "9999") -> dict | None:
+    """Somme di sempre, degli ultimi `days` giorni, o fra due date comprese. None se il registro non c'è ancora."""
     rows = history()
     if not rows:
         return None
-    first = (c.now().date() - timedelta(days=days)).isoformat() if days else ""
-    return {k: round(sum(r[k] for r in rows if r["date"] > first), 2) for k in COUNTS}
+    if days:
+        first = (c.now().date() - timedelta(days=days - 1)).isoformat()
+    return {k: round(sum(r[k] for r in rows if first <= r["date"] <= last), 2) for k in COUNTS}
 
 
 def main(argv=None) -> int:

@@ -1,0 +1,137 @@
+{
+  "schema_version": "2026.1",
+  "note": "Voti da 1 a 10 dati a mano: sono un giudizio motivato, non una misura. Ogni voto ha una riga che dice perché; dato quando poggia su una fonte in sources.md o su una misura nostra, giudizio quando no. Saturazione è a rovescio: 10 vuol dire molto spazio libero. Dopo aver cambiato un voto: python3 growth/market_intel/score_niches.py --scrivi",
+  "criteria": [
+    {"id": "hook", "name": "Hook", "weight": 20, "why": "La prima selezione avviene qui: chi scorre via non lascia nessun altro segnale."},
+    {"id": "retention", "name": "Retention e loop", "weight": 20, "why": "È il 60% della misura che decide se un format vive."},
+    {"id": "comments", "name": "Commenti intelligenti", "weight": 20, "why": "Tengono vivo il post nelle ore dopo e scrivono gli script successivi."},
+    {"id": "ease", "name": "Facilità di produzione", "weight": 10, "why": "Con la fabbrica automatica quasi tutto è facile: distingue poco."},
+    {"id": "money", "name": "Monetizzazione", "weight": 20, "why": "In Italia le piattaforme non pagano: conta che cosa si può vendere accanto."},
+    {"id": "space", "name": "Spazio libero", "weight": 10, "why": "La saturazione si può battere con un format nuovo, per questo pesa meno."}
+  ],
+  "niches": [
+    {
+      "id": "soldi_lavoro", "name": "Soldi e lavoro in Italia", "format": "QR", "gate": "ok", "gate_note": "Solo conti e prezzi, mai consigli di investimento: quelli li vigila Consob.",
+      "scores": {"hook": 9, "retention": 8, "comments": 8, "ease": 8, "money": 9, "space": 5},
+      "why": {
+        "hook": ["giudizio", "Una cifra che uno riconosce come propria ferma il pollice: affitto, busta paga, pieno."],
+        "retention": ["giudizio", "Un saldo che scende lascia aperta una domanda sola, «quanto resta», fino all'ultimo secondo."],
+        "comments": ["giudizio", "Ognuno ha il suo conto e pensa che quello del video sia sbagliato."],
+        "ease": ["dato", "Tutto da numeri pubblici: 6 video al giorno prodotti in 3 minuti di calcolo."],
+        "money": ["dato", "È l'unica nicchia con affiliazioni utili a chi guarda: 26-36 € a contatto su luce, conto, assicurazione (fonte debole)."],
+        "space": ["giudizio", "Molti creator di finanza già affermati. Il conto che scende a schermo sembra libero, ma da qui non ho potuto aprire i profili per controllare."]
+      }
+    },
+    {
+      "id": "dilemmi_soldi", "name": "Dilemmi di soldi", "format": "CR", "gate": "ok", "gate_note": "Niente nomi né casi riconoscibili. I biglietti della lotteria solo su Instagram e YouTube.",
+      "scores": {"hook": 8, "retention": 8, "comments": 10, "ease": 9, "money": 6, "space": 6},
+      "why": {
+        "hook": ["giudizio", "Si entra a lite iniziata: bastano due battute per avere un'opinione."],
+        "retention": ["giudizio", "Un colpo di scena a metà ribalta chi aveva già scelto."],
+        "comments": ["giudizio", "È il solo format in cui il commento è il contenuto: ci si schiera, si racconta la propria regola."],
+        "ease": ["giudizio", "Due carte, due voci, nessuna ripresa e pochissimi dati da verificare."],
+        "money": ["giudizio", "Vende poco direttamente; regge prodotti propri e sponsor leggeri."],
+        "space": ["giudizio", "Le storie di coppia abbondano, quelle con un conto o una legge in fondo sono poche."]
+      }
+    },
+    {
+      "id": "statistica_sociale", "name": "Statistica sociale", "format": "SM", "gate": "ok", "gate_note": "Solo dati aggregati con fonte; mai su salute o gruppi deboli.",
+      "scores": {"hook": 9, "retention": 9, "comments": 7, "ease": 8, "money": 6, "space": 8},
+      "why": {
+        "hook": ["giudizio", "«Su 1.000 persone» più un colore: si capisce senza audio in meno di un secondo."],
+        "retention": ["giudizio", "Si sceglie un puntino e si resta per vedere se sopravvive; il finale si riaggancia all'inizio."],
+        "comments": ["giudizio", "Si commenta per dire da che parte si è finiti, meno per litigare."],
+        "ease": ["giudizio", "Grafica generata; il lavoro è trovare la fonte giusta."],
+        "money": ["giudizio", "Serve a far crescere il canale, rende di riflesso sulle offerte delle altre due."],
+        "space": ["giudizio", "Non ho trovato in italiano chi racconti un dato come una selezione in diretta: lo confermerà o smentirà il radar."]
+      }
+    },
+    {
+      "id": "azzardo_smontato", "name": "Matematica dell'azzardo", "format": "", "gate": "fuori", "gate_note": "TikTok toglie dal Per te i contenuti su giochi e lotterie, anche se li criticano; la pubblicità di scommesse in Italia è vietata.",
+      "scores": {"hook": 9, "retention": 9, "comments": 8, "ease": 9, "money": 3, "space": 8},
+      "why": {
+        "hook": ["giudizio", "«Quante volte devi giocare per vincere»: curiosità immediata."],
+        "retention": ["giudizio", "Una simulazione che va avanti fino alla vincita non si interrompe."],
+        "comments": ["giudizio", "Chi gioca difende il proprio metodo."],
+        "ease": ["giudizio", "È tutta simulazione."],
+        "money": ["dato", "Le uniche affiliazioni ricche sono illegali."],
+        "space": ["giudizio", "Pochi la fanno, proprio per il divieto."]
+      }
+    },
+    {
+      "id": "calcio", "name": "Calcio in numeri", "format": "", "gate": "rischio", "gate_note": "Immagini e loghi hanno un proprietario; le affiliazioni con le scommesse sono vietate.",
+      "scores": {"hook": 8, "retention": 6, "comments": 10, "ease": 5, "money": 5, "space": 2},
+      "why": {
+        "hook": ["giudizio", "Un nome famoso basta."],
+        "retention": ["giudizio", "Senza le immagini della partita la tensione cala."],
+        "comments": ["giudizio", "Il tifo litiga da solo."],
+        "ease": ["giudizio", "Va inseguita la cronaca, ogni giorno, e senza filmati propri."],
+        "money": ["dato", "Resta solo lo sponsor: le scommesse sono fuori legge."],
+        "space": ["giudizio", "Fra le più affollate in Italia."]
+      }
+    },
+    {
+      "id": "ai_tool", "name": "Strumenti di intelligenza artificiale", "format": "", "gate": "ok", "gate_note": "Riserva numero uno.",
+      "scores": {"hook": 7, "retention": 6, "comments": 6, "ease": 6, "money": 8, "space": 2},
+      "why": {
+        "hook": ["giudizio", "Funziona quando mostra un risultato, ma ormai li mostrano tutti."],
+        "retention": ["giudizio", "Una volta capito il trucco si va via."],
+        "comments": ["giudizio", "«Come si chiama?» e poco altro."],
+        "ease": ["giudizio", "Ogni strumento va provato e registrato, e invecchia in un mese."],
+        "money": ["giudizio", "Affiliazioni ricorrenti sui software."],
+        "space": ["giudizio", "Satura in tutte le lingue."]
+      }
+    },
+    {
+      "id": "quiz_illusioni", "name": "Quiz visivi e illusioni", "format": "", "gate": "ok", "gate_note": "Riserva numero due.",
+      "scores": {"hook": 8, "retention": 7, "comments": 8, "ease": 9, "money": 2, "space": 3},
+      "why": {
+        "hook": ["giudizio", "«Lo vedi?» funziona in ogni lingua."],
+        "retention": ["giudizio", "Si resta per la soluzione, poi il video è finito."],
+        "comments": ["giudizio", "Ognuno scrive la propria risposta."],
+        "ease": ["giudizio", "Si genera a ripetizione."],
+        "money": ["giudizio", "Pubblico generico: non c'è niente da vendergli."],
+        "space": ["giudizio", "Migliaia di canali identici, e YouTube penalizza proprio quelli."]
+      }
+    },
+    {
+      "id": "true_crime", "name": "Cronaca nera", "format": "", "gate": "rischio", "gate_note": "Persone reali, famiglie, diffamazione; limiti di età e di pubblicità.",
+      "scores": {"hook": 8, "retention": 8, "comments": 7, "ease": 3, "money": 4, "space": 3},
+      "why": {
+        "hook": ["giudizio", "Un mistero apre da solo."],
+        "retention": ["giudizio", "La storia tiene, ma rende di più lunga."],
+        "comments": ["giudizio", "Teorie, a volte contro persone vere."],
+        "ease": ["giudizio", "Ogni caso chiede ore di verifica."],
+        "money": ["giudizio", "Gli inserzionisti la evitano."],
+        "space": ["giudizio", "Podcast e canali già affermati."]
+      }
+    },
+    {
+      "id": "satisfying", "name": "Video rilassanti e di lavorazioni", "format": "", "gate": "ok", "gate_note": "Con immagini di altri diventa contenuto riutilizzato.",
+      "scores": {"hook": 7, "retention": 9, "comments": 4, "ease": 7, "money": 2, "space": 2},
+      "why": {
+        "hook": ["giudizio", "Il gesto ipnotizza, la prima immagine è tutto."],
+        "retention": ["giudizio", "Loop perfetto per natura."],
+        "comments": ["giudizio", "Si guarda in silenzio."],
+        "ease": ["giudizio", "Facile da ripetere, solo se si gira il materiale."],
+        "money": ["giudizio", "Un pubblico mondiale che non compra niente."],
+        "space": ["giudizio", "Satura e piena di copie."]
+      }
+    }
+  ],
+  "earnings": {
+    "note": "Euro ogni 100.000 views, prima delle tasse. Clic sul link e conversioni sono ipotesi; il valore per contatto viene da una fonte debole. Le piattaforme valgono zero per tutte: TikTok non paga le views in Italia, YouTube solo sopra 1.000 iscritti e 10 milioni di views in 90 giorni.",
+    "cpa_eur": [26, 36],
+    "rows": {
+      "soldi_lavoro": {"ctr": [0.0008, 0.0015], "cvr": [0.03, 0.05], "with": "luce e gas, conto, sim, assicurazione"},
+      "dilemmi_soldi": {"ctr": [0.0003, 0.0008], "cvr": [0.02, 0.04], "with": "gli stessi link, ma chi guarda pensa alla lite"},
+      "statistica_sociale": {"ctr": [0.0003, 0.0008], "cvr": [0.02, 0.04], "with": "gli stessi link, ma il tema porta altrove"},
+      "ai_tool": {"eur": [10, 120], "with": "abbonamenti software, forbice larga perché non ho trovato dati italiani"},
+      "azzardo_smontato": {"eur": [0, 0], "with": "affiliazioni vietate"},
+      "calcio": {"eur": [0, 0], "with": "affiliazioni con le scommesse vietate, resta lo sponsor"},
+      "quiz_illusioni": {"eur": [0, 5], "with": "nessun prodotto adatto trovato"},
+      "true_crime": {"eur": [0, 10], "with": "libri e podcast, commissioni piccole"},
+      "satisfying": {"eur": [0, 5], "with": "nessun prodotto adatto trovato"}
+    }
+  }
+}

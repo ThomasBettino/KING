@@ -165,6 +165,9 @@ def report(runs: int = RUNS) -> dict:
     }  # fmt: skip
 
 
+PRIVATE = {"median_views", "follows_per_1000_views", "revenue_30d", "revenue_per_1000_views"}  # la roadmap finisce su GitHub, che è pubblico
+
+
 def tables(found: dict, state: dict) -> dict:
     """Blocchi markdown per la roadmap."""
 
@@ -177,10 +180,13 @@ def tables(found: dict, state: dict) -> dict:
     need = found["views_per_post_needed"]
     text = f"Base: {origin}. Per arrivare a 1.000.000 servono circa {c.num_it(found['views_needed'] / 1e6)} milioni di views, cioè una media di {c.num_it(need['24'])} views a post se si vuole farcela in 24 mesi, {c.num_it(need['36'])} in 36."
 
-    def shown(value):
-        return "da misurare" if value is None else c.num_it(value, 0 if value >= 100 or value == int(value) else 2)
+    def shown(gate):
+        value = gate["value"]
+        if value is None:
+            return "da misurare"
+        return "nella dashboard" if gate["metric"] in PRIVATE else c.num_it(value, 0 if value >= 100 or value == int(value) else 2)
 
-    gates = c.md_table(["Fase", "Cancello", "Serve", "Oggi", ""], [[f"{p['id']}. {p['name']}", g["label"], c.num_it(g["min"], 0 if g["min"] >= 100 or g["metric"] == "formats_in_scale" else 1), shown(g["value"]), "aperto" if g["open"] else "chiuso"] for p in state["phases"] for g in p["gates"]])
+    gates = c.md_table(["Fase", "Cancello", "Serve", "Oggi", ""], [[f"{p['id']}. {p['name']}", g["label"], c.num_it(g["min"], 0 if g["min"] >= 100 or g["metric"] == "formats_in_scale" else 1), shown(g), "aperto" if g["open"] else "chiuso"] for p in state["phases"] for g in p["gates"]])
     return {"proiezione": f"{text}\n\n{levers}", "cancelli": gates}
 
 

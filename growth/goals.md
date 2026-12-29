@@ -1,0 +1,103 @@
+# Obiettivo a 30 giorni, 1-30 gennaio 2027
+
+**Sapere con numeri nostri quale dei tre format merita il raddoppio, e raccogliere i primi 80 contatti di proprietà.**
+
+I follower qui non compaiono: a 30 giorni dipendono da uno o due video fortunati e non dicono che cosa fare il giorno dopo. Il conto verso il milione sta in [roadmap_1m.md](roadmap_1m.md).
+
+Le tre tabelle le scrive `growth/analytics/okr.py --scrivi` a partire da `growth/thresholds.json`, che è l'unica fonte delle soglie: la leggono anche la diagnosi e il kill switch.
+
+## I risultati chiave
+
+<!-- AUTO:obiettivi -->
+| Risultato chiave | Entro il 30 gennaio | A metà mese |
+|---|---|---|
+| Video diversi pubblicati | 60 | 30 |
+| Post pubblicati | 180 | 90 |
+| Views | 250.000 | 125.000 |
+| Views del post migliore | 50.000 |  |
+| Clic sul calcolatore | 250 | 125 |
+| Contatti | 80 | 40 |
+| Incassi | 100 € | 50 € |
+<!-- /AUTO:obiettivi -->
+
+Ogni giorno escono 2 video diversi su 3 piattaforme, quindi 6 post, più 3 storie. Dal 18 gennaio c'è un terzo video, ma solo se un format è in `SCALE`.
+
+Come sta in piedi il conto dei soldi, che è un'ipotesi: un clic ogni 1.000 views, un contatto ogni tre clic, tre o quattro affiliazioni da 26-36 € dai link dentro il calcolatore. Dalle piattaforme sono previsti zero euro: TikTok non paga le views in Italia, YouTube chiede 1.000 iscritti e 10 milioni di views in 90 giorni, che dal 1° febbraio diventano 20.
+
+## Le soglie per piattaforma
+
+<!-- AUTO:soglie -->
+| Mediana a 14 giorni | TikTok | Instagram Reels | YouTube Shorts |
+|---|---|---|---|
+| Scorrono via nei primi 3 secondi | al massimo 35%, allarme sopra 55% | al massimo 50%, allarme sopra 67% | al massimo 30%, allarme sopra 50% |
+| Quota di video guardata | almeno 60%, allarme sotto 40% | almeno 50%, allarme sotto 30% | almeno 75%, allarme sotto 50% |
+| Arrivano alla fine | almeno 30%, allarme sotto 15% | almeno 25%, allarme sotto 12% | almeno 45%, allarme sotto 25% |
+| Commenti per persona raggiunta | almeno 0,30%, allarme sotto 0,07% | almeno 0,25%, allarme sotto 0,06% | almeno 0,15%, allarme sotto 0,04% |
+| Condivisioni per persona raggiunta | almeno 0,80%, allarme sotto 0,30% | almeno 0,80%, allarme sotto 0,30% | almeno 0,30%, allarme sotto 0,10% |
+<!-- /AUTO:soglie -->
+
+Quanto sono solide:
+
+- **Hook.** Instagram e YouTube si appoggiano a medie pubbliche: 65,5% di scorrimento sugli account da 1.000 a 5.000 follower, 50% di «visto» medio sugli Shorts. Per TikTok non ho trovato un dato affidabile: è un'ipotesi.
+- **Condivisioni e commenti.** Su TikTok l'obiettivo delle condivisioni sta fra il 25% e il 10% migliore del campione pubblico in `market_intel/benchmarks.json`, quello dei commenti appena sotto il 25% migliore. Su Instagram e YouTube le condivisioni sono un'ipotesi.
+- **Quota guardata e arrivo alla fine.** Ipotesi: le fonti si contraddicono, dal 18% al 65% per la stessa misura.
+- **Salvataggi.** Si registrano ma non hanno una soglia: nessuna fonte regge. La si fissa sui primi 30 post nostri.
+
+Sopra o sotto l'allarme il difetto è certo e la diagnosi lo segnala da sola, anche se tutto l'account va male uguale. Gli obiettivi si possono correggere una volta sola, il 14 gennaio, con una riga nel registro dei test.
+
+## Quando si chiude e quando si raddoppia
+
+L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, ognuna divisa per la mediana dell'account negli ultimi 14 giorni. Uno è la media nostra. Un test è un format per una settimana, circa 4 video e 12 post; si legge 72 ore dopo l'ultimo.
+
+<!-- AUTO:esiti -->
+| Esito di un test | Quando | Che cosa succede |
+|---|---|---|
+| KILL | indice sotto 0,85, oppure quota guardata sotto il limite su 2 piattaforme | 3 di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore |
+| ITERATE | indice fra 0,85 e 1,15 | si cambia una variabile sola e si riprova; 5 test senza un WIN chiudono comunque il format |
+| WIN | indice da 1,15 in su | 2 negli ultimi 3 portano il format in `SCALE`: prende il terzo video al giorno |
+| INSUFFICIENT | meno di 3 post, di 1.000 persone raggiunte o di 2 piattaforme | non conta e non azzera la serie |
+<!-- /AUTO:esiti -->
+
+**Quanto sbaglia.** Simulato 3.000 volte con le views sparse come nei dati pubblici:
+
+| Un format le cui condivisioni valgono, rispetto alla media | viene chiuso dopo 3 test | è in `SCALE` al quinto |
+|---|---|---|
+| 0,60 volte | 87,7% | 0% |
+| 0,75 volte | 41,0% | 0% |
+| 1,00, cioè nella media | 0,5% | 4,1% |
+| 1,30 volte | 0% | 53,5% |
+| 1,50 volte | 0% | 86,8% |
+
+Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre test: per questo esiste il limite dei cinque senza vittorie. Si rifà con `python3 -m pipelines.kill_switch --simula`.
+
+## Settimana per settimana
+
+| Giorni | Che cosa si prova | Che cosa si decide |
+|---|---|---|
+| 1-7 | I tre format così come sono, con tre famiglie di hook a rotazione. Il calcolatore è in bio | Il 10 gennaio, primo verdetto e mediana dell'account |
+| 8-13 | Una variabile per format: durata dei cali, partenza, posizione del colpo di scena | Il 14, unica revisione degli obiettivi. Il 16, secondo verdetto |
+| 14-19 | Ordine dei cali, vicinanza del dato, chi parla per primo | Il 18, terzo video al giorno se c'è un format in `SCALE`. Il 22, terzo verdetto: qui un format può chiudere |
+| 20-25 | Domanda finale, loop, tipo di payoff | Il 28, quarto verdetto |
+| 26-31 | Durata totale, numero di passaggi, verdetto o finale aperto | Il 3 febbraio, quinto verdetto. Febbraio si costruisce sulla classifica |
+
+## Se va male, che cosa succede
+
+Deciso adesso, prima di vedere i numeri:
+
+- **Nessun WIN entro il 22 gennaio.** Entrano le due nicchie di riserva, strumenti di intelligenza artificiale e quiz visivi, al posto del format ultimo in classifica.
+- **Scorrimento sopra l'allarme su tutte e tre le piattaforme per due test di fila.** Non è il format, sono i primi due secondi: si rifanno hook, primo fotogramma e copertine prima di toccare altro.
+- **Meno di 48 video usciti.** Il collo di bottiglia è la scrittura. Si scende a un video al giorno: meglio uno finito che due tirati via.
+- **Meno di 100 clic.** Il problema è la bio o il calcolatore, non i video: si cambia la riga in bio e si rimisura per una settimana.
+
+**Il rischio più grande** è che la voce sintetica e la grafica sempre uguale facciano scorrere via al primo secondo. Si vede già il 10 gennaio dalla prima riga delle soglie, e la contromossa è pronta: la fabbrica accetta una voce umana registrata al posto di quella generata, frase per frase.
+
+## Dove si legge
+
+```
+python3 growth/analytics/okr.py          questa pagina con i numeri veri e il passo atteso
+python3 -m pipelines.diagnose            perché un video è andato male
+python3 -m pipelines.kill_switch         verdetti dei test
+python3 -m agents                        tutto insieme, più la dashboard in apps/
+```
+
+I nostri numeri restano sul computer che lancia i comandi: il repository è pubblico.
