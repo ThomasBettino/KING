@@ -49,7 +49,7 @@ def work(agent: Agent, ctx: Context) -> dict:
 
 def show(agent: Agent, row: dict, say) -> None:
     for kpi in row["kpis"]:
-        say(f"   {MARK[kpi['ok']]:>5}  {kpi['name']}: {kpi['shown']} ({kpi['goal']})")
+        say(f"   {MARK[kpi['ok']]:>5}  {kpi['name']}: {kpi['shown']} (obiettivo: {kpi['goal']})")
     for text in row["done"]:
         say(f"   - {text}")
     if row["outcome"] == "errore":
@@ -74,6 +74,26 @@ def run(only: list | None = None, day: str = "", render: bool = True, say=print)
     state["runs"] = state["runs"][-KEEP_RUNS:]
     c.write_json(state_path(), state)
     return state
+
+
+def tables(state: dict) -> dict:
+    """Blocchi di agents/README.md. Solo compiti e traguardi: i valori stanno nella dashboard, il repository è pubblico."""
+    goals = [[agent.name if n == 0 else "", k["name"], k["goal"]] for agent in ORDER for n, k in enumerate(state["agents"][agent.id]["kpis"])]
+    return {
+        "compiti": c.md_table(["Agente", "Unico compito", "Legge", "Scrive"], [[a.name, a.job, ", ".join(a.reads), ", ".join(a.writes)] for a in ORDER]),
+        "traguardi": c.md_table(["Agente", "Indicatore", "Traguardo"], goals),
+    }
+
+
+def write_readme(state: dict) -> None:
+    path = c.P.root / "agents" / "README.md"
+    if not path.exists() or not all(state["agents"].get(a.id, {}).get("kpis") for a in ORDER):
+        return
+    text = path.read_text(encoding="utf-8")
+    for name, body in tables(state).items():
+        text = c.replace_block(text, name, body) if f"<!-- AUTO:{name} -->" in text else text
+    if text != path.read_text(encoding="utf-8"):
+        c.write_text(path, text)
 
 
 def todo(state: dict, chosen: list) -> list:

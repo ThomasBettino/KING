@@ -1,0 +1,123 @@
+# Dallo script al post
+
+## Installare
+
+Serve Python 3.10 o più recente (3.9 basta con una voce diversa da Kokoro) e ffmpeg.
+
+```bash
+sudo apt install ffmpeg                              # su Mac: brew install ffmpeg
+pip install -r pipelines/requirements.txt
+python3 -m pipelines.video_factory --scarica-voce    # voce italiana gratuita, 350 MB, una volta sola
+cp .env.example .env
+```
+
+Fin qui non serve nessuna chiave: si producono i video, si prova la giornata, si pubblica a mano con il foglio pronto.
+
+## Fare un video
+
+```bash
+python3 -m pipelines.validate QR-001                   # lunghezza, hook, payoff, fonti, regole di ogni piattaforma
+python3 -m pipelines.video_factory QR-001 --hook tutti # tre video, uno per apertura
+python3 -m pipelines.video_factory --test              # il video di prova, growth/media_ready/test_001.mp4
+```
+
+In `growth/media_ready/QR-001_A/` arrivano `video.mp4` (1080×1920, 30 fotogrammi al secondo, 60 con `--fps 60`), `cover.jpg` e `metadata.json`. Mezzo minuto di calcolo a video, circa, su quattro processori.
+
+La durata la decide la voce: ogni frase è un file a sé, e immagini, sottotitoli e suoni si agganciano ai suoi tempi. Prima di dirsi pronto il video passa un controllo su formato, volume (−14 LUFS), silenzi, momenti fermi e testi sotto i comandi delle app. Se lo script cambia, il video risulta vecchio e si rifà da solo.
+
+### La voce
+
+La prima disponibile, in quest'ordine:
+
+| Voce | Costo | Come si accende |
+|---|---|---|
+| La tua, registrata | niente | `growth/scripts/vo/QR-001_hookA.wav` e `QR-001_corpo.wav` (vanno bene anche mp3 e m4a) |
+| ElevenLabs | a consumo; uso commerciale solo con piano a pagamento | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` |
+| OpenAI | a consumo; va dichiarato che la voce è sintetica | `OPENAI_API_KEY` |
+| Kokoro, in locale | niente, licenza Apache 2.0 | `--scarica-voce` |
+
+Edge-TTS si può sentire con `--voce edge`, ma il video resta una bozza: Microsoft non dà un permesso d'uso commerciale.
+
+La voce registrata è la mossa che rende di più: il rischio principale di questo progetto è che una voce sintetica su una grafica sempre uguale venga saltata nel primo secondo.
+
+## Andare in onda
+
+1. **Chiavi.** `python3 -m pipelines.autoposter doctor` dice quali mancano e come ottenerle, passo per passo. Le chiavi dell'app si copiano nel file `.env`; il resto lo salva `python3 -m pipelines.autoposter accesso youtube` (oppure `instagram`, `tiktok`), che apre il consenso ufficiale della piattaforma. `doctor --online` controlla che funzionino.
+2. **Fonti.** `python3 -m pipelines.autoposter fatti` elenca i dati da riaprire prima della prima uscita; `fatti SM-001 --ok` li conferma. Senza conferma quel video non parte.
+3. **Prova generale.** `python3 -m pipelines.autoposter tick --giorno 2027-01-05` mostra che cosa manderebbe, e non manda niente.
+4. **Interruttore.** Nel file `.env`: `DRY_RUN=false`. Con `AUTOPOST_PLATFORMS=youtube` si parte da una piattaforma sola.
+
+**YouTube è la più rapida**: niente verifica dell'app, e il video si carica fino a 24 ore prima con l'orario già scritto. **Instagram** non chiede l'App Review per il proprio account. **TikTok** chiede una verifica dell'app: finché non passa, il video arriva nelle bozze (`TIKTOK_MODE=inbox`) e si pubblica con due tocchi.
+
+Chi vuole vedere tutto prima mette `REQUIRE_APPROVAL=true`: ogni giorno aspetta `python3 -m pipelines.autoposter approva 2027-01-05`.
+
+Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio 2027-01-05` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda.
+
+### La coda
+
+`draft` (manca qualcosa, e dice che cosa) → `ready` → `scheduled` (consegnato alla piattaforma, uscirà all'ora scritta) → `published`, oppure `failed`. Un errore passeggero si riprova dopo 2, 10 e 30 minuti. Se la rete cade a metà, prima di riprovare il programma chiede alla piattaforma se il post è già uscito. Un ritardo oltre tre ore fa saltare lo slot.
+
+```bash
+python3 -m pipelines.autoposter stato        # tutta la coda
+python3 -m pipelines.autoposter riprova ID   # rimette in fila un post fallito
+```
+
+## Tenerla accesa
+
+**Un computer o un piccolo server sempre acceso** è la strada consigliata: fa tutto, commenti compresi. Con `crontab -e`:
+
+```cron
+*/5 * * * * cd /percorso/KING && python3 -m pipelines.autoposter tick >> pipelines/state/cron.log 2>&1
+42 3 * * *  cd /percorso/KING && python3 -m agents >> pipelines/state/agents_cron.log 2>&1
+```
+
+Senza cron, anche su Windows: `python3 -m pipelines.autoposter loop`. Due giri insieme non si pestano i piedi: il secondo aspetta il turno dopo.
+
+### Con GitHub Actions
+
+`.github/workflows/growth-autoposter.yml` produce e pubblica dai computer di GitHub, senza tenere acceso niente. È spento. Per accenderlo:
+
+1. portare questo codice sul ramo principale, `master`: gli orari partono solo da lì;
+2. in **Settings → Secrets and variables → Actions**, mettere fra i *Secrets* le chiavi di YouTube e Instagram con i nomi di `.env.example`;
+3. fra le *Variables*, `AUTOPOSTER_ENABLED` = `true`. Così gira in prova; con `DRY_RUN` = `false` pubblica davvero.
+
+Che cosa cambia rispetto a un computer proprio:
+
+- **pubblica e basta**, su YouTube e Instagram. TikTok, commenti e metriche restano al computer: `python3 -m pipelines.community giro` e `python3 -m agents`;
+- **si approva anche dal telefono:** con la variabile `REQUIRE_APPROVAL` = `true`, da *Actions → Run workflow* si scrive il giorno da far uscire;
+- **un posto solo pubblica:** con il workflow acceso, sul computer `DRY_RUN` resta `true`, altrimenti i post escono due volte;
+- **la coda vera è quella su GitHub.** Prima di lavorare sul computer: `git checkout pipelines/state/queue.json && git pull`. Dopo `fatti --ok` o `pubblicato` serve un commit, altrimenti GitHub non lo sa;
+- **i Reel escono fino a un quarto d'ora dopo lo slot**, più i ritardi di GitHub. YouTube è puntuale, perché ha già l'orario;
+- **le regole di GitHub** riservano questi computer alle attività legate al software del repository. Pubblicare video è una zona grigia: per questo la strada consigliata è l'altra;
+- **i minuti** sono gratuiti per un repository pubblico; uno privato ne consuma circa 1.500 al mese.
+
+## Commenti
+
+`tick` li legge sotto i post usciti, sempre più di rado con il passare delle ore. Ogni commento riceve un'etichetta (domanda, critica/dibattito, complimento, richiesta di informazioni, spam); alle domande e alle critiche risponde con una frase dello script e, quando serve, una domanda che riapre la discussione.
+
+- **Nasconde solo lo spam evidente** e non cancella mai niente. Le critiche restano tutte.
+- **Tace** quando non ha una risposta seria, e lascia a una persona ciò che è delicato o contesta un dato: `python3 -m pipelines.community da-leggere`.
+- `COMMUNITY_REPLIES=revisione` propone le risposte e aspetta; `off` le spegne.
+- Le richieste ricorrenti finiscono in `growth/market_intel/comment_ideas.json`. Due famiglie diventano script da sole: lo stesso conto in un'altra città, e la conta dei voti sotto un dilemma.
+
+Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`.
+
+## Le cartelle
+
+| Dove | Che cosa fa |
+|---|---|
+| `video_factory/` | voce, sottotitoli, grafica, suono, controllo del file finito |
+| `autoposter/` | coda, orari, storie, accessi, connettori di YouTube, Instagram e TikTok |
+| `community/` | etichette, risposte, moderazione, idee dai commenti |
+| `validate.py`, `build_calendar.py`, `pages.py` | controllo degli script, calendario del mese, pagine leggibili |
+| `diagnose.py`, `kill_switch.py`, `rules.py` | cause dei flop, verdetti, regole: [come funzionano](../growth/experiments/README.md) |
+| `state/` | coda, registri, token: fuori da git, tranne la coda |
+| `tests/` | `python3 -m pipelines.tests`: circa un minuto, nessuna richiesta esce dal computer |
+
+## I limiti veri
+
+- **I connettori non hanno mai parlato con le piattaforme vere:** senza chiavi si provano contro copie finte costruite sui documenti ufficiali. Il primo post di ogni piattaforma va guardato di persona.
+- **TikTok** non dà ai programmi né i commenti né il tempo guardato: si fanno a mano, [ecco come](../growth/analytics/README.md#tiktok-a-mano). Nelle bozze la didascalia non passa: si copia dal `foglio`.
+- **Storie Instagram:** gli adesivi interattivi non esistono nell'API. Il sondaggio si vota rispondendo alla storia, le idee si chiedono sotto l'ultimo Reel.
+- **Etichette dei commenti:** su 59 commenti mai visti prima ne ha riconosciuti 45. Non ha mai nascosto una critica, ma una volta non ha capito che una persona stava male: `da-leggere` va aperto ogni giorno.
+- **La voce Kokoro** è stata controllata da un riconoscitore vocale, che ha trascritto alla lettera 131 frasi su 148. Nessuna persona l'ha ancora ascoltata su tutti i video.

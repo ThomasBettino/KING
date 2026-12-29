@@ -47,6 +47,7 @@ def main(argv=None) -> int:
     found, phases = projection.report(), projection.phases()
     projection.write(found, phases)
     pages.write()
+    cycle.write_readme(state)
     page = dashboard.build(state, found, phases)
     calculator.build()
 

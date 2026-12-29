@@ -375,6 +375,9 @@ class Cycle(LiveSandbox):
         with mock.patch.object(pacing, "analyse", return_value={"score": 90, "problems": []}):  # i file di prova non sono video veri
             state = cycle.run(None, "2027-01-02", False, quiet)
         self.assertEqual({row["outcome"] for row in state["agents"].values()}, {"ok"})
+        page = (c.REPO_ROOT / "agents" / "README.md").read_text(encoding="utf-8")
+        for name, body in cycle.tables(state).items():
+            self.assertIn(body, page, f"agents/README.md è rimasto indietro: {name}")
         self.assertEqual({self.queued(f"2027-01-02_{p}_CR-001_{h}")["status"] for p, h in zip(c.PLATFORMS, "ABC")}, {"ready"})
         sent = [r for r in self.api.seen if r.method != "GET" and r.path != "/token"]  # il rinnovo dell'accesso serve anche a leggere
         self.assertEqual(sent, [], "anche con DRY_RUN=false gli agenti provano e basta")

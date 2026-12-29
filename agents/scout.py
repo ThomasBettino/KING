@@ -395,5 +395,5 @@ def run(ctx: Context) -> Result:
 
 AGENT = Agent(
     "scout", "ScoutAgent", "Trova che cosa esplode fuori: temi, aperture, canzoni, date in cui se ne parla.",
-    ("market_intel/watchlist.json", "market_intel/events.json", "market_intel/comment_ideas.json"), ("market_intel/radar.md",), run,
+    ("market_intel/watchlist.json", "market_intel/events.json", "market_intel/comment_ideas.json", "analytics/data/trend.csv"), ("market_intel/radar.md",), run,
 )  # fmt: skip

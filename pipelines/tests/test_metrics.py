@@ -5,7 +5,7 @@ import contextlib
 import csv
 import io
 
-from growth.analytics import business, compare_median, fetch_metrics, import_metrics, okr, retention_drop
+from growth.analytics import business, compare_median, fetch_metrics, followers, import_metrics, okr, retention_drop
 from pipelines import common as c
 from pipelines.autoposter import post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
@@ -59,6 +59,16 @@ class Import(Sandbox):
         header = (c.P.analytics / "templates" / "metrics_template.csv").read_text(encoding="utf-8").strip()
         self.assertEqual(header.split(","), import_metrics.COLUMNS)
 
+    def test_lo_schema_descrive_le_stesse_colonne(self):
+        book = c.read_json(c.P.analytics / "metrics_schema.json")
+        self.assertEqual([x["name"] for x in book["columns"]], import_metrics.COLUMNS)
+        self.assertEqual({x["name"] for x in book["columns"] if x["required"]}, set(import_metrics.REQUIRED))
+        self.assertEqual(book["minimum"], list(fetch_metrics.FILL))
+        row = import_metrics.derive([import_metrics.normalise(book["example"])])[0]
+        self.assertEqual((row["views"], row["duration_s"], row["skip_rate_3s"], len(row["retention_curve"])), (4200, 26.2, 0.38, 7))
+        for name, columns in (("followers.csv", followers.COLUMNS), ("business.csv", business.COLUMNS)):
+            self.assertEqual(book["other_files"][name]["columns"], list(columns))
+
 
 class Fetch(LiveSandbox):
     now = "2027-01-06T19:00:00"
@@ -94,6 +104,9 @@ class Fetch(LiveSandbox):
         self.assertAlmostEqual(yt["completion_rate"], 0.35, places=2)
         self.assertEqual(len(yt["retention_curve"]), 100)
         self.assertEqual((ig["reach"], ig["saves"], ig["avg_watch_s"], ig["skip_rate_3s"]), (1800, 9, 11.2, 0.485))
+        for platform, row in rows.items():  # quello che lo schema promette dalle API arriva davvero, e niente di più
+            promised = {x["name"].removesuffix("_pct") for x in c.read_json(c.P.analytics / "metrics_schema.json")["columns"] if x["from"][platform] == "API"}
+            self.assertEqual({k for k in (*import_metrics.COUNTS, *import_metrics.RATES, "avg_watch_s", "retention_curve") if row[k] not in (None, [])}, promised, platform)
 
     def test_tiktok_a_mano_gia_compilato(self):
         fetch_metrics.fetch(quiet)

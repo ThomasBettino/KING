@@ -106,6 +106,13 @@ def collect(voices: list, scripts: dict, dataset: str) -> dict:
     return {"schema_version": "2026.1", "dataset": dataset, "updated_at": c.now().isoformat(), "comments_read": len(voices), "rules": {k: v for k, v in rule.items() if k != "note"}, "ideas": ideas[:40]}
 
 
+def save(doc: dict) -> None:
+    """Riscrive il file solo se le idee sono cambiate: un giro senza novità non tocca il repository."""
+    old = c.read_json(c.P.comment_ideas) if c.P.comment_ideas.exists() else {}
+    if {**old, "updated_at": ""} != {**doc, "updated_at": ""}:
+        c.write_json(c.P.comment_ideas, doc)
+
+
 # --- dall'idea allo script -------------------------------------------------------------
 
 def next_id(fmt: str, scripts: dict, backlog: dict, reserved: str = "") -> str:

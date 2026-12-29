@@ -30,8 +30,14 @@ class Kpi:
             return c.pct_it(value)
         return c.num_it(value, 0 if value == int(value) or value >= 100 else 2) + (f" {self.unit}" if self.unit else "")
 
+    @property
+    def goal(self) -> str:
+        """Il traguardo a parole. Oltre il 100% e sotto lo zero non si va: lì «almeno» e «al massimo» non servono."""
+        top = self.unit == "%" and self.target == 1 if self.better == "su" else self.target == 0
+        return ("" if top else "almeno " if self.better == "su" else "al massimo ") + self.text(self.target)
+
     def row(self) -> dict:
-        return {"name": self.name, "value": self.value, "target": self.target, "unit": self.unit, "better": self.better, "ok": self.ok, "shown": self.text(self.value), "goal": ("almeno " if self.better == "su" else "al massimo ") + self.text(self.target)}
+        return {"name": self.name, "value": self.value, "target": self.target, "unit": self.unit, "better": self.better, "ok": self.ok, "shown": self.text(self.value), "goal": self.goal}
 
 
 @dataclass

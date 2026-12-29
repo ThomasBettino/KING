@@ -290,7 +290,7 @@ def run(texts: bool = False, say=print, sleep=time.sleep) -> dict:
         doc = ideas.collect(list(state["voices"].values()), scripts, "REAL")
         urls = {i["content_id"]: i["url"] for i in queue["items"].values() if i["url"]}
         ideas.grow(doc, urls, say)
-        c.write_json(c.P.comment_ideas, doc)
+        ideas.save(doc)
     if not connectors:
         say("  nessuna chiave YouTube o Instagram: prova con «python3 -m pipelines.community giro --mock»")
     elif not live:
@@ -316,7 +316,7 @@ def run_mock(say=print, texts: bool = True) -> dict:
             say(f"             script di prova {script['id']}: {'valido' if validate.check_script(script).ok else 'non valido'}, non scritto perché i commenti sono finti")
     current = c.read_json(c.P.comment_ideas) if c.P.comment_ideas.exists() else {}
     if current.get("dataset") != "REAL":
-        c.write_json(c.P.comment_ideas, doc)
+        ideas.save(doc)
     return {"state": state, "ideas": doc}
 
 
