@@ -1,0 +1,282 @@
+{
+  "id": "QR-004",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "1.500 € al mese a Milano, da solo",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.500 € AL MESE A MILANO",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.2,
+      "voice": "1.500 euro al mese a Milano. Guarda quanto resta.",
+      "screen": [
+        "1.500 € A MILANO",
+        "QUANTO RESTA?"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.0,
+      "voice": "Con 1.500 euro a Milano non sei tu il problema.",
+      "screen": [
+        "1.500 € A MILANO",
+        "NON SEI TU IL PROBLEMA"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.8,
+      "voice": "Vivere a Milano con 1.500 euro: si può?",
+      "screen": [
+        "MILANO CON 1.500 €",
+        "SI PUÒ?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.6,
+      "voice": "Stipendio netto: 1.500. Vivi da solo.",
+      "screen": [
+        "STIPENDIO NETTO, VIVI DA SOLO"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 3.2,
+      "voice": "Affitto. Di una stanza, non di una casa: 704.",
+      "label": "STANZA SINGOLA",
+      "amount": -704
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Metro e tram: 39.",
+      "label": "METRO E TRAM",
+      "amount": -39
+    },
+    {
+      "role": "drop",
+      "dur": 2.6,
+      "voice": "Spesa al supermercato: 344.",
+      "label": "SPESA ALIMENTARE",
+      "amount": -344
+    },
+    {
+      "role": "drop",
+      "dur": 2.2,
+      "voice": "Qualche cena fuori: 175.",
+      "label": "BAR E RISTORANTI",
+      "amount": -175
+    }
+  ],
+  "payoff": {
+    "dur": 4.9,
+    "voice": "Restano 238 euro. E mancano bollette, telefono, vestiti e dentista.",
+    "screen": [
+      "RESTANO 238 €",
+      "MANCANO BOLLETTE, TELEFONO, VESTITI, DENTISTA"
+    ]
+  },
+  "cta": {
+    "dur": 1.8,
+    "voice": "Tu cosa taglieresti?",
+    "screen": [
+      "TU COSA TAGLIERESTI?"
+    ]
+  },
+  "loop": "Arriva il nuovo stipendio: il contatore risale a 1.500 e ricomincia il mese.",
+  "data": {
+    "start": 1500,
+    "end": 238,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "resto",
+        "expr": "1500-704-39-344-175",
+        "equals": 238,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1500,
+      704,
+      39,
+      344,
+      175
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Stanza singola a Milano: 704 € al mese in media",
+      "source": "Immobiliare.it Insights (via Wikimilano)",
+      "url": "https://www.wikimilano.it/desk/articolo/affitti-in-calo-a-milano-ma-resta-la-citta-piu-cara-ditalia-stanza-singola-a-704-euro-al-mese/",
+      "as_of": "2026-08",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Abbonamento mensile ATM urbano: 39 €",
+      "source": "MilanoFree",
+      "url": "https://www.milanofree.it/milano/trasporti/abbonamenti-atm-milano.html",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Controllare la tariffa di gennaio 2027 sul sito ATM."
+    },
+    {
+      "claim": "Persona sola 18-34 anni: 344 € al mese di spesa alimentare e 175 € di ristorazione e alloggio",
+      "source": "Istat, Spese per consumi 2025",
+      "url": "https://www.istat.it/wp-content/uploads/2026/10/REPORT_Spese-per-consumi-2025.docx.pdf",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Media nazionale, non milanese: a Milano il conto è probabilmente peggiore."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "COSA_MANCA",
+    "question": "Tu cosa taglieresti?",
+    "pinned": "Nella tua città quanto costa una stanza? La prossima puntata la facciamo lì."
+  },
+  "share_trigger": {
+    "send_to": "chi si è trasferito o sta per farlo",
+    "why": "gli dà ragione con i numeri davanti a chi dice «basta risparmiare»"
+  },
+  "source_line": "Fonti: Immobiliare.it Insights 2026, Istat 2025, ATM",
+  "platforms": {
+    "tiktok": {
+      "caption": "Vivere a Milano con 1.500 euro al mese: affitto, spesa, mezzi. Quanto resta davvero.",
+      "hashtags": [
+        "#milano",
+        "#affitto",
+        "#costodellavita",
+        "#stipendio"
+      ]
+    },
+    "instagram": {
+      "caption": "Una stanza, non una casa. E il mese è appena iniziato.\n\nDati: Immobiliare.it Insights (agosto 2026), Istat 2025, tariffa ATM.\nLa spesa alimentare è la media italiana: a Milano è probabilmente più alta.",
+      "hashtags": [
+        "#milano",
+        "#affitto",
+        "#costodellavita",
+        "#fuorisede"
+      ]
+    },
+    "youtube": {
+      "title": "Vivere a Milano con 1.500 € al mese: quanto resta?",
+      "description": "Stanza singola, trasporti, spesa e qualche cena: il conto di un mese a Milano con 1.500 euro netti. Fonti: Immobiliare.it Insights, Istat, ATM.",
+      "tags": [
+        "vivere a milano",
+        "affitto milano",
+        "costo della vita",
+        "stipendio 1500 euro",
+        "stanza singola"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "1.500 € a Milano?",
+    "a": "CI VIVO",
+    "b": "IMPOSSIBILE"
+  },
+  "replies": {
+    "source": "Stanza: centro studi Immobiliare, agosto 2026. Spesa e cene: Istat 2025, media italiana di chi vive da solo fra 18 e 34 anni. Quale voce per te è sbagliata?",
+    "cities": true,
+    "when": [
+      {
+        "about": "ci riesco",
+        "match": "\\b(si puo fare|ci vivo|ci riesco|ce la faccio|io vivo con|bastano e avanzano)\\b",
+        "say": [
+          "Allora sei la persona giusta a cui chiedere: qual è la voce che hai tagliato tu?",
+          "E a fine mese ne avanza? Racconta come."
+        ]
+      },
+      {
+        "about": "la tua stanza",
+        "match": "\\b(stanz\\w|camer\\w|affitt\\w|pago|costa\\w*)\\b.{0,30}?{N}",
+        "min": 200,
+        "max": 1290,
+        "say": [
+          "{n}: tutto compreso o con le bollette a parte?",
+          "{n}, e la media di tutta Milano è 704. La tua zona è cara o ti è andata bene?"
+        ]
+      },
+      {
+        "about": "la caparra",
+        "match": "capar|mensilita|agenzia|anticipo|deposito",
+        "say": [
+          "Vero: caparra e agenzia si pagano prima ancora di entrare. Quante mensilità ti hanno chiesto?",
+          "Quella non sta nel conto del mese, sta in quello del trasloco. A te quanto è costato entrare?"
+        ]
+      },
+      {
+        "about": "il tuo stipendio",
+        "match": "\\b(prendo|guadagno|stipendio|con|bastano|servono|almeno)\\b.{0,20}?{N}",
+        "calc": "N-704-39-344-175",
+        "min": 1300,
+        "max": 6000,
+        "say": [
+          "Con {n} te ne restano {r}, sempre senza bollette. A che cifra si respira, secondo te?",
+          "Stesso conto con {n}: ne restano {r}. Cambia la vita o cambia poco?"
+        ]
+      },
+      {
+        "about": "sotto quota",
+        "match": "\\b(prendo|guadagno|stipendio|con)\\b.{0,20}?{N}",
+        "calc": "1262-N",
+        "min": 700,
+        "max": 1261,
+        "say": [
+          "Con {n} il conto va sotto di {r} prima ancora delle bollette. Da dove tagli?"
+        ]
+      },
+      {
+        "about": "fuori città",
+        "match": "hinterland|provincia|fuori milano|pendolar|periferia|\\bsesto\\b|trasfer",
+        "say": [
+          "Fuori la stanza costa meno, ma paghi in treni e in ore. Quanto vale per te un'ora di viaggio al giorno?"
+        ]
+      },
+      {
+        "about": "in due",
+        "match": "coinquilin|convivo|in due|coppia|fidanzat|morosa",
+        "say": [
+          "In due l'affitto si divide e il conto cambia. Quante coppie restano insieme per l'affitto, secondo te?"
+        ]
+      },
+      {
+        "about": "i genitori",
+        "match": "genitori|dai miei|mamma|casa dei",
+        "say": [
+          "E ogni anno che resti, quanto riesci a mettere da parte davvero?"
+        ]
+      },
+      {
+        "about": "la voce che manca",
+        "match": "\\b(bollett\\w+|luce|gas|telefon\\w+|palestra|dentist\\w|vestit\\w|sigarett\\w|benzina|macchina|auto|condomini\\w|internet|netflix|abbonament\\w|farmac\\w+|gatto|cane|assicurazion\\w)\\b",
+        "say": [
+          "Giusto, manca. Con quella quanto ti resterebbe dei 238?",
+          "Segnata. Al mese quanto ci metti, a occhio?",
+          "Vero, e quella non aspetta. Quale altra voce mi sono perso?"
+        ]
+      },
+      {
+        "about": "guadagna di più",
+        "match": "cambia lavoro|guadagna di piu|aumento|stipendi bassi|troppo poco",
+        "say": [
+          "E la cifra minima per viverci da soli senza contare i giorni, secondo te qual è?"
+        ]
+      }
+    ],
+    "open": [
+      "Quale città facciamo dopo Milano?",
+      "Tu quale voce taglieresti per prima?",
+      "Quanto paghi tu di stanza?"
+    ]
+  }
+}

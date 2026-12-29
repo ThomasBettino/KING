@@ -1,0 +1,235 @@
+{
+  "id": "CR-002",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Il biglietto regalato vince 5 milioni",
+  "status": "pronto",
+  "language": "it",
+  "topic": "VINCITA: 5.000.000 €",
+  "cast": {
+    "a": {
+      "name": "SARA",
+      "voice": "f",
+      "tag": "HA RICEVUTO IL BIGLIETTO"
+    },
+    "b": {
+      "name": "LUCA",
+      "voice": "m",
+      "tag": "L'HA PAGATO 5 €"
+    }
+  },
+  "scenario": true,
+  "blocked_platforms": [
+    "tiktok"
+  ],
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.2,
+      "voice": "Ti regalano un biglietto da 5 euro. Vinci 5 milioni.",
+      "screen": [
+        "REGALO DA 5 €",
+        "VINCI 5 MILIONI"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.2,
+      "voice": "Me l'hai regalato tu: la vincita è mia.",
+      "screen": [
+        "ME L'HAI REGALATO.",
+        "È TUTTO MIO"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.9,
+      "voice": "Biglietto regalato, 5 milioni vinti: dividi o no?",
+      "screen": [
+        "5 MILIONI VINTI",
+        "DIVIDI O NO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 3.7,
+      "voice": "Luca regala a Sara un biglietto della Lotteria Italia. Lei vince.",
+      "screen": [
+        "LUCA LO REGALA A SARA.",
+        "LEI VINCE"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 2.9,
+      "voice": "Senza di me avevi zero. Un milione è il minimo.",
+      "screen": [
+        "SENZA DI ME AVEVI ZERO: 1 MILIONE"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 3.1,
+      "voice": "Un regalo è un regalo. Se perdeva, te lo riportavo?",
+      "screen": [
+        "SE PERDEVA, TE LO RIPORTAVO?"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 3.2,
+      "voice": "Però gliel'ha dato perché si era scordato il suo compleanno.",
+      "screen": [
+        "ERA UN RIPIEGO:",
+        "AVEVA SCORDATO IL COMPLEANNO"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.9,
+    "voice": "Di norma incassa chi l'ha ricevuto. Luca ha speso 5 euro e chiede un milione.",
+    "screen": [
+      "DI NORMA INCASSA SARA",
+      "LUCA: SPESI 5 €, CHIESTO 1 MILIONE"
+    ]
+  },
+  "cta": {
+    "dur": 1.9,
+    "voice": "Tu quanto gli daresti?",
+    "screen": [
+      "QUANTO GLI DARESTI?"
+    ]
+  },
+  "loop": "Dal silenzio dopo la domanda si torna al regalo: «Ti regalano un biglietto...».",
+  "data": {
+    "checks": [],
+    "premises": [
+      5,
+      1,
+      5000000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Lotteria Italia 2026: primo premio 5 milioni, biglietto da 5 €, estrazione il 6 gennaio 2027",
+      "source": "Lotteria Italia",
+      "url": "https://www.lotteria-italia.it/",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Edizione 2025: 306 biglietti vincenti su 9.616.109 venduti",
+      "source": "Agenzia dogane e monopoli, comunicato del 6 gennaio 2026",
+      "url": "https://www.adm.gov.it/portale/documents/20182/240822083/CS20260106-LOTTERIAITALIA-1.pdf/739b584b-51eb-3168-7ee5-3d308c35c6bd",
+      "as_of": "2026-01",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Il biglietto regalato è di norma una donazione di modico valore (art. 783 c.c.): la vincita va a chi lo ha ricevuto",
+      "source": "Diritto.it",
+      "url": "https://www.diritto.it/gratta-e-vinci-regalato-errore-alea-sorte-vincita/",
+      "as_of": "2025",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Orientamento prevalente, non una regola scritta per le lotterie: dire sempre «di norma»."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "STIMA_PERSONALE",
+    "question": "Tu quanto gli daresti?",
+    "pinned": "L'anno scorso i biglietti vincenti sono stati 306 su 9.616.109. Se capita a te, quanto gli dai?"
+  },
+  "share_trigger": {
+    "send_to": "l'amico che ti regala sempre il biglietto a Natale",
+    "why": "è una domanda vera la sera prima dell'estrazione"
+  },
+  "source_line": "Storia inventata, conti veri. Lotteria Italia, estrazione 6 gennaio 2027",
+  "platforms": {
+    "instagram": {
+      "caption": "Domani sera c'è l'estrazione della Lotteria Italia.\n\nLui l'ha comprato, lei l'ha trovato nel pacchetto. Di chi sono i soldi?\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#lotteriaitalia",
+        "#epifania",
+        "#amici",
+        "#dilemma"
+      ]
+    },
+    "youtube": {
+      "title": "Ti regalano il biglietto e vinci 5 milioni: dividi?",
+      "description": "Il biglietto della Lotteria Italia era un regalo, la vincita è di 5 milioni. Di chi sono i soldi? Storia inventata, conti veri.",
+      "tags": [
+        "lotteria italia",
+        "biglietto regalato",
+        "dilemma",
+        "epifania",
+        "amici"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Lotterie: TikTok le esclude dal Per te e le limita ai maggiorenni. Su TikTok va CR-002T.",
+    "Nessun invito a giocare."
+  ],
+  "poll": {
+    "question": "Regali un biglietto e vince?",
+    "a": "DIVIDE",
+    "b": "È SUO"
+  },
+  "replies": {
+    "source": "Storia inventata. La regola: di norma il biglietto regalato è un regalo e la vincita va a chi lo ha ricevuto. Fra amici però basta la legge?",
+    "sides": {
+      "a": "la vincita è sua",
+      "b": "si divide"
+    },
+    "when": [
+      {
+        "about": "il compleanno dimenticato",
+        "match": "complean|scordat|dimenticat",
+        "say": [
+          "Il compleanno dimenticato peggiora la sua posizione o la migliora?"
+        ]
+      },
+      {
+        "about": "non glielo dico",
+        "match": "non (gli|glielo|lo) dic|sparisc|scompar|\\bzitt\\w|segret",
+        "say": [
+          "Allora la vera domanda è quanti giorni riesci a tenerlo segreto. Tu quanti?"
+        ]
+      },
+      {
+        "about": "si divide",
+        "match": "\\bdivid\\w+|\\bmeta\\b|un milione|\\bluca\\b|qualcosa gli",
+        "say": [
+          "E se avesse perso, gli ridavi i 5 euro?",
+          "Quanto vale il pensiero: un decimo, metà o una cena?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "è suo",
+        "match": "regalo e (un )?regalo|\\be su[oa]\\b|\\bniente\\b|\\bnulla\\b|\\bsara\\b|\\bzero\\b|e mi[oa]\\b",
+        "say": [
+          "Neanche una cena? Cinque milioni e ti presenti a mani vuote?",
+          "E se a regalartelo fosse stato tuo padre, cambia qualcosa?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "la legge",
+        "match": "\\blegge\\b|avvocat|donazion|tribunal",
+        "say": [
+          "Di norma incassa chi l'ha ricevuto: è un regalo di modico valore. Ma tu, se vinci, lo racconti?"
+        ]
+      }
+    ],
+    "open": [
+      "Tu quanto gli daresti: niente, una cena o un milione?",
+      "Con tuo fratello cambierebbe qualcosa?",
+      "E se il biglietto l'aveste pagato a metà?"
+    ]
+  }
+}

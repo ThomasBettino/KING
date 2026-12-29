@@ -1,0 +1,261 @@
+{
+  "id": "SM-001",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 iscritti in palestra: quanti durano un anno",
+  "status": "pronto",
+  "language": "it",
+  "topic": "ISCRITTI IN PALESTRA",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.5,
+      "voice": "Questi 1.000 si sono iscritti in palestra oggi.",
+      "screen": [
+        "1.000",
+        "ISCRITTI OGGI"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 1.9,
+      "voice": "A marzo tu in palestra non ci vai più.",
+      "screen": [
+        "A MARZO",
+        "HAI GIÀ SMESSO"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.6,
+      "voice": "1.000 iscritti in palestra: quanti durano un anno?",
+      "screen": [
+        "1.000 ISCRITTI",
+        "QUANTI DURANO UN ANNO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.2,
+      "voice": "Scegli un puntino. Quello sei tu.",
+      "screen": [
+        "SCEGLI UN PUNTINO"
+      ],
+      "remain": 1000
+    },
+    {
+      "role": "stage",
+      "dur": 3.2,
+      "voice": "Dopo tre mesi se ne spengono 630.",
+      "label": "DOPO 3 MESI",
+      "remain": 370
+    },
+    {
+      "role": "note",
+      "dur": 1.9,
+      "voice": "Vuol dire sette persone al giorno.",
+      "screen": [
+        "7 AL GIORNO SMETTONO"
+      ],
+      "remain": 370
+    },
+    {
+      "role": "note",
+      "dur": 1.6,
+      "voice": "Il tuo è ancora acceso?",
+      "screen": [
+        "IL TUO È ANCORA ACCESO?"
+      ],
+      "remain": 370
+    },
+    {
+      "role": "stage",
+      "dur": 2.6,
+      "voice": "Adesso arriviamo a un anno.",
+      "label": "DOPO UN ANNO",
+      "remain": 40
+    }
+  ],
+  "payoff": {
+    "dur": 3.6,
+    "voice": "Ne restano meno di 40. Meno di uno su 25.",
+    "screen": [
+      "MENO DI 40",
+      "SU 1.000"
+    ]
+  },
+  "cta": {
+    "dur": 2.9,
+    "voice": "Tu quanti mesi hai resistito l'ultima volta?",
+    "screen": [
+      "TU QUANTI MESI HAI RESISTITO?"
+    ]
+  },
+  "loop": "I puntini si riaccendono tutti insieme: chi ha perso il suo ne sceglie un altro e riguarda.",
+  "data": {
+    "start": 1000,
+    "end": 40,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "63% smette prima del terzo mese",
+        "expr": "1000*0.63",
+        "equals": 630,
+        "tol": 0.5
+      },
+      {
+        "label": "ancora iscritti",
+        "expr": "1000-630",
+        "equals": 370,
+        "tol": 0.5
+      },
+      {
+        "label": "al giorno per 90 giorni",
+        "expr": "630/90",
+        "equals": 7,
+        "tol": 0.5
+      },
+      {
+        "label": "meno del 4% oltre 12 mesi",
+        "expr": "1000*0.04",
+        "equals": 40,
+        "tol": 0.5
+      },
+      {
+        "label": "uno su...",
+        "expr": "1000/40",
+        "equals": 25,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      5240
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Il 63% degli iscritti smette prima del terzo mese, meno del 4% resta oltre 12 mesi (5.240 iscritti di una palestra di Rio de Janeiro)",
+      "source": "Sperandei, Vieira, Reis, 2016",
+      "url": "https://www.researchgate.net/publication/288838848",
+      "as_of": "2016",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Numeri letti in due fonti secondarie concordi: aprire l'abstract prima di approvare. È uno studio brasiliano, va detto."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "CONFESSIONE",
+    "question": "Tu quanti mesi hai resistito l'ultima volta?",
+    "pinned": "Se hai superato i 12 mesi: cosa ti ha fatto restare?"
+  },
+  "share_trigger": {
+    "send_to": "l'amico che si è iscritto ieri",
+    "why": "è una presa in giro affettuosa con un numero dentro"
+  },
+  "source_line": "Fonte: Sperandei e altri 2016, 5.240 iscritti, Rio de Janeiro",
+  "platforms": {
+    "tiktok": {
+      "caption": "Iscrizione in palestra a gennaio: quanti arrivano a dicembre? Uno studio su 5.240 iscritti.",
+      "hashtags": [
+        "#palestra",
+        "#buonipropositi",
+        "#2027",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "Ogni puntino è una persona che si è iscritta in palestra.\n\nDati: Sperandei e altri, 2016, 5.240 iscritti di una palestra di Rio de Janeiro.\nPer chi ha firmato ieri.",
+      "hashtags": [
+        "#palestra",
+        "#buonipropositi",
+        "#statistica",
+        "#gennaio"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 iscritti in palestra: quanti durano un anno?",
+      "description": "Scegli un puntino e guarda se resta acceso. Dati: Sperandei e altri, 2016, studio su 5.240 iscritti di una palestra di Rio de Janeiro.",
+      "tags": [
+        "palestra",
+        "buoni propositi",
+        "iscrizione palestra",
+        "statistica",
+        "motivazione"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "La palestra a marzo?",
+    "a": "CI VADO ANCORA",
+    "b": "HO SMESSO"
+  },
+  "replies": {
+    "source": "Sperandei e altri, 2016: 5.240 iscritti di una palestra di Rio de Janeiro. È il Brasile, non l'Italia: qui secondo te va meglio o peggio?",
+    "when": [
+      {
+        "about": "meno di tre mesi",
+        "match": "\\b{N} ?mes[ei]\\b",
+        "min": 1,
+        "max": 2,
+        "say": [
+          "Allora sei nel gruppo dei 630 che si fermano prima di tre mesi. Cos'è stato: tempo, noia o soldi?"
+        ]
+      },
+      {
+        "about": "fra tre mesi e un anno",
+        "match": "\\b{N} ?mes[ei]\\b",
+        "min": 3,
+        "max": 11,
+        "say": [
+          "{n} mesi: hai già superato 630 iscritti su 1.000. E poi cos'è successo?"
+        ]
+      },
+      {
+        "about": "oltre l'anno",
+        "match": "\\b{N} ?mes[ei]\\b",
+        "min": 12,
+        "max": 60,
+        "say": [
+          "{n} mesi ti mettono fra i meno di 40 su 1.000. Qual è il trucco?"
+        ]
+      },
+      {
+        "about": "anni di palestra",
+        "match": "\\b(\\d{1,2}|un|due|tre|quattro|cinque|dieci) ann[oi]\\b",
+        "say": [
+          "Oltre l'anno restano in meno di 40 su 1.000: parla chi ce l'ha fatta. Cosa ti ha tenuto lì?"
+        ]
+      },
+      {
+        "about": "volontà",
+        "match": "disciplin|motivazion|volonta|pigri|scuse|costanz",
+        "say": [
+          "E se non fosse volontà ma orari, soldi e distanza? La tua palestra quanto dista?"
+        ]
+      },
+      {
+        "about": "pago e non vado",
+        "match": "pago e non|mai andat|non ci vado|disdett|rinnov",
+        "say": [
+          "La categoria che tiene aperte le palestre. Hai disdetto o stai ancora pagando?"
+        ]
+      },
+      {
+        "about": "altri sport",
+        "match": "\\b(a casa|corro|corsa|nuoto|crossfit|pilates|yoga|padel|bici)\\b",
+        "say": [
+          "E lì quanto si dura? Con qualcuno che ti aspetta forse si molla di meno."
+        ]
+      }
+    ],
+    "open": [
+      "Tu in che mese hai mollato l'ultima volta?",
+      "Cosa ti farebbe tornare?",
+      "Palestra, corso o divano: a gennaio cosa hai scelto?"
+    ]
+  }
+}

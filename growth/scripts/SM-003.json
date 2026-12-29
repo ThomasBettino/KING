@@ -1,0 +1,226 @@
+{
+  "id": "SM-003",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 imprese nate nel 2017: quante sono vive",
+  "status": "pronto",
+  "language": "it",
+  "topic": "IMPRESE ANCORA APERTE",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.3,
+      "voice": "1.000 imprese aprono lo stesso anno. Guarda.",
+      "screen": [
+        "1.000 IMPRESE",
+        "NATE LO STESSO ANNO"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.5,
+      "voice": "Vuoi metterti in proprio? Ti hanno detto una bugia.",
+      "screen": [
+        "VUOI METTERTI IN PROPRIO?",
+        "TI HANNO DETTO UNA BUGIA"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.9,
+      "voice": "Su 1.000 nuove imprese, quante arrivano a 5 anni?",
+      "screen": [
+        "1.000 NUOVE IMPRESE",
+        "QUANTE DURANO 5 ANNI?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.2,
+      "voice": "Dicono tutti: nove su dieci chiudono.",
+      "screen": [
+        "«9 SU 10 CHIUDONO»"
+      ],
+      "remain": 1000
+    },
+    {
+      "role": "stage",
+      "dur": 3.1,
+      "voice": "Dopo un anno ne restano 812.",
+      "label": "DOPO 1 ANNO",
+      "remain": 812
+    },
+    {
+      "role": "note",
+      "dur": 1.7,
+      "voice": "Ecco, dici: adesso crollano.",
+      "screen": [
+        "ADESSO CROLLANO?"
+      ],
+      "remain": 812
+    },
+    {
+      "role": "note",
+      "dur": 2.2,
+      "voice": "E in mezzo c'è stata una pandemia.",
+      "screen": [
+        "CON UNA PANDEMIA IN MEZZO"
+      ],
+      "remain": 812
+    },
+    {
+      "role": "stage",
+      "dur": 3.1,
+      "voice": "Cinque anni dopo: 472.",
+      "label": "DOPO 5 ANNI",
+      "remain": 472
+    }
+  ],
+  "payoff": {
+    "dur": 3.4,
+    "voice": "Quasi una su due è ancora aperta. Non una su dieci.",
+    "screen": [
+      "QUASI 1 SU 2 È APERTA",
+      "NON 1 SU 10"
+    ]
+  },
+  "cta": {
+    "dur": 3.0,
+    "voice": "Oggi in Italia tu l'apriresti un'attività?",
+    "screen": [
+      "TU L'APRIRESTI UN'ATTIVITÀ?"
+    ]
+  },
+  "loop": "Riaprono tutte: nuovo anno, altre mille serrande.",
+  "data": {
+    "start": 1000,
+    "end": 472,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "chiuse in 5 anni",
+        "expr": "1000-472",
+        "equals": 528,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      812,
+      472
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Imprese nate nel 2017: 81,2% ancora attive a fine 2018",
+      "source": "Istat, Annuario statistico, capitolo 14",
+      "url": "https://www.istat.it/wp-content/uploads/2020/12/C14.pdf",
+      "as_of": "2018",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Imprese nate nel 2017: 47,2% ancora attive dopo 5 anni",
+      "source": "Istat, Noi Italia in breve 2025",
+      "url": "https://noi-italia.istat.it/documenti/Noi-Italia-in-breve-2025.pdf",
+      "as_of": "2022",
+      "confidence": "alta",
+      "recheck": false
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Oggi in Italia tu l'apriresti un'attività?",
+    "pinned": "528 hanno chiuso in 5 anni. Se tu hai aperto o chiuso: qual è stato il costo che non avevi previsto?"
+  },
+  "share_trigger": {
+    "send_to": "chi ha un'idea e aspetta il momento giusto",
+    "why": "smonta la scusa più usata con un dato Istat"
+  },
+  "source_line": "Fonte: Istat, imprese nate nel 2017",
+  "platforms": {
+    "tiktok": {
+      "caption": "Aprire un'attività in Italia: quante imprese sono vive dopo 5 anni. Dati Istat.",
+      "hashtags": [
+        "#impresa",
+        "#partitaiva",
+        "#lavoro",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "«Nove su dieci chiudono» è la frase più ripetuta a chi vuole mettersi in proprio.\n\nDati Istat: imprese nate nel 2017, seguite per 5 anni, Covid compreso.",
+      "hashtags": [
+        "#impresa",
+        "#partitaiva",
+        "#startup",
+        "#statistica"
+      ]
+    },
+    "youtube": {
+      "title": "Su 1.000 nuove imprese, quante sono vive dopo 5 anni?",
+      "description": "Le imprese italiane nate nel 2017 seguite per cinque anni, un puntino per impresa. Fonte: Istat.",
+      "tags": [
+        "aprire un'attività",
+        "partita iva",
+        "imprese italia",
+        "startup",
+        "istat"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Aprire un'impresa oggi?",
+    "a": "SÌ",
+    "b": "MAI"
+  },
+  "replies": {
+    "source": "Istat, imprese nate nel 2017: su 1.000, dopo un anno ne erano attive 812, dopo cinque 472. Nel tuo settore com'è?",
+    "when": [
+      {
+        "about": "nove su dieci",
+        "match": "9 su 10|nove su dieci|90 ?%",
+        "say": [
+          "Lo dicono tutti, i dati Istat no: dopo cinque anni 472 su 1.000 sono ancora aperte. A te chi l'aveva detto?"
+        ]
+      },
+      {
+        "about": "ho aperto, ho chiuso",
+        "match": "ho (aperto|chiuso|un'?attivita|un negozio|una partita)|la mia (attivita|azienda|impresa|ditta)|il mio (negozio|bar|locale)",
+        "say": [
+          "Allora lo sai meglio dei puntini: qual è stato il costo che non avevi previsto?",
+          "E oggi lo rifaresti, sapendo quello che sai?"
+        ]
+      },
+      {
+        "about": "tasse e burocrazia",
+        "match": "\\btass\\w+|burocraz|\\binps\\b|\\bstato\\b|commercialist",
+        "say": [
+          "Tasse o burocrazia: se potessi toglierne una sola, quale?"
+        ]
+      },
+      {
+        "about": "aperta ma in perdita",
+        "match": "guadagn|sopravviv|debit|fallit|perdita",
+        "say": [
+          "Vero: aperta non vuol dire che guadagna. Tu quanto tempo daresti a un'attività prima di mollare?"
+        ]
+      },
+      {
+        "about": "posto fisso",
+        "match": "dipendent|posto fisso|statale",
+        "say": [
+          "Stipendio sicuro o 472 possibilità su 1.000: tu da che parte stai?"
+        ]
+      }
+    ],
+    "open": [
+      "Che attività apriresti, se domani avessi i soldi?",
+      "Cosa ti frena di più: i soldi o le carte?",
+      "Conosci qualcuno che ha superato i cinque anni? Cosa fa?"
+    ]
+  }
+}

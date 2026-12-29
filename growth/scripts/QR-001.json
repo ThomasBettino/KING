@@ -1,0 +1,320 @@
+{
+  "id": "QR-001",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "10.000 € fermi sul conto dal 2021",
+  "status": "pronto",
+  "language": "it",
+  "topic": "10.000 € SUL CONTO",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.6,
+      "voice": "10.000 euro fermi sul conto. Guarda quanto resta.",
+      "screen": [
+        "10.000 €",
+        "FERMI SUL CONTO"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.2,
+      "voice": "Se hai soldi fermi sul conto, li stai perdendo.",
+      "screen": [
+        "SOLDI FERMI SUL CONTO?",
+        "LI STAI PERDENDO"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "10.000 euro del 2021: quanto valgono oggi?",
+      "screen": [
+        "10.000 € DEL 2021",
+        "OGGI QUANTO VALGONO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.8,
+      "voice": "Gennaio 2021. Li lasci lì e non li tocchi.",
+      "screen": [
+        "GENNAIO 2021"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 1.9,
+      "voice": "Primo anno: meno 311.",
+      "label": "2021",
+      "amount": -311
+    },
+    {
+      "role": "drop",
+      "dur": 2.5,
+      "voice": "Secondo anno: meno 983.",
+      "label": "2022",
+      "amount": -983
+    },
+    {
+      "role": "drop",
+      "dur": 1.7,
+      "voice": "Poi si calma: meno 52.",
+      "label": "2023",
+      "amount": -52
+    },
+    {
+      "role": "drop",
+      "dur": 2.3,
+      "voice": "Altri due anni: meno 185.",
+      "label": "2024 E 2025",
+      "amount": -185
+    },
+    {
+      "role": "drop",
+      "dur": 2.6,
+      "voice": "E nel 2026? Meno 404.",
+      "label": "2026, 11 MESI",
+      "amount": -404
+    }
+  ],
+  "payoff": {
+    "dur": 4.2,
+    "voice": "Il saldo dice ancora 10.000. Ma vale 8.065.",
+    "screen": [
+      "IL SALDO DICE 10.000 €",
+      "MA VALE 8.065 €"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Qual è la cosa che oggi paghi il doppio?",
+    "screen": [
+      "COSA PAGHI IL DOPPIO RISPETTO AL 2021?"
+    ]
+  },
+  "loop": "Il contatore risale di scatto da 8.065 a 10.000 e ricade sulla prima frase dell'hook.",
+  "data": {
+    "start": 10000,
+    "end": 8065,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "dicembre 2021",
+        "expr": "10000*102.9/106.2",
+        "equals": 9689,
+        "tol": 0.5
+      },
+      {
+        "label": "dicembre 2022",
+        "expr": "10000*102.9/118.2",
+        "equals": 8706,
+        "tol": 0.5
+      },
+      {
+        "label": "dicembre 2023",
+        "expr": "10000*102.9/118.9",
+        "equals": 8654,
+        "tol": 0.5
+      },
+      {
+        "label": "dicembre 2025",
+        "expr": "10000*102.9/121.5",
+        "equals": 8469,
+        "tol": 0.5
+      },
+      {
+        "label": "novembre 2026 (base 2025 raccordata)",
+        "expr": "10000*102.9/(105.1*1.214)",
+        "equals": 8065,
+        "tol": 0.5
+      },
+      {
+        "label": "perdita 2021",
+        "expr": "10000-9689",
+        "equals": 311,
+        "tol": 0.5
+      },
+      {
+        "label": "perdita 2022",
+        "expr": "9689-8706",
+        "equals": 983,
+        "tol": 0.5
+      },
+      {
+        "label": "perdita 2023",
+        "expr": "8706-8654",
+        "equals": 52,
+        "tol": 0.5
+      },
+      {
+        "label": "perdita 2024 e 2025",
+        "expr": "8654-8469",
+        "equals": 185,
+        "tol": 0.5
+      },
+      {
+        "label": "perdita 2026",
+        "expr": "8469-8065",
+        "equals": 404,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      10000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Indice FOI senza tabacchi, gennaio 2021: 102,9 (base 2015)",
+      "source": "Camera di commercio di Genova su dati Istat",
+      "url": "https://www.ge.camcom.gov.it/it/tutela/prezzi-e-tariffe/foi/gennaio-2021.pdf",
+      "as_of": "2021-01",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Indice FOI: 106,2 a dicembre 2021 e 118,2 a dicembre 2022",
+      "source": "ANCE su dati Istat",
+      "url": "https://ance.it/2023/01/legge-29-maggio-1982-n-297-tfr-indice-istat-relativo-al-mese-di-dicembre-2022",
+      "as_of": "2022-12",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Indice FOI: 118,9 a dicembre 2023",
+      "source": "ANCE su dati Istat",
+      "url": "https://ance.it/?p=241702",
+      "as_of": "2023-12",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Indice FOI: 121,5 a dicembre 2025",
+      "source": "Euroconference Lavoro su dati Istat",
+      "url": "https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/tfr-indice-rivalutazione-dicembre-2025/",
+      "as_of": "2025-12",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Indice FOI: 105,1 a novembre 2026 (base 2025), raccordo con la base 2015 pari a 1,214",
+      "source": "Rivaluta.it su dati Istat",
+      "url": "https://www.rivaluta.it/inflazione-novembre-2026-dati-definitivi/",
+      "as_of": "2026-11",
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Il dato di dicembre 2026 esce il 15 gennaio 2027: aggiornare se il video viene ripubblicato."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "STIMA_PERSONALE",
+    "question": "Qual è la cosa che oggi paghi il doppio rispetto al 2021?",
+    "pinned": "Io dico l'olio d'oliva. Tu?"
+  },
+  "share_trigger": {
+    "send_to": "chi dice «io non rischio, li tengo sul conto»",
+    "why": "mostra il costo di non fare niente, senza consigliargli niente"
+  },
+  "source_line": "Fonte: Istat, indice FOI. Conto senza interessi, valori in euro di gennaio 2021",
+  "platforms": {
+    "tiktok": {
+      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi.",
+      "hashtags": [
+        "#inflazione",
+        "#risparmio",
+        "#soldi",
+        "#contocorrente"
+      ]
+    },
+    "instagram": {
+      "caption": "Il saldo non si muove. Quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nQuale prezzo ti ha dato più fastidio in questi anni?",
+      "hashtags": [
+        "#inflazione",
+        "#risparmio",
+        "#finanzapersonale",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "10.000 € fermi sul conto dal 2021: quanto valgono oggi?",
+      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026. Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
+      "tags": [
+        "inflazione",
+        "conto corrente",
+        "risparmio",
+        "potere d'acquisto",
+        "istat"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non suggerire investimenti: si mostra solo la perdita di potere d'acquisto."
+  ],
+  "poll": {
+    "question": "I soldi sul conto?",
+    "a": "LI LASCIO LÌ",
+    "b": "LI USO"
+  },
+  "replies": {
+    "source": "Istat, indice FOI senza tabacchi, da gennaio 2021 a novembre 2026. Il conto: 10.000 × 102,9 / (105,1 × 1,214). Quale anno non ti torna?",
+    "when": [
+      {
+        "about": "la tua cifra",
+        "match": "\\b(ho|avevo|tengo|tenevo|fermi|conto|risparmi)\\b.{0,30}?{N}",
+        "calc": "N*0.8065",
+        "min": 1000,
+        "max": 5000000,
+        "say": [
+          "{n} € di gennaio 2021 oggi comprano quanto {r} €. Li hai lasciati fermi o ne hai già spostata una parte?",
+          "Stesso conto con {n} €: ne restano {r}. Te l'aspettavi così o peggio?"
+        ]
+      },
+      {
+        "about": "investirli",
+        "match": "\\b(invest\\w*|etf|btp|azioni|borsa|fondi|conto deposito|buoni fruttiferi|oro)\\b",
+        "say": [
+          "Investiti potevano fare meglio, o molto peggio: dipende da dove e da quando. Qui c'è solo chi non ha fatto niente. Tu li hai spostati?",
+          "Vero, ma chi ha iniziato nel 2022 ha sudato parecchio. Tu dove li avresti messi, sapendo solo quello che si sapeva allora?"
+        ]
+      },
+      {
+        "about": "interessi del conto",
+        "match": "interess|remunerat|\\btasso\\b|rendiment",
+        "say": [
+          "Nel video il conto è a zero interessi. Se il tuo ti ha dato qualcosa la perdita è più piccola: quanto ti riconosce la banca?"
+        ]
+      },
+      {
+        "about": "il saldo non scende",
+        "match": "non (li |ne |si )?perd\\w+|sempre 10|restano 10|il saldo",
+        "say": [
+          "Il saldo non scende, giusto. Scende quello che ci compri: quasi un quinto in meno del 2021. La prima cosa che hai notato?"
+        ]
+      },
+      {
+        "about": "fondo emergenze",
+        "match": "emergenz|imprevist|cuscinett|tranquill",
+        "say": [
+          "Un cuscinetto serve, e tenerlo fermo ha un prezzo: qui lo vedi in euro. Tu quanti mesi di spese tieni da parte?"
+        ]
+      },
+      {
+        "about": "cosa costa il doppio",
+        "match": "\\b(olio|bollett\\w+|luce|gas|caffe|affitt\\w+|spesa|pasta|benzina|voli|hotel|pizza|cornett\\w+|burro|cacao|cioccolat\\w+|ristorant\\w+)\\b",
+        "say": [
+          "Segnato. E c'è qualcosa che dal 2021 non è aumentato?",
+          "Questa non ce l'avevo in lista. Ti ricordi quanto costava nel 2021?",
+          "Con quella ormai si misura l'inflazione vera. Hai cambiato marca o hai smesso?"
+        ]
+      }
+    ],
+    "open": [
+      "Tu che cosa hai smesso di comprare dal 2021?",
+      "E i tuoi, fermi o spostati?",
+      "Qual è stato il prezzo che ti ha fatto dire «ma siamo matti»?"
+    ]
+  }
+}

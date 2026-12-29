@@ -1,0 +1,870 @@
+{
+  "schema_version": "2026.1",
+  "note": "Argomenti in attesa di script. I dati di data_needed vanno cercati e verificati prima di scrivere: finché mancano, il post resta in draft.",
+  "topics": [
+    {
+      "id": "QR-006",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "La tredicesima al 7 gennaio",
+      "angle": "Contatore da 1.400 €: regali, viaggio, cenone, bollo. Il payoff è il giorno esatto in cui torna a zero.",
+      "hook_seed": "1.400 euro di tredicesima. È il 7 gennaio.",
+      "comment_question": "A te che giorno è finita?",
+      "send_to": "chi ha detto «quest'anno la metto da parte»",
+      "data_needed": "Tredicesima media netta e spesa media per le feste (Confcommercio, dicembre 2026)",
+      "poll": {
+        "question": "La tredicesima?",
+        "a": "FINITA",
+        "b": "NE HO ANCORA"
+      }
+    },
+    {
+      "id": "QR-007",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il primo anno di un figlio",
+      "angle": "Si parte da 10.000 €: pannolini, nido, visite, passeggino. A sorpresa risale con l'assegno unico, poi riscende.",
+      "hook_seed": "10.000 euro. Il bambino ha tre mesi.",
+      "comment_question": "Qual è la spesa che nessuno ti aveva detto?",
+      "send_to": "chi aspetta un figlio",
+      "data_needed": "Costo del primo anno (Federconsumatori, ultimo rapporto) e importi INPS dell'assegno unico 2027",
+      "poll": {
+        "question": "Un figlio oggi?",
+        "a": "SÌ",
+        "b": "NON ORA"
+      }
+    },
+    {
+      "id": "QR-008",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Un pacchetto al giorno per 10 anni",
+      "angle": "Il contatore scende di un anno alla volta partendo da un'auto nuova.",
+      "hook_seed": "Un pacchetto al giorno. Questa era un'auto.",
+      "comment_question": "Tu con quei soldi cosa avresti preso?",
+      "send_to": "l'amico che «smette lunedì»",
+      "data_needed": "Prezzo medio di un pacchetto 2017-2026 (Agenzia Dogane e Monopoli)",
+      "poll": {
+        "question": "Fumi ancora?",
+        "a": "SÌ",
+        "b": "HO SMESSO"
+      }
+    },
+    {
+      "id": "QR-009",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "L'auto ferma in garage",
+      "angle": "Costa anche spenta: assicurazione, bollo, svalutazione, revisione. Il contatore scende mentre non la usi.",
+      "hook_seed": "Non la usi da un mese. Ti è già costata questo.",
+      "comment_question": "Quanti giorni a settimana la usi davvero?",
+      "send_to": "chi va in ufficio in bici ma tiene l'auto",
+      "data_needed": "RC auto media (IVASS), bollo, svalutazione annua (Quattroruote)",
+      "poll": {
+        "question": "L'auto in città?",
+        "a": "SERVE",
+        "b": "È UN LUSSO"
+      }
+    },
+    {
+      "id": "QR-010",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "2.000 € fatturati in partita IVA",
+      "angle": "Forfettario al 15%: coefficiente, contributi, imposta. Il payoff è quante ore di lavoro restano pagate.",
+      "hook_seed": "Hai fatturato 2.000 euro. Fermo, non sono tuoi.",
+      "comment_question": "Dipendente a 1.400 o partita IVA a 2.000?",
+      "send_to": "chi sta per aprire la partita IVA",
+      "data_needed": "Aliquota gestione separata 2027, coefficiente di redditività 78%, imposta sostitutiva 15%",
+      "poll": {
+        "question": "Meglio?",
+        "a": "DIPENDENTE",
+        "b": "PARTITA IVA"
+      }
+    },
+    {
+      "id": "QR-011",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Un'ora di straordinario",
+      "angle": "Da quanto costa all'azienda a quanto arriva netto, un prelievo alla volta.",
+      "hook_seed": "Resti un'ora in più. Guarda quanto ne arriva.",
+      "comment_question": "A quanto diresti di sì?",
+      "send_to": "il collega che non dice mai di no",
+      "data_needed": "Cuneo marginale per un single in Italia: aprire la tabella OCSE Taxing Wages 2026 prima di scrivere",
+      "poll": {
+        "question": "Un'ora in più?",
+        "a": "SÌ, PAGATA",
+        "b": "A CASA"
+      }
+    },
+    {
+      "id": "QR-012",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "100 € di spesa del 2021, oggi",
+      "angle": "Il carrello resta uguale, il contatore dice quanti prodotti restano fuori.",
+      "hook_seed": "Stessi 100 euro, stesso carrello. Guarda cosa resta fuori.",
+      "comment_question": "Che cosa hai smesso di comprare?",
+      "send_to": "chi fa la spesa per tutta la casa",
+      "data_needed": "Indici Istat per olio, pasta, caffè, latte: gennaio 2021 e ultimo mese",
+      "poll": {
+        "question": "La spesa oggi?",
+        "a": "COMPRO MENO",
+        "b": "COMPRO ALTRO"
+      }
+    },
+    {
+      "id": "QR-013",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "1.500 € nella città scelta dai commenti",
+      "angle": "Stesso conto di QR-004 con la città più citata: il divario con Milano è il payoff.",
+      "hook_seed": "Avete scelto voi la città. 1.500 euro, vediamo.",
+      "comment_question": "Qual è la prossima?",
+      "send_to": "chi si vuole trasferire",
+      "data_needed": "Affitto di una stanza e abbonamento dei mezzi nella città più citata in comment_ideas.json",
+      "poll": {
+        "question": "Milano o un'altra?",
+        "a": "MILANO",
+        "b": "ALTROVE"
+      }
+    },
+    {
+      "id": "QR-014",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il divano a «tasso zero»",
+      "angle": "Istruttoria, bollo, spese d'incasso: il contatore sale invece di scendere.",
+      "hook_seed": "Tasso zero. Allora perché paghi di più?",
+      "comment_question": "Leggi mai il TAEG prima di firmare?",
+      "send_to": "chi sta per firmare un finanziamento",
+      "data_needed": "Un'offerta reale con TAEG pubblicato e tassi soglia Banca d'Italia",
+      "poll": {
+        "question": "Rate o contanti?",
+        "a": "RATE",
+        "b": "CONTANTI"
+      }
+    },
+    {
+      "id": "QR-015",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Gli abbonamenti dimenticati",
+      "angle": "Da 100 € al mese, uno alla volta: quelli che usi restano, quelli dimenticati cadono.",
+      "hook_seed": "Hai 100 euro di abbonamenti. Quanti ne usi?",
+      "comment_question": "Quale stai pagando senza usarlo?",
+      "send_to": "chi divide la password con te",
+      "data_needed": "Prezzi 2027 di 6 servizi e una stima sugli abbonamenti non usati",
+      "poll": {
+        "question": "Il più inutile?",
+        "a": "STREAMING",
+        "b": "PALESTRA"
+      }
+    },
+    {
+      "id": "QR-016",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "La casa della nonna vuota",
+      "angle": "IMU, condominio, manutenzione, bollette: quanto costa un anno di chiave nella porta.",
+      "hook_seed": "La casa della nonna è vuota. Costa questo.",
+      "comment_question": "Vendere, affittare o tenerla?",
+      "send_to": "i cugini nel gruppo WhatsApp",
+      "data_needed": "IMU media su seconda casa (MEF) e spese condominiali medie",
+      "poll": {
+        "question": "La casa della nonna?",
+        "a": "SI TIENE",
+        "b": "SI VENDE"
+      }
+    },
+    {
+      "id": "QR-017",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il caffè al bar per un anno",
+      "angle": "Contatore che scende di 1,30 € alla volta, sempre più veloce. Il payoff è il confronto con la moka.",
+      "hook_seed": "1,30. 1,30. 1,30. Per un anno.",
+      "comment_question": "Quanto costa il caffè nel tuo bar?",
+      "send_to": "il collega delle tre pause",
+      "data_needed": "Prezzo medio della tazzina (Centromarca o Fipe, ultimo dato)",
+      "poll": {
+        "question": "Il caffè?",
+        "a": "BAR",
+        "b": "MOKA"
+      }
+    },
+    {
+      "id": "QR-018",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Laurea fuori sede",
+      "angle": "Da 40.000 € in poi: affitto, tasse, treni. Quanto resta alla tesi.",
+      "hook_seed": "40.000 euro. Primo giorno di università.",
+      "comment_question": "Rifaresti la stessa scelta?",
+      "send_to": "chi sta scegliendo l'università",
+      "data_needed": "Costo annuo fuori sede (Federconsumatori) e tasse medie",
+      "poll": {
+        "question": "Università?",
+        "a": "FUORI SEDE",
+        "b": "VICINO CASA"
+      }
+    },
+    {
+      "id": "QR-019",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il TFR dopo 10 anni",
+      "angle": "Cresce ogni anno, poi il contatore scende con la tassazione. Cosa arriva davvero.",
+      "hook_seed": "10 anni nella stessa azienda. Ti spetta questo.",
+      "comment_question": "L'hai lasciato in azienda o no?",
+      "send_to": "chi sta per dare le dimissioni",
+      "data_needed": "Regola di rivalutazione 1,5% + 75% FOI e tassazione separata",
+      "poll": {
+        "question": "Il TFR?",
+        "a": "IN AZIENDA",
+        "b": "NEL FONDO"
+      }
+    },
+    {
+      "id": "QR-020",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il buono pasto da 8 €",
+      "angle": "Primo, acqua, caffè: il buono finisce prima del secondo.",
+      "hook_seed": "8 euro di buono pasto. Ordina.",
+      "comment_question": "Quanto costa un pranzo vicino al tuo ufficio?",
+      "send_to": "i colleghi della pausa pranzo",
+      "data_needed": "Pranzo medio fuori casa in 3 città e soglia esente 2027",
+      "poll": {
+        "question": "Pranzo?",
+        "a": "BUONO PASTO",
+        "b": "SCHISCETTA"
+      }
+    },
+    {
+      "id": "QR-021",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Un matrimonio da 100 invitati",
+      "angle": "Si parte dal totale delle buste e si toglie location, cibo, foto, abito.",
+      "hook_seed": "100 invitati, 100 buste. Quanto resta agli sposi?",
+      "comment_question": "Quanto metti nella busta?",
+      "send_to": "chi si sposa quest'anno",
+      "data_needed": "Costo per invitato 238 € (Matrimonio.com) e voci principali",
+      "poll": {
+        "question": "Nella busta?",
+        "a": "100 €",
+        "b": "200 €"
+      }
+    },
+    {
+      "id": "QR-022",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "La carta revolving",
+      "angle": "2.000 € di spesa, rata da 60: il debito quasi non scende.",
+      "hook_seed": "Paghi 60 euro al mese. Guarda il debito.",
+      "comment_question": "Ti hanno mai proposto una revolving?",
+      "send_to": "chi ha una carta con la rata fissa",
+      "data_needed": "TAEG medio revolving (Banca d'Italia, rilevazione trimestrale)",
+      "poll": {
+        "question": "La carta?",
+        "a": "A SALDO",
+        "b": "A RATE"
+      }
+    },
+    {
+      "id": "QR-023",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "title": "Il pendolare da 1.400 €",
+      "angle": "Treno, parcheggio, pranzo e ore: il payoff è la paga oraria vera.",
+      "hook_seed": "1.400 euro. Prima però prendi il treno.",
+      "comment_question": "Quante ore al giorno passi in viaggio?",
+      "send_to": "chi prende il treno delle 7",
+      "data_needed": "Abbonamento regionale medio e tempo medio di viaggio (Istat)",
+      "poll": {
+        "question": "Pendolare o vicino?",
+        "a": "PENDOLARE",
+        "b": "VICINO E CARO"
+      }
+    },
+    {
+      "id": "SM-006",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 € di bolletta della luce",
+      "angle": "I puntini sono euro: quelli gialli sono energia, il resto si spegne voce per voce.",
+      "hook_seed": "1.000 euro di luce. Spegniamo tutto tranne la luce.",
+      "comment_question": "Quanto hai pagato l'ultima?",
+      "send_to": "chi lascia le luci accese",
+      "data_needed": "Composizione della bolletta tipo ARERA, primo trimestre 2027",
+      "poll": {
+        "question": "La bolletta?",
+        "a": "SOTTO 80 €",
+        "b": "SOPRA 80 €"
+      }
+    },
+    {
+      "id": "SM-007",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 coppie sposate",
+      "angle": "Anno dopo anno se ne spengono alcune. Il payoff è l'anno in cui succede di più.",
+      "hook_seed": "Queste 1.000 coppie si sposano oggi.",
+      "comment_question": "Qual è l'anno più difficile?",
+      "send_to": "gli sposi dell'estate scorsa",
+      "data_needed": "Istat, separazioni e divorzi per durata del matrimonio",
+      "poll": {
+        "question": "L'anno peggiore?",
+        "a": "IL PRIMO",
+        "b": "IL SETTIMO"
+      }
+    },
+    {
+      "id": "SM-008",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 matricole",
+      "angle": "Quante si laureano, quante in corso, quante lasciano al primo anno.",
+      "hook_seed": "Primo giorno di università. Sono in 1.000.",
+      "comment_question": "Tu eri fra quelli in corso?",
+      "send_to": "chi ha l'esame a gennaio",
+      "data_needed": "ANVUR o AlmaLaurea: laureati in corso e abbandoni al primo anno",
+      "poll": {
+        "question": "In corso?",
+        "a": "SÌ",
+        "b": "FUORI CORSO"
+      }
+    },
+    {
+      "id": "SM-009",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 curriculum per un posto",
+      "angle": "Filtro automatico, prima lettura, colloquio: quanti restano a ogni passaggio.",
+      "hook_seed": "1.000 curriculum. Un posto solo.",
+      "comment_question": "Quanti ne hai mandati prima del sì?",
+      "send_to": "chi cerca lavoro da mesi",
+      "data_needed": "Un dato con campione dichiarato sui passaggi di selezione in Italia",
+      "poll": {
+        "question": "Rispondono?",
+        "a": "MAI",
+        "b": "OGNI TANTO"
+      }
+    },
+    {
+      "id": "SM-010",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 € di tasse: dove vanno",
+      "angle": "I puntini cambiano gruppo: pensioni, sanità, scuola, interessi. Prima si indovina, poi si vede.",
+      "hook_seed": "1.000 euro di tasse. Indovina la fetta più grande.",
+      "comment_question": "Dove ne metteresti di più?",
+      "send_to": "chi dice «non si sa dove vanno»",
+      "data_needed": "Spesa pubblica per funzione (Ragioneria dello Stato o Eurostat COFOG)",
+      "poll": {
+        "question": "Più soldi a?",
+        "a": "SANITÀ",
+        "b": "SCUOLA"
+      }
+    },
+    {
+      "id": "SM-011",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 famiglie: chi ha 10.000 € da parte",
+      "angle": "Restano accese quelle che potrebbero pagare un imprevisto senza prestiti.",
+      "hook_seed": "1.000 famiglie. Arriva un conto da 10.000 euro.",
+      "comment_question": "Quale cifra ti toglierebbe il sonno?",
+      "send_to": "nessuno in particolare: è da storie",
+      "data_needed": "Banca d'Italia, Indagine sui bilanci delle famiglie",
+      "poll": {
+        "question": "Un imprevisto da 1.000 €?",
+        "a": "LO PAGO",
+        "b": "SONO GUAI"
+      }
+    },
+    {
+      "id": "SM-012",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "Il test che sbaglia una volta su 100",
+      "angle": "Malattia rara, test preciso al 99%: fra i positivi quasi tutti sono sani. Si calcola, non serve fonte.",
+      "hook_seed": "Test preciso al 99%. Sei positivo.",
+      "comment_question": "Avresti detto più o meno di 50?",
+      "send_to": "chi cerca i sintomi su internet",
+      "data_needed": "Nessuno: calcolo di Bayes con prevalenza 1 su 1.000, dichiarata",
+      "poll": {
+        "question": "Positivo al test: sei malato?",
+        "a": "QUASI CERTO",
+        "b": "QUASI MAI"
+      }
+    },
+    {
+      "id": "SM-013",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "Il gioco delle tre porte",
+      "angle": "1.000 partite cambiando porta e 1.000 restando: 667 contro 333.",
+      "hook_seed": "Tre porte, un premio. Cambi o resti?",
+      "comment_question": "Tu cambieresti?",
+      "send_to": "chi dice «è 50 e 50»",
+      "data_needed": "Nessuno: calcolo e simulazione",
+      "poll": {
+        "question": "Tre porte: tu?",
+        "a": "CAMBIO",
+        "b": "RESTO"
+      }
+    },
+    {
+      "id": "SM-014",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 giorni al telefono",
+      "angle": "I puntini sono giorni di vita: quelli spenti sono passati sullo schermo.",
+      "hook_seed": "Questi 1.000 giorni sono tuoi. Più o meno.",
+      "comment_question": "Quante ore ti segna il telefono?",
+      "send_to": "chi hai a fianco sul divano",
+      "data_needed": "Tempo medio di schermo in Italia (DataReportal, ultimo rapporto)",
+      "poll": {
+        "question": "Al giorno?",
+        "a": "SOTTO 3 ORE",
+        "b": "SOPRA 3 ORE"
+      }
+    },
+    {
+      "id": "SM-015",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 emigrati: quanti tornano",
+      "angle": "Partono in 1.000, il payoff è chi si riaccende.",
+      "hook_seed": "1.000 italiani partiti. Quanti tornano?",
+      "comment_question": "Cosa ti farebbe tornare?",
+      "send_to": "l'amico che vive a Berlino",
+      "data_needed": "Istat, iscrizioni e cancellazioni con l'estero, ultimo anno",
+      "poll": {
+        "question": "Partire o restare?",
+        "a": "PARTIRE",
+        "b": "RESTARE"
+      }
+    },
+    {
+      "id": "SM-016",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 multe: quante vengono pagate",
+      "angle": "Si spengono quelle pagate, quelle annullate, quelle perse. Restano le ultime.",
+      "hook_seed": "1.000 multe. Quante vengono pagate?",
+      "comment_question": "Sconto a 5 giorni o ricorso?",
+      "send_to": "chi parcheggia in doppia fila",
+      "data_needed": "Incassi e accertamenti comunali (SIOPE o Corte dei conti)",
+      "poll": {
+        "question": "La multa?",
+        "a": "PAGO SUBITO",
+        "b": "RICORSO"
+      }
+    },
+    {
+      "id": "SM-017",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 under 35: chi ha comprato casa",
+      "angle": "Restano accesi i proprietari, poi quelli senza aiuto dei genitori.",
+      "hook_seed": "1.000 under 35. Chi ha comprato casa?",
+      "comment_question": "Aiuto dei genitori: sì o no?",
+      "send_to": "il gruppo delle superiori",
+      "data_needed": "Banca d'Italia o Istat: proprietà per età del capofamiglia",
+      "poll": {
+        "question": "Casa a 30 anni?",
+        "a": "MIA",
+        "b": "IN AFFITTO"
+      }
+    },
+    {
+      "id": "SM-018",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 ore di lavoro: per chi",
+      "angle": "458 ore vanno in tasse e contributi. Il payoff è la data in cui inizi a lavorare per te.",
+      "hook_seed": "1.000 ore di lavoro. Queste non sono tue.",
+      "comment_question": "Che giorno è il tuo?",
+      "send_to": "chi conta i giorni alle ferie",
+      "data_needed": "OCSE, cuneo fiscale 45,8% (già in QR-002), da ricontrollare",
+      "poll": {
+        "question": "Le tasse?",
+        "a": "GIUSTE",
+        "b": "TROPPE"
+      }
+    },
+    {
+      "id": "SM-019",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 dipendenti: chi cambia lavoro",
+      "angle": "In un anno se ne spostano pochi. Chi resta dice perché.",
+      "hook_seed": "1.000 persone con un lavoro. Un anno dopo.",
+      "comment_question": "Resti per scelta o per paura?",
+      "send_to": "chi si lamenta da tre anni",
+      "data_needed": "Banca d'Italia e Ministero del Lavoro, dimissioni e nuove assunzioni",
+      "poll": {
+        "question": "Il tuo lavoro?",
+        "a": "RESTO",
+        "b": "CAMBIO"
+      }
+    },
+    {
+      "id": "SM-020",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 ristoranti aperti nel 2021",
+      "angle": "Cinque anni in cinque secondi: quanti hanno ancora la cucina accesa.",
+      "hook_seed": "1.000 ristoranti nuovi. Cucina accesa.",
+      "comment_question": "Quale ha chiuso sotto casa tua?",
+      "send_to": "chi vuole aprire un locale",
+      "data_needed": "Fipe o Unioncamere, sopravvivenza a 5 anni della ristorazione",
+      "poll": {
+        "question": "Apriresti un locale?",
+        "a": "SÌ",
+        "b": "MAI"
+      }
+    },
+    {
+      "id": "SM-021",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 treni: quanti in orario",
+      "angle": "Tolleranza di 5 minuti, poi zero tolleranza: il numero crolla.",
+      "hook_seed": "1.000 treni. Quanti arrivano in orario?",
+      "comment_question": "Il tuo record di ritardo?",
+      "send_to": "chi ti aspetta in stazione",
+      "data_needed": "Puntualità regionale e alta velocità (Trenitalia, Italo, ART)",
+      "poll": {
+        "question": "Il tuo treno?",
+        "a": "IN ORARIO",
+        "b": "SEMPRE TARDI"
+      }
+    },
+    {
+      "id": "SM-022",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 trentenni: chi vive coi genitori",
+      "angle": "Restano accesi quelli ancora in casa: confronto con la Germania come payoff.",
+      "hook_seed": "1.000 trentenni. Quanti sono ancora a casa?",
+      "comment_question": "A quanti anni sei uscito?",
+      "send_to": "chi ha ancora la camera da ragazzo",
+      "data_needed": "Eurostat, quota 25-34 anni che vive con i genitori",
+      "poll": {
+        "question": "A 30 anni coi tuoi?",
+        "a": "NORMALE",
+        "b": "MAI"
+      }
+    },
+    {
+      "id": "SM-023",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "title": "1.000 pensionati sotto i 1.000 €",
+      "angle": "Si spengono sopra soglia, resta la fetta più discussa.",
+      "hook_seed": "1.000 pensioni. Quante sotto i 1.000 euro?",
+      "comment_question": "Tu ci conti sulla pensione?",
+      "send_to": "chi dice «tanto non la vedremo»",
+      "data_needed": "INPS, osservatorio pensioni, distribuzione per classe di importo",
+      "poll": {
+        "question": "La pensione?",
+        "a": "CI SARÀ",
+        "b": "NON LA VEDO"
+      }
+    },
+    {
+      "id": "CR-005",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Il figlio di 28 anni in casa",
+      "angle": "Guadagna 1.600 € e non versa niente. La madre chiede 300 €. Colpo di scena: lei li mette da parte per lui.",
+      "hook_seed": "Guadagna 1.600 euro. Vive ancora dai suoi.",
+      "comment_question": "Doveva dirglielo?",
+      "send_to": "chi ha 28 anni e vive coi suoi",
+      "data_needed": "Età media di uscita di casa: Italia 30,1, Ue 26,2 (Eurostat)",
+      "poll": {
+        "question": "Coi genitori: si paga?",
+        "a": "SÌ",
+        "b": "NO"
+      }
+    },
+    {
+      "id": "CR-006",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La busta del matrimonio",
+      "angle": "Lui mette 100 €, il posto ne costa 238. Colpo di scena: gli sposi hanno scelto il posto più caro.",
+      "hook_seed": "Busta da 100 euro. Il tuo piatto ne costa 238.",
+      "comment_question": "Quanto si mette nella busta?",
+      "send_to": "chi ha tre matrimoni quest'estate",
+      "data_needed": "Costo per invitato (Matrimonio.com)",
+      "poll": {
+        "question": "La busta copre il piatto?",
+        "a": "DEVE",
+        "b": "È UN REGALO"
+      }
+    },
+    {
+      "id": "CR-007",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "500 € prestati a un amico",
+      "angle": "Tre mesi di silenzio, poi posta le foto da Ibiza. Colpo di scena: il viaggio era pagato dalla ragazza.",
+      "hook_seed": "Ti deve 500 euro. È a Ibiza.",
+      "comment_question": "Glieli chiedi o lasci perdere?",
+      "send_to": "chi ti deve ancora qualcosa",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "500 € a un amico?",
+        "a": "PRESTATI",
+        "b": "REGALATI"
+      }
+    },
+    {
+      "id": "CR-008",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Il primo appuntamento da 90 €",
+      "angle": "Ha scelto lui il ristorante, lei non beve. Colpo di scena: lei aveva proposto una pizza.",
+      "hook_seed": "90 euro di conto. Primo appuntamento.",
+      "comment_question": "Chi paga il primo?",
+      "send_to": "chi esce sabato",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Il primo conto?",
+        "a": "CHI INVITA",
+        "b": "A METÀ"
+      }
+    },
+    {
+      "id": "CR-009",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "L'eredità e la sorella",
+      "angle": "Tre fratelli, parti uguali. Una ha smesso di lavorare per accudire la madre. Colpo di scena: aveva già avuto la casa al mare.",
+      "hook_seed": "Eredità in tre parti uguali. Una non ci sta.",
+      "comment_question": "Uguale vuol dire giusto?",
+      "send_to": "i fratelli, con prudenza",
+      "data_needed": "Quote di legge per i figli (Codice civile, art. 566)",
+      "poll": {
+        "question": "Eredità?",
+        "a": "PARTI UGUALI",
+        "b": "CONTA CHI C'ERA"
+      }
+    },
+    {
+      "id": "CR-010",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La fidanzata del coinquilino",
+      "angle": "Dorme lì cinque notti su sette. Affitto 900 € in due. Colpo di scena: la spesa la fa lei.",
+      "hook_seed": "Dorme qui cinque notti su sette. Gratis.",
+      "comment_question": "Da quante notti si paga?",
+      "send_to": "il coinquilino, senza parole",
+      "data_needed": "Nessuno: conti su bollette e notti",
+      "poll": {
+        "question": "Ospite fisso?",
+        "a": "PAGA",
+        "b": "È OSPITE"
+      }
+    },
+    {
+      "id": "CR-011",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La colletta per il capo",
+      "angle": "20 € a testa, uno non li mette. Colpo di scena: è quello con lo stipendio più alto.",
+      "hook_seed": "20 euro per il regalo del capo. Uno dice no.",
+      "comment_question": "Tu li metti?",
+      "send_to": "il gruppo dell'ufficio",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Regalo al capo?",
+        "a": "PARTECIPO",
+        "b": "NO"
+      }
+    },
+    {
+      "id": "CR-012",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "«Quanto prendi adesso?»",
+      "angle": "Al colloquio chiedono lo stipendio attuale. Lui gonfia di 300 €. Colpo di scena: la domanda non si può più fare.",
+      "hook_seed": "Al colloquio ti chiedono quanto prendi. Menti?",
+      "comment_question": "Tu cosa rispondi?",
+      "send_to": "chi ha un colloquio questa settimana",
+      "data_needed": "D.Lgs. 96/2026, divieto di chiedere la retribuzione attuale: aprire il testo",
+      "poll": {
+        "question": "«Quanto prendi?»",
+        "a": "DICO IL VERO",
+        "b": "GONFIO"
+      }
+    },
+    {
+      "id": "CR-013",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La mancia al rider",
+      "angle": "Piove, consegna in 40 minuti, mancia zero. Colpo di scena: aveva scritto «grazie, la prossima volta».",
+      "hook_seed": "Piove a dirotto. Mancia: zero.",
+      "comment_question": "Quanto lasci?",
+      "send_to": "chi ordina tre volte a settimana",
+      "data_needed": "Compenso medio per consegna in Italia",
+      "poll": {
+        "question": "La mancia?",
+        "a": "SEMPRE",
+        "b": "MAI"
+      }
+    },
+    {
+      "id": "CR-014",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "L'idraulico: 500 con fattura, 400 senza",
+      "angle": "Lui sceglie 400. Colpo di scena: con la detrazione pagava meno.",
+      "hook_seed": "500 con la fattura, 400 senza.",
+      "comment_question": "Tu cosa scegli?",
+      "send_to": "chi sta rifacendo il bagno",
+      "data_needed": "Detrazione ristrutturazioni 2027: aliquota e limiti",
+      "poll": {
+        "question": "Fattura?",
+        "a": "SEMPRE",
+        "b": "DIPENDE"
+      }
+    },
+    {
+      "id": "CR-015",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Il capo scrive alle 22",
+      "angle": "Rispondi o no? Colpo di scena: era per dirti di restare a casa domani.",
+      "hook_seed": "Ore 22. Ti scrive il capo.",
+      "comment_question": "Rispondi o domani?",
+      "send_to": "il collega sempre online",
+      "data_needed": "Diritto alla disconnessione: solo se nel contratto",
+      "poll": {
+        "question": "Il capo alle 22?",
+        "a": "RISPONDO",
+        "b": "DOMANI"
+      }
+    },
+    {
+      "id": "CR-016",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "L'auto al neopatentato",
+      "angle": "Il padre la presta, il figlio la graffia: 700 €. Colpo di scena: il graffio c'era già.",
+      "hook_seed": "Patente da tre giorni. Danno da 700 euro.",
+      "comment_question": "Chi paga?",
+      "send_to": "chi ha un figlio di 18 anni",
+      "data_needed": "Aumento medio della RC con guida di un neopatentato",
+      "poll": {
+        "question": "Il graffio?",
+        "a": "PAGA IL FIGLIO",
+        "b": "PAGA IL PADRE"
+      }
+    },
+    {
+      "id": "CR-017",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Il passaggio di tutti i giorni",
+      "angle": "Stesso ufficio, stessa macchina, benzina mai divisa. 11 mesi. Colpo di scena: l'altro paga ogni caffè.",
+      "hook_seed": "Passaggio ogni mattina. Benzina: mai.",
+      "comment_question": "Glielo chiedi?",
+      "send_to": "chi sale in macchina con te",
+      "data_needed": "Costo al km (tabelle ACI)",
+      "poll": {
+        "question": "La benzina?",
+        "a": "SI DIVIDE",
+        "b": "È UN FAVORE"
+      }
+    },
+    {
+      "id": "CR-018",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Il nonno: 100 € a uno, 50 all'altro",
+      "angle": "Il nipote grande lavora, il piccolo no. Colpo di scena: al compleanno si era dimenticato del piccolo.",
+      "hook_seed": "100 euro a un nipote. 50 all'altro.",
+      "comment_question": "Uguali o secondo bisogno?",
+      "send_to": "i cugini",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "I nipoti?",
+        "a": "TUTTI UGUALI",
+        "b": "CHI HA BISOGNO"
+      }
+    },
+    {
+      "id": "CR-019",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La casa venduta a un amico",
+      "angle": "Prezzo di favore, 15.000 € in meno. Sei mesi dopo l'amico la rivende. Colpo di scena: ha perso il lavoro.",
+      "hook_seed": "Gli hai fatto 15.000 euro di sconto. L'ha rivenduta.",
+      "comment_question": "Te li deve?",
+      "send_to": "chi fa affari con gli amici",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Affari con gli amici?",
+        "a": "MAI PIÙ",
+        "b": "SÌ"
+      }
+    },
+    {
+      "id": "CR-020",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "La caparra persa",
+      "angle": "Cambia idea dopo 24 ore, il proprietario tiene 800 €. Colpo di scena: aveva già rifiutato altri tre.",
+      "hook_seed": "24 ore dopo cambi idea. 800 euro persi.",
+      "comment_question": "Giusto o esagerato?",
+      "send_to": "chi cerca casa",
+      "data_needed": "Caparra confirmatoria (Codice civile, art. 1385)",
+      "poll": {
+        "question": "La caparra?",
+        "a": "LA TIENE",
+        "b": "LA RENDE"
+      }
+    },
+    {
+      "id": "CR-021",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Uno lavora, uno sta coi figli",
+      "angle": "Il conto è uno solo, ma lo decide chi guadagna. Colpo di scena: il nido costerebbe più dello stipendio perso.",
+      "hook_seed": "Uno stipendio, due persone. Chi decide?",
+      "comment_question": "Conto unico o due conti?",
+      "send_to": "chi sta per avere un figlio",
+      "data_needed": "Retta media del nido (Cittadinanzattiva, ultimo dossier)",
+      "poll": {
+        "question": "Il conto?",
+        "a": "UNICO",
+        "b": "SEPARATI"
+      }
+    },
+    {
+      "id": "CR-022",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "title": "Lo scontrino sbagliato a tuo favore",
+      "angle": "Mancano 32 €. Torni indietro? Colpo di scena: la differenza la mette il cassiere.",
+      "hook_seed": "32 euro in meno sul conto. Lo dici?",
+      "comment_question": "Lo dici o esci?",
+      "send_to": "chi è sempre onesto, a parole",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Scontrino sbagliato?",
+        "a": "LO DICO",
+        "b": "ESCO"
+      }
+    }
+  ]
+}

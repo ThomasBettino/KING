@@ -1,0 +1,246 @@
+{
+  "id": "CR-003",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Conto alla romana: 18 € mangiati, 40 € pagati",
+  "status": "pronto",
+  "language": "it",
+  "topic": "CONTO: 240 € IN 6",
+  "cast": {
+    "a": {
+      "name": "TU",
+      "voice": "f",
+      "tag": "MARGHERITA"
+    },
+    "b": {
+      "name": "GLI ALTRI",
+      "voice": "m",
+      "tag": "TAGLIATA E VINO"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.8,
+      "voice": "Hai mangiato per 18 euro. Te ne chiedono 40.",
+      "screen": [
+        "HAI MANGIATO PER 18 €",
+        "TE NE CHIEDONO 40"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.3,
+      "voice": "Chi ti dice «dividiamo» ha preso la tagliata.",
+      "screen": [
+        "CHI DICE «DIVIDIAMO»",
+        "HA PRESO LA TAGLIATA"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.6,
+      "voice": "Conto alla romana: paghi 40 o paghi il tuo?",
+      "screen": [
+        "ALLA ROMANA",
+        "O OGNUNO IL SUO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 3.4,
+      "voice": "Sei amici, 240 euro di conto: 40 a testa.",
+      "screen": [
+        "240 € IN 6 = 40 € A TESTA"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 2.3,
+      "voice": "Io ho preso una margherita e l'acqua.",
+      "screen": [
+        "MARGHERITA E ACQUA: 18 €"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 2.0,
+      "voice": "Dai, non fare i conti. Siamo amici.",
+      "screen": [
+        "DAI, SIAMO AMICI"
+      ]
+    },
+    {
+      "role": "numbers",
+      "dur": 4.3,
+      "voice": "Sono 22 euro in più. A cena ogni mese: 264 l'anno.",
+      "screen": [
+        "+22 € A CENA",
+        "264 € L'ANNO"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 3.1,
+      "voice": "Però l'ultima volta la tagliata l'avevi presa tu.",
+      "screen": [
+        "L'ULTIMA VOLTA",
+        "LA TAGLIATA ERA TUA"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.9,
+    "voice": "Quella sera avevi risparmiato 15 euro. Su due cene ci perdi 7, non 22.",
+    "screen": [
+      "QUELLA SERA: 15 € RISPARMIATI",
+      "SU DUE CENE PERDI 7 €, NON 22"
+    ]
+  },
+  "cta": {
+    "dur": 2.1,
+    "voice": "Paghi e zitto, o ognuno il suo?",
+    "screen": [
+      "PAGHI E ZITTO",
+      "O OGNUNO IL SUO?"
+    ]
+  },
+  "loop": "Arriva un altro conto sul tavolo: stessa frase, stessa faccia.",
+  "data": {
+    "checks": [
+      {
+        "label": "quota alla romana",
+        "expr": "240/6",
+        "equals": 40,
+        "tol": 0.5
+      },
+      {
+        "label": "differenza",
+        "expr": "40-18",
+        "equals": 22,
+        "tol": 0.5
+      },
+      {
+        "label": "in un anno",
+        "expr": "22*12",
+        "equals": 264,
+        "tol": 0.5
+      },
+      {
+        "label": "risparmio dell'altra volta",
+        "expr": "55-40",
+        "equals": 15,
+        "tol": 0.5
+      },
+      {
+        "label": "saldo su due cene",
+        "expr": "22-15",
+        "equals": 7,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      240,
+      18,
+      55
+    ]
+  },
+  "facts": [],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Paghi e zitto, o ognuno il suo?",
+    "pinned": "Dichiarate: tagliata o margherita?",
+    "pinned_instagram": "La regola del vostro gruppo qual è?"
+  },
+  "share_trigger": {
+    "send_to": "la chat della compagnia, il giorno della cena",
+    "why": "ognuno riconosce l'amico della tagliata"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Conto alla romana quando hai preso solo una margherita: è giusto pagare uguale?",
+      "hashtags": [
+        "#pizza",
+        "#amici",
+        "#ristorante",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "In ogni gruppo c'è chi prende la tagliata e propone di dividere.\n\nIl conto cambia quando guardi anche l'ultima cena.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#pizza",
+        "#amici",
+        "#cena",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Conto alla romana: hai speso 18 €, te ne chiedono 40",
+      "description": "Sei amici, 240 euro di conto e una margherita. Dividere alla romana conviene a chi? Storia inventata, conti veri.",
+      "tags": [
+        "conto alla romana",
+        "ristorante",
+        "amici",
+        "pizza",
+        "dividere il conto"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Conto alla romana?",
+    "a": "SÌ",
+    "b": "OGNUNO IL SUO"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: 240 euro in sei fanno 40 a testa, contro i 18 della margherita. Nel tuo gruppo come fate?",
+    "sides": {
+      "a": "ognuno paga il suo",
+      "b": "si divide alla romana"
+    },
+    "when": [
+      {
+        "about": "con l'app",
+        "match": "splitwise|\\bapp\\b|satispay|excel|paypal",
+        "say": [
+          "Con l'app si litiga di meno o solo più tardi?"
+        ]
+      },
+      {
+        "about": "cambia amici",
+        "match": "non (ci )?esco|cambi\\w amici|amici sbagliat|trova altri",
+        "say": [
+          "Per 7 euro su due cene? Qual è la cifra oltre la quale si cambia compagnia?"
+        ]
+      },
+      {
+        "about": "ognuno il suo",
+        "match": "ognuno|il suo|solo quello che|\\bil mio\\b|margherita|separat",
+        "say": [
+          "E l'acqua, il pane e il coperto chi li divide?",
+          "Anche quando la tagliata l'avevi presa tu?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "alla romana",
+        "match": "\\broman\\w|divid\\w+|divis\\w|siamo amici|si fa prima|tirchi\\w|braccin",
+        "say": [
+          "E chi non beve paga il vino di tutti?",
+          "Finché si ordina più o meno uguale funziona. Chi è che prende sempre di più?"
+        ],
+        "side": "b"
+      }
+    ],
+    "open": [
+      "Chi nel gruppo dice sempre «dividiamo»?",
+      "Quando uno non beve, il conto come lo fate?",
+      "Al compleanno paga chi festeggia o pagano gli altri?"
+    ]
+  }
+}

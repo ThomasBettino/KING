@@ -1,0 +1,248 @@
+{
+  "id": "SM-004",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "Compleanni uguali: 1.000 uffici da 23 persone",
+  "status": "pronto",
+  "language": "it",
+  "topic": "UFFICI CON DUE COMPLEANNI UGUALI",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 3.0,
+      "voice": "1.000 uffici da 23 persone. Stesso compleanno: quanti?",
+      "screen": [
+        "1.000 UFFICI",
+        "23 PERSONE L'UNO"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 1.9,
+      "voice": "Sui compleanni il tuo istinto sbaglia.",
+      "screen": [
+        "SUI COMPLEANNI",
+        "IL TUO ISTINTO SBAGLIA"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.8,
+      "voice": "23 persone: due con lo stesso compleanno, sì o no?",
+      "screen": [
+        "23 PERSONE",
+        "DUE COMPLEANNI UGUALI?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.7,
+      "voice": "23 persone, 365 giorni. Sembra impossibile.",
+      "screen": [
+        "23 PERSONE, 365 GIORNI"
+      ],
+      "remain": 0
+    },
+    {
+      "role": "stage",
+      "dur": 3.4,
+      "voice": "Accendo gli uffici dove succede: 507.",
+      "label": "CON 23 PERSONE",
+      "remain": 507
+    },
+    {
+      "role": "note",
+      "dur": 2.2,
+      "voice": "Non contare le persone: conta le coppie.",
+      "screen": [
+        "NON CONTARE LE PERSONE: CONTA LE COPPIE"
+      ],
+      "remain": 507
+    },
+    {
+      "role": "note",
+      "dur": 3.1,
+      "voice": "Con 23 persone le coppie sono 253.",
+      "screen": [
+        "23 PERSONE = 253 COPPIE"
+      ],
+      "remain": 507
+    },
+    {
+      "role": "stage",
+      "dur": 2.2,
+      "voice": "Con 41 persone: 903.",
+      "label": "CON 41 PERSONE",
+      "remain": 903
+    },
+    {
+      "role": "stage",
+      "dur": 2.2,
+      "voice": "Con 60: 994.",
+      "label": "CON 60 PERSONE",
+      "remain": 994
+    }
+  ],
+  "payoff": {
+    "dur": 3.7,
+    "voice": "Se siete in 60, due compleanni uguali sono quasi certi.",
+    "screen": [
+      "SE SIETE IN 60",
+      "È QUASI CERTO"
+    ]
+  },
+  "cta": {
+    "dur": 3.2,
+    "voice": "Qui sotto, dopo quanti commenti esce il primo doppione?",
+    "screen": [
+      "DOPO QUANTI COMMENTI ESCE IL PRIMO DOPPIONE?"
+    ]
+  },
+  "loop": "Tutti gli uffici si spengono e la domanda riparte da zero.",
+  "data": {
+    "start": 0,
+    "end": 994,
+    "direction": "up",
+    "checks": [
+      {
+        "label": "23 persone",
+        "expr": "compleanno(23)*1000",
+        "equals": 507,
+        "tol": 0.5
+      },
+      {
+        "label": "coppie in 23",
+        "expr": "23*22/2",
+        "equals": 253,
+        "tol": 0.5
+      },
+      {
+        "label": "41 persone",
+        "expr": "compleanno(41)*1000",
+        "equals": 903,
+        "tol": 0.5
+      },
+      {
+        "label": "60 persone",
+        "expr": "compleanno(60)*1000",
+        "equals": 994,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000,
+      23,
+      41,
+      60,
+      365
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Probabilità calcolate con 365 giorni equiprobabili, senza il 29 febbraio",
+      "source": "Calcolo nel repository (common.compleanno)",
+      "url": "pipelines/common.py",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Nella realtà le nascite non sono uniformi: i doppioni sono un po' più frequenti."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "ESPERIMENTO_LIVE",
+    "question": "Dopo quanti commenti esce il primo doppione?",
+    "pinned": "Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.",
+    "pinned_instagram": "Io dico entro il ventesimo commento. Secondo te?"
+  },
+  "share_trigger": {
+    "send_to": "la chat dell'ufficio o della classe",
+    "why": "si può provare subito, in gruppo"
+  },
+  "source_line": "Calcolo: 365 giorni equiprobabili",
+  "platforms": {
+    "tiktok": {
+      "caption": "Paradosso del compleanno: in quante persone servono due date uguali? L'esperimento è nei commenti.",
+      "hashtags": [
+        "#matematica",
+        "#compleanno",
+        "#probabilita",
+        "#curiosita"
+      ]
+    },
+    "instagram": {
+      "caption": "Mille uffici, 23 persone ciascuno. Si accendono quelli con due compleanni uguali.\n\nCalcolo: 365 giorni equiprobabili.\nLa cosa strana è perché succede, non quanto.",
+      "hashtags": [
+        "#matematica",
+        "#compleanno",
+        "#curiosita",
+        "#probabilita"
+      ]
+    },
+    "youtube": {
+      "title": "23 persone, due compleanni uguali: quanto è probabile?",
+      "description": "Il paradosso del compleanno spiegato con 1.000 uffici da 23 persone. Calcolo con 365 giorni equiprobabili.",
+      "tags": [
+        "paradosso del compleanno",
+        "probabilità",
+        "matematica",
+        "curiosità",
+        "statistica"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Su Instagram non chiedere di scrivere la data: è una richiesta di commento specifico, penalizzata."
+  ],
+  "poll": {
+    "question": "Stesso compleanno in ufficio?",
+    "a": "SÌ, SUCCEDE",
+    "b": "IMPOSSIBILE"
+  },
+  "replies": {
+    "source": "Calcolo: 365 giorni, tutti ugualmente probabili. Con 23 persone le coppie sono 253, per questo si supera la metà. Nel tuo ufficio quanti siete?",
+    "birthdays": true,
+    "when": [
+      {
+        "about": "gemelli",
+        "match": "gemell",
+        "say": [
+          "I gemelli però è barare. Senza di loro quanti siete?"
+        ]
+      },
+      {
+        "about": "quanti siete",
+        "match": "\\b(siamo|eravamo|in|classe di|ufficio di|squadra di) (in |circa |tipo )?{N}\\b",
+        "calc": "100*compleanno(N)",
+        "min": 5,
+        "max": 60,
+        "say": [
+          "Con {n} persone siamo a {r} su 100. Quanti compleanni conosci davvero, a memoria?",
+          "In {n}? {r} probabilità su 100 che due compleanni coincidano. Hai controllato?"
+        ]
+      },
+      {
+        "about": "più di sessanta",
+        "match": "\\b(siamo|eravamo|in|classe di|ufficio di|squadra di) (in |circa |tipo )?{N}\\b",
+        "min": 61,
+        "max": 5000,
+        "say": [
+          "In {n} è quasi certo: già con 60 persone succede 994 volte su 1.000. Chi sono i due?"
+        ]
+      },
+      {
+        "about": "non ci credo",
+        "match": "non ci credo|impossibil|fals\\w|sbagliat|non e vero|assurd",
+        "say": [
+          "Non contare le persone, conta le coppie: con 23 sono 253. In classe tua, alle medie, quanti eravate?"
+        ]
+      }
+    ],
+    "open": [
+      "Conosci qualcuno nato il tuo stesso giorno?",
+      "Al lavoro quanti siete?",
+      "In famiglia vi è mai capitato un doppione?"
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "schema_version": "2026.1",
+  "note": "Un pattern per variante A/B/C: così ogni lotto misura quale leva ferma lo scroll, non quale frase. Le regole di scrittura sotto sono controllate da pipelines/validate.py.",
+  "rules": {
+    "max_words": 12,
+    "max_seconds": 3.4,
+    "must_have_one_of": [
+      "un numero",
+      "la seconda persona",
+      "una domanda"
+    ],
+    "never": [
+      "saluti o presentazioni",
+      "«in questo video»",
+      "il numero del payoff",
+      "frasi che valgono per qualunque video"
+    ],
+    "first_frame": "Al fotogramma 0 si leggono già soggetto e cifra, e qualcosa si muove. Chi guarda senza audio deve capire il tema entro 0,7 secondi."
+  },
+  "patterns": [
+    {
+      "id": "NUMERO_SHOCK",
+      "variant": "A",
+      "template": "[cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano.",
+      "mechanism": "Una quantità precisa apre un conto: il cervello vuole vedere il saldo.",
+      "best_for": [
+        "QR",
+        "SM"
+      ],
+      "first_frame": "La cifra occupa almeno un terzo della larghezza.",
+      "example": "10.000 euro fermi sul conto. Guarda quanto resta.",
+      "fails_when": "La cifra è astratta (miliardi, percentuali di PIL) o non riguarda chi guarda.",
+      "if_it_fails": "Dimezzare la cifra e legarla a un mese di vita: 1.500 € invece di 18.000 € l'anno."
+    },
+    {
+      "id": "ACCUSA_DIRETTA",
+      "variant": "B",
+      "template": "Se [comportamento comune], [conseguenza sgradevole].",
+      "mechanism": "Tocca l'identità: chi si sente chiamato in causa resta per difendersi, chi no resta per vedere l'altro.",
+      "best_for": [
+        "CR",
+        "QR"
+      ],
+      "first_frame": "La parola che accusa sta sulla seconda riga, la più grande.",
+      "example": "Chi dice «dividiamo» ha sempre preso la tagliata.",
+      "fails_when": "Suona come una predica o generalizza su un gruppo debole.",
+      "if_it_fails": "Spostare l'accusa su un comportamento, mai su una categoria di persone."
+    },
+    {
+      "id": "SFIDA_CHIUSA",
+      "variant": "C",
+      "template": "[situazione]: [opzione 1] o [opzione 2]?",
+      "mechanism": "Costringe a scegliere prima di avere la risposta: si resta per sapere se si aveva ragione.",
+      "best_for": [
+        "CR",
+        "SM"
+      ],
+      "first_frame": "Le due opzioni sono già scritte, una per riga.",
+      "example": "23 persone: due con lo stesso compleanno, sì o no?",
+      "fails_when": "La risposta è ovvia o la domanda è aperta.",
+      "if_it_fails": "Togliere l'opzione debole e metterne una che chi guarda sceglierebbe davvero."
+    },
+    {
+      "id": "SMENTITA",
+      "variant": null,
+      "template": "Tutti dicono [frase fatta]. È falso.",
+      "mechanism": "Rompe una convinzione già pagata: si resta per capire dov'è l'errore.",
+      "best_for": [
+        "SM"
+      ],
+      "first_frame": "La frase fatta tra virgolette, poi barrata entro 1 secondo.",
+      "example": "Dicono che nove imprese su dieci chiudono.",
+      "fails_when": "La frase non è davvero diffusa.",
+      "if_it_fails": "Usare parole prese dai commenti: comment_ideas.json."
+    },
+    {
+      "id": "CONTO_IN_CORSO",
+      "variant": null,
+      "template": "Si parte con il contatore già in movimento, nessuna premessa.",
+      "mechanism": "Un'azione iniziata prima di te crea il dubbio di aver perso qualcosa.",
+      "best_for": [
+        "QR"
+      ],
+      "first_frame": "Contatore a metà corsa.",
+      "example": "Meno 704. Meno 39. Meno 344. È il 3 del mese.",
+      "fails_when": "Non si capisce che cosa sta scendendo.",
+      "if_it_fails": "Aggiungere una riga fissa con il soggetto."
+    },
+    {
+      "id": "CONFLITTO_DIRETTO",
+      "variant": null,
+      "template": "«[battuta di A]» / «[battuta di B]», senza narratore.",
+      "mechanism": "Entrare a lite iniziata: si prende posizione prima di avere i fatti.",
+      "best_for": [
+        "CR"
+      ],
+      "first_frame": "Due carte accese, la prima battuta in grande.",
+      "example": "«Lui l'ha chiesto. Tu no.»",
+      "fails_when": "Servono più di 2 secondi per capire chi parla.",
+      "if_it_fails": "Scrivere i ruoli sulle carte: TU, IL CAPO."
+    },
+    {
+      "id": "COMMENTO_IN_FACCIA",
+      "variant": null,
+      "template": "Un commento reale, letto a voce, senza nome dell'autore.",
+      "mechanism": "Prova sociale di un litigio già in corso.",
+      "best_for": [
+        "CR",
+        "QR",
+        "SM"
+      ],
+      "first_frame": "Il commento tra virgolette, massimo 60 caratteri.",
+      "example": "«Con 1.500 euro a Milano ci vivi benissimo, basta non fare la bella vita.»",
+      "fails_when": "Il commento è un insulto o è riconoscibile chi l'ha scritto.",
+      "if_it_fails": "Usare il commento opposto più votato."
+    }
+  ]
+}

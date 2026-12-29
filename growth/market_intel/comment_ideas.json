@@ -1,0 +1,164 @@
+{
+  "schema_version": "2026.1",
+  "dataset": "MOCK_ONLY",
+  "updated_at": "2026-12-29T01:18:36+01:00",
+  "comments_read": 27,
+  "rules": {
+    "city_min_comments": 5,
+    "count_min_comments": 100,
+    "count_min_minority": 0.15,
+    "idea_min_comments": 3,
+    "idea_min_heat": 15
+  },
+  "ideas": [
+    {
+      "id": "tema-bast-bell-beniss",
+      "kind": "critica accesa",
+      "title": "«io con 1.500 ci vivo benissimo, basta non fare la bella vita»",
+      "format": "QR",
+      "comments": 1,
+      "likes": 31,
+      "replies": 12,
+      "score": 19.2,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "io con 1.500 ci vivo benissimo, basta non fare la bella vita"
+      ],
+      "next": "argomento da scrivere: serve la risposta con una fonte"
+    },
+    {
+      "id": "citta-roma",
+      "kind": "citta",
+      "title": "1.500 € al mese a Roma, da solo",
+      "format": "QR",
+      "comments": 5,
+      "likes": 30,
+      "replies": 4,
+      "score": 15.0,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "Prossima puntata Roma!",
+        "e a Roma con lo stesso stipendio?",
+        "Fate Roma vi prego"
+      ],
+      "city": "Roma",
+      "next": "pronto da generare"
+    },
+    {
+      "id": "tema-dat-nessun-sbagl",
+      "kind": "critica accesa",
+      "title": "«Dati sbagliati, nessuno spende 344 di spesa da solo»",
+      "format": "QR",
+      "comments": 1,
+      "likes": 18,
+      "replies": 7,
+      "score": 11.6,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "Dati sbagliati, nessuno spende 344 di spesa da solo"
+      ],
+      "next": "argomento da scrivere: serve la risposta con una fonte"
+    },
+    {
+      "id": "conteggio-cr-001",
+      "kind": "conteggio",
+      "title": "Vi ho contati: metà e metà o in proporzione?",
+      "format": "SM",
+      "comments": 7,
+      "likes": 16,
+      "replies": 0,
+      "score": 10.2,
+      "from": [
+        "CR-001"
+      ],
+      "examples": [
+        "50 e 50 e chi vuole la casa più bella paga la differenza",
+        "io e il mio ragazzo litighiamo per questo ogni mese 😅",
+        "Conto cointestato e fine della discussione"
+      ],
+      "votes": {
+        "a": 2,
+        "b": 2,
+        "altro": 3
+      },
+      "base": "CR-001",
+      "next": "mancano 93 commenti schierati"
+    },
+    {
+      "id": "tema-lavor-perd",
+      "kind": "domanda accesa",
+      "title": "«E se lei perde il lavoro?»",
+      "format": "CR",
+      "comments": 1,
+      "likes": 11,
+      "replies": 5,
+      "score": 8.2,
+      "from": [
+        "CR-001"
+      ],
+      "examples": [
+        "E se lei perde il lavoro?"
+      ],
+      "next": "argomento da scrivere: serve la risposta con una fonte"
+    },
+    {
+      "id": "tema-caparr-dov-mett",
+      "kind": "domanda accesa",
+      "title": "«E la caparra? tre mesi di caparra dove li metti»",
+      "format": "QR",
+      "comments": 1,
+      "likes": 12,
+      "replies": 4,
+      "score": 7.4,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "E la caparra? tre mesi di caparra dove li metti"
+      ],
+      "next": "argomento da scrivere: serve la risposta con una fonte"
+    },
+    {
+      "id": "citta-napoli",
+      "kind": "citta",
+      "title": "1.500 € al mese a Napoli, da solo",
+      "format": "QR",
+      "comments": 1,
+      "likes": 1,
+      "replies": 0,
+      "score": 1.2,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "A Napoli con 1500 fai il re"
+      ],
+      "city": "Napoli",
+      "next": "mancano 4 richieste"
+    },
+    {
+      "id": "citta-bologna",
+      "kind": "citta",
+      "title": "1.500 € al mese a Bologna, da solo",
+      "format": "QR",
+      "comments": 1,
+      "likes": 0,
+      "replies": 0,
+      "score": 1.0,
+      "from": [
+        "QR-004"
+      ],
+      "examples": [
+        "fate anche bologna"
+      ],
+      "city": "Bologna",
+      "next": "mancano 4 richieste"
+    }
+  ]
+}

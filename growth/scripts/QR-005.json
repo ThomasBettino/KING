@@ -1,0 +1,380 @@
+{
+  "id": "QR-005",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni",
+  "status": "pronto",
+  "language": "it",
+  "topic": "MUTUO DA 200.000 €",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.8,
+      "voice": "Mutuo da 200.000 euro. Guarda dopo dieci anni.",
+      "screen": [
+        "MUTUO DA 200.000 €",
+        "10 ANNI DOPO"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.8,
+      "voice": "Hai un mutuo? All'inizio paghi soprattutto interessi.",
+      "screen": [
+        "HAI UN MUTUO?",
+        "STAI PAGANDO INTERESSI"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.5,
+      "voice": "Dopo dieci anni di mutuo, quanto devi ancora?",
+      "screen": [
+        "10 ANNI DI MUTUO",
+        "QUANTO DEVI ANCORA?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.2,
+      "voice": "Trent'anni a tasso fisso. Rata: 917 euro.",
+      "screen": [
+        "30 ANNI, TASSO FISSO 3,67%"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 3.7,
+      "voice": "Primo anno: paghi 11.000 euro, ne togli 3.700.",
+      "screen": [
+        "PAGATI: 11.006 €"
+      ],
+      "label": "DOPO 1 ANNO",
+      "amount": -3728
+    },
+    {
+      "role": "drop",
+      "dur": 2.6,
+      "voice": "Cinque anni: ne hai pagati 55.000.",
+      "screen": [
+        "PAGATI: 55.031 €"
+      ],
+      "label": "DOPO 5 ANNI",
+      "amount": -16359
+    },
+    {
+      "role": "drop",
+      "dur": 1.7,
+      "voice": "Otto anni: 88.000.",
+      "screen": [
+        "PAGATI: 88.049 €"
+      ],
+      "label": "DOPO 8 ANNI",
+      "amount": -13942
+    },
+    {
+      "role": "drop",
+      "dur": 2.5,
+      "voice": "Dieci anni: 110.000 euro pagati.",
+      "screen": [
+        "PAGATI: 110.061 €"
+      ],
+      "label": "DOPO 10 ANNI",
+      "amount": -10183
+    }
+  ],
+  "payoff": {
+    "dur": 5.1,
+    "voice": "Devi ancora 156.000 euro. Quasi 66.000 erano interessi.",
+    "screen": [
+      "DEVI ANCORA 155.788 €",
+      "65.849 € ERANO INTERESSI"
+    ]
+  },
+  "cta": {
+    "dur": 2.1,
+    "voice": "Allora: affitto o mutuo?",
+    "screen": [
+      "AFFITTO O MUTUO?"
+    ]
+  },
+  "loop": "Il debito torna a 200.000 con lo stesso suono dell'apertura: nuova firma, si ricomincia.",
+  "data": {
+    "start": 200000,
+    "end": 155788,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "rata a 30 anni",
+        "expr": "rata(200000,0.0367,30)",
+        "equals": 917,
+        "tol": 0.5
+      },
+      {
+        "label": "debito dopo 1 anno",
+        "expr": "residuo(200000,0.0367,30,12)",
+        "equals": 196272,
+        "tol": 1
+      },
+      {
+        "label": "debito dopo 5 anni",
+        "expr": "residuo(200000,0.0367,30,60)",
+        "equals": 179913,
+        "tol": 1
+      },
+      {
+        "label": "debito dopo 8 anni",
+        "expr": "residuo(200000,0.0367,30,96)",
+        "equals": 165971,
+        "tol": 1
+      },
+      {
+        "label": "debito dopo 10 anni",
+        "expr": "residuo(200000,0.0367,30,120)",
+        "equals": 155788,
+        "tol": 1
+      },
+      {
+        "label": "calo primo anno",
+        "expr": "200000-196272",
+        "equals": 3728,
+        "tol": 0.5
+      },
+      {
+        "label": "calo fino al quinto",
+        "expr": "196272-179913",
+        "equals": 16359,
+        "tol": 0.5
+      },
+      {
+        "label": "calo fino all'ottavo",
+        "expr": "179913-165971",
+        "equals": 13942,
+        "tol": 0.5
+      },
+      {
+        "label": "calo fino al decimo",
+        "expr": "165971-155788",
+        "equals": 10183,
+        "tol": 0.5
+      },
+      {
+        "label": "pagati in 1 anno",
+        "expr": "rata(200000,0.0367,30)*12",
+        "equals": 11006,
+        "tol": 0.5
+      },
+      {
+        "label": "pagati in 5 anni",
+        "expr": "rata(200000,0.0367,30)*60",
+        "equals": 55031,
+        "tol": 0.5
+      },
+      {
+        "label": "pagati in 8 anni",
+        "expr": "rata(200000,0.0367,30)*96",
+        "equals": 88049,
+        "tol": 0.5
+      },
+      {
+        "label": "pagati in 10 anni",
+        "expr": "rata(200000,0.0367,30)*120",
+        "equals": 110061,
+        "tol": 0.5
+      },
+      {
+        "label": "interessi in 10 anni",
+        "expr": "110061-(200000-155788)",
+        "equals": 65849,
+        "tol": 1
+      },
+      {
+        "label": "rata a 20 anni",
+        "expr": "rata(200000,0.0367,20)",
+        "equals": 1177,
+        "tol": 0.5
+      },
+      {
+        "label": "risparmio in 20 anni",
+        "expr": "rata(200000,0.0367,30)*360-rata(200000,0.0367,20)*240",
+        "equals": 47591,
+        "tol": 1
+      },
+      {
+        "label": "voce: 11.000",
+        "expr": "round(11006/1000)*1000",
+        "equals": 11000,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 3.700",
+        "expr": "round(3728/100)*100",
+        "equals": 3700,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 55.000",
+        "expr": "round(55031/1000)*1000",
+        "equals": 55000,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 88.000",
+        "expr": "round(88049/1000)*1000",
+        "equals": 88000,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 110.000",
+        "expr": "round(110061/1000)*1000",
+        "equals": 110000,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 156.000",
+        "expr": "round(155788/1000)*1000",
+        "equals": 156000,
+        "tol": 0.5
+      },
+      {
+        "label": "voce: 66.000",
+        "expr": "round(65849/1000)*1000",
+        "equals": 66000,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      200000,
+      30,
+      20,
+      3.67
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Tasso medio sui nuovi mutui per la casa: 3,67% (ottobre 2026)",
+      "source": "ABI (via Facile.it)",
+      "url": "https://www.facile.it/mutui/news/mutui-media-tassi-dicembre-2026.html",
+      "as_of": "2026-10",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Dato mensile: se è uscito il nuovo rapporto ABI, aggiornare tasso e ricalcolare."
+    },
+    {
+      "claim": "Ammortamento alla francese, rata costante, senza spese accessorie",
+      "source": "Calcolo nel repository (common.rata, common.residuo)",
+      "url": "pipelines/common.py",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Affitto o mutuo?",
+    "pinned": "A 20 anni la rata sale a 1.177 €, ma in tutto paghi 47.591 € in meno. Cambia la tua risposta?"
+  },
+  "share_trigger": {
+    "send_to": "la coppia che sta guardando case",
+    "why": "è la prima domanda da fare in banca"
+  },
+  "source_line": "Calcolo: 30 anni, tasso fisso 3,67% (media ABI ottobre 2026)",
+  "platforms": {
+    "tiktok": {
+      "caption": "Mutuo da 200.000 euro a 30 anni: quanto devi ancora dopo 10 anni di rate. Il conto completo.",
+      "hashtags": [
+        "#mutuo",
+        "#casa",
+        "#affitto",
+        "#tassi"
+      ]
+    },
+    "instagram": {
+      "caption": "Dieci anni di rate, e il debito è ancora lì.\n\nCalcolo: 200.000 €, 30 anni, tasso fisso 3,67% (media ABI, ottobre 2026), senza spese accessorie.\nNon è un consiglio: è il piano di ammortamento letto ad alta voce.",
+      "hashtags": [
+        "#mutuo",
+        "#casa",
+        "#affitto",
+        "#finanzapersonale"
+      ]
+    },
+    "youtube": {
+      "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni?",
+      "description": "Il debito residuo di un mutuo trentennale a tasso fisso 3,67% dopo 1, 5, 8 e 10 anni di rate. Calcolo con ammortamento alla francese. Tasso medio: ABI, ottobre 2026.",
+      "tags": [
+        "mutuo",
+        "piano di ammortamento",
+        "interessi mutuo",
+        "affitto o mutuo",
+        "comprare casa"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non consigliare di comprare o affittare: la risposta resta a chi commenta."
+  ],
+  "poll": {
+    "question": "Affitto o mutuo?",
+    "a": "AFFITTO",
+    "b": "MUTUO"
+  },
+  "replies": {
+    "source": "Calcolo: 200.000 €, 30 anni, tasso fisso 3,67% (media ABI di ottobre 2026), rata costante. Il tuo tasso è più alto o più basso?",
+    "when": [
+      {
+        "about": "il tuo mutuo",
+        "match": "\\b(mutuo|chiesto|preso|debito)\\b.{0,25}?{N}",
+        "calc": "residuo(N,0.0367,30,120)",
+        "min": 40000,
+        "max": 900000,
+        "say": [
+          "Con {n} € alle stesse condizioni, dopo dieci anni ne devi ancora {r}. Te l'aspettavi?"
+        ]
+      },
+      {
+        "about": "estinzione anticipata",
+        "match": "estin|anticip|surrog",
+        "say": [
+          "Anticipare all'inizio pesa di più, perché lì gli interessi sono due terzi della rata. Tu useresti i risparmi così o li terresti da parte?"
+        ]
+      },
+      {
+        "about": "tasso variabile",
+        "match": "variabil|euribor",
+        "say": [
+          "Qui è tutto a tasso fisso. Con il variabile la cifra finale non te la sa dire nessuno: tu lo prenderesti?"
+        ]
+      },
+      {
+        "about": "inflazione",
+        "match": "inflazion|valore dei soldi|svalut",
+        "say": [
+          "Giusto: con l'inflazione una rata fissa negli anni pesa meno. Ti fa stare più tranquillo o un debito resta un debito?"
+        ]
+      },
+      {
+        "about": "meglio l'affitto",
+        "match": "affitt",
+        "say": [
+          "Con l'affitto non ti resta niente, con il mutuo il primo anno ti resta un terzo di quello che versi. Dopo quanti anni conviene comprare, per te?",
+          "Chi affitta può andarsene, chi ha il mutuo è legato a quella casa. Quanto vale per te quella libertà?"
+        ]
+      },
+      {
+        "about": "meglio il mutuo",
+        "match": "\\b(meglio|preferisco|sempre|viva) (il |un )?mutuo|^\\W*mutuo\\b|comprar|proprieta|casa mia",
+        "say": [
+          "E a 20 anni? La rata sale a 1.177, ma in tutto paghi 47.591 in meno. La reggeresti?",
+          "Alla fine la casa è tua, vero. Ma fino al decimo anno quella che paghi di più è la banca. Lo rifaresti?"
+        ]
+      }
+    ],
+    "open": [
+      "Affitto o mutuo, se dovessi decidere domani?",
+      "A quanti anni finisci di pagare?",
+      "In banca te l'avevano spiegato così?"
+    ]
+  }
+}

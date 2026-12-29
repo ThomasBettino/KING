@@ -1,0 +1,242 @@
+{
+  "id": "QR-002",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "1.000 € che l'azienda spende per te",
+  "status": "pronto",
+  "language": "it",
+  "topic": "1.000 € PER IL TUO LAVORO",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.9,
+      "voice": "1.000 euro per il tuo lavoro. Guarda quanti ne arrivano.",
+      "screen": [
+        "1.000 € PER IL TUO LAVORO",
+        "QUANTI NE ARRIVANO?"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.2,
+      "voice": "Il tuo stipendio vero non è quello che pensi.",
+      "screen": [
+        "IL TUO STIPENDIO VERO",
+        "NON È QUELLO CHE PENSI"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.0,
+      "voice": "Su 1.000 euro che costi, quanti ne prendi?",
+      "screen": [
+        "COSTI 1.000 €",
+        "QUANTI NE PRENDI?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 2.3,
+      "voice": "Questo è quello che l'azienda spende per te.",
+      "screen": [
+        "QUANTO COSTI ALL'AZIENDA"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 3.1,
+      "voice": "Prima ancora della busta paga, via 241.",
+      "label": "CONTRIBUTI DELL'AZIENDA",
+      "amount": -241
+    },
+    {
+      "role": "note",
+      "dur": 3.1,
+      "voice": "Restano 759: è il famoso lordo.",
+      "screen": [
+        "759 € = IL TUO LORDO"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 2.6,
+      "voice": "Irpef e contributi tuoi: via 217.",
+      "label": "IRPEF E CONTRIBUTI TUOI",
+      "amount": -217
+    }
+  ],
+  "payoff": {
+    "dur": 3.6,
+    "voice": "In tasca: 542. E non li hai ancora spesi.",
+    "screen": [
+      "IN TASCA: 542 €",
+      "E NON LI HAI ANCORA SPESI"
+    ]
+  },
+  "cta": {
+    "dur": 4.2,
+    "voice": "I contributi sono pensione, le tasse servizi. Per te è giusto o è troppo?",
+    "screen": [
+      "PENSIONE E SERVIZI:",
+      "GIUSTO O TROPPO?"
+    ]
+  },
+  "loop": "Il contatore torna a 1.000 mentre parte di nuovo l'hook: il netto diventa il lordo del giro dopo.",
+  "data": {
+    "start": 1000,
+    "end": 542,
+    "unit": "€",
+    "checks": [
+      {
+        "label": "netto: 100% meno il cuneo del 45,8%",
+        "expr": "1000*(1-0.458)",
+        "equals": 542,
+        "tol": 0.5
+      },
+      {
+        "label": "lordo: netto diviso (1 - 28,6%)",
+        "expr": "542/(1-0.286)",
+        "equals": 759,
+        "tol": 0.5
+      },
+      {
+        "label": "contributi dell'azienda",
+        "expr": "1000-759",
+        "equals": 241,
+        "tol": 0.5
+      },
+      {
+        "label": "Irpef e contributi del lavoratore",
+        "expr": "759-542",
+        "equals": 217,
+        "tol": 0.5
+      },
+      {
+        "label": "tasse e contributi in tutto",
+        "expr": "1000-542",
+        "equals": 458,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      1000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro",
+      "source": "OCSE, Taxing Wages 2026 (via Assolombarda)",
+      "url": "https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1",
+      "as_of": "2025",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media",
+      "source": "OCSE, Taxing Wages 2026, scheda Italia",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf",
+      "as_of": "2025",
+      "confidence": "media",
+      "recheck": true,
+      "note": "La divisione 241 / 217 è ricavata dai due dati OCSE: riaprire la scheda Italia prima di approvare."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "COSA_MANCA",
+    "question": "È giusto o è troppo?",
+    "pinned": "Nel conto manca una voce: l'IVA su quello che compri con quei 542. Secondo te quanto resta dopo?"
+  },
+  "share_trigger": {
+    "send_to": "il collega che si lamenta della busta paga",
+    "why": "gli dà il numero che non trova scritto da nessuna parte"
+  },
+  "source_line": "Fonte: OCSE, Taxing Wages 2026. Lavoratore single, retribuzione media",
+  "platforms": {
+    "tiktok": {
+      "caption": "Stipendio lordo e netto: su 1.000 euro di costo per l'azienda, quanti arrivano a te. Dati OCSE.",
+      "hashtags": [
+        "#stipendio",
+        "#bustapaga",
+        "#lavoro",
+        "#tasse"
+      ]
+    },
+    "instagram": {
+      "caption": "Quello che leggi come lordo è già il secondo passaggio.\n\nDati OCSE 2026: lavoratore single, retribuzione media.\nI contributi diventano pensione, le tasse servizi: per te l'equilibrio è giusto?",
+      "hashtags": [
+        "#stipendio",
+        "#bustapaga",
+        "#lavoro",
+        "#cuneofiscale"
+      ]
+    },
+    "youtube": {
+      "title": "1.000 € per il tuo lavoro: quanti ne arrivano davvero a te?",
+      "description": "Dal costo per l'azienda al netto in tasca, per un lavoratore single con retribuzione media. Fonte: OCSE, Taxing Wages 2026.",
+      "tags": [
+        "stipendio netto",
+        "busta paga",
+        "cuneo fiscale",
+        "lordo netto",
+        "lavoro"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico."
+  ],
+  "poll": {
+    "question": "Sai quanto costi all'azienda?",
+    "a": "SÌ",
+    "b": "NESSUNA IDEA"
+  },
+  "replies": {
+    "source": "OCSE, Taxing Wages 2026: lavoratore single, retribuzione media, cuneo al 45,8%. Con figli o bonus il conto cambia. La tua situazione qual è?",
+    "when": [
+      {
+        "about": "partita IVA",
+        "match": "partit\\w iva|\\bp\\.? ?iva\\b|autonom|forfettari|libero professionista",
+        "say": [
+          "Con la partita IVA il conto è un altro, e i contributi te li versi tutti da solo. Lo mettiamo in lista: dipendente o autonomo, chi se la passa meglio?"
+        ]
+      },
+      {
+        "about": "altri paesi",
+        "match": "german|franc|svizzer|estero|svezia|olanda|spagn|belgio",
+        "say": [
+          "Fuori cambia parecchio, e non sempre in meglio. Quale paese vuoi vedere con lo stesso conto?"
+        ]
+      },
+      {
+        "about": "pensione e servizi",
+        "match": "pension|sanit|scuol|serviz|ospedal|welfare|strade",
+        "say": [
+          "Infatti non spariscono: una parte è pensione, una parte servizi. Per quello che ricevi, il prezzo è giusto?",
+          "I contributi sono la tua pensione futura. Tu ci conti davvero?"
+        ]
+      },
+      {
+        "about": "troppo",
+        "match": "\\b(troppo|troppe|ladr\\w+|rapina|vergogn\\w*|schifo|furto|strozz\\w+)\\b",
+        "say": [
+          "Se potessi spegnere una voce sola, contributi o Irpef, quale? Nei contributi c'è la pensione.",
+          "Mettiamola così: quale servizio smetteresti di pagare per primo?"
+        ]
+      },
+      {
+        "about": "giusto così",
+        "match": "\\b(giusto|normale|corretto|necessari\\w+|servono)\\b",
+        "say": [
+          "Ci sta. Allora la domanda è se i servizi valgono quei 458 euro. Dalle tue parti?"
+        ]
+      }
+    ],
+    "open": [
+      "Il tuo lordo lo sai a memoria, o solo il netto?",
+      "Hai mai letto la busta paga riga per riga?",
+      "A chi inizia a lavorare domani, che riga diresti di guardare per prima?"
+    ]
+  }
+}

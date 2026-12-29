@@ -1,0 +1,156 @@
+{
+  "schema_version": "2026.1",
+  "note": "Regole con cui pipelines/build_calendar.py riempie i mesi. Gli orari sono ipotesi di partenza (Metricool Italia) da correggere con i dati dell'account.",
+  "timezone": "Europe/Rome",
+  "times": {
+    "tiktok": [
+      "12:45",
+      "19:15",
+      "21:30"
+    ],
+    "instagram": [
+      "13:15",
+      "20:00",
+      "21:45"
+    ],
+    "youtube": [
+      "13:00",
+      "17:30",
+      "20:30"
+    ]
+  },
+  "story_times": {
+    "teaser": "13:45",
+    "poll": "18:00",
+    "question": "21:15"
+  },
+  "rotation": [
+    [
+      "SM",
+      "QR"
+    ],
+    [
+      "CR",
+      "SM"
+    ],
+    [
+      "QR",
+      "CR"
+    ]
+  ],
+  "fixed": {
+    "2027-01-01": [
+      "SM-001",
+      "QR-001"
+    ],
+    "2027-01-02": [
+      "CR-001",
+      "SM-004"
+    ],
+    "2027-01-03": [
+      "QR-005",
+      "CR-003"
+    ],
+    "2027-01-04": [
+      "QR-002",
+      "SM-002"
+    ],
+    "2027-01-05": [
+      "QR-003",
+      "CR-002"
+    ],
+    "2027-01-06": [
+      "SM-003",
+      "QR-004"
+    ],
+    "2027-01-07": [
+      "CR-004",
+      "SM-005"
+    ]
+  },
+  "replace_on": {
+    "CR-002": {
+      "tiktok": "CR-002T"
+    }
+  },
+  "why": {
+    "2027-01-01": "Iscrizioni in palestra: il giorno in cui tutti le promettono.",
+    "2027-01-05": "Primo giorno di saldi in quasi tutta Italia.",
+    "2027-01-06": "Epifania e Lotteria Italia: «Chi ha ragione?» sul biglietto regalato è uscito la sera prima."
+  },
+  "platform_adaptation": {
+    "tiktok": {
+      "copy": "Didascalia con le parole che si cercano, 3-5 hashtag, niente lotterie o scommesse.",
+      "first_comment": "A mano: l'API non lo permette.",
+      "cover": "Fotogramma dell'hook (video_cover_timestamp_ms)."
+    },
+    "instagram": {
+      "copy": "Prima riga come seconda battuta dell'hook, dati e fonte sotto, massimo 5 hashtag, nessuna richiesta di tag.",
+      "first_comment": "Automatico, poi da fissare a mano.",
+      "cover": "Leggibile nel ritaglio 3:4 della griglia."
+    },
+    "youtube": {
+      "copy": "Titolo con la domanda cercata entro 70 caratteri, descrizione con fonte, 5 tag.",
+      "first_comment": "Automatico, poi da fissare a mano.",
+      "cover": "cover.jpg caricata a elaborazione finita."
+    }
+  },
+  "question_stories": [
+    {
+      "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+      "examples": [
+        "IL GATTO, 2 ANNI",
+        "IL TRENO OGNI GIORNO",
+        "LA PIZZA DEL VENERDÌ"
+      ]
+    },
+    {
+      "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
+      "examples": [
+        "BOLOGNA",
+        "NAPOLI",
+        "UN PAESE DI MONTAGNA"
+      ]
+    },
+    {
+      "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
+      "examples": [
+        "IL CONTO DELLA CENA",
+        "IL REGALO DI GRUPPO",
+        "L'AUTO PRESTATA"
+      ]
+    },
+    {
+      "question": "SU 1.000 PERSONE, QUANTE…?",
+      "examples": [
+        "…LEGGONO I TERMINI",
+        "…PAGANO IL CANONE",
+        "…FINISCONO UN CORSO"
+      ]
+    },
+    {
+      "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
+      "examples": [
+        "IL PARRUCCHIERE",
+        "LE LENTI",
+        "UN CAFFÈ IN AEROPORTO"
+      ]
+    },
+    {
+      "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+      "examples": [
+        "BASTA NON FARE LA BELLA VITA",
+        "L'AFFITTO SONO SOLDI BUTTATI",
+        "AI MIEI TEMPI"
+      ]
+    },
+    {
+      "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
+      "examples": [
+        "IL DENTISTA",
+        "IL CAMBIO GOMME",
+        "IL MATRIMONIO DEGLI ALTRI"
+      ]
+    }
+  ]
+}

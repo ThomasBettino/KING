@@ -1,0 +1,270 @@
+{
+  "id": "QR-003",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "Saldi: quanto resta di un −50%",
+  "status": "pronto",
+  "language": "it",
+  "topic": "SCONTO 50%",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.5,
+      "voice": "Meno 50 per cento. Guarda quanto sconto resta.",
+      "screen": [
+        "SCONTO 50%",
+        "QUANTO NE RESTA?"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.3,
+      "voice": "Da oggi quel meno 50 prova a fregarti.",
+      "screen": [
+        "QUEL −50%",
+        "PROVA A FREGARTI"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.2,
+      "voice": "Questo meno 50 è vero o è falso?",
+      "screen": [
+        "SCONTO 50%",
+        "VERO O FALSO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.1,
+      "voice": "Esempio: giacca da 120 euro, in saldo a 60.",
+      "screen": [
+        "ESEMPIO: GIACCA DA 120 € A 60 €"
+      ]
+    },
+    {
+      "role": "drop",
+      "dur": 3.7,
+      "voice": "Per legge conta il prezzo più basso dei 30 giorni prima: 79.",
+      "label": "30 GIORNI PRIMA: 79 €",
+      "amount": -26
+    },
+    {
+      "role": "drop",
+      "dur": 1.9,
+      "voice": "Aggiungi 6 euro di spedizione.",
+      "label": "SPEDIZIONE: 6 €",
+      "amount": -8
+    },
+    {
+      "role": "drop",
+      "dur": 2.2,
+      "voice": "E al Black Friday stava a 69.",
+      "label": "AL BLACK FRIDAY: 69 €",
+      "amount": -12
+    },
+    {
+      "role": "drop",
+      "dur": 1.6,
+      "voice": "Se poi non ti serviva...",
+      "label": "NON TI SERVIVA",
+      "amount": -4
+    }
+  ],
+  "payoff": {
+    "dur": 3.0,
+    "voice": "Lo sconto è zero. E hai speso 66 euro.",
+    "screen": [
+      "SCONTO VERO: ZERO",
+      "SPESI: 66 €"
+    ]
+  },
+  "cta": {
+    "dur": 2.6,
+    "voice": "Cosa hai comprato in saldo e mai usato?",
+    "screen": [
+      "COSA HAI COMPRATO IN SALDO E MAI USATO?"
+    ]
+  },
+  "loop": "Lo sconto torna a 50% e il cartello si riaccende sulla prima frase.",
+  "data": {
+    "start": 50,
+    "end": 0,
+    "unit": "%",
+    "checks": [
+      {
+        "label": "sconto da cartello",
+        "expr": "(120-60)/120*100",
+        "equals": 50,
+        "tol": 0.5
+      },
+      {
+        "label": "sul prezzo minimo dei 30 giorni",
+        "expr": "(79-60)/79*100",
+        "equals": 24,
+        "tol": 0.5
+      },
+      {
+        "label": "con la spedizione",
+        "expr": "(79-66)/79*100",
+        "equals": 16,
+        "tol": 0.5
+      },
+      {
+        "label": "rispetto al Black Friday",
+        "expr": "(69-66)/69*100",
+        "equals": 4,
+        "tol": 0.5
+      },
+      {
+        "label": "spesa totale",
+        "expr": "60+6",
+        "equals": 66,
+        "tol": 0.5
+      },
+      {
+        "label": "primo calo",
+        "expr": "50-24",
+        "equals": 26,
+        "tol": 0.5
+      },
+      {
+        "label": "secondo calo",
+        "expr": "24-16",
+        "equals": 8,
+        "tol": 0.5
+      },
+      {
+        "label": "terzo calo",
+        "expr": "16-4",
+        "equals": 12,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      120,
+      60,
+      79,
+      6,
+      69,
+      30
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Negli annunci di sconto il prezzo precedente è il più basso applicato nei 30 giorni prima; vale anche per i saldi",
+      "source": "Art. 17-bis Codice del consumo (FAQ del Ministero delle imprese)",
+      "url": "https://www.mimit.gov.it/it/assistenza/domande-frequenti/annunci-di-riduzione-di-prezzo-domande-frequenti-faq",
+      "as_of": "2023-07",
+      "confidence": "alta",
+      "recheck": false,
+      "note": "L'estensione ai saldi è confermata da fonti secondarie (Altroconsumo, Bird & Bird)."
+    },
+    {
+      "claim": "I saldi invernali 2027 partono il 5 gennaio quasi ovunque (Valle d'Aosta il 2)",
+      "source": "Sky TG24",
+      "url": "https://tg24.sky.it/economia/2026/12/27/saldi-2027-calendario-date",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "CONFESSIONE",
+    "question": "Cosa hai comprato in saldo e mai usato?",
+    "pinned": "Il cartello deve riportare il prezzo più basso dei 30 giorni prima. Oggi in negozio l'hai visto scritto?"
+  },
+  "share_trigger": {
+    "send_to": "chi sta per uscire a fare i saldi",
+    "why": "è un controllo da fare in negozio, vale il giorno stesso"
+  },
+  "source_line": "Regola: art. 17-bis Codice del consumo. Prezzi di esempio",
+  "platforms": {
+    "tiktok": {
+      "caption": "Saldi 2027: come capire se uno sconto del 50% è vero. La regola dei 30 giorni con un esempio.",
+      "hashtags": [
+        "#saldi",
+        "#saldi2027",
+        "#sconti",
+        "#shopping"
+      ]
+    },
+    "instagram": {
+      "caption": "Oggi partono i saldi quasi ovunque.\n\nPer legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo.\nPrezzi di esempio, regola vera.",
+      "hashtags": [
+        "#saldi",
+        "#saldi2027",
+        "#shopping",
+        "#risparmio"
+      ]
+    },
+    "youtube": {
+      "title": "Saldi 2027: quel −50% è vero? Il conto completo",
+      "description": "Come leggere uno sconto del 50% con la regola del prezzo più basso nei 30 giorni precedenti (art. 17-bis Codice del consumo). I prezzi sono un esempio.",
+      "tags": [
+        "saldi 2027",
+        "sconti",
+        "codice del consumo",
+        "prezzo barrato",
+        "shopping"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Prezzi inventati e dichiarati come esempio: non nominare negozi."
+  ],
+  "poll": {
+    "question": "I saldi?",
+    "a": "CONTROLLO PRIMA",
+    "b": "MI FIDO"
+  },
+  "replies": {
+    "source": "Art. 17-bis del Codice del consumo: sul cartello va il prezzo più basso dei 30 giorni prima. La giacca è un esempio inventato. Tu hai un caso vero?",
+    "when": [
+      {
+        "about": "chi sta dietro il banco",
+        "match": "negoziant|commess|ho un negozio|lavoro in (un )?negozio|vetrinist",
+        "say": [
+          "Dal tuo lato com'è: il prezzo dei 30 giorni prima lo scrivono tutti?"
+        ]
+      },
+      {
+        "about": "prezzi gonfiati",
+        "match": "gonfi|alzan|prima dei saldi|truff|\\bfint\\w|\\bfals\\w|fregat",
+        "say": [
+          "È il trucco più vecchio. La prova è il prezzo dei 30 giorni prima: se sul cartello manca, si può chiedere. Tu l'hai mai fatto?",
+          "Qualcuno lo fa, non tutti. Ti è capitato in negozio o online?"
+        ]
+      },
+      {
+        "about": "black friday",
+        "match": "black ?friday",
+        "say": [
+          "Nell'esempio al Black Friday stava a 69, quasi come in saldo. Tu compri a novembre o aspetti gennaio?"
+        ]
+      },
+      {
+        "about": "online",
+        "match": "amazon|zalando|online|shein|temu|vinted|outlet",
+        "say": [
+          "Online almeno si può controllare lo storico del prezzo. Tu lo guardi o ti fidi del rosso?"
+        ]
+      },
+      {
+        "about": "comprato e mai usato",
+        "match": "mai (mess|usat|indossat)|cartellino|\\b(scarp\\w|giacc\\w|cappott\\w|vestit\\w|borsa|jeans|magli\\w+|tuta|costume|sci)\\b",
+        "say": [
+          "Mai usato vuol dire sconto zero. Con il cartellino ancora attaccato?",
+          "Quella sta nell'armadio di tutti. Buttata, regalata o la tieni «che non si sa mai»?"
+        ]
+      }
+    ],
+    "open": [
+      "L'ultima cosa presa in saldo: l'avresti comprata a prezzo pieno?",
+      "Compri quello che ti serve o quello che è scontato?",
+      "Qual è lo sconto più assurdo che hai visto?"
+    ]
+  }
+}

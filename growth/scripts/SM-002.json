@@ -1,0 +1,289 @@
+{
+  "id": "SM-002",
+  "format": "SM",
+  "niche": "statistica_sociale",
+  "title": "1.000 contribuenti: quanti dichiarano più di te",
+  "status": "pronto",
+  "language": "it",
+  "topic": "CONTRIBUENTI SU 1.000",
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.3,
+      "voice": "1.000 italiani. Adesso alzo lo stipendio.",
+      "screen": [
+        "1.000 ITALIANI",
+        "ALZO LO STIPENDIO"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.2,
+      "voice": "Pensi di guadagnare poco? Guarda dove sei.",
+      "screen": [
+        "PENSI DI GUADAGNARE POCO?",
+        "GUARDA DOVE SEI"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.5,
+      "voice": "Su 1.000 italiani, quanti guadagnano più di te?",
+      "screen": [
+        "SU 1.000 ITALIANI",
+        "QUANTI PIÙ DI TE?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "dur": 3.5,
+      "voice": "Ogni puntino è un contribuente. Resta acceso chi dichiara di più.",
+      "screen": [
+        "RESTA ACCESO CHI DICHIARA DI PIÙ"
+      ],
+      "remain": 1000
+    },
+    {
+      "role": "stage",
+      "dur": 3.2,
+      "voice": "Più di 15.000 euro lordi l'anno: 640.",
+      "label": "PIÙ DI 15.000 € LORDI",
+      "remain": 640
+    },
+    {
+      "role": "stage",
+      "dur": 2.3,
+      "voice": "Più di 26.000: 373.",
+      "label": "PIÙ DI 26.000 €",
+      "remain": 373
+    },
+    {
+      "role": "stage",
+      "dur": 2.0,
+      "voice": "35.000: 188.",
+      "label": "PIÙ DI 35.000 €",
+      "remain": 188
+    },
+    {
+      "role": "stage",
+      "dur": 1.6,
+      "voice": "50.000: 76.",
+      "label": "PIÙ DI 50.000 €",
+      "remain": 76
+    },
+    {
+      "role": "stage",
+      "dur": 1.6,
+      "voice": "100.000: 17.",
+      "label": "PIÙ DI 100.000 €",
+      "remain": 17
+    }
+  ],
+  "payoff": {
+    "dur": 4.9,
+    "voice": "Con 35.000 euro lordi sei davanti a 812 persone su 1.000.",
+    "screen": [
+      "CON 35.000 € LORDI",
+      "SEI DAVANTI A 812 SU 1.000"
+    ]
+  },
+  "cta": {
+    "dur": 3.6,
+    "voice": "Redditi dichiarati, eh. Il tuo puntino a che cifra si è spento?",
+    "screen": [
+      "REDDITI DICHIARATI.",
+      "IL TUO A CHE CIFRA SI È SPENTO?"
+    ]
+  },
+  "loop": "Si riaccendono tutti e il primo filtro riparte: chi non ha seguito il suo puntino riguarda.",
+  "data": {
+    "start": 1000,
+    "end": 17,
+    "direction": "down",
+    "checks": [
+      {
+        "label": "più di 15.000",
+        "expr": "(4793797+6650736+13321167+1910946+745615)/42837963*1000",
+        "equals": 640,
+        "tol": 0.5
+      },
+      {
+        "label": "più di 26.000",
+        "expr": "(13321167+1910946+745615)/42837963*1000",
+        "equals": 373,
+        "tol": 0.5
+      },
+      {
+        "label": "più di 100.000",
+        "expr": "745615/42837963*1000",
+        "equals": 17,
+        "tol": 0.5
+      },
+      {
+        "label": "davanti a",
+        "expr": "1000-188",
+        "equals": 812,
+        "tol": 0.5
+      },
+      {
+        "label": "milioni di contribuenti",
+        "expr": "42837963/1000000",
+        "equals": 42.8,
+        "tol": 0.05
+      }
+    ],
+    "premises": [
+      1000,
+      15000,
+      26000,
+      35000,
+      50000,
+      100000,
+      188,
+      76
+    ]
+  },
+  "facts": [
+    {
+      "claim": "42.837.963 contribuenti; classi di reddito dell'anno d'imposta 2024",
+      "source": "MEF, Dipartimento delle finanze",
+      "url": "https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?tree=2025AAPFTOT0106",
+      "as_of": "2024",
+      "confidence": "alta",
+      "recheck": false
+    },
+    {
+      "claim": "Il 18,78% dichiara più di 35.000 € (188 su 1.000); circa il 7,6% più di 50.000 € (76 su 1.000)",
+      "source": "Itinerari previdenziali / CIDA, indagine sull'Irpef",
+      "url": "https://www.cida.it/wp-content/uploads/2026/09/Slide-Prof.-Brambilla-Tredicesima-indagine-IRPEF.pdf",
+      "as_of": "2024",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Controllare la soglia dei 50.000 € nella tabella MEF prima di approvare."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "AUTO_COLLOCAZIONE",
+    "question": "Il tuo puntino a che cifra si è spento?",
+    "pinned": "Sono i redditi dichiarati nel 2025. Secondo te quanti di quei puntini guadagnano più di quello che dichiarano?"
+  },
+  "share_trigger": {
+    "send_to": "chi dice «io sono ceto medio»",
+    "why": "di solito scopre di essere più in alto di quanto pensa"
+  },
+  "source_line": "Fonte: MEF, dichiarazioni 2025, anno d'imposta 2024",
+  "platforms": {
+    "tiktok": {
+      "caption": "Quanti italiani guadagnano più di te? Redditi dichiarati, dati del Ministero dell'economia.",
+      "hashtags": [
+        "#stipendio",
+        "#redditi",
+        "#italia",
+        "#statistica"
+      ]
+    },
+    "instagram": {
+      "caption": "Resta acceso chi dichiara più della cifra sullo schermo.\n\nDati: MEF, redditi 2024, 42,8 milioni di contribuenti. Lordi, dichiarati.\nA che punto ti sei perso?",
+      "hashtags": [
+        "#stipendio",
+        "#redditi",
+        "#italia",
+        "#statistica"
+      ]
+    },
+    "youtube": {
+      "title": "Su 1.000 italiani, quanti guadagnano più di te?",
+      "description": "La distribuzione dei redditi dichiarati in Italia, un puntino per contribuente. Fonte: MEF, anno d'imposta 2024, 42,8 milioni di contribuenti.",
+      "tags": [
+        "redditi italiani",
+        "stipendio medio",
+        "quanto guadagnano gli italiani",
+        "irpef",
+        "statistica"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Più di 50.000 € l'anno: quanti su 1.000?",
+    "a": "MENO DI 100",
+    "b": "PIÙ DI 100"
+  },
+  "replies": {
+    "source": "MEF, dichiarazioni 2025 sui redditi del 2024: 42.837.963 contribuenti, redditi lordi dichiarati. Quale soglia ti ha sorpreso?",
+    "when": [
+      {
+        "about": "fra 15 e 26 mila",
+        "match": "{N}",
+        "min": 15001,
+        "max": 25999,
+        "say": [
+          "Sopra i 15.000 dichiarano in 640 su 1.000, sopra i 26.000 in 373. Con {n} ti senti nella media?"
+        ]
+      },
+      {
+        "about": "fra 26 e 35 mila",
+        "match": "{N}",
+        "min": 26001,
+        "max": 34999,
+        "say": [
+          "Con {n} lordi sei sopra i 26.000: li dichiarano in 373 su 1.000. Te lo aspettavi?"
+        ]
+      },
+      {
+        "about": "fra 35 e 50 mila",
+        "match": "{N}",
+        "min": 35001,
+        "max": 49999,
+        "say": [
+          "Con {n} hai davanti meno di 188 persone su 1.000. Dal tuo conto si direbbe?"
+        ]
+      },
+      {
+        "about": "fra 50 e 100 mila",
+        "match": "{N}",
+        "min": 50001,
+        "max": 99999,
+        "say": [
+          "Sopra i 50.000 sono in 76 su 1.000. A te sembra di essere fra i 76?"
+        ]
+      },
+      {
+        "about": "evasione",
+        "match": "evas|\\bnero\\b|dichiarat|furb|idraulic|dentist",
+        "say": [
+          "Sono i redditi dichiarati, appunto. Quale puntino mente di più: quello dei 15.000 o quello dei 50.000?",
+          "Quello che manca nei dati non si vede nei puntini. Secondo te quanti si riaccenderebbero?"
+        ]
+      },
+      {
+        "about": "lordo o netto",
+        "match": "\\bnett[oi]\\b|al mese|mensil",
+        "say": [
+          "È lordo all'anno, non netto al mese: la cifra giusta è sulla CU, non sul conto. Cambia il punto in cui ti trovi?"
+        ]
+      },
+      {
+        "about": "pensionati e part-time",
+        "match": "pension|part.?time|student",
+        "say": [
+          "Dentro ci sono anche pensionati e part-time, per questo le soglie sembrano basse. Senza di loro quanto salirebbero, secondo te?"
+        ]
+      },
+      {
+        "about": "dove vivi",
+        "match": "\\b(milano|roma|affitt\\w+|nord|sud|citta|paese)\\b",
+        "say": [
+          "Stesso reddito, due città, due vite. Dove abiti tu quanto serve per stare tranquilli?"
+        ]
+      }
+    ],
+    "open": [
+      "Il tuo puntino a che soglia si è spento?",
+      "Te lo aspettavi più in alto o più in basso?",
+      "Qual è la cifra che ti farebbe smettere di guardare il saldo?"
+    ]
+  }
+}

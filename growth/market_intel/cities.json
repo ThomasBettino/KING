@@ -1,0 +1,52 @@
+{
+  "schema_version": "2026.1",
+  "note": "Stanza singola e abbonamento ai mezzi, al mese. Alimentano i seguiti di QR-004 chiesti nei commenti. Le cifre vengono da riassunti di ricerca, le pagine non sono state aperte: ogni script che nasce da qui resta in draft finché non confermi i fatti con «python3 -m pipelines.autoposter fatti ID --ok».",
+  "base_script": "QR-004",
+  "cities": {
+    "Roma": {
+      "room": 615, "room_as_of": "2026-08", "room_source": "Immobiliare.it Insights (via Monitorimmobiliare)",
+      "room_url": "https://www.monitorimmobiliare.it/monitorimmobiliare/notizia/osservatorio-immobiliare-it-insights-mercato-delle-stanze-verso-la-stabilizzazione_2026-08-03154752/",
+      "pass": 35, "pass_label": "METRO E BUS", "pass_name": "Metrebus", "pass_as_of": "2025",
+      "pass_url": "https://www.studenti.it/bonus-traporti-2025-agevolazioni-roma.html",
+      "pass_note": "Fonte non datata 2026: controllare la tariffa mensile sul sito Atac."
+    },
+    "Firenze": {
+      "room": 627, "room_as_of": "2026-08", "room_source": "Immobiliare.it Insights (via Sceglicasa)",
+      "room_url": "https://sceglicasa.eu/n-affitti-studenti-2026-stanze-in-calo-in-italia-ma-roma-e-palermo-aumentano/",
+      "pass": 42.4, "pass_label": "TRAMVIA E BUS", "pass_name": "Autolinee Toscane", "pass_as_of": "2026-08",
+      "pass_url": "https://www.lanazione.it/cronaca/bus-tramvia-biglietti-u8csx13v",
+      "pass_note": "Tariffa in vigore dal 1° agosto 2026, arrotondata a 42 € nel video."
+    },
+    "Bologna": {
+      "room": 585, "room_as_of": "2026-08", "room_source": "Immobiliare.it Insights (via BolognaToday)",
+      "room_url": "https://www.bolognatoday.it/casa/affitti-studenti-bologna-prezzo-stanze-calo-2026.html",
+      "pass": 39, "pass_label": "BUS", "pass_name": "Tper", "pass_as_of": "2025-03",
+      "pass_url": "https://www.ansa.it/emiliaromagna/notizie/2025/02/28/tpl-da-domani-scattano-i-rincari-di-tper-a-bologna_c9eacdf7-f52d-459a-9d66-4ff79abeb124.html",
+      "pass_note": "È il mensile impersonale: quello personale dovrebbe costare meno, verificare quale usare."
+    },
+    "Torino": {
+      "room": 479, "room_as_of": "2026-08", "room_source": "Immobiliare.it Insights (via Torino Cronaca)",
+      "room_url": "https://www.torinocronaca.it/news/cronaca/675855/affitti-studenti-calano-i-prezzi-delle-stanze-singole-milano-resta-la-piu-cara-torino-sfiora-i-480-euro.html",
+      "pass": 38, "pass_label": "METRO E BUS", "pass_name": "GTT", "pass_as_of": "2025",
+      "pass_url": "https://www.telepass.com/it/privati/servizi/mezzi-pubblici/abbonamento-gtt-torino",
+      "pass_note": "Mensile Formula U: controllare la tariffa di gennaio 2027 sul sito GTT."
+    },
+    "Napoli": {
+      "room": 447, "room_as_of": "2026-03", "room_source": "Immobiliare.it Insights (via NapoliToday)",
+      "room_url": "https://www.napolitoday.it/economia/affitti-studenti-napoli-aumento-prezzi-stanze-2020-2026.html",
+      "pass": 35, "pass_label": "METRO E BUS", "pass_name": "ANM", "pass_as_of": "2026-10",
+      "pass_url": "https://www.napolike.it/tariffe-trasporti-campania-ottobre-2026",
+      "pass_note": "La stanza è un dato di marzo 2026, le altre città sono di agosto: aggiornarlo prima di confrontare."
+    }
+  },
+  "recognised": [
+    "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli", "Asti", "Avellino", "Bari", "Barletta", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano",
+    "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo",
+    "Ferrara", "Firenze", "Foggia", "Forlì", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "L'Aquila", "La Spezia", "Latina", "Lecce", "Lecco", "Livorno", "Lodi",
+    "Lucca", "Macerata", "Mantova", "Massa", "Matera", "Messina", "Modena", "Monza", "Napoli", "Novara", "Nuoro", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro",
+    "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno",
+    "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbania",
+    "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo", "Londra", "Parigi", "Berlino", "Barcellona", "Madrid", "Zurigo", "Lugano", "Dublino", "Amsterdam"
+  ],
+  "ambiguous": ["Como", "Fermo", "Latina", "Lodi", "Massa", "Potenza", "Prato"]
+}

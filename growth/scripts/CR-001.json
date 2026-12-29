@@ -1,0 +1,288 @@
+{
+  "id": "CR-001",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Affitto di coppia: metà e metà o in base allo stipendio?",
+  "status": "pronto",
+  "language": "it",
+  "topic": "AFFITTO: 1.000 €",
+  "cast": {
+    "a": {
+      "name": "GIULIA",
+      "voice": "f",
+      "tag": "2.600 € AL MESE"
+    },
+    "b": {
+      "name": "MARCO",
+      "voice": "m",
+      "tag": "1.300 € AL MESE"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.9,
+      "voice": "Lei 2.600, lui 1.300. Affitto a metà?",
+      "screen": [
+        "LEI 2.600 €, LUI 1.300 €",
+        "AFFITTO A METÀ?"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 3.0,
+      "voice": "Se dividete l'affitto a metà, uno dei due ci rimette.",
+      "screen": [
+        "AFFITTO A METÀ?",
+        "UNO DEI DUE CI RIMETTE"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 3.0,
+      "voice": "Affitto in coppia: metà e metà, o in base allo stipendio?",
+      "screen": [
+        "METÀ E METÀ",
+        "O IN BASE ALLO STIPENDIO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 2.9,
+      "voice": "Affitto: 1.000 euro. Giulia dice: 500 a testa.",
+      "screen": [
+        "GIULIA: 500 € A TESTA"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 2.0,
+      "voice": "Stessa casa, stesse stanze, stessa quota.",
+      "screen": [
+        "STESSA CASA, STESSA QUOTA"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 3.2,
+      "voice": "Sì, ma a te restano 2.100 euro. A me 800.",
+      "screen": [
+        "A TE RESTANO 2.100 €. A ME 800"
+      ]
+    },
+    {
+      "role": "numbers",
+      "dur": 3.8,
+      "voice": "In proporzione sarebbe: 667 lei, 333 lui.",
+      "screen": [
+        "IN PROPORZIONE:",
+        "667 € LEI, 333 € LUI"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 4.0,
+      "voice": "Però la casa l'ha scelta lei. Lui ne aveva trovata una da 800.",
+      "screen": [
+        "LA CASA L'HA SCELTA LEI.",
+        "LUI NE VOLEVA UNA DA 800 €"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 4.9,
+    "voice": "Allora 400 a testa, e i 200 in più li mette lei. 600 e 400.",
+    "screen": [
+      "400 € A TESTA",
+      "I 200 IN PIÙ A CHI LI HA VOLUTI",
+      "600 € E 400 €"
+    ]
+  },
+  "cta": {
+    "dur": 2.4,
+    "voice": "Chi ha ragione? E voi come dividete?",
+    "screen": [
+      "CHI HA RAGIONE?"
+    ]
+  },
+  "loop": "Le due carte si riaccendono mentre riparte la prima frase: la domanda resta aperta.",
+  "data": {
+    "checks": [
+      {
+        "label": "a Giulia restano",
+        "expr": "2600-500",
+        "equals": 2100,
+        "tol": 0.5
+      },
+      {
+        "label": "a Marco restano",
+        "expr": "1300-500",
+        "equals": 800,
+        "tol": 0.5
+      },
+      {
+        "label": "quota proporzionale Giulia",
+        "expr": "1000*2600/(2600+1300)",
+        "equals": 667,
+        "tol": 0.5
+      },
+      {
+        "label": "quota proporzionale Marco",
+        "expr": "1000*1300/(2600+1300)",
+        "equals": 333,
+        "tol": 0.5
+      },
+      {
+        "label": "metà della casa da 800",
+        "expr": "800/2",
+        "equals": 400,
+        "tol": 0.5
+      },
+      {
+        "label": "differenza fra le case",
+        "expr": "1000-800",
+        "equals": 200,
+        "tol": 0.5
+      },
+      {
+        "label": "quota finale Giulia",
+        "expr": "400+200",
+        "equals": 600,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      2600,
+      1300,
+      1000,
+      500,
+      800
+    ]
+  },
+  "facts": [],
+  "comment_trigger": {
+    "pattern": "REGOLA_DI_CASA",
+    "question": "Chi ha ragione? E voi come dividete?",
+    "pinned": "Terza regola: metà del necessario, e l'extra lo paga chi lo vuole. Dove non funziona?"
+  },
+  "share_trigger": {
+    "send_to": "la persona con cui stai per andare a vivere",
+    "why": "apre la discussione al posto tuo"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Come dividere l'affitto in coppia se uno guadagna il doppio: metà e metà o in proporzione?",
+      "hashtags": [
+        "#coppia",
+        "#affitto",
+        "#convivenza",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "Stessa casa, due stipendi diversi.\n\nMetà e metà, in proporzione, o la terza strada che di solito nessuno propone.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#coppia",
+        "#convivenza",
+        "#affitto",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Affitto in coppia: metà e metà o in base allo stipendio?",
+      "description": "Lei guadagna il doppio di lui e l'affitto è di 1.000 euro. Tre modi di dividerlo, un solo litigio. Storia inventata, conti veri.",
+      "tags": [
+        "affitto in coppia",
+        "convivenza",
+        "dividere le spese",
+        "coppia",
+        "soldi"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Affitto in coppia?",
+    "a": "METÀ E METÀ",
+    "b": "IN PROPORZIONE"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: affitto 1.000 €, stipendi 2.600 e 1.300. In proporzione fa 667 e 333. Dov'è che non ti torna?",
+    "sides": {
+      "a": "metà e metà",
+      "b": "in proporzione"
+    },
+    "when": [
+      {
+        "about": "conto unico",
+        "match": "conto (unico|comune|in comune|cointestat\\w)|cassa comune|tutto insieme|siamo sposat",
+        "say": [
+          "Conto unico e passa la paura. Ma sulle spese personali chi decide?"
+        ]
+      },
+      {
+        "about": "in proporzione",
+        "match": "proporzion|in base (allo|al) |percentual|\\bmarco\\b|ha ragione lui|chi guadagna di piu",
+        "say": [
+          "E se fra un anno lui guadagna più di lei, si rifà il conto a ogni aumento?",
+          "Vale anche per le vacanze e la spesa, o solo per l'affitto?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "metà e metà",
+        "match": "\\bmeta\\b|50 ?e ?50|50 ?/ ?50|stessa quota|\\bgiulia\\b|ha ragione lei",
+        "say": [
+          "Però a lui restano 800 euro e a lei 2.100. Se lui fosse tuo fratello, diresti lo stesso?",
+          "Anche se la casa più cara l'ha scelta lei?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "chi vuole l'extra lo paga",
+        "match": "\\b(600|400|800)\\b|piu piccola|meno cara|l'extra",
+        "say": [
+          "Quindi l'extra lo paga chi lo vuole. Funziona anche per il divano e per la macchina?"
+        ]
+      },
+      {
+        "about": "se cambia il lavoro",
+        "match": "perd\\w+ il lavoro|disoccup|part.?time|cassa integrazione|licenzi",
+        "say": [
+          "È il caso che fa saltare la metà e metà. Voi l'avete deciso prima o si vede al momento?"
+        ]
+      },
+      {
+        "about": "le altre spese",
+        "match": "caldaia|bollett|condomini|mobili|divano|frigo|lavatrice|spesa al super",
+        "say": [
+          "E quella si divide come l'affitto o a metà secca? Da voi?",
+          "Lì di solito comincia il secondo litigio. Chi anticipa?"
+        ]
+      },
+      {
+        "about": "litighiamo",
+        "match": "litigh|discuss\\w+|discutiamo|ogni mese",
+        "say": [
+          "E di solito chi la spunta?"
+        ]
+      },
+      {
+        "about": "da soli",
+        "match": "lascial\\w|scappa|single|meglio sol\\w|da sol\\w",
+        "say": [
+          "Da soli però l'affitto lo paghi intero. A volte è la matematica a tenere insieme le coppie, no?"
+        ]
+      }
+    ],
+    "open": [
+      "Da voi chi paga cosa?",
+      "E se uno dei due perde il lavoro, la regola cambia?",
+      "Ne avete parlato prima di firmare o dopo?"
+    ]
+  }
+}

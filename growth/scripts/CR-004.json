@@ -1,0 +1,235 @@
+{
+  "id": "CR-004",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Il collega prende 300 € in più",
+  "status": "pronto",
+  "language": "it",
+  "topic": "STESSO LAVORO, PAGA DIVERSA",
+  "cast": {
+    "a": {
+      "name": "TU",
+      "voice": "f",
+      "tag": "300 € IN MENO"
+    },
+    "b": {
+      "name": "IL CAPO",
+      "voice": "m",
+      "tag": "DECIDE LUI"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "NUMERO_SHOCK",
+      "dur": 2.9,
+      "voice": "Stesso lavoro. Il tuo collega prende 300 euro in più.",
+      "screen": [
+        "STESSO LAVORO",
+        "LUI: +300 € AL MESE"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "dur": 2.6,
+      "voice": "Il tuo collega guadagna più di te e non te lo dice.",
+      "screen": [
+        "IL TUO COLLEGA",
+        "GUADAGNA PIÙ DI TE"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "dur": 2.6,
+      "voice": "Scopri che prendi 300 euro in meno: parli o no?",
+      "screen": [
+        "300 € IN MENO DI LUI",
+        "PARLI O NO?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "dur": 3.5,
+      "voice": "Per 13 mensilità sono 3.900 euro l'anno.",
+      "screen": [
+        "300 € × 13 = 3.900 € L'ANNO"
+      ]
+    },
+    {
+      "role": "side_a",
+      "dur": 2.3,
+      "voice": "Faccio le stesse cose. Voglio la stessa cifra.",
+      "screen": [
+        "VOGLIO LA STESSA CIFRA"
+      ]
+    },
+    {
+      "role": "side_b",
+      "dur": 1.6,
+      "voice": "Lui l'ha chiesto. Tu no.",
+      "screen": [
+        "LUI L'HA CHIESTO. TU NO"
+      ]
+    },
+    {
+      "role": "twist",
+      "dur": 2.8,
+      "voice": "E il collega te l'aveva detto in confidenza.",
+      "screen": [
+        "TE L'AVEVA DETTO",
+        "IN CONFIDENZA"
+      ]
+    }
+  ],
+  "payoff": {
+    "dur": 5.2,
+    "voice": "Non serve fare il suo nome: puoi chiedere per iscritto la paga media del tuo ruolo. Hanno due mesi.",
+    "screen": [
+      "NON SERVE FARE IL SUO NOME",
+      "CHIEDI PER ISCRITTO LA PAGA MEDIA",
+      "RISPOSTA ENTRO 2 MESI"
+    ]
+  },
+  "cta": {
+    "dur": 1.9,
+    "voice": "Tu parli o stai zitto?",
+    "screen": [
+      "PARLI O STAI ZITTO?"
+    ]
+  },
+  "loop": "La porta dell'ufficio si chiude e riparte: «Stesso lavoro...».",
+  "data": {
+    "checks": [
+      {
+        "label": "in un anno",
+        "expr": "300*13",
+        "equals": 3900,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      300,
+      13
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Dal 7 giugno 2026 chi lavora può chiedere per iscritto i livelli retributivi medi, divisi per sesso, di chi fa lo stesso lavoro o uno di pari valore; risposta entro due mesi",
+      "source": "D.Lgs. 96/2026, art. 7 (guida Direttiva trasparenza)",
+      "url": "https://www.direttivatrasparenza.it/blog/dlgs-96-2026-testo-guida-articoli",
+      "as_of": "2026-06",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Letto su fonti secondarie concordi: aprire l'articolo 7 in Gazzetta Ufficiale prima di approvare."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Tu parli o stai zitto?",
+    "pinned": "La media che ti danno è divisa per sesso e riguarda chi fa lo stesso lavoro. Nella tua azienda lo sapevate?"
+  },
+  "share_trigger": {
+    "send_to": "il collega con cui parli di stipendi a bassa voce",
+    "why": "gli dà un diritto nuovo da usare lunedì"
+  },
+  "source_line": "Storia inventata, conti veri. D.Lgs. 96/2026",
+  "platforms": {
+    "tiktok": {
+      "caption": "Stipendi: il collega prende più di te? Cosa puoi chiedere per iscritto con la legge del 2026.",
+      "hashtags": [
+        "#stipendio",
+        "#lavoro",
+        "#colleghi",
+        "#dirittideilavoratori"
+      ]
+    },
+    "instagram": {
+      "caption": "Stesso lavoro, 300 euro di differenza.\n\nDal 7 giugno 2026 si può chiedere per iscritto la paga media di chi fa lo stesso lavoro, divisa per sesso (D.Lgs. 96/2026). Senza fare nomi.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#stipendio",
+        "#lavoro",
+        "#trasparenzasalariale",
+        "#colleghi"
+      ]
+    },
+    "youtube": {
+      "title": "Il collega prende 300 € in più: cosa puoi chiedere per legge",
+      "description": "Stesso lavoro, paga diversa: cosa prevede il D.Lgs. 96/2026 sulla trasparenza degli stipendi. Storia inventata, conti veri.",
+      "tags": [
+        "trasparenza salariale",
+        "stipendio",
+        "colleghi",
+        "diritti dei lavoratori",
+        "aumento"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Il collega prende di più: tu?",
+    "a": "PARLO",
+    "b": "STO ZITTO"
+  },
+  "replies": {
+    "source": "D.Lgs. 96/2026, articolo 7: si chiede per iscritto e rispondono entro due mesi, con la media di chi fa lo stesso lavoro. Da voi l'hanno detto?",
+    "sides": {
+      "a": "va dal capo",
+      "b": "sta zitto"
+    },
+    "when": [
+      {
+        "about": "il merito",
+        "match": "merit|piu brav|esperienz|anzianita|produttiv|competenz",
+        "say": [
+          "Può essere. Allora basterebbe dire il perché: a te l'hanno mai spiegato?"
+        ]
+      },
+      {
+        "about": "contratto e livelli",
+        "match": "\\bccnl\\b|livell|statal|pubblic|contratt",
+        "say": [
+          "Lì i livelli sono scritti. Allora da dove arriva la differenza: superminimo, premi o straordinari?"
+        ]
+      },
+      {
+        "about": "paura",
+        "match": "licenzi|mobbing|ritorsion|\\bpaura\\b|me la fanno pagare",
+        "say": [
+          "La paura è già una risposta. Cosa ti servirebbe per chiedere?"
+        ]
+      },
+      {
+        "about": "il collega",
+        "match": "confidenz|\\bspia\\b|tradi\\w+|sputtan|nei guai",
+        "say": [
+          "Il suo nome non serve: si chiede la media del ruolo, non la busta di qualcuno. Tu glielo diresti prima?"
+        ]
+      },
+      {
+        "about": "sto zitto",
+        "match": "\\bzitt\\w|non dico|mi cerco|cambi\\w lavoro|curriculum|me ne vado",
+        "say": [
+          "Zitti però sono 3.900 euro l'anno. Per quanti anni?",
+          "E l'ultimo giorno il motivo glielo dici?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "parlo",
+        "match": "\\bparl\\w+|\\bchied\\w+|vado dal capo|glielo dico",
+        "say": [
+          "E quando il capo ti chiede chi te l'ha detto?",
+          "Prima la richiesta scritta o prima il caffè col capo?"
+        ],
+        "side": "a"
+      }
+    ],
+    "open": [
+      "Sai quanto prende chi sta alla scrivania accanto?",
+      "Lo stipendio si dice o non si dice?",
+      "Hai mai chiesto un aumento? Com'è andata?"
+    ]
+  }
+}
