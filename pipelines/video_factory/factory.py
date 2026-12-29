@@ -29,7 +29,7 @@ HOLD = {"payoff": 0.45, "cta": 0.75}  # tempo in più per leggere
 MIN_BEAT = {"drop": 1.25, "stage": 1.6, "hook": 1.5}
 COVER_AT = 1.4  # secondi: tutte le righe dell'hook sono entrate
 VOICE_ROLE = {"side_a": "a", "side_b": "b"}
-FORMAT_VERSION = 3  # cambia quando cambia la grafica: i video vecchi risultano da rifare
+FORMAT_VERSION = 4  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
 def video_id(content_id: str, hook: str) -> str:
@@ -212,10 +212,14 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
 
 
 def is_current(script: dict, hook: str) -> bool:
-    """True se il video c'è già, è integro e corrisponde allo script di oggi."""
+    """True se il video c'è già, è integro, corrisponde allo script di oggi e non si può fare con una voce migliore."""
     meta = qa.load_metadata(folder(script["id"], hook))
     path = folder(script["id"], hook) / "video.mp4"
-    return bool(meta and path.exists() and meta["script_hash"] == script_hash(script) and path.stat().st_size == meta["file"]["size_bytes"])
+    if not (meta and path.exists() and meta["script_hash"] == script_hash(script) and path.stat().st_size == meta["file"]["size_bytes"]):
+        return False
+    if meta["voice"]["synthetic"] and voice.recordings(script["id"], hook):
+        return False  # è arrivata la registrazione di una persona
+    return not (meta["voice"].get("draft") and voice.publishable())
 
 
 def make_test(engine: str = "auto") -> dict:

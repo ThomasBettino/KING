@@ -173,12 +173,20 @@ def _script_reasons(item: dict, scripts: dict, queue: dict) -> list:
     return out
 
 
+def _story_is_current(item: dict, meta: dict | None) -> bool:
+    """Un teaser vale solo se è stato tagliato dal Reel di adesso."""
+    if not meta or meta["story"] != item["story"]:
+        return False
+    reel = None if is_card(item) else qa.load_metadata(factory.folder(item["content_id"], item["hook"]))
+    return not reel or meta.get("reel_sha256") == reel["file"]["sha256"]
+
+
 def reasons(item: dict, scripts: dict, queue: dict) -> list:
     """Che cosa manca perché il post possa uscire. Lista vuota: è pronto."""
     out = [] if is_card(item) else _script_reasons(item, scripts, queue)
     if item["kind"] == "story":
         meta = qa.load_metadata(c.P.media / "storie" / item["id"])
-        out += meta["blockers"] if meta and meta["story"] == item["story"] else ["storia da produrre"]
+        out += meta["blockers"] if _story_is_current(item, meta) else ["storia da produrre"]
     if c.env_flag("REQUIRE_APPROVAL", False) and not item.get("approved"):
         out.append(f"da approvare: python3 -m pipelines.autoposter approva {item['publish_at'][:10]}")
     return out

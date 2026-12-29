@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl, urlsplit
 
 from pipelines import common as c
 from pipelines import validate
-from pipelines.autoposter import credentials, post_queue
+from pipelines.autoposter import credentials, post_queue, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
 
@@ -64,6 +64,15 @@ class Sandbox(unittest.TestCase):
         c.write_json(folder / "metadata.json", meta)
         validate.confirm_facts(script)
         return folder
+
+    def ready_story(self, item: dict) -> None:
+        """Una storia già prodotta, tagliata dal Reel presente adesso."""
+        path = stories.asset(item)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(b"storia")
+        reel = qa.load_metadata(factory.folder(item["content_id"], item["hook"])) if item["story"]["type"] == "teaser" else None
+        meta = {"story": item["story"], "reel_sha256": reel and reel["file"]["sha256"], "blockers": [], "ai_generated": True, "file": {"duration_s": 7, "size_bytes": 6}}
+        c.write_json(path.parent / "metadata.json", meta)
 
     def item(self, status: str = "ready", platform: str = "youtube", sid: str = "QR-001", hook: str = "A", when: str = "2027-01-02T12:00:00", **over) -> dict:
         """Una voce di coda scritta sul disco."""

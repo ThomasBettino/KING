@@ -143,10 +143,11 @@ def build(item: dict) -> dict:
     """Produce il video della storia e i suoi metadati."""
     out, story = asset(item), item["story"]
     out.parent.mkdir(parents=True, exist_ok=True)
+    reel = None
     if story["type"] == "teaser":
         _teaser(item, out)
         source = qa.load_metadata(factory.folder(item["content_id"], item["hook"]))
-        blockers, ai = source["blockers"], source["ai_generated"]
+        blockers, ai, reel = source["blockers"], source["ai_generated"], source["file"]["sha256"]
     else:
         with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
             _card_audio(SECONDS, f"{tmp}/a.wav")
@@ -154,6 +155,6 @@ def build(item: dict) -> dict:
             os.replace(f"{tmp}/video.mp4", out)
         blockers, ai = [], False
     info = qa.probe(out)
-    meta = {"video_id": item["id"], "story": story, "ai_generated": ai, "blockers": blockers, "file": {**info, "sha256": qa.sha256(out)}, "created_at": c.now().isoformat()}
+    meta = {"video_id": item["id"], "story": story, "reel_sha256": reel, "ai_generated": ai, "blockers": blockers, "file": {**info, "sha256": qa.sha256(out)}, "created_at": c.now().isoformat()}
     c.write_json(out.parent / "metadata.json", meta)
     return meta

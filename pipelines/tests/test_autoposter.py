@@ -10,10 +10,11 @@ from unittest import mock
 
 from pipelines import common as c
 from pipelines import validate
-from pipelines.autoposter import credentials, oauth, post_queue, scheduler, stories
+from pipelines.autoposter import credentials, oauth, post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError
 from pipelines.tests.helpers import KEYS, LiveSandbox, Sandbox
+from pipelines.video_factory import voice
 
 
 def quiet(*args):
@@ -32,10 +33,7 @@ class Day(LiveSandbox):
                 self.ready_video(sid, hook)
         for item in post_queue.expected("2027-01-01").values():
             if item["kind"] == "story" and item["publish_at"].startswith("2027-01-01"):
-                path = stories.asset(item)
-                path.parent.mkdir(parents=True)
-                path.write_bytes(b"storia")
-                c.write_json(path.parent / "metadata.json", {"story": item["story"], "blockers": [], "ai_generated": True, "file": {"duration_s": 7, "size_bytes": 6}})
+                self.ready_story(item)
 
     def tick(self, moment):
         self.at(moment)
@@ -166,10 +164,7 @@ class Failures(LiveSandbox):
     def test_teaser_solo_se_il_reel_e_uscito(self):
         story = {"type": "teaser", "time": "12:00", "content_id": "QR-001", "hook": "A"}
         self.post = self.item(platform="instagram", sid="QR-001", hook="B", kind="story", story=story)
-        path = stories.asset(self.post)
-        path.parent.mkdir(parents=True)
-        path.write_bytes(b"storia")
-        c.write_json(path.parent / "metadata.json", {"story": story, "blockers": [], "ai_generated": True, "file": {"duration_s": 7}})
+        self.ready_story(self.post)
         self.assertEqual(self.turn("2027-01-02T12:05:00")["status"], "ready")
         self.assertFalse(self.api.seen)
         item = self.turn("2027-01-02T15:05:00")
@@ -205,6 +200,30 @@ class Queue(Sandbox):
         self.ready_video("QR-001", "A", blockers=["voce di prova (pico)"])
         item = post_queue.new_item("x", "youtube", "QR-001", "A", "2027-01-01T17:30:00+01:00")
         self.assertEqual(post_queue.reasons(item, c.load_scripts(), {"items": {}}), ["voce di prova (pico)"])
+
+    def test_video_da_rifare_quando_arriva_una_voce_migliore(self):
+        item = post_queue.new_item("x", "youtube", "QR-001", "A", "2027-01-01T17:30:00+01:00")
+        self.ready_video("QR-001", "A", blockers=["voce di prova (pico)"], voice={"engine": "pico", "synthetic": True, "draft": True})
+        with mock.patch.dict(voice.ENGINES, {"pico": voice.Pico}, clear=True):
+            self.assertNotIn("video da produrre", post_queue.reasons(item, c.load_scripts(), {"items": {}}), "rifarlo adesso darebbe lo stesso video")
+        with mock.patch.object(voice, "publishable", return_value=True):
+            self.assertIn("video da produrre", post_queue.reasons(item, c.load_scripts(), {"items": {}}))
+        self.ready_video("QR-001", "A")
+        self.assertEqual(post_queue.reasons(item, c.load_scripts(), {"items": {}}), [])
+        c.P.voice.mkdir()
+        for name in ("QR-001_hookA.m4a", "QR-001_corpo.m4a"):
+            (c.P.voice / name).write_bytes(b"registrazione")
+        self.assertIn("video da produrre", post_queue.reasons(item, c.load_scripts(), {"items": {}}), "la voce registrata vince su quella sintetica")
+
+    def test_teaser_da_rifare_se_cambia_il_reel(self):
+        self.ready_video("QR-001", "A")
+        item = {**post_queue.new_item("x", "instagram", "QR-001", "A", "2027-01-01T13:45:00+01:00", "story"), "story": {"type": "teaser", "time": "13:45", "content_id": "QR-001", "hook": "A"}}
+        self.ready_story(item)
+        self.assertEqual(post_queue.reasons(item, c.load_scripts(), {"items": {}}), [])
+        meta = c.read_json(c.P.media / "QR-001_A" / "metadata.json")
+        meta["file"]["sha256"] = "un altro video"
+        c.write_json(c.P.media / "QR-001_A" / "metadata.json", meta)
+        self.assertEqual(post_queue.reasons(item, c.load_scripts(), {"items": {}}), ["storia da produrre"])
 
     def test_script_cambiato_video_da_rifare(self):
         self.ready_video("QR-001", "A")

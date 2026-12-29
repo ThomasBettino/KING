@@ -350,8 +350,10 @@ class Scene:
                 continue
             x, y = self._spot(cell)
             x, y = x + 41 + vx * age, y + 26 - 420 * age + 1700 * age * age
-            piece = self.spin[int(spin * age // 15) % 24]
-            img.paste(piece, (int(x - piece.width / 2), int(y - piece.height / 2)), piece)
+            seen = clamp((CAPTION_Y - 90 - y) / 110)  # svanisce prima di arrivare ai sottotitoli
+            if seen:
+                piece = self.spin[int(spin * age // 15) % 24]
+                img.paste(piece, (int(x - piece.width / 2), int(y - piece.height / 2)), piece.getchannel("A").point(lambda a, k=seen: int(a * k)))
 
     def _draw_qr(self, img, draw, t):
         data, b = self.script["data"], self.beat(t)

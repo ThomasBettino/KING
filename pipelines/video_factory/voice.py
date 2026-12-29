@@ -448,6 +448,11 @@ def candidates(wanted: str = "auto") -> list:
     return [e for e in (cls() for cls in ENGINES.values()) if e.available() is None]
 
 
+def publishable() -> bool:
+    """C'è almeno una voce che si può pubblicare?"""
+    return any(not engine.draft for engine in candidates())
+
+
 def synth(engine: Engine, text: str, role: str) -> Speech:
     """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole."""
     read = c.spoken(text)
@@ -477,19 +482,26 @@ def synth(engine: Engine, text: str, role: str) -> Speech:
 
 # --- voce registrata da una persona ---------------------------------------------
 
+def recordings(script_id: str, hook: str) -> tuple:
+    """(hook, corpo) se ci sono entrambi i file registrati, altrimenti ()."""
+
+    def find(stem):
+        return next((p for p in c.P.voice.glob(f"{script_id}_{stem}.*") if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".ogg")), None)
+
+    found = (find(f"hook{hook}"), find("corpo"))
+    return found if all(found) else ()
+
+
 def recorded(script_id: str, hook: str, texts: list) -> list | None:
     """growth/scripts/vo/{id}_hook{A} e {id}_corpo (wav, mp3, m4a): vince su ogni motore.
 
     texts: testi dei beat, il primo è l'hook. Il corpo viene diviso in base alle sillabe,
     con il taglio spostato sulla pausa più vicina.
     """
-
-    def find(stem):
-        return next((p for p in c.P.voice.glob(f"{script_id}_{stem}.*") if p.suffix.lower() in (".wav", ".mp3", ".m4a", ".aac", ".ogg")), None)
-
-    head, body = find(f"hook{hook}"), find("corpo")
-    if not (head and body):
+    files = recordings(script_id, hook)
+    if not files:
         return None
+    head, body = files
     samples = trim_silence(Speech(ffmpeg_pcm(body))).samples
     mask = _voiced_mask(samples, RATE // 100)
     weights = np.array([c.syllables(t) for t in texts[1:]], dtype=float)
