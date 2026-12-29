@@ -37,6 +37,7 @@ NICHES = {
     "soldi_lavoro": "Soldi e lavoro in Italia",
     "statistica_sociale": "Statistica sociale",
     "dilemmi_soldi": "Dilemmi di soldi",
+    "ai_tool": "IA e lavoro",  # riserva: vedi pipelines/next_tests.py
 }
 MONTHS = "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split()
 WEEKDAYS = ("lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica")
@@ -169,6 +170,11 @@ def load_backlog() -> dict:
 
 def load_thresholds() -> dict:
     return read_json(P.thresholds)
+
+
+def queue_items() -> list:
+    """I post in coda, letti dal file: non serve niente di quello che serve a fare i video."""
+    return list(read_json(P.queue)["items"].values()) if P.queue.exists() else []
 
 
 def calendar_files() -> list:

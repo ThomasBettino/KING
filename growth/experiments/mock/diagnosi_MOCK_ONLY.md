@@ -50,13 +50,13 @@
 - 2027-01-01_youtube_QR-001_C: indice 1,45, quota guardata 63,6%, condivisioni 0,58%
 - 2027-01-01_instagram_QR-001_B: indice 1,29, quota guardata 46,5%, condivisioni 0,98%
 
-## Hook a confronto
+## Aperture a confronto
 
-| Hook | Scorrono via rispetto alla mediana | Post |
+| Apertura | Scorrono via rispetto alla mediana | Post |
 |---|---|---|
-| A NUMERO_SHOCK | 1,00 volte | 14 |
-| B ACCUSA_DIRETTA | 1,00 volte | 13 |
-| C SFIDA_CHIUSA | 1,00 volte | 14 |
+| SFIDA_CHIUSA | 1,00 volte | 14 |
+| ACCUSA_DIRETTA | 1,00 volte | 13 |
+| NUMERO_SHOCK | 1,00 volte | 14 |
 
 Differenze troppo piccole o campione troppo corto per scegliere: si continua a ruotare.
 

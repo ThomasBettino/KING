@@ -57,7 +57,7 @@ L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, o
 | Esito di un test | Quando | Che cosa succede |
 |---|---|---|
 | KILL | indice sotto 0,85, oppure quota guardata sotto il limite su 2 piattaforme | 3 di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore |
-| ITERATE | indice fra 0,85 e 1,15 | si cambia una variabile sola e si riprova; 5 test senza un WIN chiudono comunque il format |
+| ITERATE | indice fra 0,85 e 1,15 | si cambia una variabile sola e si riprova; 5 test senza un WIN chiudono il format, se un altro ha già vinto |
 | WIN | indice da 1,15 in su | 2 negli ultimi 3 portano il format in `SCALE`: prende il terzo video al giorno |
 | INSUFFICIENT | meno di 3 post, di 1.000 persone raggiunte o di 2 piattaforme | non conta e non azzera la serie |
 <!-- /AUTO:esiti -->
@@ -72,7 +72,7 @@ L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, o
 | 1,30 volte | 0% | 53,5% |
 | 1,50 volte | 0% | 86,8% |
 
-Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre test: per questo esiste il limite dei cinque senza vittorie. Si rifà con `python3 -m pipelines.kill_switch --simula`.
+Quindi quasi mai uccide un format buono, ma uno mediocre può sopravvivere a tre test. Per questo dopo cinque senza vittorie un format chiude comunque, se un altro ha già vinto: i voti sono relativi alla media dell'account, e tre format buoni uguali fra loro stanno tutti intorno a 1. Si rifà con `python3 -m pipelines.kill_switch --simula`.
 
 ## Settimana per settimana
 
@@ -84,15 +84,17 @@ I giorni si contano dal primo del piano. Finché non è uscito niente, `python3 
 | 8-13 | Una variabile per format: durata dei cali, partenza, posizione del colpo di scena | Giorno 14: unica revisione degli obiettivi. Giorno 16: secondo verdetto |
 | 14-19 | Ordine dei cali, vicinanza del dato, chi parla per primo | Giorno 18: terzo video al giorno se c'è un format in `SCALE`. Giorno 22: terzo verdetto, qui un format può chiudere |
 | 20-25 | Domanda finale, loop, tipo di payoff | Giorno 28: quarto verdetto |
-| 26-31 | Durata totale, numero di passaggi, verdetto o finale aperto | Giorno 34: quinto verdetto. Il mese dopo si costruisce sulla classifica |
+| 26-31 | Durata totale, numero di passaggi, verdetto o finale aperto | Giorno 34: quinto verdetto |
+| Dal 32 | Le prove nascono da sole, dieci giorni prima: per ogni format, il difetto che gli è costato di più in due settimane | Un verdetto ogni sei giorni |
 
 ## Se va male, che cosa succede
 
 Deciso adesso, prima di vedere i numeri:
 
-- **Nessun WIN al terzo verdetto, giorno 22.** Entrano le due nicchie di riserva, strumenti di intelligenza artificiale e quiz visivi, al posto del format ultimo in classifica.
-- **Scorrimento sopra l'allarme su tutte e tre le piattaforme per due test di fila.** Non è il format, sono i primi due secondi: si rifanno hook, primo fotogramma e copertine prima di toccare altro.
-- **Meno di 48 video usciti.** Il collo di bottiglia è la scrittura. Si scende a un video al giorno: meglio uno finito che due tirati via.
+- **Nessun WIN al terzo verdetto, giorno 22, e views sotto il passo.** Il format ultimo in classifica cambia argomento e riparte: entra «IA e lavoro», la riserva. Lo fa il kill switch da solo, e il brief chiede subito gli script nuovi.
+- **Tutti e tre i format chiusi.** Ripartono i due con il segnale migliore, con lo stesso argomento di riserva.
+- **Scorrimento o quota guardata oltre l'allarme su tutte le piattaforme, mediana di due settimane.** Non è un format, è quello che i video hanno in comune. Il Critico lo scrive fra le cose da fare: prima la voce registrata, poi primo fotogramma e copertine.
+- **Meno di 48 video usciti.** Il collo di bottiglia è la scrittura. Si scende a un video al giorno, meglio uno finito che due tirati via: `python3 -m pipelines.build_calendar --ritmo 1`. Le prove durano il doppio, così hanno sempre abbastanza video.
 - **Meno di 100 clic.** Il problema è la bio o il calcolatore, non i video: si cambia la riga in bio e si rimisura per una settimana.
 
 **Il rischio più grande** è che la voce sintetica e la grafica sempre uguale facciano scorrere via al primo secondo. Si vede già al primo verdetto, dalla prima riga delle soglie, e la contromossa è pronta: la fabbrica accetta una voce umana registrata al posto di quella generata, frase per frase.

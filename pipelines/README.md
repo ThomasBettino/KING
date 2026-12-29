@@ -83,6 +83,8 @@ Su Mac serve una riga in più, la prima, perché cron trovi ffmpeg: `PATH=/opt/h
 
 Senza cron, anche su Windows: `python3 -m pipelines.autoposter loop`. Due giri insieme non si pestano i piedi: il secondo aspetta il turno dopo.
 
+**Gli script sono l'unica cosa che finisce.** Due video al giorno ne vogliono 14 a settimana: si chiede a Claude Code «scrivi i prossimi script del brief», oppure li scrive il modello con `ANTHROPIC_MODEL`. Se il passo è troppo, `python3 -m pipelines.build_calendar --ritmo 1` lascia un video al giorno da dopodomani e allunga le prove; `--ritmo 2` torna indietro.
+
 ### Con GitHub Actions
 
 `.github/workflows/growth-autoposter.yml` produce e pubblica dai computer di GitHub, senza tenere acceso niente. È spento. Per accenderlo:
@@ -121,7 +123,7 @@ Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`
 | `autoposter/` | coda, orari, storie, accessi, connettori di YouTube, Instagram e TikTok |
 | `community/` | etichette, risposte, moderazione, idee dai commenti |
 | `validate.py`, `build_calendar.py`, `launch.py`, `pages.py` | controllo degli script, calendario del mese, giorno di partenza, pagine leggibili |
-| `diagnose.py`, `kill_switch.py`, `rules.py` | cause dei flop, verdetti, regole: [come funzionano](../growth/experiments/README.md) |
+| `diagnose.py`, `kill_switch.py`, `next_tests.py`, `rules.py` | cause dei flop, verdetti, prove successive, regole: [come funzionano](../growth/experiments/README.md) |
 | `state/` | coda, registri, token: fuori da git, tranne la coda |
 | `tests/` | `python3 -m pipelines.tests`: circa un minuto, nessuna richiesta esce dal computer |
 

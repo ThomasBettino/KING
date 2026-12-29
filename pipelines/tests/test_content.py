@@ -252,7 +252,7 @@ class Calendar(Sandbox):
             return build_calendar.build("2027-02", build_calendar.load_plan(), build_calendar.load_registry(), c.load_scripts(), backlog)["days"]
 
         used = {s["content_id"] for d in self.calendar["days"] for s in d["slots"] if s.get("content_id")}
-        free = len([t for t in c.load_backlog() if t not in used and t not in c.load_scripts()])
+        free = len([i for i, t in c.load_backlog().items() if i not in used and i not in c.load_scripts() and t["niche"] != "ai_tool"])  # la riserva aspetta fuori
         self.assertEqual(len(february(c.load_backlog())), free // 2, "due video al giorno, poi basta: mai una giornata a metà")
         with self.assertRaisesRegex(ValueError, "argomenti finiti"):
             february({i: t for i, t in c.load_backlog().items() if i in used})

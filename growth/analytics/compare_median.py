@@ -16,6 +16,9 @@ from pipelines import common as c
 from pipelines.rules import METRICS
 
 
+HOME = {"QR": "soldi_lavoro", "SM": "statistica_sociale", "CR": "dilemmi_soldi"}  # per i post di cui non resta né lo script né l'argomento
+
+
 def as_of(rows: list):
     """Istante di riferimento: l'ultima rilevazione, così un export vecchio resta leggibile."""
     return max(c.parse_dt(r["captured_at"]) for r in rows)
@@ -55,9 +58,11 @@ def prepare(dataset: str) -> tuple:
     rows, thresholds = import_metrics.load(dataset), c.load_thresholds()
     if not rows:
         return [], {}, thresholds
-    scripts = c.load_scripts()
+    scripts, backlog = c.load_scripts(), c.load_backlog()
     for r in rows:
         r["payoff_loss_per_s"] = retention_drop.payoff_loss(r, scripts.get(r["content_id"]))
+        info = scripts.get(r["content_id"]) or backlog.get(r["content_id"]) or {}
+        r["niche"], r["guest"] = info.get("niche", HOME[r["content_id"][:2]]), bool(info.get("born_from") or info.get("from_comment"))
     med = medians(rows, thresholds)
     for r in rows:
         r["index"] = index(r, med[r["platform"]], thresholds)

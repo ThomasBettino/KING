@@ -36,6 +36,7 @@ COUNTS = {"comments_per_reach": "comments", "shares_per_reach": "shares", "likes
 CHANCE = 0.10  # sopra il 10% la differenza può essere caso: segnale debole
 MISMATCH_BELOW, MISMATCH_OTHERS = 0.78, 0.92
 COLD_BELOW, COLD_POSTS = 0.85, 6
+OPENING_POSTS, SAME = 8, 0.10  # con meno post, o con un distacco più piccolo, la differenza fra aperture è rumore
 
 
 def show(metric: str, value) -> str:
@@ -131,7 +132,7 @@ def diagnose(dataset: str, base_only: bool = False) -> dict:
     settle(posts, setup, medians)
     if not base_only:
         _mismatch(posts)
-    return {"dataset": dataset, "as_of": compare_median.as_of(rows) if rows else None, "posts": posts, "waiting": waiting, "medians": medians, "setup": setup, "cold": _cold(posts) if not base_only else [], "hooks": _hooks(posts, medians)}
+    return {"dataset": dataset, "as_of": compare_median.as_of(rows) if rows else None, "posts": posts, "waiting": waiting, "medians": medians, "setup": setup, "cold": _cold(posts) if not base_only else [], "openings": _openings(posts, medians, scripts)}
 
 
 def _mismatch(posts: list) -> None:
@@ -147,24 +148,27 @@ def _cold(posts: list) -> list:
     """Nicchie sotto la media con qualunque hook."""
     out = []
     for niche in c.NICHES:
-        values = [p["row"]["index"] for p in posts if niche_of(p["row"]) == niche and p["row"]["index"] is not None and p["stage"] != "idoneita"]
+        values = [p["row"]["index"] for p in posts if p["row"]["niche"] == niche and p["row"]["index"] is not None and p["stage"] != "idoneita"]
         if len(values) >= COLD_POSTS and c.median(values) < COLD_BELOW:
             out.append({"niche": niche, "index": c.median(values), "posts": len(values)})
     return out
 
 
-def niche_of(row: dict) -> str:
-    return {"QR": "soldi_lavoro", "SM": "statistica_sociale", "CR": "dilemmi_soldi"}[row["content_id"][:2]]
+def _openings(posts: list, medians: dict, scripts: dict) -> list:
+    """Per tipo di apertura, dalla migliore: quanto scorrono via rispetto alla mediana della piattaforma (sotto 1 è meglio)."""
+    groups = {}
+    for p in posts:
+        row, usual = p["row"], medians[p["row"]["platform"]]["skip_rate_3s"]
+        pattern = scripts.get(row["content_id"], {}).get("hooks", {}).get(row["hook"], {}).get("pattern")
+        if pattern and usual and row["skip_rate_3s"] is not None and p["stage"] != "idoneita":
+            groups.setdefault(pattern, []).append(row["skip_rate_3s"] / usual)
+    return sorted(({"pattern": k, "ratio": c.median(v), "posts": len(v)} for k, v in groups.items()), key=lambda x: x["ratio"])
 
 
-def _hooks(posts: list, medians: dict) -> list:
-    """Per variante: quanto scorrono via rispetto alla mediana della piattaforma (sotto 1 è meglio)."""
-    out = []
-    for hook in c.HOOKS:
-        ratios = [p["row"]["skip_rate_3s"] / medians[p["row"]["platform"]]["skip_rate_3s"] for p in posts if p["row"]["hook"] == hook and p["row"]["skip_rate_3s"] is not None and medians[p["row"]["platform"]]["skip_rate_3s"] and p["stage"] != "idoneita"]
-        if ratios:
-            out.append({"hook": hook, "ratio": c.median(ratios), "posts": len(ratios)})
-    return out
+def leader(openings: list) -> str:
+    """L'apertura in testa, "" se il distacco o i post non bastano per dirlo."""
+    enough = [x for x in openings if x["posts"] >= OPENING_POSTS]
+    return enough[0]["pattern"] if len(enough) > 1 and enough[1]["ratio"] - enough[0]["ratio"] >= SAME else ""
 
 
 def hypothesis(post: dict, result: dict) -> str:
@@ -217,13 +221,10 @@ def report(result: dict) -> str:
     for p in ranked[::-1][:3]:
         r = p["row"]
         out.append(f"- {r['post_id']}: indice {show('index', r['index'])}, quota guardata {show('retention', r['retention'])}, condivisioni {show('shares_per_reach', r['shares_per_reach'])}")
-    out += ["", "## Hook a confronto", ""]
-    names = {"A": "NUMERO_SHOCK", "B": "ACCUSA_DIRETTA", "C": "SFIDA_CHIUSA"}
-    out.append(c.md_table(("Hook", "Scorrono via rispetto alla mediana", "Post"), [(f"{h['hook']} {names[h['hook']]}", f"{c.num_it(h['ratio'], 2)} volte", h["posts"]) for h in result["hooks"]]))
-    if len(result["hooks"]) == 3:
-        order = sorted(result["hooks"], key=lambda h: h["ratio"])
-        clear = min(h["posts"] for h in order) >= 8 and order[1]["ratio"] - order[0]["ratio"] >= 0.10
-        out += ["", f"In testa: {names[order[0]['hook']]}." if clear else "Differenze troppo piccole o campione troppo corto per scegliere: si continua a ruotare."]
+    if result["openings"]:
+        best = leader(result["openings"])
+        out += ["", "## Aperture a confronto", "", c.md_table(("Apertura", "Scorrono via rispetto alla mediana", "Post"), [(x["pattern"], f"{c.num_it(x['ratio'], 2)} volte", x["posts"]) for x in result["openings"]])]
+        out += ["", f"In testa: {best}." if best else "Differenze troppo piccole o campione troppo corto per scegliere: si continua a ruotare."]
     weak = [f"{p['row']['post_id']} ({', '.join(r['id'] for r in p['weak'])})" for p in posts if p["weak"]]
     if weak:
         out += ["", f"Regole scattate su numeri troppo piccoli per farci un test (la differenza capita per caso più di una volta su dieci): {'; '.join(weak)}."]

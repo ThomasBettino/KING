@@ -81,7 +81,9 @@ Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti
 
 - **Matematica dell'azzardo**, 75 punti. Sarebbe quarta, e gli hook sono i migliori di tutti. Ma TikTok toglie dal Per te i contenuti su giochi e lotterie anche quando li criticano, e in Italia le affiliazioni sono vietate. Un terzo della distribuzione e tutti i ricavi persi in partenza.
 - **Calcio**, 65 punti. Commenti infiniti, ma senza immagini proprie e con le scommesse fuori legge resta poco su cui costruire.
-- **Riserve:** strumenti di intelligenza artificiale e quiz visivi. Entrano se un format chiude dopo tre test persi, o se al terzo verdetto nessuno ha ancora vinto.
+- **Riserva:** intelligenza artificiale, ma non come recensioni di app, dove lo spazio è già pieno. Entra come «IA e lavoro» dentro gli stessi tre format, così l'account resta nello stesso giro di interessi e cambia una cosa sola, l'argomento. I 18 argomenti sono già in [backlog.json](../scripts/backlog.json), sei per format.
+  - Entra da sola in due casi: tutti i format chiusi, oppure nessuna vittoria dopo tre verdetti e views sotto il passo. Nel secondo caso prende il posto dell'argomento del format ultimo in classifica.
+  - I quiz visivi vengono dopo: hanno un punteggio, non ancora gli argomenti.
 
 ## Che cosa smentirebbe la scelta
 
@@ -158,7 +160,7 @@ Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti
 - Facilità di produzione 6: Ogni strumento va provato e registrato, e invecchia in un mese.
 - Monetizzazione 8: Affiliazioni ricorrenti sui software.
 - Spazio libero 2: Satura in tutte le lingue.
-- Regole: Riserva numero uno.
+- Regole: Riserva numero uno. I voti sono per le recensioni di app; se entra, entra come «IA e lavoro» dentro i nostri format, con 18 argomenti già pronti.
 
 </details>
 <details><summary>Quiz visivi e illusioni, 62 punti</summary>
@@ -169,7 +171,7 @@ Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti
 - Facilità di produzione 9: Si genera a ripetizione.
 - Monetizzazione 2: Pubblico generico: non c'è niente da vendergli.
 - Spazio libero 3: Migliaia di canali identici, e YouTube penalizza proprio quelli.
-- Regole: Riserva numero due.
+- Regole: Riserva numero due: solo il punteggio, gli argomenti sono da scrivere.
 
 </details>
 <details><summary>Cronaca nera, 60 punti</summary>

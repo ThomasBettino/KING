@@ -174,8 +174,8 @@ def work(item: dict, connectors: dict, scripts: dict, queue: dict, say) -> None:
     """Porta avanti un post di un passo, se è il momento."""
     connector, now, when = connectors.get(item["platform"]), c.now(), c.parse_dt(item["publish_at"])
     before = item["status"]
-    if not connector or (item["next_try"] and now < c.parse_dt(item["next_try"])):
-        return
+    if not connector or item["status"] == "failed" or (item["next_try"] and now < c.parse_dt(item["next_try"])):
+        return  # un post perso si dice una volta sola, quando si perde
     if item["status"] == "draft" and now - when > timedelta(hours=GRACE_HOURS):
         item["last_error"] = "slot perso: " + "; ".join(item["reasons"])
         post_queue.move(item, "failed", item["last_error"])

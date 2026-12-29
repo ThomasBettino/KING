@@ -71,7 +71,7 @@
       }
     },
     {
-      "id": "ai_tool", "name": "Strumenti di intelligenza artificiale", "format": "", "gate": "ok", "gate_note": "Riserva numero uno.",
+      "id": "ai_tool", "name": "Strumenti di intelligenza artificiale", "format": "", "gate": "ok", "gate_note": "Riserva numero uno. I voti sono per le recensioni di app; se entra, entra come «IA e lavoro» dentro i nostri format, con 18 argomenti già pronti.",
       "scores": {"hook": 7, "retention": 6, "comments": 6, "ease": 6, "money": 8, "space": 2},
       "why": {
         "hook": ["giudizio", "Funziona quando mostra un risultato, ma ormai li mostrano tutti."],
@@ -83,7 +83,7 @@
       }
     },
     {
-      "id": "quiz_illusioni", "name": "Quiz visivi e illusioni", "format": "", "gate": "ok", "gate_note": "Riserva numero due.",
+      "id": "quiz_illusioni", "name": "Quiz visivi e illusioni", "format": "", "gate": "ok", "gate_note": "Riserva numero due: solo il punteggio, gli argomenti sono da scrivere.",
       "scores": {"hook": 8, "retention": 7, "comments": 8, "ease": 9, "money": 2, "space": 3},
       "why": {
         "hook": ["giudizio", "«Lo vedi?» funziona in ogni lingua."],

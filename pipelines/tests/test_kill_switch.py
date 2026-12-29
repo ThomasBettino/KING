@@ -4,46 +4,19 @@ from __future__ import annotations
 import contextlib
 import io
 
-from growth.analytics import import_metrics
 from pipelines import build_calendar
 from pipelines import common as c
-from pipelines import kill_switch, mock_metrics, rules
+from pipelines import kill_switch, rules
 from pipelines.autoposter import post_queue
-from pipelines.tests.helpers import Sandbox
+from pipelines.tests.helpers import FedSandbox
 
 
-def quiet(*args, **kwargs):
-    pass
-
-
-class KillSwitch(Sandbox):
+class KillSwitch(FedSandbox):
     now = "2027-01-22T22:00:00"
 
     def setUp(self):
         super().setUp()
         self.limits = c.load_thresholds()
-
-    def write_scripts(self) -> None:
-        """Completa gli argomenti del backlog con copie degli script pronti: servono 15 giorni di dati finti."""
-        scripts = c.load_scripts()
-        for ident, topic in c.load_backlog().items():
-            if ident not in scripts:
-                scripts[ident] = {**scripts[{"QR": "QR-001", "SM": "SM-001", "CR": "CR-001"}[ident[:2]]], "id": ident, "title": topic["title"]}
-        self.scripts = scripts
-
-    def feed(self, until: str, **quality) -> None:
-        """Dati «veri» generati qui: quality["SM"] = 0.5 dimezza quota guardata e condivisioni di quel format."""
-        self.write_scripts()
-        rows, _ = mock_metrics.generate(c.read_json(c.P.calendar / "2027-01.json"), self.scripts, until, seed=3)
-        for row in rows:
-            factor = quality.get(row["content_id"][:2], 1.0)
-            row.update(dataset="REAL", eligibility_flags="", avg_watch_s=round(float(row["avg_watch_s"]) * factor, 2), shares=round(int(row["shares"]) * factor**2))
-        import_metrics.add_real([import_metrics.normalise(r) for r in rows])
-
-    def run_switch(self, write=True) -> str:
-        said = []
-        kill_switch.run("REAL", write, said.append)
-        return "\n".join(said)
 
     def life(self, *statuses) -> dict:
         tests = [{"from": f"2027-01-{n:02d}", "status": s} for n, s in enumerate(statuses, 1)]
@@ -60,7 +33,7 @@ class KillSwitch(Sandbox):
     def test_scale_e_format_fermi(self):
         self.assertEqual(self.life("WIN", "ITERATE", "WIN")["status"], "SCALE")
         self.assertEqual(self.life("WIN", "WIN", "ITERATE", "KILL")["status"], "ACTIVE")
-        self.assertEqual(self.life(*["ITERATE"] * 5)["status"], "DEPRECATED", "cinque test senza un WIN")
+        self.assertEqual(self.life(*["ITERATE"] * 7)["status"], "ACTIVE", "nella media non è un fallimento")
 
     def test_un_format_debole_viene_chiuso_e_i_suoi_slot_passano_al_migliore(self):
         self.feed("2027-01-19", SM=0.45)

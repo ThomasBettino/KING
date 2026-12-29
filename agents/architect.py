@@ -12,12 +12,14 @@ from datetime import timedelta
 
 from agents import scout, writer
 from agents.base import Agent, Context, Kpi, Result
-from pipelines import build_calendar, launch, validate
+from growth.analytics import compare_median
+from pipelines import build_calendar, launch, next_tests, validate
 from pipelines import common as c
+from pipelines.build_calendar import LEAD_DAYS
+from pipelines.topics import Topics, in_play
 
-LEAD_DAYS = 2  # sotto, non c'è il tempo di scrivere, controllare e montare
 AHEAD_DAYS = 10  # quanti giorni avanti deve arrivare sempre il calendario
-BRIEF_SLOTS = 14  # una settimana di script
+BRIEF_DAYS = 7  # una settimana di script
 SECTIONS = {"fare": "## Da ripetere", "evitare": "## Da non rifare"}
 
 
@@ -56,15 +58,29 @@ def check_scripts(say) -> int:
     return len(broken)
 
 
-def lengthen() -> list:
-    """Tiene il calendario pieno per i prossimi giorni, finché ci sono argomenti. Ritorna le date aggiunte."""
-    today, added = c.now().date(), []
+def lengthen() -> tuple:
+    """Tiene il calendario pieno per i prossimi giorni. Finiti gli argomenti, continua con i seguiti dei video andati meglio.
+    Ritorna (date aggiunte, seguiti creati)."""
+    today, added, sequels = c.now().date(), [], []
     while not covered(today + timedelta(days=AHEAD_DAYS)):
         new = build_calendar.extend((today + timedelta(days=LEAD_DAYS)).isoformat())
         if not new:
-            break
+            made = [] if sequels else add_sequels()  # una volta per giro: se non bastano nemmeno loro, si aspetta domani
+            if not made:
+                break
+            sequels += made
         added += new
-    return added
+    return added, sequels
+
+
+def add_sequels() -> list:
+    """Una settimana di seguiti dei video più forti di ogni format vivo. Serve qualche numero vero: senza, non si sa di quali."""
+    rows, registry = compare_median.prepare("REAL")[0], build_calendar.load_registry()
+    topics = Topics([{"days": c.calendar_days()}], rows, registry)
+    live = [f for f in next_tests.alive(registry) if topics.sources[f]] if rows else []
+    made = [topics.sequel(fmt) for _ in range(math.ceil(BRIEF_DAYS * build_calendar.pace() / len(live))) for fmt in live] if live else []
+    topics.save()
+    return made
 
 
 def covered(day) -> bool:
@@ -128,14 +144,13 @@ def place_topics(evidence: dict, say) -> int:
     moved = 0
     for fmt in c.FORMATS:
         mine = [(day, slot) for day, slot in slots if slot["format"] == fmt]
-        wanted = [{**e, "topics": [t for t in e["topics"] if t[:2] == fmt and t in backlog]} for e in events]
+        wanted = [{**e, "topics": [t for t in e["topics"] if t[:2] == fmt and t in backlog and in_play(backlog[t], registry)]} for e in events]
         for i, topic in assign(mine, wanted, score, fixed | set(scripts)).items():
             day, slot = mine[i]
             if slot["content_id"] == topic:
                 continue
             kept = {k: slot[k] for k in ("scale", "reallocated_from") if k in slot}
-            day["slots"][day["slots"].index(slot)] = {**build_calendar.make_slot(slot["slot"], topic, slot["order"], day["date"], plan, registry, scripts, backlog), **kept}
-            day["stories"] = build_calendar.make_stories(c.parse_day(day["date"]), [s for s in day["slots"] if s.get("content_id")], plan, scripts, backlog)
+            build_calendar.put(day, slot, {**build_calendar.make_slot(slot["slot"], topic, slot["order"], day["date"], plan, registry, scripts, backlog), **kept}, plan, scripts, backlog)
             moved += 1
     if moved:
         for path, calendar in calendars.items():
@@ -202,7 +217,7 @@ def assignments() -> list:
     backlog, scripts, registry = c.load_backlog(), c.load_scripts(), build_calendar.load_registry()
     used = {f: Counter(h["pattern"] for s in scripts.values() if s["format"] == f for h in s["hooks"].values()) for f in c.FORMATS}
     tests, out = {t["id"]: t for t in registry["tests"]}, []
-    for day, slot in open_slots(current_calendars(), c.now().date().isoformat())[:BRIEF_SLOTS]:
+    for day, slot in open_slots(current_calendars(), c.now().date().isoformat())[: BRIEF_DAYS * build_calendar.pace()]:
         topic = backlog[slot["content_id"]]
         event = next((e for e in scout.next_events(days=70) if topic["id"] in e["topics"] and e["first"] <= day["date"] <= e["last"]), None)
         out.append({"day": day["date"], "slot": slot["slot"], "topic": topic, "event": event, "patterns": choose_patterns(topic["format"], used[topic["format"]]), "test": tests.get(slot["test_id"])})
@@ -249,7 +264,7 @@ def run(ctx: Context) -> Result:
     memory, say = lessons(), ctx.say
     radar = c.read_json(scout.radar_path()) if scout.radar_path().exists() else {"topics": {}}
     broken = check_scripts(say)
-    added = lengthen()
+    added, sequels = lengthen()
     moved = place_topics(radar["topics"], say)
     rows, human, written = assignments(), [], []
     if writer.enabled() and rows:
@@ -263,6 +278,8 @@ def run(ctx: Context) -> Result:
     done = [f"letti {len(memory['fare'])} consigli da ripetere e {len(memory['evitare'])} errori da non rifare", f"{len(scripts) - broken} script validi su {len(scripts)}, {wrong} errori in calendario"]
     if added:
         done.append(f"calendario allungato di {len(added)} giorni, fino {c.date_it(c.parse_day(added[-1]), prep='al')}")
+    if sequels:
+        done.append(f"argomenti finiti: nel catalogo {len(sequels)} seguiti dei video andati meglio")
     if moved:
         done.append(f"{moved} slot riordinati per uscire quando se ne parla")
     if written:

@@ -106,6 +106,20 @@ class Diagnosis(Sandbox):
         flagged = next(p for p in result["posts"] if p["row"]["eligibility_flags"])
         self.assertEqual((flagged["stage"], flagged["action"]), ("idoneita", "audit_account_status_and_originality"))
 
+    def test_aperture_a_confronto_per_tipo(self):
+        """A, B e C cambiano tipo da uno script all'altro: si confronta il tipo di apertura, non la lettera."""
+        scripts = {"QR-001": {"hooks": {"A": {"pattern": "SMENTITA"}, "B": {"pattern": "NUMERO_SHOCK"}}}, "QR-002": {"hooks": {"A": {"pattern": "NUMERO_SHOCK"}, "B": {"pattern": "SMENTITA"}}}}
+        medians = {"tiktok": {"skip_rate_3s": 0.4}}
+
+        def posts(sid, hook, skip, n):
+            return [{"stage": "", "row": {"content_id": sid, "hook": hook, "platform": "tiktok", "skip_rate_3s": skip}}] * n
+
+        mixed = posts("QR-001", "A", 0.3, 4) + posts("QR-002", "B", 0.3, 4) + posts("QR-001", "B", 0.4, 4) + posts("QR-002", "A", 0.4, 4)
+        found = diagnose._openings(mixed, medians, scripts)
+        self.assertEqual([(x["pattern"], round(x["ratio"], 2), x["posts"]) for x in found], [("SMENTITA", 0.75, 8), ("NUMERO_SHOCK", 1.0, 8)])
+        self.assertEqual(diagnose.leader(found), "SMENTITA")
+        self.assertEqual(diagnose.leader(diagnose._openings(mixed[:-1], medians, scripts)), "", "con sette post non si sceglie")
+
     def run_quietly(self, *args):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):

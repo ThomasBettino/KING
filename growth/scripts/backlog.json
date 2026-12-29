@@ -1,6 +1,6 @@
 {
   "schema_version": "2026.1",
-  "note": "Argomenti in attesa di script. I dati di data_needed vanno cercati e verificati prima di scrivere: finché mancano, il post resta in draft.",
+  "note": "Argomenti in attesa di script. I dati di data_needed vanno cercati e verificati prima di scrivere: finché mancano, il post resta in draft. Quelli con niche ai_tool sono la riserva: entrano in calendario da soli se i format di partenza non reggono (pipelines/next_tests.py).",
   "topics": [
     {
       "id": "QR-006",
@@ -928,6 +928,294 @@
         "question": "San Valentino?",
         "a": "REGALO",
         "b": "NIENTE"
+      }
+    },
+    {
+      "id": "QR-025",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "40 ore, tolte quelle che fa l'IA",
+      "angle": "Una settimana da 40 ore. Via le mail di routine, i verbali, le tabelle ricopiate. Payoff: quante ore restano, e di chi sono quelle risparmiate.",
+      "hook_seed": "40 ore a settimana. Quante servono ancora?",
+      "comment_question": "Le ore risparmiate sono andate a te o al capo?",
+      "send_to": "il collega che fa ancora tutto a mano",
+      "data_needed": "Uno studio con il tempo risparmiato per attività (OCSE, Politecnico di Milano) e le ore di partenza dichiarate",
+      "poll": {
+        "question": "L'IA al lavoro?",
+        "a": "LA USO",
+        "b": "MAI"
+      }
+    },
+    {
+      "id": "QR-026",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "L'abbonamento all'IA",
+      "angle": "Quanto costa in un anno, tolto dallo stipendio netto e trasformato in ore di lavoro. Payoff: quante ore al mese deve farti risparmiare per pareggiare.",
+      "hook_seed": "Un'IA a pagamento. Ti conviene?",
+      "comment_question": "Lo paghi tu o l'azienda?",
+      "send_to": "chi paga tre abbonamenti e ne usa uno",
+      "data_needed": "Prezzo italiano con IVA del piano base dei servizi più usati, alla data del video",
+      "poll": {
+        "question": "L'IA a pagamento?",
+        "a": "LA PAGO",
+        "b": "SOLO GRATIS"
+      }
+    },
+    {
+      "id": "QR-027",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "Il logo da 500 €",
+      "angle": "Preventivo da 500 €. Il cliente: «L'ho già fatto con l'IA, sistemalo tu». Meno lo sconto, meno i contributi, meno le tasse. Payoff: quanto resta per due giornate.",
+      "hook_seed": "Logo da 500 euro. «L'ho già fatto con l'IA.»",
+      "comment_question": "Sistemare un logo dell'IA costa di più o di meno?",
+      "send_to": "chi chiede lavori «da cinque minuti»",
+      "data_needed": "Aliquote del forfettario e della gestione separata in vigore, come in QR-010",
+      "poll": {
+        "question": "Ritocco a un logo IA?",
+        "a": "PREZZO PIENO",
+        "b": "METÀ PREZZO"
+      }
+    },
+    {
+      "id": "QR-028",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "Un'ora ad addestrare l'IA",
+      "angle": "Un annuncio promette 20 € l'ora. Via i test non pagati, le attese fra un compito e l'altro, le tasse. Payoff: la paga oraria vera.",
+      "hook_seed": "20 euro l'ora per addestrare un'IA. Guarda quanto resta.",
+      "comment_question": "Per quella cifra lo faresti la sera?",
+      "send_to": "chi cerca un secondo lavoro da casa",
+      "data_needed": "Una ricerca sul lavoro a compiti (OIL, Fairwork) con tempi non pagati e paga media",
+      "poll": {
+        "question": "Secondo lavoro online?",
+        "a": "LO FAREI",
+        "b": "NO, GRAZIE"
+      }
+    },
+    {
+      "id": "QR-029",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "Un corso sull'IA da 1.000 €",
+      "angle": "Il contatore toglie quello che si trova gratis: lezioni pubbliche, guide ufficiali, corso regionale, quota pagata dall'azienda. Payoff: quanto costa davvero l'attestato.",
+      "hook_seed": "Un corso sull'IA da 1.000 euro. Guarda quanto vale.",
+      "comment_question": "Quanti corsi hai pagato e mai finito?",
+      "send_to": "chi sta per comprare un corso online",
+      "data_needed": "Programma e prezzo di un corso vero, senza nominarlo, e gli equivalenti gratuiti con la loro durata",
+      "poll": {
+        "question": "Un corso online?",
+        "a": "FINITO",
+        "b": "MAI FINITO"
+      }
+    },
+    {
+      "id": "QR-030",
+      "format": "QR",
+      "niche": "ai_tool",
+      "title": "La riunione da otto persone",
+      "angle": "Otto stipendi per un'ora. Via chi poteva leggere il riassunto fatto dall'IA, uno alla volta. Payoff: quanto costava la riunione che serviva davvero.",
+      "hook_seed": "Una riunione, otto stipendi. Guarda chi serviva.",
+      "comment_question": "Quante delle tue riunioni erano una mail?",
+      "send_to": "chi convoca la riunione del lunedì",
+      "data_needed": "Costo orario medio del lavoro in Italia (Eurostat o Istat); le otto persone sono un'ipotesi da dichiarare",
+      "poll": {
+        "question": "La riunione del lunedì?",
+        "a": "SERVE",
+        "b": "BASTA UNA MAIL"
+      }
+    },
+    {
+      "id": "SM-026",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 italiani: chi ha usato l'IA",
+      "angle": "Si spengono quelli che non l'hanno mai aperta. Poi la stessa domanda ai ragazzi: resta accesa più della metà. Payoff sulla distanza fra le due età.",
+      "hook_seed": "1.000 italiani. Quanti usano l'IA?",
+      "comment_question": "Tu saresti rimasto acceso?",
+      "send_to": "chi dice «ormai la usano tutti»",
+      "data_needed": "Istat, Cittadini e ICT 2025: quota per età, con il periodo a cui si riferisce la domanda",
+      "poll": {
+        "question": "Usata questa settimana?",
+        "a": "SÌ",
+        "b": "NO"
+      }
+    },
+    {
+      "id": "SM-027",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 aziende e l'IA",
+      "angle": "Gli stessi 1.000 puntini in quattro anni: nel 2023 quelle accese erano 50. Payoff: quante sono oggi, e quante fra le piccole.",
+      "hook_seed": "1.000 aziende. Nel 2023 la usavano in 50.",
+      "comment_question": "Da te si usa alla luce del sole o di nascosto?",
+      "send_to": "chi lavora in un'azienda «all'avanguardia»",
+      "data_needed": "Istat, Imprese e ICT dal 2023 al 2026, aziende con almeno 10 addetti",
+      "poll": {
+        "question": "L'IA nella tua azienda?",
+        "a": "SI USA",
+        "b": "È VIETATA"
+      }
+    },
+    {
+      "id": "SM-028",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 lavoratori: chi è esposto all'IA",
+      "angle": "Si spengono i lavori che l'IA non tocca, poi quelli che può solo aiutare. Chi resta acceso non è licenziato: è chi vedrà cambiare i suoi compiti, e il payoff lo dice.",
+      "hook_seed": "1.000 lavoratori. L'IA cambia il lavoro a quanti?",
+      "comment_question": "Che cosa della tua giornata potrebbe fare una macchina?",
+      "send_to": "chi dice «il mio lavoro non lo tocca nessuno»",
+      "data_needed": "Inapp o Fondazione Randstad: lavoratori esposti per tipo di compito, con la definizione di «esposto» detta nel video",
+      "poll": {
+        "question": "Il tuo lavoro?",
+        "a": "AL SICURO",
+        "b": "CAMBIERÀ"
+      }
+    },
+    {
+      "id": "SM-029",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 studenti: chi controlla l'IA",
+      "angle": "Restano accesi quelli che la usano, quasi tutti. Poi quelli che verificano se ha detto il vero. Payoff: quanti consegnano sulla fiducia.",
+      "hook_seed": "1.000 studenti con l'IA. Quanti la controllano?",
+      "comment_question": "Hai mai consegnato qualcosa senza rileggerlo?",
+      "send_to": "un genitore, o un prof",
+      "data_needed": "Indire 2026, «Io e l'Intelligenza Artificiale»: il campione non rappresenta tutti gli studenti, va detto",
+      "poll": {
+        "question": "I compiti con l'IA?",
+        "a": "È UN AIUTO",
+        "b": "È COPIARE"
+      }
+    },
+    {
+      "id": "SM-030",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 annunci di lavoro: chi chiede l'IA",
+      "angle": "Si spengono gli annunci che non la nominano, un settore alla volta. Payoff: in quale mestiere conviene scriverla nel curriculum.",
+      "hook_seed": "1.000 annunci di lavoro. Quanti chiedono l'IA?",
+      "comment_question": "Nel tuo curriculum c'è scritta?",
+      "send_to": "chi sta rifacendo il curriculum",
+      "data_needed": "Osservatorio del Ministero del Lavoro o Inapp: quota di annunci con competenze di IA per settore, tutti contati allo stesso modo",
+      "poll": {
+        "question": "L'IA nel curriculum?",
+        "a": "L'HO SCRITTA",
+        "b": "NON SERVE"
+      }
+    },
+    {
+      "id": "SM-031",
+      "format": "SM",
+      "niche": "ai_tool",
+      "title": "1.000 posti di lavoro nel 2030",
+      "angle": "Si spengono i posti che il World Economic Forum prevede di perdere, poi si accendono quelli nuovi. Payoff: il totale sale, ma non sono le stesse persone.",
+      "hook_seed": "1.000 posti di lavoro. Quanti ne restano nel 2030?",
+      "comment_question": "Il tuo mestiere ci sarà ancora?",
+      "send_to": "chi sta scegliendo che cosa studiare",
+      "data_needed": "World Economic Forum, Future of Jobs: posti creati e persi in proporzione agli occupati. È una previsione, va detto",
+      "poll": {
+        "question": "Il tuo mestiere nel 2035?",
+        "a": "CI SARÀ",
+        "b": "NON CREDO"
+      }
+    },
+    {
+      "id": "CR-024",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "Il collega che finisce alle 10",
+      "angle": "Consegna alle 10 quello che a te costa la giornata, e il capo lo loda. Tu sai che l'ha scritto l'IA. Colpo di scena: il capo lo sapeva, e adesso vuole gli stessi tempi da tutti.",
+      "hook_seed": "Finisce alle 10 con l'IA. Al capo lo dici?",
+      "comment_question": "Tu lo diresti, o impareresti a farlo?",
+      "send_to": "il collega più veloce dell'ufficio",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Usa l'IA di nascosto?",
+        "a": "AFFARI SUOI",
+        "b": "LO DICA"
+      }
+    },
+    {
+      "id": "CR-025",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "400 € per 20 minuti di lavoro",
+      "angle": "Paga 400 € una locandina e scopre che il grafico l'ha fatta con l'IA in 20 minuti: rivuole metà dei soldi. Colpo di scena: prima di quella ne aveva scartate 60.",
+      "hook_seed": "400 euro per 20 minuti di lavoro. Paghi?",
+      "comment_question": "Si paga il tempo o il risultato?",
+      "send_to": "un grafico, o chi lo fa lavorare",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "Fatto con l'IA?",
+        "a": "PREZZO PIENO",
+        "b": "SCONTO"
+      }
+    },
+    {
+      "id": "CR-026",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "La tesi: sei mesi o due settimane",
+      "angle": "Due amiche, stesso voto. Una ci ha messo sei mesi, l'altra due settimane con l'IA. Colpo di scena: l'università la permette a chi la dichiara, e lei non l'ha dichiarata.",
+      "hook_seed": "Stesso voto: sei mesi contro due settimane.",
+      "comment_question": "Tu la dichiareresti?",
+      "send_to": "chi sta scrivendo la tesi",
+      "data_needed": "Il regolamento di un ateneo italiano sull'IA nella tesi: aprire il testo",
+      "poll": {
+        "question": "La tesi con l'IA?",
+        "a": "SE LO DICI",
+        "b": "MAI"
+      }
+    },
+    {
+      "id": "CR-027",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "L'IA vietata in ufficio",
+      "angle": "L'azienda la vieta. Lei la usa dal telefono e finisce prima di tutti. Colpo di scena: nel testo che ha incollato c'erano i nomi dei clienti.",
+      "hook_seed": "In ufficio è vietata. Lei la usa dal telefono.",
+      "comment_question": "Sbaglia chi la usa o chi la vieta e basta?",
+      "send_to": "chi la usa di nascosto",
+      "data_needed": "Legge 132/2025 sull'intelligenza artificiale e regole sui dati dei clienti: aprire i testi",
+      "poll": {
+        "question": "L'IA vietata al lavoro?",
+        "a": "LA USO LO STESSO",
+        "b": "RISPETTO"
+      }
+    },
+    {
+      "id": "CR-028",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "Il colloquio con il suggeritore",
+      "angle": "Colloquio online: le risposte gliele scrive l'IA su un secondo schermo, e viene assunto. Colpo di scena: anche le domande le aveva scritte un'IA.",
+      "hook_seed": "Assunto con le risposte dell'IA. Ha barato?",
+      "comment_question": "Chi dei due ha barato di più?",
+      "send_to": "chi seleziona il personale, o chi cerca lavoro",
+      "data_needed": "Nessuno: storia inventata",
+      "poll": {
+        "question": "L'IA al colloquio?",
+        "a": "È FURBO",
+        "b": "HA BARATO"
+      }
+    },
+    {
+      "id": "CR-029",
+      "format": "CR",
+      "niche": "ai_tool",
+      "title": "L'IA per i compiti",
+      "angle": "Lui, 15 anni, chiede l'abbonamento «per studiare». Il padre: «Noi avevamo i libri». Colpo di scena: con la stessa IA il padre ci scrive le mail di lavoro.",
+      "hook_seed": "Ti chiede l'IA per i compiti. Gliela paghi?",
+      "comment_question": "A quanti anni gliela daresti?",
+      "send_to": "chi ha un figlio alle superiori",
+      "data_needed": "Età minima nelle condizioni dei servizi più usati e nella legge 132/2025: aprire i testi",
+      "poll": {
+        "question": "L'IA per i compiti?",
+        "a": "GLIELA PAGO",
+        "b": "SUI LIBRI"
       }
     }
   ]

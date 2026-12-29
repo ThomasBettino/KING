@@ -18,7 +18,7 @@ from pathlib import Path
 from agents import cycle, monetization
 from growth.analytics import business, followers, okr, retention_drop
 from pipelines import common as c
-from pipelines import diagnose, kill_switch
+from pipelines import diagnose, next_tests
 from pipelines.autoposter import post_queue, scheduler
 from pipelines.video_factory import factory
 from tools import projection
@@ -27,7 +27,7 @@ HERE = Path(__file__).parent
 FONT = c.REPO_ROOT / "pipelines" / "assets" / "fonts" / "Anton-Regular.ttf"
 COVER_DAYS, COVER_SIZE = 3, (216, 384)  # copertine dentro la pagina: solo i giorni più vicini, per tenerla leggera
 CURVES = 60  # post più recenti con la loro curva
-SAME = 0.10  # sotto, la differenza fra hook è rumore
+TESTS_BACK = 35  # le prove finite da più tempo restano nel registro, non nella pagina
 
 
 def thumbnail(sid: str, hook: str) -> str:
@@ -76,12 +76,13 @@ def queue_days(queue: dict, scripts: dict) -> list:
 
 def experiments() -> dict:
     registry, book = c.read_json(c.P.registry), c.P.growth / "library" / "hooks.json"
-    patterns = c.read_json(book)["patterns"] if book.exists() else {}
+    patterns, since = c.read_json(book)["patterns"] if book.exists() else {}, (c.now().date() - timedelta(days=TESTS_BACK)).isoformat()
+    tests = [t for t in registry["tests"] if t["to"] >= since] or registry["tests"][-3:]
     return {
-        "from": min(t["from"] for t in registry["tests"]), "to": max(t["to"] for t in registry["tests"]), "limit": c.read_json(c.REPO_ROOT / "pipelines" / "diagnostic_rules.json")["kill_switch"]["consecutive_failures_to_deprecate"],
+        "from": min(t["from"] for t in tests), "to": max(t["to"] for t in tests), "limit": c.read_json(c.REPO_ROOT / "pipelines" / "diagnostic_rules.json")["kill_switch"]["consecutive_failures_to_deprecate"],
         "formats": [{"id": k, **v, "niche_name": c.NICHES[v["niche"]]} for k, v in registry["formats"].items()],
-        "tests": [{k: t[k] for k in ("id", "format", "from", "to", "readout", "variable", "hypothesis", "change", "status", "result")} for t in registry["tests"]],
-        "proposed": registry["proposed"][-6:], "log": registry["log"][-6:], "ranking": [c.FORMATS[f] for f in kill_switch.ranking(registry)],
+        "tests": [{k: t[k] for k in ("id", "format", "from", "to", "readout", "variable", "hypothesis", "change", "status", "result")} for t in tests],
+        "proposed": registry["proposed"][-6:], "log": registry["log"][-6:], "ranking": [c.FORMATS[f] for f in next_tests.alive(registry)],
         "patterns": [{"id": k, **v} for k, v in patterns.items()],
     }  # fmt: skip
 
@@ -105,10 +106,8 @@ def curves(dataset: str, scripts: dict) -> dict:
             "curve": [[s, round(v, 3)] for s, v in row["retention_curve"]], "duration": row["duration_s"],
             "metrics": [{"name": name, "value": diagnose.show(key, row[key]), "usual": diagnose.show(key, median[key]), "good": None if row[key] is None or not median[key] else (row[key] <= median[key]) == low} for name, key, low in (("Scorrono via nei primi 3 s", "skip_rate_3s", True), ("Quota guardata", "retention", False), ("Arrivano alla fine", "completion_rate", False), ("Condivisioni per persona raggiunta", "shares_per_reach", False), ("Commenti per persona raggiunta", "comments_per_reach", False))],
         })  # fmt: skip
-    names = {"A": "Numero shock", "B": "Accusa diretta", "C": "Sfida chiusa"}
-    hooks = [{**h, "ratio": round(h["ratio"], 3), "name": names[h["hook"]]} for h in found["hooks"]]
-    ratios = sorted(h["ratio"] for h in hooks)
-    return {"posts": posts, "usual": usual, "hooks": hooks, "clear": len(ratios) == 3 and ratios[1] - ratios[0] >= SAME, "causes": Counter(p["cause"] for p in posts if p["cause"]).most_common()}
+    hooks = [{"name": x["pattern"].replace("_", " ").capitalize(), "ratio": round(x["ratio"], 3), "posts": x["posts"]} for x in found["openings"]]
+    return {"posts": posts, "usual": usual, "hooks": hooks, "clear": bool(diagnose.leader(found["openings"])), "causes": Counter(p["cause"] for p in posts if p["cause"]).most_common()}
 
 
 def months() -> list:

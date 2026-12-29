@@ -166,14 +166,15 @@ class Architect(Sandbox):
 
     def test_il_calendario_si_allunga_finche_ci_sono_argomenti(self):
         self.at("2027-01-20T04:00:00")
-        self.assertEqual(architect.lengthen(), [], "fino al 31 è coperto")
+        self.assertEqual(architect.lengthen(), ([], []), "fino al 31 è coperto")
         self.at("2027-01-22T04:00:00")
-        added = architect.lengthen()
+        added, sequels = architect.lengthen()
+        self.assertEqual(sequels, [], "senza numeri veri non si sa di quali video fare un seguito")
         self.assertEqual(added, [f"2027-02-{n:02d}" for n in range(1, len(added) + 1)])
         self.assertTrue(0 < len(added) < 28)
         self.assertEqual(architect.check_calendars(quiet), 0, "un mese che finisce con gli argomenti non è un errore")
         self.at(f"{added[-1]}T04:00:00")
-        self.assertEqual(architect.lengthen(), [])
+        self.assertEqual(architect.lengthen(), ([], []))
         said = " ".join(architect.run(Context(say=quiet)).human)
         self.assertIn(f"Il calendario finisce {c.date_it(c.parse_day(added[-1]), prep='il')}: per andare avanti servono argomenti nuovi in growth/scripts/backlog.json", said)
 
@@ -182,10 +183,25 @@ class Architect(Sandbox):
         book["topics"] += [{**model[fmt], "id": f"{fmt}-{n}"} for fmt in c.FORMATS for n in range(901, 910)]
         c.write_json(c.P.backlog, book)
         self.at("2027-02-15T04:00:00")  # dopo una pausa riprende da lì, senza riempire i giorni già passati
-        more = architect.lengthen()
+        more = architect.lengthen()[0]
         self.assertEqual((more[0], more), ("2027-02-17", [x.isoformat() for x in c.day_range(c.parse_day("2027-02-17"), len(more))]))
         self.at("2027-02-16T23:59:00")
         self.assertEqual([d["date"] for d in c.calendar_days() if d["date"] > added[-1]], more)
+
+    def test_finiti_gli_argomenti_si_continua_con_i_seguiti_dei_migliori(self):
+        real_rows()
+        self.at("2027-01-22T04:00:00")
+        last = c.parse_day(architect.lengthen()[0][-1])
+        self.at(f"{last - timedelta(days=architect.AHEAD_DAYS - 1)}T04:00:00")
+        more, sequels = architect.lengthen()
+        self.assertEqual((more[0], len(more) >= architect.BRIEF_DAYS), ((last + timedelta(days=1)).isoformat(), True), "si riparte dal giorno dopo, per almeno una settimana")
+        backlog, best = c.load_backlog(), {}
+        for row in sorted((r for r in compare_median.prepare("REAL")[0] if r["index"] is not None), key=lambda r: -r["index"]):
+            best.setdefault(row["content_id"][:2], []).append(row["content_id"].rstrip("T"))
+        for ident in sequels:
+            self.assertIn(backlog[ident]["sequel_of"], list(dict.fromkeys(best[ident[:2]]))[:3], "il seguito nasce da uno dei tre video più forti del format")
+        self.assertEqual({s["content_id"] for d in c.calendar_days() if d["date"] in more for s in d["slots"] if s.get("content_id")} - set(sequels), set())
+        self.assertEqual(architect.check_calendars(quiet), 0)
 
     def test_senza_memoria_non_si_crea_niente(self):
         (c.P.growth / "learnings.md").unlink()
@@ -195,7 +211,7 @@ class Architect(Sandbox):
     def test_brief(self):
         rows, memory = architect.assignments(), architect.lessons()
         text = architect.brief(rows, memory)
-        self.assertEqual(len(rows), architect.BRIEF_SLOTS)
+        self.assertEqual(len(rows), architect.BRIEF_DAYS * 2)
         for row in rows:
             self.assertIn(row["topic"]["title"], text)
             self.assertEqual(len(set(row["patterns"])), 3)
@@ -348,6 +364,22 @@ class Critic(Sandbox):
         self.assertFalse(critic.remember([x[2:] for x in block.strip().splitlines()]), "la stessa lezione non si riscrive")
         self.assertEqual({k.name: k.value for k in result.kpis}["test letti alla scadenza"], 1.0)
 
+    def test_un_kill_con_un_buon_indice_dice_perche(self):
+        test = {"id": "T-QR-9", "readout": "2027-02-09", "change": "Finale più corto.", "status": "KILL", "result": {"index": 1.02, "hypothesis": "smentita", "reason": "retention sotto il limite assoluto su TikTok, YouTube"}}
+        other = {**test, "id": "T-QR-8", "result": {**test["result"], "index": 0.7, "reason": "indice 0,70: KILL sotto 0,85, WIN da 1,15"}}
+        said = " ".join(critic.verdicts({**c.read_json(c.P.registry), "tests": [test, other]}, {"patterns": {}, "lines": []}, None))
+        self.assertIn("KILL (1,02, retention sotto il limite assoluto su TikTok, YouTube)", said)
+        self.assertIn("KILL (0,70)", said)
+
+    def test_tutto_sotto_il_limite_non_e_colpa_di_un_format(self):
+        limits = c.load_thresholds()
+        good = {p: {"skip_rate_3s": limits["platforms"][p]["skip_rate_3s"]["limit"] - 0.05, "retention": limits["platforms"][p]["retention"]["limit"] + 0.05} for p in c.PLATFORMS}
+        self.assertEqual(critic.alarm(good, limits), "")
+        bad = {p: {**good[p], "skip_rate_3s": 0.95} for p in c.PLATFORMS}
+        self.assertIn("la voce", critic.alarm(bad, limits))
+        self.assertEqual(critic.alarm({**bad, "youtube": good["youtube"]}, limits), "", "su una piattaforma va: il difetto non è in quello che i video hanno in comune")
+        self.assertEqual(critic.alarm({"tiktok": bad["tiktok"]}, limits), "", "una sola misurata non basta")
+
     def test_andamento_fra_due_settimane(self):
         limits = c.load_thresholds()
         base = {"platform": "tiktok", "audience": 1000, "eligibility_flags": [], "captured_at": "2027-01-14T12:00:00+01:00"}
@@ -406,6 +438,24 @@ class Distributor(LiveSandbox):
         self.assertNotIn("post non usciti", " ".join(distributor.steps(post_queue.load())), "dopo una settimana non è più una cosa da fare")
         self.item("failed", sid="CR-001", when="2027-01-10T12:00:00")
         self.assertIn("1 post non usciti negli ultimi 7 giorni", " ".join(distributor.steps(post_queue.load())))
+
+
+    def test_slot_senza_script(self):
+        self.at("2027-01-18T09:00:00")
+        self.item("published", sid="SM-001", when="2027-01-01T13:00:00", published_at="2027-01-01T13:00:00+01:00")
+        missing = next(i for i in c.load_backlog() if i not in c.load_scripts())
+        self.item("failed", sid=missing, when="2027-01-17T12:00:00")
+        said = " ".join(distributor.steps(post_queue.load()))
+        self.assertIn("1 uscite saltate negli ultimi 7 giorni perché mancava lo script", said)
+        self.assertIn("--ritmo 1", said)
+        self.assertNotIn("riprova", said, "senza script non c'è niente da rimettere in fila")
+
+    def test_puntualita_di_tiktok_alla_consegna_in_bozza(self):
+        """Il tocco finale nell'app lo dà una persona, anche il giorno dopo: non è un ritardo nostro."""
+        slot = "2027-01-02T12:00:00+01:00"
+        self.item("published", "tiktok", when=slot[:19], published_at="2027-01-03T09:00:00+01:00", history=[{"at": "2027-01-02T12:03:00+01:00", "from": "ready", "to": "scheduled", "note": ""}])
+        self.item("published", "youtube", when=slot[:19], published_at="2027-01-02T12:01:00+01:00")
+        self.assertEqual(sorted(distributor.lateness(post_queue.load())), [1.0, 3.0])
 
 
 class Cycle(LiveSandbox):

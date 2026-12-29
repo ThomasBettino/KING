@@ -16,8 +16,9 @@ from pathlib import Path
 from unittest import mock
 from urllib.parse import parse_qsl, urlsplit
 
+from growth.analytics import import_metrics
 from pipelines import common as c
-from pipelines import launch, validate
+from pipelines import kill_switch, launch, mock_metrics, validate
 from pipelines.autoposter import credentials, post_queue, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
@@ -105,6 +106,32 @@ class Sandbox(unittest.TestCase):
 
     def queued(self, ident: str) -> dict:
         return post_queue.load()["items"][ident]
+
+
+class FedSandbox(Sandbox):
+    """Con dati «veri» generati qui, per provare verdetti e prove successive."""
+
+    def write_scripts(self) -> None:
+        """Completa gli argomenti del catalogo con copie degli script pronti: servono settimane di dati."""
+        scripts = c.load_scripts()
+        for ident, topic in c.load_backlog().items():
+            if ident not in scripts:
+                scripts[ident] = {**scripts[{"QR": "QR-001", "SM": "SM-001", "CR": "CR-001"}[ident[:2]]], "id": ident, "title": topic["title"]}
+        self.scripts = scripts
+
+    def feed(self, until: str, **quality) -> None:
+        """quality["SM"] = 0.5 dimezza quota guardata e condivisioni di quel format."""
+        self.write_scripts()
+        rows, _ = mock_metrics.generate(c.read_json(c.P.calendar / "2027-01.json"), self.scripts, until, seed=3)
+        for row in rows:
+            factor = quality.get(row["content_id"][:2], 1.0)
+            row.update(dataset="REAL", eligibility_flags="", avg_watch_s=round(float(row["avg_watch_s"]) * factor, 2), shares=round(int(row["shares"]) * factor**2))
+        import_metrics.add_real([import_metrics.normalise(r) for r in rows])
+
+    def run_switch(self, write=True) -> str:
+        said = []
+        kill_switch.run("REAL", write, said.append)
+        return "\n".join(said)
 
 
 class Request:

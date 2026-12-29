@@ -29,9 +29,14 @@ def twins(queue: dict) -> list:
 
 
 def lateness(queue: dict) -> list:
-    """Minuti fra l'orario dello slot e l'uscita vera."""
-    out = [i for i in queue["items"].values() if i["status"] == "published" and i["published_at"]]
-    return [(c.parse_dt(i["published_at"]) - c.parse_dt(i["publish_at"])).total_seconds() / 60 for i in out]
+    """Minuti fra l'orario dello slot e l'uscita. Per TikTok vale la consegna alle bozze dell'app: il tocco finale è di una persona."""
+    out = []
+    for item in queue["items"].values():
+        drafted = next((h["at"] for h in item["history"] if h["to"] == "scheduled"), None) if item["platform"] == "tiktok" else None
+        moment = drafted or (item["published_at"] if item["status"] == "published" else None)
+        if moment:
+            out.append((c.parse_dt(moment) - c.parse_dt(item["publish_at"])).total_seconds() / 60)
+    return out
 
 
 def best_times(rows: list, plan: dict) -> list:
@@ -67,9 +72,13 @@ def steps(queue: dict) -> list:
     waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" for i in queue["items"].values())
     if waiting:
         out.append(f"TikTok: {waiting} video nelle bozze dell'app, da pubblicare con due tocchi")
-    lost = sum(i["status"] == "failed" and c.now() - c.parse_dt(i["publish_at"]) <= timedelta(days=LOST_DAYS) for i in queue["items"].values())
-    if lost:
-        out.append(f"{lost} post non usciti negli ultimi {LOST_DAYS} giorni: il motivo è in «python3 -m pipelines.autoposter stato», «riprova ID» li rimette in fila")
+    lost = [i for i in queue["items"].values() if i["status"] == "failed" and c.now() - c.parse_dt(i["publish_at"]) <= timedelta(days=LOST_DAYS)]
+    unwritten = [i for i in lost if i["content_id"] not in scripts]
+    if unwritten:
+        slower = " Oppure un video al giorno: python3 -m pipelines.build_calendar --ritmo 1" if build_calendar.pace() > 1 else ""
+        out.append(f"{len(unwritten)} uscite saltate negli ultimi {LOST_DAYS} giorni perché mancava lo script. Si chiede a Claude Code «scrivi i prossimi script del brief», o si mette ANTHROPIC_MODEL in .env.{slower}")
+    if len(lost) > len(unwritten):
+        out.append(f"{len(lost) - len(unwritten)} post non usciti negli ultimi {LOST_DAYS} giorni: il motivo è in «python3 -m pipelines.autoposter stato», «riprova ID» li rimette in fila")
     return out
 
 

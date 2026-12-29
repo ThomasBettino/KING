@@ -5,7 +5,8 @@
   "queries": {
     "soldi_lavoro": ["quanto guadagna davvero", "stipendio netto", "costo della vita", "affitto o mutuo", "busta paga", "partita iva quanto resta"],
     "statistica_sociale": ["su 100 persone", "probabilità", "statistica italiani", "quanti italiani"],
-    "dilemmi_soldi": ["chi ha ragione", "dividere il conto", "soldi in coppia", "discussione coinquilini"]
+    "dilemmi_soldi": ["chi ha ragione", "dividere il conto", "soldi in coppia", "discussione coinquilini"],
+    "ai_tool": ["intelligenza artificiale lavoro", "usare l'ia in ufficio", "lavori che spariranno"]
   },
   "youtube_channels": ["Mr. RIP", "Paolo Coletti", "Pietro Michelangeli", "Starting Finance", "The Bull Riccardo Spada"],
   "instagram_accounts": [],

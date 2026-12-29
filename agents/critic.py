@@ -10,7 +10,7 @@ from datetime import timedelta
 
 from agents.base import Agent, Context, Kpi, Result
 from growth.analytics import compare_median, fetch_metrics, followers, import_metrics
-from pipelines import build_calendar, diagnose, kill_switch
+from pipelines import diagnose, kill_switch, next_tests
 from pipelines import common as c
 
 PATTERN_POSTS, LINE_POSTS = 15, 3  # sotto, un vantaggio può essere fortuna
@@ -65,7 +65,8 @@ def verdicts(registry: dict, book: dict, found: dict | None) -> list:
     out = []
     decided = sorted((t for t in registry["tests"] if t["status"] in kill_switch.DECIDED), key=lambda t: t["readout"], reverse=True)
     for test in decided[:6]:
-        out.append(f"{test['id']}, {test['status']} ({c.num_it(test['result']['index'], 2)}): {test['change']} Ipotesi {test['result']['hypothesis']}.")
+        why = "" if test["result"]["reason"].startswith("indice") else f", {test['result']['reason']}"  # KILL con un indice buono: ha deciso il limite assoluto
+        out.append(f"{test['id']}, {test['status']} ({c.num_it(test['result']['index'], 2)}{why}): {test['change']} Ipotesi {test['result']['hypothesis']}.")
     for ident, p in book["patterns"].items():
         if p["status"] in ("VINCENTE", "BOCCIATO"):
             out.append(f"Apertura {ident}: ferma lo scroll {c.num_it(p['strength'], 2)} volte la media su {p['posts']} post. {'Usarla di più.' if p['status'] == 'VINCENTE' else 'Lasciarla da parte.'}")
@@ -92,6 +93,15 @@ def remember(lines: list) -> bool:
 
 
 # --- indicatori ----------------------------------------------------------------------------
+
+def alarm(medians: dict, thresholds: dict) -> str:
+    """Oltre il limite su tutte le piattaforme misurate: il difetto è in quello che i video hanno in comune, non in un format."""
+    for metric, name, beyond in (("skip_rate_3s", "Lo scorrimento nei primi 3 secondi è sopra", lambda x, limit: x > limit), ("retention", "La quota guardata è sotto", lambda x, limit: x < limit)):
+        seen = [beyond(medians[p][metric], thresholds["platforms"][p][metric]["limit"]) for p in c.PLATFORMS if medians.get(p, {}).get(metric) is not None]
+        if len(seen) >= 2 and all(seen):
+            return f"{name} l'allarme su tutte le piattaforme misurate: non è un format, è quello che i video hanno in comune. Prima mossa, la voce: registra le frasi dei prossimi tre video in {c.rel(c.P.scripts / 'vo')}/ (pipelines/README.md, «La voce»). Poi primo fotogramma e copertine"
+    return ""
+
 
 def trend(rows: list, thresholds: dict) -> float | None:
     """Retention e condivisioni degli ultimi sette giorni contro i sette prima."""
@@ -144,8 +154,10 @@ def run(ctx: Context) -> Result:
         done.append("i verdetti veri partono 72 ore dopo l'ultimo post di ogni test")
     today = c.now().date().isoformat()
     due = [t for t in registry["tests"] if t["readout"] <= today]
-    if real and all(f["status"] == "DEPRECATED" for f in registry["formats"].values()):
-        human.append(f"Tutti i format sono chiusi: si riparte dalla nicchia di riserva {build_calendar.load_registry()['reserve_niches'][0]}")
+    if real and not next_tests.alive(registry):
+        human.append(f"Tutti i format sono chiusi e non ci sono riserve con argomenti pronti: serve una nicchia nuova in {c.rel(c.P.intel / 'niche_scores.json')}, nel registro dei test e in {c.rel(c.P.backlog)}")
+    if real and alarm(medians, thresholds):
+        human.append(alarm(medians, thresholds))
     kpis = [
         Kpi("test letti alla scadenza", sum(t["status"] != "PLANNED" for t in due) / len(due) if due else None, 1.0, "%"),
         Kpi("post deboli con una causa trovata", sum(bool(p["stage"]) for p in weak) / len(weak) if weak else None, 0.9, "%"),

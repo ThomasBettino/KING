@@ -419,7 +419,10 @@ class Render(ToneSandbox):
 
     @staticmethod
     def fake_encode(make, args, total, fps, audio, out):
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"testsrc2=s=1080x1920:r=30:d={total:.2f}", "-i", str(audio), "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", "-c:a", "aac", "-shortest", str(out)], check=True)
+        """Un file vero ma senza le nostre immagini: un secondo di monoscopio ripetuto, con la voce del video."""
+        second = out.with_name("secondo.mp4")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=30:d=1", "-c:v", "libx264", "-preset", "ultrafast", "-pix_fmt", "yuv420p", str(second)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-stream_loop", "-1", "-i", str(second), "-i", str(audio), "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-t", f"{total:.2f}", str(out)], check=True)
 
     def test_script_non_valido_non_si_produce(self):
         script = copy.deepcopy(c.load_scripts()["QR-001"])

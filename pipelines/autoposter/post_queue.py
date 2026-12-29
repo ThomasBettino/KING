@@ -130,7 +130,7 @@ def sync(queue: dict, extra: str | None = None) -> None:
         if ident not in items:
             items[ident] = fresh
         elif follows_calendar(items[ident]):
-            items[ident].update({k: fresh[k] for k in ("publish_at", "story") if k in fresh})
+            items[ident].update({k: fresh[k] for k in ("publish_at", "content_id", "hook", "story") if k in fresh})  # il nome di una storia non dice di quale Reel parla
     for ident in [i for i, x in items.items() if i not in wanted]:
         if follows_calendar(items[ident]):
             del items[ident]  # slot riassegnato dal kill switch, oppure passato senza partire

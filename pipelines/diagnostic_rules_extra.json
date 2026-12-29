@@ -62,24 +62,47 @@
       "why": "Nessuna regola di base guarda i commenti."
     }
   ],
+  "playbook_note": "do: che cosa fare su un video solo. week: la stessa mossa come prova di una settimana su tutto il format; rule la fa controllare al codice (una misura diversa per format si scrive {\"QR\": …}), new_openings dice che l'apertura è proprio la cosa in prova.",
   "playbook": {
     "test_hook_variants_ab": {
       "do": "Rifare i primi 2 secondi con un altro pattern del catalogo hook, tutto il resto identico.",
       "metric": "skip_rate_3s",
       "direction": "giù",
-      "ratio": 0.85
+      "ratio": 0.85,
+      "week": {
+        "variable": "apertura",
+        "hypothesis": "Con aperture di un tipo nuovo scorrono via meno persone nei primi 3 secondi.",
+        "change": "Due aperture su tre di un tipo mai usato in questo format; la terza resta quella che ha reso di più.",
+        "new_openings": true
+      }
     },
     "add_utility_or_tag_trigger": {
       "do": "Rendere riconoscibile una persona precisa («quello che divide sempre il conto») e chiudere con un conto da rimandare a qualcuno. Niente «tagga un amico»: Meta lo penalizza.",
       "metric": "shares_per_reach",
       "direction": "su",
-      "ratio": 1.3
+      "ratio": 1.3,
+      "week": {
+        "variable": "a chi si manda",
+        "hypothesis": "Un video che ritrae una persona precisa si inoltra di più.",
+        "change": "Ogni video ritrae una persona riconoscibile, nominata già nell'hook, e chiude con un conto da rimandarle."
+      }
     },
     "trim_length_and_add_pattern_interrupt": {
       "do": "Togliere il beat in cui crolla la retention o dimezzarlo, e cambiare inquadratura entro 2 secondi da lì.",
       "metric": "completion_rate",
       "direction": "su",
-      "ratio": 1.2
+      "ratio": 1.2,
+      "week": {
+        "variable": "durata totale",
+        "hypothesis": "Con una battuta in meno nel corpo più persone arrivano alla fine.",
+        "change": "Video fra 18 e 20 secondi: via la battuta del corpo che si può togliere senza perdere il filo.",
+        "rule": {
+          "video_seconds": [
+            18,
+            20
+          ]
+        }
+      }
     },
     "audit_account_status_and_originality": {
       "do": "Controllare Stato dell'account (Instagram), Controllo account (TikTok), Restrizioni (YouTube Studio), filigrane e doppioni. Non toccare il contenuto finché non è chiarito.",
@@ -91,13 +114,31 @@
       "do": "Dire il numero finale nella prima metà del payoff e tagliare la spiegazione che lo segue.",
       "metric": "completion_rate",
       "direction": "su",
-      "ratio": 1.15
+      "ratio": 1.15,
+      "week": {
+        "variable": "lunghezza del payoff",
+        "hypothesis": "Un finale più corto trattiene chi oggi se ne va mentre lo ascolta.",
+        "change": "Il numero finale nella prima frase del payoff, che dura al massimo {max_seconds} secondi.",
+        "rule": {
+          "part": "payoff",
+          "max_seconds": {
+            "QR": 4.2,
+            "SM": 4.2,
+            "CR": 4.7
+          }
+        }
+      }
     },
     "add_conflict_trigger": {
       "do": "Sostituire la domanda finale con due posizioni entrambe difendibili e mettere un dettaglio discutibile nel corpo.",
       "metric": "comments_per_reach",
       "direction": "su",
-      "ratio": 1.4
+      "ratio": 1.4,
+      "week": {
+        "variable": "domanda finale",
+        "hypothesis": "Con due posizioni opposte davanti si commenta di più.",
+        "change": "La domanda finale mette davanti due posizioni difendibili, e nel corpo c'è un dettaglio su cui si può non essere d'accordo."
+      }
     },
     "adapt_to_platform": {
       "do": "Su questa piattaforma cambiare durata e primo fotogramma, oppure lasciare lo slot a un altro format.",
@@ -109,7 +150,12 @@
       "do": "Restare sul format e cambiare argomento: tre temi della stessa nicchia mai toccati.",
       "metric": "index",
       "direction": "su",
-      "ratio": 1.15
+      "ratio": 1.15,
+      "week": {
+        "variable": "argomento",
+        "hypothesis": "Temi mai toccati riportano il format sopra la media dell'account.",
+        "change": "Solo temi mai toccati da questo format, scelti fra quelli con più segnale nel radar."
+      }
     }
   }
 }

@@ -11,7 +11,7 @@ from datetime import timedelta
 from pipelines import common as c
 from pipelines.autoposter.connectors.base import ApiError, Connector, call, remember_secret
 
-CATEGORY = {"soldi_lavoro": "27", "statistica_sociale": "27", "dilemmi_soldi": "22"}  # 27 Istruzione, 22 Persone e blog
+CATEGORY = {"soldi_lavoro": "27", "statistica_sociale": "27", "dilemmi_soldi": "22", "ai_tool": "28"}  # 27 Istruzione, 22 Persone e blog, 28 Scienza e tecnologia
 
 
 class YouTube(Connector):

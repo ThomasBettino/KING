@@ -9,7 +9,7 @@ import urllib.request
 from unittest import mock
 
 from pipelines import common as c
-from pipelines import launch, validate
+from pipelines import build_calendar, launch, validate
 from pipelines.autoposter import credentials, oauth, post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError
@@ -153,6 +153,7 @@ class Failures(LiveSandbox):
         self.assertEqual(item["status"], "failed")
         self.assertIn("slot perso", item["last_error"] or item["history"][-1]["note"])
         self.assertFalse(self.api.seen)
+        self.assertEqual(len(self.turn("2027-01-02T15:06:00")["history"]), len(item["history"]), "si dice una volta sola, non a ogni giro")
 
     def command(self, *args) -> tuple:
         out = io.StringIO()
@@ -310,6 +311,21 @@ class Queue(Sandbox):
         post_queue.sync(queue)
         self.assertNotIn(gone, queue["items"])
         self.assertIn(kept, queue["items"])
+
+    def test_il_teaser_segue_il_calendario(self):
+        """Il nome di una storia non dice di quale Reel parla: se lo slot cambia video, la storia già in coda cambia con lui."""
+        queue = {"items": {}}
+        post_queue.sync(queue)
+        teaser = next(i for i in queue["items"].values() if i["kind"] == "story" and i["story"]["type"] == "teaser" and i["publish_at"].startswith("2027-01-03"))
+        path = c.P.calendar / "2027-01.json"
+        calendar = c.read_json(path)
+        day, plan, scripts, backlog = calendar["days"][2], build_calendar.load_plan(), c.load_scripts(), c.load_backlog()
+        old = day["slots"][0]
+        build_calendar.put(day, old, build_calendar.make_slot(1, "QR-006", old["order"] + 1, day["date"], plan, build_calendar.load_registry(), scripts, backlog), plan, scripts, backlog)
+        c.write_json(path, calendar)
+        post_queue.sync(queue)
+        after = queue["items"][teaser["id"]]
+        self.assertEqual((after["content_id"], after["story"]["content_id"], after["hook"]), ("QR-006", "QR-006", after["story"]["hook"]))
 
     def test_un_processo_alla_volta(self):
         with post_queue.Lock():

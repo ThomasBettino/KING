@@ -63,29 +63,31 @@ def observed() -> dict:
     return out
 
 
-def simulate(start: dict, own: dict | None = None, quality: float = 1.0, posts: float = 1.0, conversion: float = 1.0, second_channel_from: int | None = None, months: int = MONTHS, runs: int = RUNS) -> np.ndarray:
-    """Follower totali: matrice simulazioni x mesi. Stesso seme per ogni scenario, così le differenze sono delle leve."""
+def simulate(start: dict, own: dict | None = None, changes: tuple = ({},), months: int = MONTHS, runs: int = RUNS) -> list:
+    """Follower totali di ogni scenario: una matrice simulazioni x mesi per ogni leva. I video estratti a sorte sono gli stessi per tutti, così le differenze sono delle leve."""
     rng, own = np.random.default_rng(SEED), own or {"median": {}, "sigma": {}, "conversion": None}
     a = ASSUMPTIONS
     luck = np.exp(rng.normal(0, a["dispersione_fra_account"], runs))
     push = rng.uniform(*a["spinta_dei_follower"], runs)
     median, sigma = a["follower_ogni_1000_views"]
-    rate = np.exp(rng.normal(np.log(own["conversion"] or median), 0.15 if own["conversion"] else sigma, runs)) * conversion / 1000
-    channels = [(p, 0) for p in c.PLATFORMS] + ([(p, second_channel_from) for p in c.PLATFORMS] if second_channel_from is not None else [])
-    total = np.zeros((runs, months))
-    for platform, opens in channels:
+    rate = np.exp(rng.normal(np.log(own["conversion"] or median), 0.15 if own["conversion"] else sigma, runs))
+    second = {change["second_channel_from"] for change in changes if "second_channel_from" in change}
+    totals = [np.zeros((runs, months)) for _ in changes]
+    for opens, platform in ((o, p) for o in (0, *sorted(second)) for p in c.PLATFORMS):
         draws = np.random.default_rng([SEED, c.PLATFORMS.index(platform), opens])
-        known, count = own["median"].get(platform), int(POSTS * posts)
-        wide = own["sigma"].get(platform, a["dispersione_fra_video"][platform])
-        have = np.full(runs, float(start.get(platform, 0) if opens == 0 else 0))
-        base = known / (1 + have / 300) ** push if known else a["views_mediane_all_inizio"][platform] * luck
+        known, wide = own["median"].get(platform), own["sigma"].get(platform, a["dispersione_fra_video"][platform])
+        at_first = np.full(runs, float(start.get(platform, 0) if opens == 0 else 0))
+        base = known / (1 + at_first / 300) ** push if known else a["views_mediane_all_inizio"][platform] * luck
+        have = {i: at_first for i, change in enumerate(changes) if opens in (0, change.get("second_channel_from"))}
         for month in range(months):
-            if month >= opens:
-                level = base * quality * (1 + have / 300) ** push
-                views = level[:, None] * np.exp(draws.normal(0, wide, (runs, int(POSTS * 3)))[:, :count])
-                have = have + np.minimum(views, a["views_massime_per_video"]).sum(axis=1) * rate
-            total[:, month] += have
-    return total
+            videos = np.exp(draws.normal(0, wide, (runs, POSTS * 3))) if month >= opens else None
+            for i in have:
+                if videos is not None:
+                    level = base * changes[i].get("quality", 1.0) * (1 + have[i] / 300) ** push
+                    views = level[:, None] * videos[:, : int(POSTS * changes[i].get("posts", 1.0))]
+                    have[i] = have[i] + np.minimum(views, a["views_massime_per_video"]).sum(axis=1) * (rate * changes[i].get("conversion", 1.0) / 1000)
+                totals[i][:, month] += have[i]
+    return totals
 
 
 def spread(total: np.ndarray) -> list:
@@ -149,18 +151,15 @@ def phases(measured: dict | None = None) -> dict:
 def report(runs: int = RUNS) -> dict:
     """Tutto quello che serve a roadmap e dashboard. months_best: l'ultimo scenario di LEVERS, quello con tutte le leve."""
     start, own = followers.latest(), observed()
-    base = simulate(start, own, runs=runs)
+    base, *others = simulate(start, own, ({}, *(change for _, change in LEVERS)), runs=runs)
     goal = c.read_json(c.P.growth / "phases.json")["goal"]
-    levers, total = [], base
-    for name, change in LEVERS:
-        total = simulate(start, own, runs=runs, **change)
-        levers.append({"name": name, "p50_24": int(np.median(total[:, 23])), **reach(total, goal)})
+    levers = [{"name": name, "p50_24": int(np.median(total[:, 23])), **reach(total, goal)} for (name, _), total in zip(LEVERS, others)]
     median, _ = ASSUMPTIONS["follower_ogni_1000_views"]
     per_view = (own["conversion"] or median) / 1000
     missing = max(goal - sum(start.values()), 0)
     needed = {str(m): int(missing / per_view / (m * POSTS * len(c.PLATFORMS))) for m in (12, 24, 36)}
     return {
-        "own_data": bool(own["median"] or own["conversion"]), "start": start, "months": spread(base), "months_best": spread(total), "base": {"p50_24": int(np.median(base[:, 23])), **reach(base, goal)},
+        "own_data": bool(own["median"] or own["conversion"]), "start": start, "months": spread(base), "months_best": spread(others[-1]), "base": {"p50_24": int(np.median(base[:, 23])), **reach(base, goal)},
         "milestones": [reach(base, x) for x in (10_000, 100_000, goal)], "levers": levers, "views_needed": int(missing / per_view), "views_per_post_needed": needed,
     }  # fmt: skip
 

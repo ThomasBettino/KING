@@ -175,8 +175,8 @@ class Followers(LiveSandbox):
 class Projection(Sandbox):
     now = "2027-02-10T12:00:00"
 
-    def small(self, **change):
-        return projection.simulate({}, None, months=24, runs=300, **change)
+    def small(self, *changes):
+        return projection.simulate({}, None, changes or ({},), months=24, runs=300)
 
     def real(self, posts: int, views, follows: int | None = 1, revenue=None) -> None:
         rows = []
@@ -190,14 +190,15 @@ class Projection(Sandbox):
         import_metrics.add_real(rows)
 
     def test_ripetibile_e_ogni_leva_aiuta(self):
-        base = self.small()
-        np.testing.assert_array_equal(base, self.small())
+        base, *others = self.small({}, *(change for _, change in projection.LEVERS))
+        np.testing.assert_array_equal(base, self.small()[0], "uno scenario da solo o con gli altri dà gli stessi numeri")
+        np.testing.assert_array_equal(others[4], self.small(projection.LEVERS[4][1])[0], "anche quello con il secondo canale")
         self.assertTrue((np.diff(base, axis=1) >= 0).all())
-        for name, change in projection.LEVERS:
-            self.assertGreater(np.median(self.small(**change)[:, -1]), np.median(base[:, -1]), name)
+        for (name, _), total in zip(projection.LEVERS, others):
+            self.assertGreater(np.median(total[:, -1]), np.median(base[:, -1]), name)
         rows = projection.spread(base)
         self.assertTrue(all(r["p10"] < r["p50"] < r["p90"] for r in rows))
-        full = projection.simulate({}, None, runs=300)
+        full = projection.simulate({}, None, runs=300)[0]
         easy, hard = projection.reach(full, 10_000), projection.reach(full, 1_000_000)
         self.assertGreater(easy["by"]["24"], hard["by"]["24"])
 
@@ -211,7 +212,7 @@ class Projection(Sandbox):
         found = projection.report(runs=300)
         self.assertTrue(found["own_data"])
         self.assertGreater(found["months"][0]["p50"], 1200)
-        fresh = projection.spread(projection.simulate({"tiktok": 1200}, None, runs=300))
+        fresh = projection.spread(projection.simulate({"tiktok": 1200}, None, runs=300)[0])
         self.assertGreater(found["months"][11]["p50"], fresh[11]["p50"], "views vere più alte dell'ipotesi: la proiezione sale")
 
     def test_cancelli_chiusi_senza_dati_e_aperti_dai_dati(self):

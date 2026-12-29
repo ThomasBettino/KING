@@ -2,6 +2,7 @@
 
     python3 -m pipelines.build_calendar --mese 2027-01          controlla quello esistente
     python3 -m pipelines.build_calendar --mese 2027-02 --scrivi  genera il file
+    python3 -m pipelines.build_calendar --ritmo 1               un video al giorno invece di due, da dopodomani
 
 Ogni contenuto esce su tre piattaforme con tre hook diversi (A, B, C a rotazione):
 in tre contenuti ogni variante è passata su ogni piattaforma, quindi il confronto è pulito.
@@ -19,8 +20,11 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipelines import common as c
+from pipelines.topics import in_play, live_formats
 
 MIN_GAP_HOURS = 3.5  # fra due post sulla stessa piattaforma
+LEAD_DAYS = 2  # sotto, non c'è il tempo di scrivere, controllare e montare
+TEST_VIDEOS = 12  # quanti ne escono durante una prova, fra i tre format: quattro per ognuno
 
 
 def load_plan() -> dict:
@@ -31,15 +35,25 @@ def load_registry() -> dict:
     return c.read_json(c.P.registry)
 
 
+def pace(plan: dict | None = None) -> int:
+    """Video diversi al giorno."""
+    return (plan or load_plan()).get("videos_per_day", 2)
+
+
+def formats_of(day: date, plan: dict) -> list:
+    """Quali format escono quel giorno, a rotazione."""
+    turn, flat = day.toordinal(), sum(plan["rotation"], [])
+    return plan["rotation"][turn % len(plan["rotation"])] if pace(plan) == 2 else [flat[turn % len(flat)]]
+
+
 def hook_for(order: int, platform: str) -> str:
     return c.HOOKS[(order + c.PLATFORMS.index(platform)) % 3]
 
 
 def test_for(registry: dict, fmt: str, day: str) -> str | None:
-    for test in registry["tests"]:
-        if test["format"] == fmt and test["from"] <= day <= test["to"]:
-            return test["id"]
-    return None
+    """La prova di quel giorno. Quando un format ha appena cambiato nicchia può essercene ancora una della vecchia: vince la nuova."""
+    found = [t for t in registry["tests"] if t["format"] == fmt and t["from"] <= day <= t["to"]]
+    return min(found, key=lambda t: t["niche"] != registry["formats"][fmt]["niche"])["id"] if found else None
 
 
 def make_slot(n: int, content: str, order: int, day: str, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
@@ -89,6 +103,34 @@ def make_day(day: date, slots: list, plan: dict, scripts: dict, backlog: dict) -
     return out
 
 
+def put(day: dict, old: dict, new: dict, plan: dict, scripts: dict, backlog: dict) -> None:
+    """Cambia uno slot, e con lui le storie e la nota della giornata, che parlano di quello che esce."""
+    day["slots"][day["slots"].index(old)] = new
+    shown = [s for s in day["slots"] if s.get("content_id")]
+    day["stories"], note = make_stories(c.parse_day(day["date"]), shown, plan, scripts, backlog), plan["why"].get(day["date"])
+    day.pop("why", None)
+    if note and note["content_id"] in [s["content_id"] for s in shown]:
+        day["why"] = note["text"]
+
+
+def retest(calendars, registry: dict, after: str) -> None:
+    """Scrive in ogni slot dopo quel giorno di quale prova fa parte: le prove nuove nascono quando il calendario c'è già."""
+    for slot, day in [(s, d) for calendar in calendars for d in calendar["days"] if d["date"] > after for s in d["slots"] if s.get("content_id")]:
+        slot["test_id"] = test_for(registry, slot["format"], day["date"])
+
+
+def stretch(registry: dict, since: date, days: int) -> None:
+    """Rimette in fila le prove non ancora cominciate, lunghe `days` giorni: con meno video al giorno serve più tempo per averne quattro."""
+    for fmt in registry["formats"]:
+        mine = sorted((t for t in registry["tests"] if t["format"] == fmt), key=lambda t: t["from"])
+        waiting = [t for t in mine if t["status"] == "PLANNED" and t["from"] >= since.isoformat()]
+        start = max([since, *(c.parse_day(t["to"]) + timedelta(days=1) for t in mine if t not in waiting)])
+        for test in waiting:
+            end = start + timedelta(days=days - 1)
+            test.update({"from": start.isoformat(), "to": end.isoformat(), "readout": (end + timedelta(days=3)).isoformat()})
+            start = end + timedelta(days=1)
+
+
 def redate(entry: dict, day: date, plan: dict, registry: dict, scripts: dict, backlog: dict) -> dict:
     """La stessa giornata in un'altra data: contenuti e rotazione degli hook restano, prove e storie sono quelle del giorno nuovo."""
     slots = [s for s in entry["slots"] if s.get("content_id")]
@@ -129,17 +171,17 @@ def save(days: list, plan: dict) -> None:
             path.unlink()
 
 
-def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, kept: dict | None = None, since: str = "") -> dict:
+def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, kept: dict | None = None, since: str = "", first_up: tuple = ()) -> dict:
     """Il mese, dal giorno 1 fin dove arrivano gli argomenti. `kept` sono le giornate da non toccare, di solito quelle con uno script
-    già scritto; le altre nascono solo da `since` in poi."""
-    live = {f: x for f, x in registry["formats"].items() if x["status"] != "DEPRECATED"}
+    già scritto; le altre nascono solo da `since` in poi. `first_up` sono gli argomenti da usare per primi."""
+    live = live_formats(registry)
     if not live:
         raise ValueError("tutti i format sono DEPRECATED: scegliere la prossima nicchia in niche_matrix.md")
     past, kept = used_before(month), written_days(month) if kept is None else kept
     placed = {**past, **{s["content_id"]: s["order"] for d in kept.values() for s in d["slots"] if s.get("content_id")}}
     taken = {*placed, *sum(plan["fixed"].values(), [])}
-    topics = dict.fromkeys([*scripts, *backlog])  # chi ha già uno script resta anche nel catalogo: una volta sola
-    queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken] for f in c.FORMATS}
+    topics = dict.fromkeys([*first_up, *scripts, *backlog])  # chi ha già uno script resta anche nel catalogo: una volta sola
+    queue = {f: [i for i in topics if i.startswith(f) and not i.endswith("T") and i not in taken and in_play(scripts.get(i) or backlog[i], registry)] for f in c.FORMATS}
     order = {f: max([o for i, o in past.items() if i.startswith(f)], default=-1) + 1 for f in c.FORMATS}
     days, (first, last) = [], bounds(month)
     for day in c.day_range(first, (last - first).days + 1):
@@ -153,11 +195,11 @@ def build(month: str, plan: dict, registry: dict, scripts: dict, backlog: dict, 
         chosen = plan["fixed"].get(key)
         if not chosen:
             chosen = []
-            for fmt in plan["rotation"][day.toordinal() % len(plan["rotation"])]:
+            for fmt in formats_of(day, plan):
                 options = [fmt] if fmt in live and queue[fmt] else sorted((f for f in live if queue[f]), key=lambda f: -len(queue[f]))
                 if options:
                     chosen.append(queue[options[0]].pop(0))
-        if len(chosen) < 2:
+        if len(chosen) < pace(plan):
             if days and not any(k > key for k in kept):
                 break  # il resto del mese arriva con i prossimi argomenti: vedi extend()
             raise ValueError(f"{key}: argomenti finiti, aggiungerne in growth/scripts/backlog.json")
@@ -187,6 +229,26 @@ def extend(since: str) -> list:
     return added
 
 
+def set_pace(videos: int) -> str:
+    """Da dopodomani escono `videos` video al giorno. Gli script già pronti vanno avanti per primi, nell'ordine di prima. Ritorna il primo giorno nuovo."""
+    plan, registry, scripts, backlog = {**load_plan(), "videos_per_day": videos}, load_registry(), c.load_scripts(), c.load_backlog()
+    days, since = c.calendar_days(), max(c.now().date() + timedelta(days=LEAD_DAYS), c.parse_day(c.day_one()))
+    plan["fixed"] = {day: contents for day, contents in plan["fixed"].items() if day < since.isoformat()}  # scelti a due per giorno: da lì in poi decide la rotazione
+    stretch(registry, since, TEST_VIDEOS // videos)
+    done, ahead = [d for d in days if d["date"] < since.isoformat()], [s for d in days if d["date"] >= since.isoformat() for s in d["slots"] if s.get("content_id")]
+    first_up = [s["content_id"] for s in sorted(ahead, key=lambda s: s["status"] != "SCRIPTED")]
+    for month in sorted({d["date"][:7] for d in days if d["date"] >= since.isoformat()}):
+        kept = {d["date"]: d for d in done if d["date"][:7] == month}
+        try:
+            c.write_json(c.P.calendar / f"{month}.json", build(month, plan, registry, scripts, backlog, kept, since.isoformat(), first_up))
+        except ValueError:  # argomenti finiti prima: il resto lo riallunga l'Architetto
+            save([d for d in c.calendar_days() if d["date"][:7] < month or d["date"] in kept], plan)
+            break
+    c.write_json(c.P.calendar / "plan.json", plan)
+    c.write_json(c.P.registry, registry)
+    return since.isoformat()
+
+
 def in_order(calendar: dict) -> bool:
     """Giorni in fila e senza buchi, da oggi in poi: una pausa già passata non è un errore. L'ultimo mese può fermarsi prima, dove finiscono gli argomenti."""
     dates, today, (first, last) = [d["date"] for d in calendar["days"]], c.now().date(), bounds(calendar["month"])
@@ -202,6 +264,7 @@ def in_order(calendar: dict) -> bool:
 def check(calendar: dict, scripts: dict, backlog: dict) -> list:
     """Errori che manderebbero online il contenuto sbagliato o sporcherebbero i test."""
     errors, seen, hooks = [], {}, {}
+    need, soon = pace(), (c.now().date() + timedelta(days=LEAD_DAYS)).isoformat()  # i giorni prima possono avere il ritmo di prima
     if not in_order(calendar):
         errors.append("giorni mancanti o fuori ordine")
     blocked = {i: set(s.get("blocked_platforms") or []) | (set(c.PLATFORMS) - set(s["only_platforms"]) if s.get("only_platforms") else set()) for i, s in scripts.items()}
@@ -227,8 +290,8 @@ def check(calendar: dict, scripts: dict, backlog: dict) -> list:
                 hooks.setdefault((slot["format"], platform), []).append(post["hook"])
         for platform, found in times.items():
             found.sort()
-            if len(found) < 2:
-                errors.append(f"{day['date']}: meno di 2 post su {platform}")
+            if len(found) < (need if day["date"] >= soon else 1):
+                errors.append(f"{day['date']}: meno di {need} post su {platform}")
             if any(b - a < timedelta(hours=MIN_GAP_HOURS) for a, b in zip(found, found[1:])) and len(found) < 3:
                 errors.append(f"{day['date']}: post troppo vicini su {platform}")
         if {s["type"] for s in day.get("stories", [])} != {"teaser", "poll", "question"}:
@@ -262,17 +325,16 @@ def bring_forward(content: str, first_day: str) -> str:
     if mine and (not free or mine[0]["date"] <= free[0]["date"]):
         free = None
 
-    def put(day, slot, ident):
-        day["slots"][day["slots"].index(slot)] = make_slot(slot["slot"], ident, slot["order"], day["date"], plan, registry, scripts, backlog)
-        day["stories"] = make_stories(c.parse_day(day["date"]), [s for s in day["slots"] if s.get("content_id")], plan, scripts, backlog)
+    def change(day, slot, ident):
+        put(day, slot, make_slot(slot["slot"], ident, slot["order"], day["date"], plan, registry, scripts, backlog), plan, scripts, backlog)
 
     if free:
         displaced = free[1]["content_id"]
-        put(*free, content)
+        change(*free, content)
         if mine:
-            put(*mine, displaced)
+            change(*mine, displaced)
     elif mine:
-        put(*mine, content)
+        change(*mine, content)
     for path, calendar in calendars.items():
         c.write_json(path, calendar)
     return free[0]["date"] if free else mine[0]["date"] if mine else ""
@@ -288,8 +350,12 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Genera o controlla il calendario di un mese.")
     ap.add_argument("--mese", default=default_month())
     ap.add_argument("--scrivi", action="store_true")
+    ap.add_argument("--ritmo", type=int, choices=(1, 2), help="quanti video diversi al giorno, da dopodomani")
     ap.add_argument("--rifai", action="store_true", help="con --scrivi rifà un mese esistente, riassegnazioni del kill switch comprese: restano solo i giorni con uno script già scritto")
     args = ap.parse_args(argv)
+    if args.ritmo and args.ritmo != pace():
+        first = set_pace(args.ritmo)
+        print(f"{args.ritmo} video al giorno {c.date_it(c.parse_day(first), prep='dal')}. Una prova adesso dura {TEST_VIDEOS // args.ritmo} giorni.")
     path = c.P.calendar / f"{args.mese}.json"
     scripts, backlog = c.load_scripts(), c.load_backlog()
     if args.scrivi and (args.rifai or not path.exists()):

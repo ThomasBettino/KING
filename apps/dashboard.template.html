@@ -431,8 +431,8 @@ readTest(E.tests.find(t => t.to >= today) || E.tests[0]);
 const C = D.curves, fake = !D.real || !C.posts.length;
 if (C.hooks.length) {
   const wide = Math.max(1.3, ...C.hooks.map(k => k.ratio));
-  $("race").append(h("h3", {}, "Hook a confronto ", fake && h("span", {class: "tag"}, "dati finti")), h("p", {class: "small muted", style: "margin:4px 0 12px"}, "Quanti scorrono via nei primi tre secondi rispetto alla mediana. Più corta la barra, meglio è: il tratteggio è la mediana."),
-    h("div", {class: "race", style: `--one:${.78 / wide}`}, C.hooks.map(k => hint(h("div", {tabindex: 0}, h("span", {}, `${k.hook} ${k.name}`), h("div", {class: "beam"}, h("i", {style: `width:${78 * k.ratio / wide}%`}), num(k.ratio, 2))), () => [h("b", {}, `${num(k.ratio, 2)} volte la mediana`), h("span", {}, one(k.posts, "post", "post"))]))),
+  $("race").append(h("h3", {}, "Aperture a confronto ", fake && h("span", {class: "tag"}, "dati finti")), h("p", {class: "small muted", style: "margin:4px 0 12px"}, "Quanti scorrono via nei primi tre secondi rispetto alla mediana. Più corta la barra, meglio è: il tratteggio è la mediana."),
+    h("div", {class: "race", style: `--one:${.78 / wide}`}, C.hooks.map(k => hint(h("div", {tabindex: 0}, h("span", {}, k.name), h("div", {class: "beam"}, h("i", {style: `width:${78 * k.ratio / wide}%`}), num(k.ratio, 2))), () => [h("b", {}, `${num(k.ratio, 2)} volte la mediana`), h("span", {}, one(k.posts, "post", "post"))]))),
     h("p", {class: "small", style: "margin-top:10px"}, C.clear ? "Il distacco è abbastanza largo da scegliere." : "Differenze troppo piccole per scegliere: si continua a ruotare."));
 }
 const tried = E.patterns.filter(p => p.posts);

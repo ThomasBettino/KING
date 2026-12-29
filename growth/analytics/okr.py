@@ -13,7 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from growth.analytics import business, compare_median, import_metrics
 from pipelines import common as c
-from pipelines.autoposter import post_queue
 
 QUALITY = (  # (misura, nome, decimali, "meno è meglio")
     ("skip_rate_3s", "scorrono via nei primi 3 secondi", 0, True), ("retention", "quota di video guardata", 0, False), ("completion_rate", "arrivano alla fine", 0, False),
@@ -23,8 +22,7 @@ QUALITY = (  # (misura, nome, decimali, "meno è meglio")
 
 def published(rows: list, first: str, last: str) -> list:
     """Id dei post usciti nella finestra, dalla coda e dalle metriche. CR-002T è la versione TikTok di CR-002: conta come lo stesso video."""
-    queue = post_queue.load()["items"].values()
-    found = {i["id"] for i in queue if i["kind"] == "feed" and i["status"] == "published"} | {r["post_id"] for r in rows}
+    found = {i["id"] for i in c.queue_items() if i["kind"] == "feed" and i["status"] == "published"} | {r["post_id"] for r in rows}
     return sorted(x for x in found if first <= x[:10] <= last)
 
 
@@ -58,6 +56,11 @@ def progress() -> dict:
     return {"first": first, "last": last, "gone": gone, "counts": counts, "quality": quality}
 
 
+def behind(name: str) -> bool:
+    """Quel risultato chiave è sotto il passo che serve per arrivare all'obiettivo."""
+    return any(x["name"] == name and x["state"] == "indietro" for x in progress()["counts"])
+
+
 def tables() -> dict:
     """Le tabelle di goals.md: solo obiettivi e limiti, mai i nostri numeri."""
     found, limits = progress(), c.load_thresholds()
@@ -74,7 +77,7 @@ def tables() -> dict:
     fail, win, guard = c.num_it(verdict["fail_below"], 2), c.num_it(verdict["win_from"], 2), verdict["absolute_guard"]["platforms_under_limit"]
     outcomes = [
         ["KILL", f"indice sotto {fail}, oppure quota guardata sotto il limite su {guard} piattaforme", f"{streak} di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore"],
-        ["ITERATE", f"indice fra {fail} e {win}", f"si cambia una variabile sola e si riprova; {life['zombie_tests_without_win']} test senza un WIN chiudono comunque il format"],
+        ["ITERATE", f"indice fra {fail} e {win}", f"si cambia una variabile sola e si riprova; {life['zombie_tests_without_win']} test senza un WIN chiudono il format, se un altro ha già vinto"],
         ["WIN", f"indice da {win} in su", f"{life['scale_wins']} negli ultimi {life['scale_window']} portano il format in `SCALE`: prende il terzo video al giorno"],
         ["INSUFFICIENT", f"meno di {sample['min_posts_test']} post, di {c.num_it(sample['min_reach_test'])} persone raggiunte o di {sample['min_platforms_test']} piattaforme", "non conta e non azzera la serie"],
     ]

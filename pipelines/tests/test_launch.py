@@ -58,7 +58,7 @@ class Launch(LiveSandbox):
         self.assertEqual([p.stem for p in c.calendar_files()], ["2027-03", "2027-04"], "i mesi rimasti vuoti spariscono")
         self.at("2027-03-26T04:00:00")
         halfway = files()
-        self.assertEqual(architect.lengthen()[0], "2027-04-03", "il mese cominciato a metà continua dal giorno dopo")
+        self.assertEqual(architect.lengthen()[0][0], "2027-04-03", "il mese cominciato a metà continua dal giorno dopo")
         self.assertEqual(architect.check_calendars(quiet), 0)
         c.write_json(c.P.calendar / "2027-04.json", {**(april := c.read_json(c.P.calendar / "2027-04.json")), "days": april["days"][:2]})
         self.assertEqual(files(), halfway, "i giorni di prima non cambiano")
