@@ -48,22 +48,22 @@
     },
     {
       "role": "drop",
-      "voice": "L'azienda versa 241 euro di contributi.",
+      "voice": "L'azienda versa 240 euro di contributi.",
       "label": "CONTRIBUTI DELL'AZIENDA",
-      "amount": -241
+      "amount": -240
     },
     {
       "role": "note",
-      "voice": "Restano 759: il tuo stipendio lordo.",
+      "voice": "Restano 760: il tuo stipendio lordo.",
       "screen": [
-        "759 €: IL TUO STIPENDIO LORDO"
+        "760 €: IL TUO STIPENDIO LORDO"
       ]
     },
     {
       "role": "drop",
-      "voice": "Poi tasse e contributi tuoi: altri 217.",
+      "voice": "Poi tasse e contributi tuoi: altri 218.",
       "label": "TASSE E CONTRIBUTI TUOI",
-      "amount": -217
+      "amount": -218
     }
   ],
   "payoff": {
@@ -94,21 +94,21 @@
         "tol": 0.5
       },
       {
-        "label": "lordo: netto diviso (1 - 28,6%)",
-        "expr": "542/(1-0.286)",
-        "equals": 759,
+        "label": "contributi dell'azienda, 24,0% del costo",
+        "expr": "1000*0.24",
+        "equals": 240,
         "tol": 0.5
       },
       {
-        "label": "contributi dell'azienda",
-        "expr": "1000-759",
-        "equals": 241,
+        "label": "stipendio lordo",
+        "expr": "1000-240",
+        "equals": 760,
         "tol": 0.5
       },
       {
         "label": "Irpef e contributi del lavoratore",
-        "expr": "759-542",
-        "equals": 217,
+        "expr": "760-542",
+        "equals": 218,
         "tol": 0.5
       },
       {
@@ -125,21 +125,21 @@
   },
   "facts": [
     {
-      "claim": "Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro",
-      "source": "OCSE, Taxing Wages 2026 (via Assolombarda)",
-      "url": "https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1",
+      "claim": "Italia 2025, lavoratore single con retribuzione media, in percentuale del costo del lavoro: contributi dell'azienda 24,0%, contributi del lavoratore 7,2%, imposta sul reddito 14,5%; in tutto 45,8%",
+      "source": "OCSE, Taxing Wages 2026, tabella 1.2",
+      "url": "https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": false
+      "recheck": false,
+      "note": "Le tre voci arrotondate fanno 45,7: il punto che manca è nell'arrotondamento, il totale ufficiale è 45,8."
     },
     {
       "claim": "Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media",
       "source": "OCSE, Taxing Wages 2026, scheda Italia",
       "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf",
       "as_of": "2025",
-      "confidence": "media",
-      "recheck": true,
-      "note": "La divisione 241 / 217 è ricavata dai due dati OCSE: riaprire la scheda Italia prima di approvare."
+      "confidence": "alta",
+      "recheck": false
     }
   ],
   "comment_trigger": {

@@ -118,11 +118,11 @@
     {
       "claim": "Il 63% degli iscritti smette prima del terzo mese, meno del 4% resta oltre 12 mesi (5.240 iscritti di una palestra di Rio de Janeiro)",
       "source": "Sperandei, Vieira, Reis, 2016",
-      "url": "https://www.researchgate.net/publication/288838848",
+      "url": "https://researchers.westernsydney.edu.au/en/publications/adherence-to-physical-activity-in-an-unsupervised-setting-the-cas/",
       "as_of": "2016",
       "confidence": "media",
-      "recheck": true,
-      "note": "Numeri letti in due fonti secondarie concordi: aprire l'abstract prima di approvare. È uno studio brasiliano, va detto."
+      "recheck": false,
+      "note": "Riassunto dello studio riletto il 30 dicembre 2026: stessi numeri. Una sola palestra, in Brasile: la città resta scritta a schermo."
     }
   ],
   "comment_trigger": {

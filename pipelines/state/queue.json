@@ -10,7 +10,6 @@
       "publish_at": "2027-01-01T12:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
         "video da produrre"
       ],
       "attempts": 0,
@@ -31,7 +30,6 @@
       "publish_at": "2027-01-01T13:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
         "video da produrre"
       ],
       "attempts": 0,
@@ -52,7 +50,6 @@
       "publish_at": "2027-01-01T13:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
         "video da produrre"
       ],
       "attempts": 0,
@@ -73,7 +70,6 @@
       "publish_at": "2027-01-01T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-001",
         "video da produrre"
       ],
       "attempts": 0,
@@ -540,7 +536,6 @@
       "publish_at": "2027-01-03T12:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
         "video da produrre"
       ],
       "attempts": 0,
@@ -561,7 +556,6 @@
       "publish_at": "2027-01-03T13:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
         "video da produrre"
       ],
       "attempts": 0,
@@ -582,7 +576,6 @@
       "publish_at": "2027-01-03T13:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
         "video da produrre"
       ],
       "attempts": 0,
@@ -603,7 +596,6 @@
       "publish_at": "2027-01-03T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-005",
         "video da produrre",
         "storia da produrre"
       ],
@@ -750,7 +742,6 @@
       "publish_at": "2027-01-04T12:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -771,7 +762,6 @@
       "publish_at": "2027-01-04T13:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -792,7 +782,6 @@
       "publish_at": "2027-01-04T13:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -813,7 +802,6 @@
       "publish_at": "2027-01-04T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-002",
         "video da produrre",
         "storia da produrre"
       ],
@@ -841,7 +829,6 @@
       "publish_at": "2027-01-04T17:30:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -890,7 +877,6 @@
       "publish_at": "2027-01-04T19:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -911,7 +897,6 @@
       "publish_at": "2027-01-04T20:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti SM-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -1050,7 +1035,6 @@
       "publish_at": "2027-01-05T17:30:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002",
         "video da produrre"
       ],
       "attempts": 0,
@@ -1099,7 +1083,6 @@
       "publish_at": "2027-01-05T19:15:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002T",
         "video da produrre"
       ],
       "attempts": 0,
@@ -1120,7 +1103,6 @@
       "publish_at": "2027-01-05T20:00:00+01:00",
       "status": "draft",
       "reasons": [
-        "1 fatto da confermare: python3 -m pipelines.autoposter fatti CR-002",
         "video da produrre"
       ],
       "attempts": 0,

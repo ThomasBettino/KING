@@ -1,6 +1,6 @@
 # Lotto 01, 15 script
 
-Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 9, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
+Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 3, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | [SM-004](#sm-004-compleanni-uguali-1000-uffici-da-23-persone) | Compleanni uguali: 1.000 uffici da 23 persone | Su 1.000 | 35,2 s |
 | [CR-003](#cr-003-conto-alla-romana-18--mangiati-40--pagati) | Conto alla romana: 18 € mangiati, 40 € pagati | Chi ha ragione? | 35,3 s |
 | [QR-005](#qr-005-mutuo-da-200000--quanto-devi-ancora-dopo-10-anni) | Mutuo da 200.000 €: quanto devi ancora dopo 10 anni | Quanto resta | 28,2 s |
-| [QR-002](#qr-002-1000--che-lazienda-spende-per-te) | 1.000 € che l'azienda spende per te | Quanto resta | 32,7 s |
+| [QR-002](#qr-002-1000--che-lazienda-spende-per-te) | 1.000 € che l'azienda spende per te | Quanto resta | 32,0 s |
 | [SM-002](#sm-002-1000-contribuenti-quanti-dichiarano-più-di-te) | 1.000 contribuenti: quanti dichiarano più di te | Su 1.000 | 34,1 s |
 | [CR-002](#cr-002-il-biglietto-regalato-vince-5-milioni) | Il biglietto regalato vince 5 milioni | Chi ha ragione? | 31,1 s |
 | [CR-002T](#cr-002t-restituisci-1000--trovati-ti-spetta-qualcosa) | Restituisci 1.000 € trovati: ti spetta qualcosa? | Chi ha ragione? | 28,5 s |
@@ -78,7 +78,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Ogni puntino è una persona che si è iscritta in palestra. Dati: Sperandei e altri, 2016, 5.240 iscritti di una palestra di Rio de Janeiro. Per chi ha appena firmato. #palestra #buonipropositi #statistica #gennaio
 - **YouTube Shorts.** 1.000 iscritti in palestra: quanti durano un anno? — Scegli un puntino e guarda se resta acceso. Dati: Sperandei e altri, 2016, studio su 5.240 iscritti di una palestra di Rio de Janeiro.
 - **Numeri e fonti.**
-  - Il 63% degli iscritti smette prima del terzo mese, meno del 4% resta oltre 12 mesi (5.240 iscritti di una palestra di Rio de Janeiro) ([Sperandei, Vieira, Reis, 2016](https://www.researchgate.net/publication/288838848), 2016) **da ricontrollare**
+  - Il 63% degli iscritti smette prima del terzo mese, meno del 4% resta oltre 12 mesi (5.240 iscritti di una palestra di Rio de Janeiro) ([Sperandei, Vieira, Reis, 2016](https://researchers.westernsydney.edu.au/en/publications/adherence-to-physical-activity-in-an-unsupervised-setting-the-cas/), 2016)
 
 ## CR-001. Affitto di coppia: metà e metà o in base allo stipendio?
 
@@ -196,13 +196,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Dieci anni di rate, e il debito è ancora lì. Calcolo: 200.000 €, 30 anni, tasso fisso 3,67% (media ABI, ottobre 2026), senza spese accessorie. Non è un consiglio: è il piano di ammortamento letto ad alta voce. #mutuo #casa #affitto #finanzapersonale
 - **YouTube Shorts.** Mutuo da 200.000 €: quanto devi ancora dopo 10 anni? — Il debito residuo di un mutuo trentennale a tasso fisso 3,67% dopo 1, 5 e 10 anni di rate. Calcolo con ammortamento alla francese. Tasso medio: ABI, ottobre 2026.
 - **Numeri e fonti.**
-  - Tasso medio sui nuovi mutui per la casa: 3,67% (ottobre 2026) ([ABI (via Facile.it)](https://www.facile.it/mutui/news/mutui-media-tassi-dicembre-2026.html), 2026-10) **da ricontrollare**
+  - Tasso medio sui nuovi mutui per la casa: 3,67% (ottobre 2026) ([ABI, rapporto mensile di novembre 2026](https://www.abi.it/wp-content/uploads/2026/11/Comunicato-stampa-novembre-2026.pdf), 2026-10)
   - Ammortamento alla francese, rata costante, senza spese accessorie ([Calcolo nel repository (common.rata, common.residuo)](../../pipelines/common.py), 2026-12)
 - **Attenzione.** Non consigliare di comprare o affittare: la risposta resta a chi commenta.
 
 ## QR-002. 1.000 € che l'azienda spende per te
 
-«Quanto resta», 32,7 secondi. Esce lunedì 4 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-1.
+«Quanto resta», 32,0 secondi. Esce lunedì 4 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-1.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -213,11 +213,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
 | 3,8-9,4 | premessa | Di 1.000 euro che l'azienda paga, una parte va in tasse e una nella tua pensione. | UNA PARTE VA IN TASSE / UNA NELLA TUA PENSIONE |
-| 9,4-13,1 | calo | L'azienda versa 241 euro di contributi. |  |
-| 13,1-16,9 | nota | Restano 759: il tuo stipendio lordo. | 759 €: IL TUO STIPENDIO LORDO |
-| 16,9-20,6 | calo | Poi tasse e contributi tuoi: altri 217. |  |
-| 20,6-25,9 | finale | In tasca ti arrivano 542 euro: poco più della metà. | IN TASCA: 542 € / POCO PIÙ DELLA METÀ |
-| 25,9-32,7 | domanda | Quasi metà va in tasse e pensione: per te è giusto, o è troppo? Scrivilo nei commenti. | QUASI METÀ IN TASSE E PENSIONE: / È GIUSTO O È TROPPO? |
+| 9,4-12,9 | calo | L'azienda versa 240 euro di contributi. |  |
+| 12,9-16,4 | nota | Restano 760: il tuo stipendio lordo. | 760 €: IL TUO STIPENDIO LORDO |
+| 16,4-19,9 | calo | Poi tasse e contributi tuoi: altri 218. |  |
+| 19,9-25,2 | finale | In tasca ti arrivano 542 euro: poco più della metà. | IN TASCA: 542 € / POCO PIÙ DELLA METÀ |
+| 25,2-32,0 | domanda | Quasi metà va in tasse e pensione: per te è giusto, o è troppo? Scrivilo nei commenti. | QUASI METÀ IN TASSE E PENSIONE: / È GIUSTO O È TROPPO? |
 
 - **Commento d'esempio, a schermo.** «Giusto… se poi la pensione arriva»
 - **Loop.** Il contatore torna a 1.000 mentre parte di nuovo l'hook: il netto diventa il lordo del giro dopo.
@@ -227,8 +227,8 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Quello che leggi come lordo è già il secondo passaggio. Dati OCSE 2026: lavoratore single, retribuzione media. I contributi diventano pensione, le tasse servizi: per te l'equilibrio è giusto? #stipendio #bustapaga #lavoro #cuneofiscale
 - **YouTube Shorts.** 1.000 € per il tuo lavoro: quanti ne arrivano davvero a te? — Dal costo per l'azienda al netto in tasca, per un lavoratore single con retribuzione media. Fonte: OCSE, Taxing Wages 2026.
 - **Numeri e fonti.**
-  - Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro ([OCSE, Taxing Wages 2026 (via Assolombarda)](https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1), 2025)
-  - Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media ([OCSE, Taxing Wages 2026, scheda Italia](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf), 2025) **da ricontrollare**
+  - Italia 2025, lavoratore single con retribuzione media, in percentuale del costo del lavoro: contributi dell'azienda 24,0%, contributi del lavoratore 7,2%, imposta sul reddito 14,5%; in tutto 45,8% ([OCSE, Taxing Wages 2026, tabella 1.2](https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html), 2025)
+  - Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media ([OCSE, Taxing Wages 2026, scheda Italia](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf), 2025)
 - **Attenzione.** Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico.
 
 ## SM-002. 1.000 contribuenti: quanti dichiarano più di te
@@ -260,7 +260,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **YouTube Shorts.** Su 1.000 italiani, quanti guadagnano più di te? — La distribuzione dei redditi dichiarati in Italia, un puntino per contribuente. Fonte: MEF, anno d'imposta 2024, 42,8 milioni di contribuenti.
 - **Numeri e fonti.**
   - 42.837.963 contribuenti; classi di reddito dell'anno d'imposta 2024 ([MEF, Dipartimento delle finanze](https://www1.finanze.gov.it/finanze/analisi_stat/public/index.php?tree=2025AAPFTOT0106), 2024)
-  - Il 18,78% dichiara più di 35.000 € (188 su 1.000); circa il 7,6% più di 50.000 € (76 su 1.000) ([Itinerari previdenziali / CIDA, indagine sull'Irpef](https://www.cida.it/wp-content/uploads/2026/09/Slide-Prof.-Brambilla-Tredicesima-indagine-IRPEF.pdf), 2024) **da ricontrollare**
+  - Il 18,78% dichiara più di 35.000 € (188 su 1.000); circa il 7,6% più di 50.000 € (76 su 1.000) ([Itinerari previdenziali / CIDA, indagine sull'Irpef](https://www.cida.it/wp-content/uploads/2026/09/Slide-Prof.-Brambilla-Tredicesima-indagine-IRPEF.pdf), 2024)
 - **Attenzione.** Si parla di redditi dichiarati: nessuna categoria va accusata di evasione.
 
 ## CR-002. Il biglietto regalato vince 5 milioni
@@ -291,7 +291,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Numeri e fonti.**
   - Lotteria Italia 2026: primo premio 5 milioni, biglietto da 5 €, estrazione il 6 gennaio 2027 ([Lotteria Italia](https://www.lotteria-italia.it/), 2026-12)
   - Edizione 2025: 306 biglietti vincenti su 9.616.109 venduti ([Agenzia dogane e monopoli, comunicato del 6 gennaio 2026](https://www.adm.gov.it/portale/documents/20182/240822083/CS20260106-LOTTERIAITALIA-1.pdf/739b584b-51eb-3168-7ee5-3d308c35c6bd), 2026-01)
-  - Il biglietto regalato è di norma una donazione di modico valore (art. 783 c.c.): la vincita va a chi lo ha ricevuto ([Diritto.it](https://www.diritto.it/gratta-e-vinci-regalato-errore-alea-sorte-vincita/), 2025) **da ricontrollare**
+  - Il biglietto regalato è di norma una donazione di modico valore (art. 783 c.c.): la vincita va a chi lo ha ricevuto ([Diritto.it](https://www.diritto.it/gratta-e-vinci-regalato-errore-alea-sorte-vincita/), 2025)
 - **Attenzione.** Lotterie: TikTok le esclude dal Per te e le limita ai maggiorenni. Su TikTok va CR-002T.
 - **Attenzione.** Nessun invito a giocare.
 
@@ -320,7 +320,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **A chi si manda.** L'amico troppo onesto e quello che no: ognuno dei due ha una risposta pronta.
 - **TikTok.** Hai trovato un portafoglio con 1.000 euro: la ricompensa è obbligatoria? Lo dice il codice civile. #portafoglio #legge #dilemma #soldi
 - **Numeri e fonti.**
-  - Art. 930 codice civile: il premio al ritrovatore è un decimo fino a 5,16 € e un ventesimo sul di più, se lo chiede ([Filodiritto, codice civile](https://www.filodiritto.com/codici/codice-civile/capo-iii-dei-modi-di-acquisto-della-proprieta), 2026) **da ricontrollare**
+  - Art. 930 codice civile: il premio al ritrovatore è un decimo fino a 5,16 € e un ventesimo sul di più, se lo chiede ([Codice civile, art. 930 (via Legge in chiaro e Brocardi)](https://leggeinchiaro.it/articolo-930-codice-civile/), 2026)
 
 ## QR-003. Saldi al −50%: quanto risparmi davvero
 

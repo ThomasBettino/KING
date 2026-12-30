@@ -53,6 +53,21 @@ La voce registrata è la mossa che rende di più: il rischio principale di quest
 
 ## Andare in onda
 
+Due strade, e si può cominciare dalla prima e passare alla seconda.
+
+### Con Buffer: niente chiavi, niente app da sviluppatore
+
+[Buffer](https://buffer.com) pubblica al posto nostro con i permessi ufficiali di TikTok, Instagram e YouTube. Il piano gratuito tiene 3 profili e 10 post in fila per profilo: con due video al giorno sono cinque giorni, quindi si riempie due volte a settimana.
+
+1. **Si aprono i tre profili e si collegano a Buffer.** Lo fa una persona, una volta sola: servono il suo telefono, la sua data di nascita e una password. Instagram deve essere un profilo professionale; YouTube si collega come proprietario, e un canale nuovo può metterci un giorno o due.
+2. **Si accende il connettore Buffer in Claude**, da [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Da quel momento Claude Code vede i profili, carica i video e programma gli orari.
+3. **Si prende la giornata pronta:** `python3 -m pipelines.autoposter foglio 2027-01-01` dà file, titolo, didascalia e primo commento di ogni post. Prima si guarda che `python3 -m pipelines.autoposter fatti` non abbia più niente in sospeso su quei video. Ognuno si dichiara fatto con l'IA, perché la voce è sintetica. Per caricare i file, fra i siti ammessi dell'ambiente serve `uploads.buffer.com`.
+4. **Uscito il post, si segna:** `python3 -m pipelines.autoposter pubblicato ID LINK`. Così il calendario non si sposta e il Critico sa che cosa giudicare.
+
+Restano a mano le risposte ai commenti e gli adesivi delle storie: Buffer non li fa.
+
+### Con le proprie chiavi: anche commenti e metriche si leggono da soli
+
 1. **Chiavi.** `python3 -m pipelines.autoposter doctor` dice quali mancano e come ottenerle, passo per passo. Le chiavi dell'app si copiano nel file `.env`; il resto lo salva `python3 -m pipelines.autoposter accesso youtube` (oppure `instagram`, `tiktok`), che apre il consenso ufficiale della piattaforma. `doctor --online` controlla che funzionino.
 2. **Fonti.** `python3 -m pipelines.autoposter fatti` elenca i dati da riaprire prima della prima uscita; `fatti SM-001 --ok` li conferma. Senza conferma quel video non parte.
 3. **Prova generale.** `python3 -m pipelines.autoposter tick --giorno domani` mostra che cosa manderebbe, e non manda niente. Al posto di `domani` va bene ogni giorno in calendario, `AAAA-MM-GG`.

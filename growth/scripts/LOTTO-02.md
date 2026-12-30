@@ -1,13 +1,13 @@
 # Lotto 02, 14 script
 
-Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 26, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
+Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 24, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
 | [QR-006](#qr-006-1000--di-tredicesima-dove-sono-finiti) | 1.000 € di tredicesima: dove sono finiti | Quanto resta | 29,9 s |
 | [SM-023](#sm-023-1000-pensionati-quanti-sotto-i-1000-euro) | 1.000 pensionati: quanti sotto i 1.000 euro | Su 1.000 | 28,9 s |
 | [CR-014](#cr-014-lidraulico-500--con-la-fattura-400-senza) | L'idraulico: 500 € con la fattura, 400 senza | Chi ha ragione? | 30,9 s |
-| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 30,8 s |
+| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 30,6 s |
 | [CR-005](#cr-005-il-figlio-di-28-anni-in-casa-deve-pagare) | Il figlio di 28 anni in casa: deve pagare? | Chi ha ragione? | 29,7 s |
 | [QR-014](#qr-014-il-divano-a-tasso-zero-quanto-lo-paghi) | Il divano a tasso zero: quanto lo paghi | Quanto resta | 27,4 s |
 | [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 29,5 s |
@@ -114,7 +114,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-018. 1.000 ore di lavoro: quante sono tue
 
-«Su 1.000», 30,8 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-SM-2.
+«Su 1.000», 30,6 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -124,24 +124,22 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,4-9,3 | premessa | Ogni puntino è un'ora di lavoro. 241 vanno nei contributi dell'azienda. | 1 PUNTINO = 1 ORA DI LAVORO / CONTRIBUTI DELL'AZIENDA: 241 |
-| 9,3-11,8 | passaggio | I contributi tuoi: altre 70. |  |
+| 3,4-9,1 | premessa | Ogni puntino è un'ora di lavoro. 240 vanno nei contributi dell'azienda. | 1 PUNTINO = 1 ORA DI LAVORO / CONTRIBUTI DELL'AZIENDA: 240 |
+| 9,1-11,8 | passaggio | I contributi tuoi: altre 72. |  |
 | 11,8-14,4 | nota | Qui dentro c'è soprattutto la tua pensione. | SOPRATTUTTO PENSIONE: LA TUA |
-| 14,4-18,2 | passaggio | L'Irpef, la tassa sul reddito: 147. |  |
-| 18,2-24,5 | finale | Te ne restano 542. È come lavorare per te solo dal 17 giugno. | PER TE: 542 ORE SU 1.000 / COME DIRE: DAL 17 GIUGNO |
-| 24,5-30,8 | domanda | Meglio meno tasse sullo stipendio, o una pensione più alta? Scrivilo nei commenti. | MENO TASSE SULLO STIPENDIO / O UNA PENSIONE PIÙ ALTA? |
+| 14,4-18,0 | passaggio | L'Irpef, la tassa sul reddito: 146. |  |
+| 18,0-24,4 | finale | Te ne restano 542. È come lavorare per te solo dal 17 giugno. | PER TE: 542 ORE SU 1.000 / COME DIRE: DAL 17 GIUGNO |
+| 24,4-30,6 | domanda | Meglio meno tasse sullo stipendio, o una pensione più alta? Scrivilo nei commenti. | MENO TASSE SULLO STIPENDIO / O UNA PENSIONE PIÙ ALTA? |
 
 - **Commento d'esempio, a schermo.** «Meno tasse. Alla pensione ci penso io»
 - **Loop.** Riparte l'anno: primo gennaio, mille ore da rifare.
-- **Commenti.** Meglio meno tasse sullo stipendio, o una pensione più alta? (`SCHIERAMENTO`). Primo commento: Nelle 311 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?
+- **Commenti.** Meglio meno tasse sullo stipendio, o una pensione più alta? (`SCHIERAMENTO`). Primo commento: Nelle 312 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?
 - **A chi si manda.** Chi conta i giorni alle ferie: gli dà una data da segnare sul calendario.
 - **TikTok.** Fino a che giorno dell'anno lavori per tasse e contributi? Dati OCSE, un puntino per ora. #lavoro #stipendio #tasse #irpef
 - **Instagram Reels.** «Sei mesi l'anno lavori per lo Stato» è una frase comoda, ma mette insieme due cose diverse. Dati OCSE 2026: lavoratore single, retribuzione media. I contributi diventano soprattutto pensione, l'Irpef paga scuole, ospedali, strade. #lavoro #stipendio #bustapaga #pensione
 - **YouTube Shorts.** 1.000 ore di lavoro: da che giorno dell'anno lavori per te? — Contributi dell'azienda, contributi tuoi, Irpef: le ore che servono a pagarli, un puntino per ora. Lavoratore single con retribuzione media. Fonte: OCSE, Taxing Wages 2026.
 - **Numeri e fonti.**
-  - Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro ([OCSE, Taxing Wages 2026 (via Assolombarda)](https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1), 2025)
-  - Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media ([OCSE, Taxing Wages 2026, scheda Italia](https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf), 2025) **da ricontrollare**
-  - Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda ([INPS, aliquote 2026 (via Centro Fiscale)](https://centrofiscale.com/contributi-inps-busta-paga-2026/), 2026) **da ricontrollare**
+  - Italia 2025, lavoratore single con retribuzione media, in percentuale del costo del lavoro: contributi dell'azienda 24,0%, contributi del lavoratore 7,2%, imposta sul reddito 14,5%; in tutto 45,8% ([OCSE, Taxing Wages 2026, tabella 1.2](https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html), 2025)
 - **Attenzione.** Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico.
 
 ## CR-005. Il figlio di 28 anni in casa: deve pagare?

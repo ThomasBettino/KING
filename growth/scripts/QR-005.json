@@ -203,12 +203,12 @@
   "facts": [
     {
       "claim": "Tasso medio sui nuovi mutui per la casa: 3,67% (ottobre 2026)",
-      "source": "ABI (via Facile.it)",
-      "url": "https://www.facile.it/mutui/news/mutui-media-tassi-dicembre-2026.html",
+      "source": "ABI, rapporto mensile di novembre 2026",
+      "url": "https://www.abi.it/wp-content/uploads/2026/11/Comunicato-stampa-novembre-2026.pdf",
       "as_of": "2026-10",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Dato mensile: se è uscito il nuovo rapporto ABI, aggiornare tasso e ricalcolare."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "A schermo c'è scritto «media ABI ottobre 2026»: resta vero anche quando esce il dato nuovo."
     },
     {
       "claim": "Ammortamento alla francese, rata costante, senza spese accessorie",

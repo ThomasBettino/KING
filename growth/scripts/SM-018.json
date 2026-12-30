@@ -19,7 +19,7 @@
         "«6 MESI L'ANNO PER LO STATO»",
         "NON PROPRIO"
       ],
-      "remain": 759
+      "remain": 760
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
@@ -28,7 +28,7 @@
         "1.000 ORE DI LAVORO",
         "QUANTE SONO TUE?"
       ],
-      "remain": 759
+      "remain": 760
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
@@ -37,24 +37,24 @@
         "DA CHE MESE LAVORI PER TE?",
         "MARZO O GIUGNO?"
       ],
-      "remain": 759
+      "remain": 760
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un'ora di lavoro. 241 vanno nei contributi dell'azienda.",
+      "voice": "Ogni puntino è un'ora di lavoro. 240 vanno nei contributi dell'azienda.",
       "screen": [
         "1 PUNTINO = 1 ORA DI LAVORO",
-        "CONTRIBUTI DELL'AZIENDA: 241"
+        "CONTRIBUTI DELL'AZIENDA: 240"
       ],
-      "remain": 759
+      "remain": 760
     },
     {
       "role": "stage",
-      "voice": "I contributi tuoi: altre 70.",
+      "voice": "I contributi tuoi: altre 72.",
       "label": "DOPO I CONTRIBUTI TUOI",
-      "remain": 689
+      "remain": 688
     },
     {
       "role": "note",
@@ -62,11 +62,11 @@
       "screen": [
         "SOPRATTUTTO PENSIONE: LA TUA"
       ],
-      "remain": 689
+      "remain": 688
     },
     {
       "role": "stage",
-      "voice": "L'Irpef, la tassa sul reddito: 147.",
+      "voice": "L'Irpef, la tassa sul reddito: 146.",
       "label": "DOPO L'IRPEF",
       "remain": 542
     }
@@ -99,33 +99,27 @@
         "tol": 0.5
       },
       {
-        "label": "lordo: netto diviso (1 - 28,6%)",
-        "expr": "542/(1-0.286)",
-        "equals": 759,
+        "label": "contributi dell'azienda, 24,0% del costo",
+        "expr": "1000*0.24",
+        "equals": 240,
         "tol": 0.5
       },
       {
-        "label": "contributi dell'azienda",
-        "expr": "1000-759",
-        "equals": 241,
-        "tol": 0.5
-      },
-      {
-        "label": "contributi del lavoratore, 9,19% del lordo",
-        "expr": "759*0.0919",
-        "equals": 70,
+        "label": "contributi del lavoratore, 7,2% del costo",
+        "expr": "1000*0.072",
+        "equals": 72,
         "tol": 0.5
       },
       {
         "label": "Irpef",
-        "expr": "759-70-542",
-        "equals": 147,
+        "expr": "1000-240-72-542",
+        "equals": 146,
         "tol": 0.5
       },
       {
         "label": "contributi in tutto",
-        "expr": "241+70",
-        "equals": 311,
+        "expr": "240+72",
+        "equals": 312,
         "tol": 0.5
       },
       {
@@ -149,36 +143,19 @@
   },
   "facts": [
     {
-      "claim": "Cuneo fiscale 2025 di un lavoratore single senza figli con retribuzione media: 45,8% del costo del lavoro",
-      "source": "OCSE, Taxing Wages 2026 (via Assolombarda)",
-      "url": "https://www.assolombarda.it/centro-studi/nel-2025-in-italia-si-riduce-il-cuneo-fiscale-45-8-la-stima-dell2019ocse-dal-47-1-del-2024-1",
+      "claim": "Italia 2025, lavoratore single con retribuzione media, in percentuale del costo del lavoro: contributi dell'azienda 24,0%, contributi del lavoratore 7,2%, imposta sul reddito 14,5%; in tutto 45,8%",
+      "source": "OCSE, Taxing Wages 2026, tabella 1.2",
+      "url": "https://www.oecd.org/en/publications/taxing-wages-2026_3a5169ef-en/full-report/effective-tax-rates-on-labour-income-in-2025_b7bb1854.html",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": false
-    },
-    {
-      "claim": "Tasse e contributi del lavoratore: 28,6% della retribuzione lorda media",
-      "source": "OCSE, Taxing Wages 2026, scheda Italia",
-      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/taxing-wages-2026-country-notes_491a0e97/italy_cac3ab59/80db66e3-en.pdf",
-      "as_of": "2025",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Stesso dato di QR-002: riaprire la scheda Italia prima di approvare."
-    },
-    {
-      "claim": "Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda",
-      "source": "INPS, aliquote 2026 (via Centro Fiscale)",
-      "url": "https://centrofiscale.com/contributi-inps-busta-paga-2026/",
-      "as_of": "2026",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Aliquota del settore privato sotto il primo tetto di retribuzione."
+      "recheck": false,
+      "note": "Le tre voci arrotondate fanno 45,7: il punto che manca è nell'arrotondamento, il totale ufficiale è 45,8."
     }
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
     "question": "Meglio meno tasse sullo stipendio, o una pensione più alta?",
-    "pinned": "Nelle 311 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?"
+    "pinned": "Nelle 312 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?"
   },
   "share_trigger": {
     "send_to": "chi conta i giorni alle ferie",
@@ -238,7 +215,7 @@
         "about": "i contributi non sono tasse",
         "match": "contribut|pension",
         "say": [
-          "Per questo sono separati: 311 ore di contributi, 147 di Irpef. Quali delle due ti pesano di più?"
+          "Per questo sono separati: 312 ore di contributi, 146 di Irpef. Quali delle due ti pesano di più?"
         ]
       },
       {

@@ -231,6 +231,9 @@ class Queue(Sandbox):
                 post_queue.move(item, status)
 
     def test_motivi_per_cui_un_post_e_fermo(self):
+        doubtful = c.load_scripts()["QR-002"]
+        doubtful["facts"][0]["recheck"] = True
+        c.write_json(c.P.scripts / "QR-002.json", doubtful)
         scripts, queue = c.load_scripts(), {"items": {}}
         item = post_queue.new_item("x", "youtube", "QR-002", "A", "2027-01-04T17:30:00+01:00")
         why = " | ".join(post_queue.reasons(item, scripts, queue))
@@ -426,6 +429,7 @@ class Keys(LiveSandbox):
 class Facts(Sandbox):
     def test_conferma_una_volta_e_decade_se_il_fatto_cambia(self):
         script = c.load_scripts()["QR-002"]
+        script["facts"][0]["recheck"] = True
         self.assertTrue(validate.facts_pending(script))
         validate.confirm_facts(script)
         self.assertFalse(validate.facts_pending(script))

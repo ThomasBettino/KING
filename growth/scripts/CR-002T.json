@@ -119,12 +119,12 @@
   "facts": [
     {
       "claim": "Art. 930 codice civile: il premio al ritrovatore è un decimo fino a 5,16 € e un ventesimo sul di più, se lo chiede",
-      "source": "Filodiritto, codice civile",
-      "url": "https://www.filodiritto.com/codici/codice-civile/capo-iii-dei-modi-di-acquisto-della-proprieta",
+      "source": "Codice civile, art. 930 (via Legge in chiaro e Brocardi)",
+      "url": "https://leggeinchiaro.it/articolo-930-codice-civile/",
       "as_of": "2026",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Le fonti secondarie non coincidono sulla soglia: confermare il testo su Normattiva."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Testo riletto il 30 dicembre 2026: un decimo fino a 5,16 €, un ventesimo sul di più. Su 1.000 € fa 50,26 €."
     }
   ],
   "comment_trigger": {

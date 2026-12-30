@@ -203,10 +203,11 @@ class Scripts(Sandbox):
 
     def test_cambio_di_fonte_richiede_nuova_conferma(self):
         script = self.scripts["QR-004"]
+        fact = next(f for f in script["facts"] if "39" in f["claim"])
+        fact["recheck"] = True
         self.assertTrue(validate.facts_pending(script))
         validate.confirm_facts(script)
         self.assertEqual(validate.facts_pending(script), [])
-        fact = next(f for f in script["facts"] if f.get("recheck"))
         fact["claim"] = fact["claim"].replace("39", "42")
         self.assertEqual(len(validate.facts_pending(script)), 1)
 
