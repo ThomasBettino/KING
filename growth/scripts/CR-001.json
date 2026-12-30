@@ -15,12 +15,14 @@
     "a": {
       "name": "GIULIA",
       "voice": "f",
-      "tag": "2.600 € AL MESE"
+      "tag": "2.600 € AL MESE",
+      "wants": "METÀ PER UNO"
     },
     "b": {
       "name": "MARCO",
       "voice": "m",
-      "tag": "1.300 € AL MESE"
+      "tag": "1.300 € AL MESE",
+      "wants": "IN BASE ALLO STIPENDIO"
     }
   },
   "scenario": true,
@@ -61,9 +63,9 @@
     },
     {
       "role": "side_a",
-      "voice": "Per me si fa a metà: 500 euro a testa.",
+      "voice": "Viviamo nella stessa casa: 500 euro a testa.",
       "screen": [
-        "A METÀ: 500 € A TESTA"
+        "STESSA CASA: 500 € A TESTA"
       ]
     },
     {
@@ -75,41 +77,34 @@
     },
     {
       "role": "numbers",
-      "voice": "C'è un altro modo: chi guadagna il doppio, paga il doppio.",
+      "voice": "Lui vuole pagare in base allo stipendio: lei 667 euro, lui 333.",
       "screen": [
-        "UN ALTRO MODO:",
-        "CHI GUADAGNA IL DOPPIO PAGA IL DOPPIO"
+        "IN BASE ALLO STIPENDIO:",
+        "LEI 667 €, LUI 333 €"
+      ]
+    },
+    {
+      "role": "twist",
+      "voice": "Però la spesa e le bollette le paga già Giulia.",
+      "screen": [
+        "MA SPESA E BOLLETTE",
+        "LE PAGA GIÀ GIULIA"
       ]
     }
   ],
   "payoff": {
-    "voice": "Giulia paga 667 euro, Marco 333: un quarto dello stipendio a testa.",
+    "voice": "A metà pagano uguale. In base allo stipendio, pesa uguale.",
     "screen": [
-      "GIULIA 667 €, MARCO 333 €",
-      "UN QUARTO DELLO STIPENDIO A TESTA"
+      "A METÀ: PAGANO UGUALE",
+      "IN BASE ALLO STIPENDIO: PESA UGUALE"
     ]
   },
-  "todo": {
-    "voice": "Per il vostro affitto: somma i due stipendi, dividi l'affitto per la somma, e moltiplica per il tuo stipendio.",
-    "screen": [
-      "SOMMA I DUE STIPENDI: 2.600 + 1.300 = 3.900",
-      "DIVIDI L'AFFITTO PER LA SOMMA",
-      "MOLTIPLICA PER IL TUO STIPENDIO"
-    ],
-    "look": {
-      "title": "GIULIA, SULLA CALCOLATRICE",
-      "row": "1.000 : 3.900 × 2.600",
-      "value": "667 €",
-      "at": 3
-    }
-  },
   "cta": {
-    "voice": "Tu che cosa faresti? Scrivilo nei commenti.",
+    "voice": "Chi ha ragione, Giulia o Marco? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "TU CHE COSA FARESTI?",
+      "CHI HA RAGIONE?",
       "SCRIVILO NEI COMMENTI"
-    ],
-    "example": "Metà. La casa è uguale per tutti e due"
+    ]
   },
   "loop": "Le due carte si riaccendono mentre riparte la prima frase: la domanda resta aperta.",
   "data": {
@@ -137,18 +132,6 @@
         "expr": "1000*1300/(2600+1300)",
         "equals": 333,
         "tol": 0.5
-      },
-      {
-        "label": "somma degli stipendi",
-        "expr": "2600+1300",
-        "equals": 3900,
-        "tol": 0.5
-      },
-      {
-        "label": "quota dello stipendio, in percentuale",
-        "expr": "1000/3900*100",
-        "equals": 25.6,
-        "tol": 0.05
       }
     ],
     "premises": [
@@ -162,7 +145,7 @@
   "facts": [],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Tu che cosa faresti?",
+    "question": "Chi ha ragione, Giulia o Marco?",
     "pinned": "E se la casa da 1.000 euro l'ha voluta Giulia, e Marco ne aveva trovata una da 800? Cambia qualcosa?"
   },
   "share_trigger": {
@@ -172,7 +155,7 @@
   "source_line": "Storia inventata, conti veri.",
   "platforms": {
     "tiktok": {
-      "caption": "Come dividere l'affitto in coppia se uno guadagna il doppio: a metà o in base allo stipendio. Con il conto da fare.",
+      "caption": "Come dividere l'affitto in coppia se uno guadagna il doppio: a metà o in base allo stipendio? Con chi state?",
       "hashtags": [
         "#coppia",
         "#affitto",
@@ -181,7 +164,7 @@
       ]
     },
     "instagram": {
-      "caption": "Stessa casa, due stipendi diversi.\n\nCome si fa il conto in base allo stipendio: affitto, diviso la somma dei due stipendi, per il tuo stipendio.\nCosì a tutti e due va via la stessa parte di quello che guadagnano.\n\nStoria inventata, conti veri.",
+      "caption": "Stessa casa, due stipendi diversi.\n\nGiulia vuole fare a metà, Marco in base allo stipendio. Però la spesa la paga già lei.\n\nStoria inventata, conti veri.",
       "hashtags": [
         "#coppia",
         "#convivenza",
@@ -191,7 +174,7 @@
     },
     "youtube": {
       "title": "Affitto in coppia: metà e metà o in base allo stipendio?",
-      "description": "Lei guadagna il doppio di lui e l'affitto è di 1.000 euro: a metà o in base allo stipendio? Il conto da fare: affitto, diviso la somma dei due stipendi, per il tuo stipendio. Storia inventata, conti veri.",
+      "description": "Lei guadagna il doppio di lui e l'affitto è di 1.000 euro: a metà, o in base allo stipendio? Due ragioni, una lite sola. Storia inventata, conti veri.",
       "tags": [
         "affitto in coppia",
         "convivenza",
@@ -226,7 +209,7 @@
         "match": "proporzion|in base (allo|al) |percentual|\\bmarco\\b|ha ragione lui|chi guadagna di piu",
         "say": [
           "E se fra un anno lui guadagna più di lei, si rifà il conto a ogni aumento?",
-          "Vale anche per le vacanze e la spesa, o solo per l'affitto?"
+          "E la spesa, che paga già lei, nel conto la metti o no?"
         ],
         "side": "b"
       },
@@ -235,7 +218,7 @@
         "match": "\\bmeta\\b|50 ?e ?50|50 ?/ ?50|stessa quota|\\bgiulia\\b|ha ragione lei",
         "say": [
           "Però a lui restano 800 euro e a lei 2.100. Se lui fosse tuo fratello, diresti lo stesso?",
-          "Anche se la casa più cara l'ha scelta lei?"
+          "E la spesa e le bollette, che adesso paga lei, si dividono a metà anche quelle?"
         ],
         "side": "a"
       },

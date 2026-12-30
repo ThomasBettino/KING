@@ -5,32 +5,32 @@
   "title": "1.000 € che l'azienda spende per te",
   "status": "pronto",
   "language": "it",
-  "topic": "1.000 € PER IL TUO LAVORO",
+  "topic": "SU 1.000 € CHE COSTI, QUANTI TE NE ARRIVANO?",
   "clear": {
     "about": "azienda",
-    "why": "contributi"
+    "why": "tasse"
   },
   "stock_query": "office worker laptop night",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro per il tuo lavoro. Guarda quanti ne arrivano.",
+      "voice": "L'azienda paga 1.000 euro per te. Quanti ne arrivano?",
       "screen": [
-        "1.000 € PER IL TUO LAVORO",
-        "QUANTI NE ARRIVANO?"
+        "L'AZIENDA PAGA 1.000 €",
+        "QUANTI TE NE ARRIVANO?"
       ]
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Il tuo stipendio vero non è quello che pensi.",
+      "voice": "All'azienda costi quasi il doppio di quello che prendi.",
       "screen": [
-        "IL TUO STIPENDIO VERO",
-        "NON È QUELLO CHE PENSI"
+        "ALL'AZIENDA COSTI QUASI",
+        "IL DOPPIO DI QUELLO CHE PRENDI"
       ]
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 euro che costi, quanti ne prendi?",
+      "voice": "Su 1.000 euro che costi all'azienda, quanti ne prendi?",
       "screen": [
         "COSTI 1.000 €",
         "QUANTI NE PRENDI?"
@@ -40,44 +40,46 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Questi 1.000 euro l'azienda li spende per te.",
+      "voice": "Di 1.000 euro che l'azienda paga, una parte va in tasse e una nella tua pensione.",
       "screen": [
-        "QUANTO COSTI ALL'AZIENDA"
+        "UNA PARTE VA IN TASSE",
+        "UNA NELLA TUA PENSIONE"
       ]
     },
     {
       "role": "drop",
-      "voice": "Prima di tutto, 241 di contributi.",
+      "voice": "L'azienda versa 241 euro di contributi.",
       "label": "CONTRIBUTI DELL'AZIENDA",
       "amount": -241
     },
     {
       "role": "note",
-      "voice": "Restano 759: è il famoso lordo.",
+      "voice": "Restano 759: il tuo stipendio lordo.",
       "screen": [
-        "759 € = IL TUO LORDO"
+        "759 €: IL TUO STIPENDIO LORDO"
       ]
     },
     {
       "role": "drop",
-      "voice": "Irpef e contributi tuoi: via 217.",
-      "label": "IRPEF E CONTRIBUTI TUOI",
+      "voice": "Poi tasse e contributi tuoi: altri 217.",
+      "label": "TASSE E CONTRIBUTI TUOI",
       "amount": -217
     }
   ],
   "payoff": {
-    "voice": "In tasca: 542. E non li hai ancora spesi.",
+    "voice": "In tasca ti arrivano 542 euro: poco più della metà.",
     "screen": [
       "IN TASCA: 542 €",
-      "E NON LI HAI ANCORA SPESI"
+      "POCO PIÙ DELLA METÀ"
     ]
   },
   "cta": {
-    "voice": "In cambio hai pensione e servizi. È giusto o è troppo?",
+    "voice": "Quasi metà va in tasse e pensione: per te è giusto, o è troppo? Scrivilo nei commenti.",
     "screen": [
-      "PENSIONE E SERVIZI:",
-      "GIUSTO O TROPPO?"
-    ]
+      "QUASI METÀ IN TASSE E PENSIONE:",
+      "È GIUSTO O È TROPPO?"
+    ],
+    "example": "Giusto… se poi la pensione arriva"
   },
   "loop": "Il contatore torna a 1.000 mentre parte di nuovo l'hook: il netto diventa il lordo del giro dopo.",
   "data": {
@@ -118,7 +120,8 @@
     ],
     "premises": [
       1000
-    ]
+    ],
+    "label": "ARRIVANO A TE"
   },
   "facts": [
     {
@@ -140,8 +143,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "COSA_MANCA",
-    "question": "È giusto o è troppo?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Quasi metà va in tasse e pensione: per te è giusto, o è troppo?",
     "pinned": "Nel conto manca una voce: l'IVA su quello che compri con quei 542. Secondo te quanto resta dopo?"
   },
   "share_trigger": {
@@ -184,9 +187,9 @@
     "Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico."
   ],
   "poll": {
-    "question": "Sai quanto costi all'azienda?",
-    "a": "SÌ",
-    "b": "NESSUNA IDEA"
+    "question": "Metà in tasse e pensione?",
+    "a": "GIUSTO",
+    "b": "TROPPO"
   },
   "replies": {
     "source": "OCSE, Taxing Wages 2026: lavoratore single, retribuzione media, cuneo al 45,8%. Con figli o bonus il conto cambia. La tua situazione qual è?",

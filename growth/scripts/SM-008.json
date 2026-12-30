@@ -5,7 +5,7 @@
   "title": "1.000 matricole: quante si laureano in tre anni",
   "status": "pronto",
   "language": "it",
-  "topic": "1.000 MATRICOLE",
+  "topic": "1.000 MATRICOLE: QUANTE SI LAUREANO IN TRE ANNI?",
   "clear": {
     "about": "matricol",
     "why": "lasciato"
@@ -43,16 +43,16 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Mille matricole: in sei anni 264 hanno lasciato.",
+      "voice": "Ogni puntino è una matricola. In sei anni, 264 hanno lasciato.",
       "screen": [
         "1 PUNTINO = 1 MATRICOLA",
-        "HANNO LASCIATO: 264"
+        "IN 6 ANNI HANNO LASCIATO IN 264"
       ],
       "remain": 736
     },
     {
       "role": "stage",
-      "voice": "Dopo sei anni, altre 109 sono ancora iscritte.",
+      "voice": "Altre 109 sono ancora iscritte.",
       "label": "LAUREATE IN 6 ANNI",
       "remain": 627
     },
@@ -72,17 +72,19 @@
     }
   ],
   "payoff": {
-    "voice": "Poco più di una su tre. Altre 265 ci hanno messo di più.",
+    "voice": "In tempo ce la fa poco più di una su tre. Andare fuori corso è normale.",
     "screen": [
-      "IN 3 ANNI: 1 SU 3",
-      "ALTRE 265: CI È VOLUTO DI PIÙ"
+      "IN TEMPO: POCO PIÙ DI 1 SU 3",
+      "FUORI CORSO È NORMALE"
     ]
   },
   "cta": {
-    "voice": "Tu sei in corso o fuori corso?",
+    "voice": "Laurearsi fuori corso: è colpa di chi studia, o dell'università? Scrivilo nei commenti.",
     "screen": [
-      "IN CORSO O FUORI CORSO?"
-    ]
+      "FUORI CORSO: COLPA DI CHI STUDIA",
+      "O DELL'UNIVERSITÀ?"
+    ],
+    "example": "Dell'università: esami tutti a giugno"
   },
   "loop": "Primo giorno, aula piena: i mille puntini si riaccendono.",
   "data": {
@@ -119,12 +121,6 @@
         "expr": "1000*0.362",
         "equals": 362,
         "tol": 0.5
-      },
-      {
-        "label": "laureate dopo il terzo anno",
-        "expr": "627-362",
-        "equals": 265,
-        "tol": 0.5
       }
     ],
     "premises": [
@@ -152,8 +148,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "AUTO_COLLOCAZIONE",
-    "question": "Tu sei in corso o fuori corso?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Laurearsi fuori corso: è colpa di chi studia, o dell'università?",
     "pinned": "«In tre anni» vuol dire entro la durata normale del corso. A te quanto ci è voluto, o quanto manca?"
   },
   "share_trigger": {
@@ -196,9 +192,9 @@
     "Non far sentire in colpa chi è fuori corso: il dato serve a togliere un peso."
   ],
   "poll": {
-    "question": "In corso?",
-    "a": "SÌ",
-    "b": "FUORI CORSO"
+    "question": "Fuori corso, colpa di chi?",
+    "a": "DI CHI STUDIA",
+    "b": "DELL'UNIVERSITÀ"
   },
   "replies": {
     "source": "ANVUR, Rapporto 2026: matricole 2018/19 delle triennali, seguite per sei anni. Tu quando hai cominciato?",
@@ -244,6 +240,13 @@
         "match": "in corso|in tempo|in (tre|3) anni",
         "say": [
           "Allora hai un trucco: che cosa diresti a chi comincia adesso?"
+        ]
+      },
+      {
+        "about": "colpa dell'università",
+        "match": "professor|\\bprof\\b|appell|colpa dell.universita|segreteria|programm",
+        "say": [
+          "Se potessi cambiare una cosa sola: gli appelli, i professori o i programmi?"
         ]
       }
     ],

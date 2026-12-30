@@ -5,7 +5,7 @@
   "title": "1.000 € di tredicesima: dove sono finiti",
   "status": "pronto",
   "language": "it",
-  "topic": "1.000 € DI TREDICESIMA",
+  "topic": "1.000 € DI TREDICESIMA: DOVE SONO FINITI?",
   "clear": {
     "about": "tredicesima",
     "why": "spese"
@@ -14,7 +14,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 380. Meno 302. Addio.",
+      "voice": "Tredicesima: meno 380 di casa. E poi?",
       "screen": [
         "LA TREDICESIMA",
         "SE NE VA COSÌ"
@@ -22,7 +22,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro di tredicesima. Guarda dove sono finiti.",
+      "voice": "1.000 euro di tredicesima. Dove sono finiti?",
       "screen": [
         "1.000 € DI TREDICESIMA",
         "DOVE SONO FINITI?"
@@ -40,9 +40,10 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Su 1.000 euro di tredicesima, a dicembre va così.",
+      "voice": "Su 1.000 euro di tredicesima, ecco le spese degli italiani a dicembre.",
       "screen": [
-        "OGNI 1.000 € DI TREDICESIMA"
+        "SU 1.000 € DI TREDICESIMA",
+        "ECCO LE SPESE DEGLI ITALIANI"
       ]
     },
     {
@@ -72,17 +73,19 @@
     }
   ],
   "payoff": {
-    "voice": "Restano 175 euro. I regali erano la voce più piccola.",
+    "voice": "Restano 175 euro. I regali erano la spesa più piccola.",
     "screen": [
       "RESTANO 175 €",
-      "I REGALI: LA VOCE PIÙ PICCOLA"
+      "I REGALI: LA SPESA PIÙ PICCOLA"
     ]
   },
   "cta": {
-    "voice": "La tua è ancora lì o è già finita?",
+    "voice": "La tua tredicesima l'hai spesa, o l'hai messa da parte? Scrivilo nei commenti.",
     "screen": [
-      "ANCORA LÌ O GIÀ FINITA?"
-    ]
+      "LA TUA TREDICESIMA:",
+      "SPESA O MESSA DA PARTE?"
+    ],
+    "example": "Spesa il giorno dopo. Grazie, caldaia"
   },
   "loop": "Arriva un'altra tredicesima: il contatore risale a 1.000 e dicembre ricomincia.",
   "data": {
@@ -117,7 +120,8 @@
     ],
     "premises": [
       1000
-    ]
+    ],
+    "label": "NE RESTANO"
   },
   "facts": [
     {
@@ -141,7 +145,7 @@
   ],
   "comment_trigger": {
     "pattern": "CONFESSIONE",
-    "question": "La tua è ancora lì o è già finita?",
+    "question": "La tua tredicesima l'hai spesa, o l'hai messa da parte?",
     "pinned": "Qual è la voce che si è mangiata la tua: casa, rate o regali?"
   },
   "share_trigger": {
@@ -183,8 +187,8 @@
   "risk_flags": [],
   "poll": {
     "question": "La tredicesima?",
-    "a": "FINITA",
-    "b": "NE HO ANCORA"
+    "a": "SPESA",
+    "b": "MESSA DA PARTE"
   },
   "replies": {
     "source": "Confesercenti, stima di dicembre 2026: 54,6 miliardi di tredicesime, qui riportati a 1.000 euro. Il tuo conto assomiglia a questo?",

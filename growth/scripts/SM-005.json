@@ -5,19 +5,19 @@
   "title": "1.000 € di benzina: quanti sono tasse",
   "status": "pronto",
   "language": "it",
-  "topic": "EURO DI BENZINA",
+  "topic": "SU 1.000 € DI BENZINA, QUANTI SONO TASSE?",
   "clear": {
-    "about": "pompa",
-    "why": "accise"
+    "about": "benzina",
+    "why": "tasse"
   },
   "stock_query": "gas station fuel pump night",
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro di benzina. Adesso spengo le tasse.",
+      "voice": "1.000 euro di benzina: guarda quanti sono tasse.",
       "screen": [
         "1.000 € DI BENZINA",
-        "SPENGO LE TASSE"
+        "GUARDA QUANTI SONO TASSE"
       ]
     },
     "B": {
@@ -40,21 +40,22 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un euro che lasci alla pompa.",
+      "voice": "Ogni puntino è un euro che lasci alla pompa. Se va in tasse, si spegne.",
       "screen": [
-        "OGNI PUNTINO È 1 €"
+        "1 PUNTINO = 1 € DI BENZINA",
+        "SE VA IN TASSE, SI SPEGNE"
       ],
       "remain": 1000
     },
     {
       "role": "stage",
-      "voice": "Via le accise: 360 euro spenti.",
+      "voice": "Le accise, la tassa sui carburanti: 360.",
       "label": "SENZA LE ACCISE",
       "remain": 640
     },
     {
       "role": "stage",
-      "voice": "Via l'Iva: altri 180.",
+      "voice": "Poi l'Iva: altri 180.",
       "label": "SENZA L'IVA",
       "remain": 460
     },
@@ -69,18 +70,19 @@
     }
   ],
   "payoff": {
-    "voice": "Restano 460: petrolio, raffineria, trasporto e benzinaio.",
+    "voice": "Più di metà sono tasse. La benzina vera vale 460 euro.",
     "screen": [
-      "460 € DI BENZINA",
-      "540 € DI TASSE"
+      "540 € SONO TASSE",
+      "460 € DI BENZINA VERA"
     ]
   },
   "cta": {
-    "voice": "Via le accise: e quei soldi chi ce li mette?",
+    "voice": "Tu taglieresti le tasse sulla benzina, anche con meno servizi? Scrivilo nei commenti.",
     "screen": [
-      "VIA LE ACCISE?",
-      "E CHI PAGA AL POSTO LORO?"
-    ]
+      "MENO TASSE SULLA BENZINA",
+      "E MENO SERVIZI: SÌ O NO?"
+    ],
+    "example": "Sì, ma prima ditemi quali servizi"
   },
   "loop": "Nuovo pieno: i 1.000 euro si riaccendono.",
   "data": {
@@ -142,8 +144,8 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Via le accise: e quei soldi chi ce li mette?",
-    "pinned": "Se decidessi tu: accise più basse e meno servizi, o così come sono?"
+    "question": "Tu taglieresti le tasse sulla benzina, anche con meno servizi?",
+    "pinned": "Le accise pagano una parte della spesa pubblica. Se decidessi tu, quale taglio accetteresti per averle più basse?"
   },
   "share_trigger": {
     "send_to": "chi si lamenta a ogni pieno",
@@ -185,9 +187,9 @@
     "Le accise finanziano spesa pubblica: la domanda deve restare aperta."
   ],
   "poll": {
-    "question": "Un litro di benzina: più di metà è tasse?",
-    "a": "SÌ",
-    "b": "NO"
+    "question": "Meno accise, meno servizi?",
+    "a": "TAGLIO",
+    "b": "LASCIO COSÌ"
   },
   "replies": {
     "source": "MASE, prezzi medi della settimana 13-19 dicembre 2026: 1.867,71 € ogni 1.000 litri, di cui 672,90 di accisa e 336,80 di Iva. Tu dove fai il pieno?",

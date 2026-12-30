@@ -5,16 +5,16 @@
   "title": "Il divano a tasso zero: quanto lo paghi",
   "status": "pronto",
   "language": "it",
-  "topic": "TASSO ZERO, 12 RATE",
+  "topic": "DIVANO A TASSO ZERO: PERCHÉ PAGHI DI PIÙ?",
   "clear": {
     "about": "divano",
-    "why": "incasso"
+    "why": "spese"
   },
   "stock_query": "sofa living room furniture store",
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 48, meno 16. A tasso zero.",
+      "voice": "Compri a tasso zero? 48 euro sono di spese.",
       "screen": [
         "DIVANO A TASSO ZERO",
         "IN 12 RATE"
@@ -22,7 +22,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "Tasso zero. Ma paghi 67 euro in più.",
+      "voice": "Divano a tasso zero. Ma paghi 67 euro in più.",
       "screen": [
         "DIVANO A TASSO ZERO",
         "MA PAGHI 67 € IN PIÙ"
@@ -40,24 +40,17 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Un divano a rate: 2.567 euro.",
+      "voice": "Il divano costa 2.500 euro, ma a rate ne paghi di più: sono le spese.",
       "screen": [
-        "12 RATE, INTERESSI ZERO",
-        "IN TUTTO: 2.567 €"
+        "PREZZO: 2.500 €. A RATE: 2.567 €",
+        "SONO LE SPESE"
       ]
     },
     {
       "role": "drop",
-      "voice": "Incasso delle rate: 48.",
-      "label": "INCASSO: 4 € A RATA",
+      "voice": "Quattro euro a rata: 48.",
+      "label": "INCASSO DI 12 RATE",
       "amount": -48
-    },
-    {
-      "role": "note",
-      "voice": "Il tasso è zero. Le spese no.",
-      "screen": [
-        "IL TASSO È ZERO. LE SPESE NO"
-      ]
     },
     {
       "role": "drop",
@@ -67,24 +60,25 @@
     },
     {
       "role": "drop",
-      "voice": "E tre di comunicazioni.",
+      "voice": "Comunicazioni: 3.",
       "label": "COMUNICAZIONI",
       "amount": -3
     }
   ],
   "payoff": {
-    "voice": "Costava 2.500. Con le spese, il tasso vero è il 5%.",
+    "voice": "Il tasso è zero, ma le spese no. Il tasso vero è il 5 per cento.",
     "screen": [
-      "IL DIVANO COSTAVA 2.500 €",
+      "IL TASSO È ZERO, LE SPESE NO",
       "TASSO VERO (TAEG): 5%"
     ]
   },
   "cta": {
-    "voice": "Tu il tasso vero lo leggi, prima di firmare?",
+    "voice": "Un divano lo compri a rate, o aspetti di avere i soldi? Scrivilo nei commenti.",
     "screen": [
-      "IL TASSO VERO (TAEG)",
-      "LO LEGGI PRIMA DI FIRMARE?"
-    ]
+      "UN DIVANO NUOVO: A RATE",
+      "O ASPETTI DI AVERE I SOLDI?"
+    ],
+    "example": "Aspetto. Intanto mi siedo per terra"
   },
   "loop": "Nuovo cartello in vetrina, stesso zero gigante: si ricomincia.",
   "data": {
@@ -120,7 +114,8 @@
     "premises": [
       16,
       2500
-    ]
+    ],
+    "label": "TOGLIENDO LE SPESE"
   },
   "facts": [
     {
@@ -134,8 +129,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "CONFESSIONE",
-    "question": "Leggi mai il TAEG prima di firmare?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Un divano lo compri a rate, o aspetti di avere i soldi?",
     "pinned": "Il tasso zero vero esiste: TAN e TAEG tutti e due a zero. Qual è l'ultima cosa che hai preso a rate?"
   },
   "share_trigger": {
@@ -178,9 +173,9 @@
     "Non nominare il marchio dell'offerta a schermo né nelle didascalie."
   ],
   "poll": {
-    "question": "Rate o contanti?",
-    "a": "RATE",
-    "b": "CONTANTI"
+    "question": "Un divano nuovo?",
+    "a": "A RATE",
+    "b": "ASPETTO"
   },
   "replies": {
     "source": "Esempio con le condizioni di un'offerta reale del 2026: TAN zero, 4 euro d'incasso a rata, 16 di bollo, TAEG intorno al 5%. Nel tuo contratto che TAEG c'è?",

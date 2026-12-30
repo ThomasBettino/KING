@@ -5,10 +5,10 @@
   "title": "1.000 pensionati: quanti sotto i 1.000 euro",
   "status": "pronto",
   "language": "it",
-  "topic": "PENSIONATI SOTTO I 1.000 €",
+  "topic": "1.000 PENSIONATI: QUANTI PRENDONO MENO DI 1.000 €?",
   "clear": {
     "about": "pensionat",
-    "why": "sopra"
+    "why": "supera"
   },
   "stock_query": "senior couple park bench",
   "hooks": {
@@ -19,7 +19,7 @@
         "«METÀ SOTTO I 1.000 €»",
         "NON È COSÌ"
       ],
-      "remain": 971
+      "remain": 450
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
@@ -28,7 +28,7 @@
         "1.000 PENSIONATI",
         "QUANTI SOTTO I 1.000 €?"
       ],
-      "remain": 971
+      "remain": 450
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
@@ -37,45 +37,31 @@
         "PENSIONE SOTTO I 1.000 €",
         "1 SU 2 O 1 SU 4?"
       ],
-      "remain": 971
+      "remain": 450
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Su 1.000 pensionati, via i 29 sopra i 5.000 euro.",
+      "voice": "Ogni puntino è un pensionato. Spengo chi supera i 1.500 euro: 550.",
       "screen": [
         "1 PUNTINO = 1 PENSIONATO",
-        "VIA 29: OLTRE 5.000 €"
-      ],
-      "remain": 971
-    },
-    {
-      "role": "stage",
-      "voice": "Altri 521 stanno sopra i 1.500.",
-      "label": "SOTTO I 1.500 €",
-      "remain": 450
-    },
-    {
-      "role": "note",
-      "voice": "Scegline uno. È ancora acceso?",
-      "screen": [
-        "SCEGLINE UNO: È ACCESO?"
+        "SPENGO CHI SUPERA I 1.500 €: 550"
       ],
       "remain": 450
     },
     {
       "role": "stage",
-      "voice": "Altri 175 passano i 1.000.",
+      "voice": "Altri 175 superano i 1.000.",
       "label": "SOTTO I 1.000 €",
       "remain": 275
     },
     {
       "role": "note",
-      "voice": "La metà sono gli assegni. Ma uno su tre ne prende più di uno.",
+      "voice": "Un assegno su due è più basso, ma c'è chi ne prende due.",
       "screen": [
-        "SOTTO I 1.000 €: METÀ DEGLI ASSEGNI",
-        "MA 1 SU 3 NE PRENDE PIÙ DI UNO"
+        "PIÙ BASSO 1 ASSEGNO SU 2",
+        "MA C'È CHI NE PRENDE DUE"
       ],
       "remain": 275
     }
@@ -88,10 +74,12 @@
     ]
   },
   "cta": {
-    "voice": "Tu ci conti sulla pensione?",
+    "voice": "Tu alla pensione ci credi, o ti metti i soldi da parte? Scrivilo nei commenti.",
     "screen": [
-      "TU CI CONTI SULLA PENSIONE?"
-    ]
+      "ALLA PENSIONE CI CREDI",
+      "O TI METTI I SOLDI DA PARTE?"
+    ],
+    "example": "Metto da parte. Non si sa mai"
   },
   "loop": "I puntini si riaccendono tutti: altri mille pensionati, stessa domanda.",
   "data": {
@@ -99,12 +87,6 @@
     "end": 275,
     "direction": "down",
     "checks": [
-      {
-        "label": "da 5.000 € in su",
-        "expr": "477654/16405073*1000",
-        "equals": 29,
-        "tol": 0.5
-      },
       {
         "label": "fra 1.000 e 1.500 €",
         "expr": "2871778/16405073*1000",
@@ -118,15 +100,21 @@
         "tol": 0.5
       },
       {
-        "label": "fra 1.500 e 5.000 €",
-        "expr": "1000-29-175-275",
-        "equals": 521,
-        "tol": 0.5
-      },
-      {
         "label": "sotto i 1.500 €",
         "expr": "175+275",
         "equals": 450,
+        "tol": 0.5
+      },
+      {
+        "label": "sopra i 1.500 €",
+        "expr": "1000-450",
+        "equals": 550,
+        "tol": 0.5
+      },
+      {
+        "label": "da 5.000 € in su",
+        "expr": "477654/16405073*1000",
+        "equals": 29,
         "tol": 0.5
       }
     ],
@@ -167,7 +155,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Tu ci conti sulla pensione?",
+    "question": "Tu alla pensione ci credi, o ti metti i soldi da parte?",
     "pinned": "Sono importi lordi e contano tutti gli assegni di una persona. Chi non è ancora in pensione: quanto pensi di prendere?"
   },
   "share_trigger": {
@@ -211,8 +199,8 @@
   ],
   "poll": {
     "question": "La pensione?",
-    "a": "CI SARÀ",
-    "b": "NON LA VEDO"
+    "a": "CI CREDO",
+    "b": "METTO DA PARTE"
   },
   "replies": {
     "source": "INPS, dati 2025: il 27,5% dei pensionati sta sotto i 1.000 euro lordi al mese, contando tutti i suoi assegni. Te ne aspettavi di più?",

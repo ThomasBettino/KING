@@ -5,8 +5,8 @@
   "hook": "A",
   "format": "QR",
   "niche": "soldi_lavoro",
-  "created_at": "2026-12-30T13:46:46+01:00",
-  "script_hash": "c87c234732d0d3ef",
+  "created_at": "2026-12-30T14:15:11+01:00",
+  "script_hash": "cc23d61ac6568cf5",
   "publishable": true,
   "blockers": [],
   "ai_generated": true,
@@ -30,10 +30,10 @@
     "file": "captions.srt"
   },
   "stock": null,
-  "longest_shot_s": 3.58,
-  "silence_removed_s": 2.69,
+  "longest_shot_s": 3.46,
+  "silence_removed_s": 1.5,
   "loudness": {
-    "lufs": -14.1,
+    "lufs": -14.0,
     "true_peak_db": -1.5
   },
   "file": {
@@ -43,11 +43,11 @@
     "video_codec": "h264",
     "pixel_format": "yuv420p",
     "audio_codec": "aac",
-    "duration_s": 35.57,
-    "size_bytes": 11925310,
+    "duration_s": 30.01,
+    "size_bytes": 10575470,
     "longest_freeze_s": 0.0,
     "longest_silence_s": 0.0,
-    "sha256": "edc1a1d308b56fb778f92f192a46253353324c329aa24b5505383337117ec7b5",
+    "sha256": "dd8460a8397f6caa13dd2ac10ca67156fe34f2d735575e9fe2e06c08fc5aff6e",
     "ok": true,
     "errors": [],
     "warnings": []
@@ -56,7 +56,7 @@
     {
       "role": "hook",
       "start": 0.0,
-      "end": 3.84,
+      "end": 4.15,
       "voice": "10.000 euro fermi sul conto? Ogni anno valgono meno.",
       "words": [
         {
@@ -82,435 +82,322 @@
         {
           "text": "conto?",
           "start": 1.5,
-          "end": 2.23
+          "end": 2.28
         },
         {
           "text": "Ogni",
-          "start": 2.23,
-          "end": 2.6
+          "start": 2.28,
+          "end": 2.61
         },
         {
           "text": "anno",
-          "start": 2.6,
-          "end": 2.87
+          "start": 2.61,
+          "end": 2.88
         },
         {
           "text": "valgono",
-          "start": 2.87,
-          "end": 3.3
+          "start": 2.88,
+          "end": 3.32
         },
         {
           "text": "meno.",
-          "start": 3.3,
-          "end": 3.68
+          "start": 3.32,
+          "end": 3.97
         }
       ]
     },
     {
       "role": "setup",
-      "start": 3.84,
-      "end": 9.48,
-      "voice": "Sul conto il saldo resta uguale, ma i prezzi salgono. Ecco quanto perdi, e che cosa fare.",
+      "start": 4.15,
+      "end": 10.1,
+      "voice": "Nel 2021 hai 10.000 euro sul conto. Poi i prezzi salgono: è l'inflazione.",
       "words": [
         {
-          "text": "Sul",
-          "start": 3.87,
-          "end": 4.15
+          "text": "Nel",
+          "start": 4.18,
+          "end": 4.43
         },
         {
-          "text": "conto",
-          "start": 4.16,
-          "end": 4.5
+          "text": "2021",
+          "start": 4.43,
+          "end": 5.39
         },
         {
-          "text": "il",
-          "start": 4.5,
-          "end": 4.62
+          "text": "hai",
+          "start": 5.39,
+          "end": 5.65
         },
         {
-          "text": "saldo",
-          "start": 4.62,
-          "end": 4.91
+          "text": "10.000",
+          "start": 5.65,
+          "end": 6.29
         },
         {
-          "text": "resta",
-          "start": 4.91,
-          "end": 5.19
+          "text": "euro",
+          "start": 6.29,
+          "end": 6.57
         },
         {
-          "text": "uguale,",
-          "start": 5.19,
-          "end": 5.77
+          "text": "sul",
+          "start": 6.57,
+          "end": 6.79
         },
         {
-          "text": "ma",
-          "start": 5.77,
-          "end": 5.9
+          "text": "conto.",
+          "start": 6.79,
+          "end": 7.5
+        },
+        {
+          "text": "Poi",
+          "start": 7.5,
+          "end": 7.76
         },
         {
           "text": "i",
-          "start": 5.9,
-          "end": 5.97
+          "start": 7.76,
+          "end": 7.85
         },
         {
           "text": "prezzi",
-          "start": 5.97,
-          "end": 6.34
+          "start": 7.85,
+          "end": 8.21
         },
         {
-          "text": "salgono.",
-          "start": 6.34,
-          "end": 7.11
+          "text": "salgono:",
+          "start": 8.21,
+          "end": 8.93
         },
         {
-          "text": "Ecco",
-          "start": 7.11,
-          "end": 7.46
+          "text": "è",
+          "start": 8.93,
+          "end": 9.05
         },
         {
-          "text": "quanto",
-          "start": 7.46,
-          "end": 7.81
-        },
-        {
-          "text": "perdi,",
-          "start": 7.81,
-          "end": 8.39
-        },
-        {
-          "text": "e",
-          "start": 8.39,
-          "end": 8.5
-        },
-        {
-          "text": "che",
-          "start": 8.5,
-          "end": 8.66
-        },
-        {
-          "text": "cosa",
-          "start": 8.66,
-          "end": 8.96
-        },
-        {
-          "text": "fare.",
-          "start": 8.96,
-          "end": 9.32
+          "text": "l'inflazione.",
+          "start": 9.06,
+          "end": 9.94
         }
       ]
     },
     {
       "role": "drop",
-      "start": 9.48,
-      "end": 13.06,
+      "start": 10.1,
+      "end": 13.9,
       "voice": "In due anni perdi 1.294 euro.",
       "words": [
         {
           "text": "In",
-          "start": 9.5,
-          "end": 9.72
+          "start": 10.12,
+          "end": 10.35
         },
         {
           "text": "due",
-          "start": 9.72,
-          "end": 9.99
+          "start": 10.35,
+          "end": 10.62
         },
         {
           "text": "anni",
-          "start": 9.99,
-          "end": 10.29
+          "start": 10.62,
+          "end": 11.03
         },
         {
           "text": "perdi",
-          "start": 10.29,
-          "end": 10.64
+          "start": 11.03,
+          "end": 11.48
         },
         {
           "text": "1.294",
-          "start": 10.64,
-          "end": 12.25
+          "start": 11.48,
+          "end": 13.11
         },
         {
           "text": "euro.",
-          "start": 12.25,
-          "end": 12.9
+          "start": 13.11,
+          "end": 13.74
         }
       ]
     },
     {
       "role": "drop",
-      "start": 13.06,
-      "end": 16.69,
+      "start": 13.9,
+      "end": 17.53,
       "voice": "Dal 2023 a oggi, altri 641.",
       "words": [
         {
           "text": "Dal",
-          "start": 13.09,
-          "end": 13.36
+          "start": 13.93,
+          "end": 14.2
         },
         {
           "text": "2023",
-          "start": 13.36,
-          "end": 14.22
+          "start": 14.2,
+          "end": 15.06
         },
         {
           "text": "a",
-          "start": 14.22,
-          "end": 14.28
+          "start": 15.06,
+          "end": 15.12
         },
         {
           "text": "oggi,",
-          "start": 14.28,
-          "end": 14.85
+          "start": 15.12,
+          "end": 15.69
         },
         {
           "text": "altri",
-          "start": 14.85,
-          "end": 15.26
+          "start": 15.69,
+          "end": 16.1
         },
         {
           "text": "641.",
-          "start": 15.26,
-          "end": 16.53
+          "start": 16.1,
+          "end": 17.37
         }
       ]
     },
     {
       "role": "payoff",
-      "start": 16.69,
-      "end": 22.4,
+      "start": 17.53,
+      "end": 23.1,
       "voice": "In banca leggi ancora 10.000 euro. Ma oggi valgono 8.065.",
       "words": [
         {
           "text": "In",
-          "start": 16.71,
-          "end": 16.92
+          "start": 17.55,
+          "end": 17.77
         },
         {
           "text": "banca",
-          "start": 16.92,
-          "end": 17.27
+          "start": 17.77,
+          "end": 18.12
         },
         {
           "text": "leggi",
-          "start": 17.28,
-          "end": 17.54
+          "start": 18.13,
+          "end": 18.39
         },
         {
           "text": "ancora",
-          "start": 17.54,
-          "end": 17.94
+          "start": 18.39,
+          "end": 18.79
         },
         {
           "text": "10.000",
-          "start": 17.94,
-          "end": 18.53
+          "start": 18.79,
+          "end": 19.39
         },
         {
           "text": "euro.",
-          "start": 18.53,
-          "end": 19.16
+          "start": 19.39,
+          "end": 20.02
         },
         {
           "text": "Ma",
-          "start": 19.16,
-          "end": 19.36
+          "start": 20.02,
+          "end": 20.2
         },
         {
           "text": "oggi",
-          "start": 19.36,
-          "end": 19.64
+          "start": 20.2,
+          "end": 20.48
         },
         {
           "text": "valgono",
-          "start": 19.64,
-          "end": 20.17
+          "start": 20.48,
+          "end": 20.97
         },
         {
           "text": "8.065.",
-          "start": 20.17,
-          "end": 21.79
-        }
-      ]
-    },
-    {
-      "role": "todo",
-      "start": 22.4,
-      "end": 31.56,
-      "voice": "Cerca online il foglio informativo del tuo conto: la riga «tasso creditore» è quanto ti dà la banca. Se è zero, chiedi di meglio.",
-      "words": [
-        {
-          "text": "Cerca",
-          "start": 22.42,
-          "end": 22.86
-        },
-        {
-          "text": "online",
-          "start": 22.86,
-          "end": 23.33
-        },
-        {
-          "text": "il",
-          "start": 23.33,
-          "end": 23.47
-        },
-        {
-          "text": "foglio",
-          "start": 23.47,
-          "end": 23.77
-        },
-        {
-          "text": "informativo",
-          "start": 23.77,
-          "end": 24.48
-        },
-        {
-          "text": "del",
-          "start": 24.48,
-          "end": 24.66
-        },
-        {
-          "text": "tuo",
-          "start": 24.66,
-          "end": 24.83
-        },
-        {
-          "text": "conto:",
-          "start": 24.83,
-          "end": 25.55
-        },
-        {
-          "text": "la",
-          "start": 25.55,
-          "end": 25.72
-        },
-        {
-          "text": "riga",
-          "start": 25.72,
-          "end": 26.09
-        },
-        {
-          "text": "«tasso",
-          "start": 26.09,
-          "end": 26.55
-        },
-        {
-          "text": "creditore»",
-          "start": 26.55,
-          "end": 27.31
-        },
-        {
-          "text": "è",
-          "start": 27.31,
-          "end": 27.53
-        },
-        {
-          "text": "quanto",
-          "start": 27.53,
-          "end": 27.89
-        },
-        {
-          "text": "ti",
-          "start": 27.89,
-          "end": 28.02
-        },
-        {
-          "text": "dà",
-          "start": 28.02,
-          "end": 28.15
-        },
-        {
-          "text": "la",
-          "start": 28.15,
-          "end": 28.26
-        },
-        {
-          "text": "banca.",
-          "start": 28.26,
-          "end": 29.0
-        },
-        {
-          "text": "Se",
-          "start": 29.0,
-          "end": 29.22
-        },
-        {
-          "text": "è",
-          "start": 29.22,
-          "end": 29.36
-        },
-        {
-          "text": "zero,",
-          "start": 29.36,
-          "end": 29.89
-        },
-        {
-          "text": "chiedi",
-          "start": 29.89,
-          "end": 30.24
-        },
-        {
-          "text": "di",
-          "start": 30.24,
-          "end": 30.36
-        },
-        {
-          "text": "meglio.",
-          "start": 30.36,
-          "end": 30.8
+          "start": 20.97,
+          "end": 22.49
         }
       ]
     },
     {
       "role": "cta",
-      "start": 31.56,
-      "end": 35.56,
-      "voice": "Quanto ti dà la tua banca? Scrivilo nei commenti.",
+      "start": 23.1,
+      "end": 30.01,
+      "voice": "Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione? Scrivilo nei commenti.",
       "words": [
         {
-          "text": "Quanto",
-          "start": 31.58,
-          "end": 31.95
+          "text": "Che",
+          "start": 23.12,
+          "end": 23.34
         },
         {
-          "text": "ti",
-          "start": 31.95,
-          "end": 32.1
+          "text": "cosa",
+          "start": 23.34,
+          "end": 23.64
         },
         {
-          "text": "dà",
-          "start": 32.1,
-          "end": 32.26
+          "text": "paghi",
+          "start": 23.64,
+          "end": 23.97
         },
         {
-          "text": "la",
-          "start": 32.26,
-          "end": 32.37
+          "text": "il",
+          "start": 23.97,
+          "end": 24.1
         },
         {
-          "text": "tua",
-          "start": 32.37,
-          "end": 32.56
+          "text": "doppio",
+          "start": 24.1,
+          "end": 24.46
         },
         {
-          "text": "banca?",
-          "start": 32.56,
-          "end": 33.27
+          "text": "rispetto",
+          "start": 24.46,
+          "end": 24.93
+        },
+        {
+          "text": "a",
+          "start": 24.93,
+          "end": 25.0
+        },
+        {
+          "text": "sei",
+          "start": 25.0,
+          "end": 25.19
+        },
+        {
+          "text": "anni",
+          "start": 25.19,
+          "end": 25.41
+        },
+        {
+          "text": "fa,",
+          "start": 25.41,
+          "end": 25.72
+        },
+        {
+          "text": "per",
+          "start": 25.72,
+          "end": 25.97
+        },
+        {
+          "text": "colpa",
+          "start": 25.97,
+          "end": 26.3
+        },
+        {
+          "text": "dell'inflazione?",
+          "start": 26.3,
+          "end": 27.62
         },
         {
           "text": "Scrivilo",
-          "start": 33.27,
-          "end": 33.81
+          "start": 27.62,
+          "end": 28.18
         },
         {
           "text": "nei",
-          "start": 33.81,
-          "end": 33.95
+          "start": 28.18,
+          "end": 28.33
         },
         {
           "text": "commenti.",
-          "start": 33.95,
-          "end": 34.65
+          "start": 28.34,
+          "end": 29.1
         }
       ]
     }
@@ -519,7 +406,7 @@
   "test": null,
   "platforms": {
     "tiktok": {
-      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021, e dove guardare quanto ti dà la tua banca.",
+      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi.",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -528,7 +415,7 @@
       ]
     },
     "instagram": {
-      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCome controllare il tuo conto: cerca online il suo foglio informativo e guarda la riga «tasso creditore». È quello che la banca ti dà ogni anno.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nIl tuo quanto dà?",
+      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nChe cosa paghi il doppio rispetto a sei anni fa?",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -538,7 +425,7 @@
     },
     "youtube": {
       "title": "10.000 € fermi sul conto dal 2021: quanto valgono oggi?",
-      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026, e come controllare il tuo: nel foglio informativo del conto, alla riga «tasso creditore». Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
+      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026. Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
       "tags": [
         "inflazione",
         "conto corrente",

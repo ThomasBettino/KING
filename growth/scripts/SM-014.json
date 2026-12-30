@@ -5,9 +5,9 @@
   "title": "1.000 giorni tuoi: quanti li passi online",
   "status": "pronto",
   "language": "it",
-  "topic": "1.000 GIORNI TUOI",
+  "topic": "SU 1.000 GIORNI TUOI, QUANTI LI PASSI ONLINE?",
   "clear": {
-    "about": "giorno",
+    "about": "giorn",
     "why": "dormi"
   },
   "stock_query": "person scrolling phone sofa",
@@ -30,26 +30,26 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 giorni ne passi online 50 o più di 100?",
+      "voice": "Su 1.000 giorni, online ne passi più o meno di 100?",
       "screen": [
         "SU 1.000 GIORNI, ONLINE",
-        "50 O PIÙ DI 100?"
+        "PIÙ O MENO DI 100?"
       ]
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un giorno dei tuoi. Scegline uno.",
+      "voice": "Ogni puntino è un giorno dei tuoi. Adesso spengo quelli in cui dormi e lavori.",
       "screen": [
         "1 PUNTINO = 1 GIORNO TUO",
-        "SCEGLINE UNO"
+        "SPENGO SONNO E LAVORO"
       ],
       "remain": 1000
     },
     {
       "role": "stage",
-      "voice": "Via quelli in cui dormi: 333.",
+      "voice": "Via il sonno: 333.",
       "label": "SENZA IL SONNO: 8 ORE",
       "remain": 667
     },
@@ -69,23 +69,25 @@
     },
     {
       "role": "stage",
-      "voice": "Adesso togli quelli online: 115.",
+      "voice": "Adesso spengo quelli online: 115.",
       "label": "SENZA 2 ORE E 46 ONLINE",
       "remain": 314
     }
   ],
   "payoff": {
-    "voice": "Più di un giorno libero su quattro lo passi così. Per tutto il resto: 314.",
+    "voice": "Di ogni quattro giorni liberi, più di uno lo passi online.",
     "screen": [
-      "ONLINE: PIÙ DI 1 GIORNO LIBERO SU 4",
-      "PER TUTTO IL RESTO: 314"
+      "OGNI 4 GIORNI LIBERI",
+      "PIÙ DI 1 È ONLINE"
     ]
   },
   "cta": {
-    "voice": "Quante ore ti segna il telefono?",
+    "voice": "Il telefono ti rilassa, o ti ruba il tempo? Scrivilo nei commenti.",
     "screen": [
-      "QUANTE ORE TI SEGNA IL TELEFONO?"
-    ]
+      "IL TELEFONO TI RILASSA",
+      "O TI RUBA IL TEMPO?"
+    ],
+    "example": "Mi ruba il tempo. Infatti sono qui"
   },
   "loop": "I mille giorni si riaccendono: da oggi, altri mille.",
   "data": {
@@ -139,7 +141,6 @@
     "premises": [
       1000,
       40,
-      50,
       100
     ]
   },
@@ -155,8 +156,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "AUTO_COLLOCAZIONE",
-    "question": "Quante ore ti segna il telefono?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Il telefono ti rilassa, o ti ruba il tempo?",
     "pinned": "Dentro c'è anche chi è online per lavoro. Impostazioni, tempo di utilizzo: a te che numero esce?"
   },
   "share_trigger": {
@@ -175,7 +176,7 @@
       ]
     },
     "instagram": {
-      "caption": "Conta i puntini accesi: sono i giorni che ti restano davvero.\n\nMedia di chi va online in Italia: 2 ore e 46 minuti al giorno (Audicom, giugno 2026).\nSonno 8 ore, lavoro 40 ore a settimana: sono un esempio, metti i tuoi.",
+      "caption": "I puntini accesi alla fine sono i giorni che ti restano davvero.\n\nMedia di chi va online in Italia: 2 ore e 46 minuti al giorno (Audicom, giugno 2026).\nSonno 8 ore, lavoro 40 ore a settimana: sono un esempio.",
       "hashtags": [
         "#telefono",
         "#tempolibero",
@@ -199,9 +200,9 @@
     "Nessun tono da predica: chi guarda è online anche adesso."
   ],
   "poll": {
-    "question": "Al giorno?",
-    "a": "SOTTO 3 ORE",
-    "b": "SOPRA 3 ORE"
+    "question": "Il telefono?",
+    "a": "MI RILASSA",
+    "b": "MI RUBA TEMPO"
   },
   "replies": {
     "source": "Audicom, giugno 2026: 2 ore e 46 minuti al giorno in media per chi si collega, fra telefono e computer. Il tuo quanto segna?",

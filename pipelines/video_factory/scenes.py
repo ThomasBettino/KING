@@ -3,8 +3,8 @@
 Tutto ciò che si legge sta in SAFE, il rettangolo che nessuna delle tre app copre con i suoi comandi
 (growth/library/presets.json). Dall'alto: avanzamento, la domanda del video, STAGE per titoli e grafica, sottotitoli, fonte.
 
-Chi guarda deve sapere in ogni momento di che cosa si parla, che cosa fare e come: la domanda resta in alto dalla seconda
-frase in poi, la parte «todo» è una scheda con i passi numerati, la domanda finale mostra un commento d'esempio.
+Chi guarda deve sapere in ogni momento di che cosa si parla e, alla fine, che cosa rispondere: la domanda del video resta in alto
+dalla seconda frase in poi. Nel finale i dilemmi rimettono di fronte le due posizioni, gli altri mostrano un commento d'esempio.
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ ACCENT = color("accent")  # ciò che resta acceso, parola in corso, avanzamento
 LOSS = color("loss")  # solo per ciò che si perde, sempre con il segno meno
 SIDE = {"a": color("side_a"), "b": color("side_b")}  # coppie verificate per i daltonici
 NOTE = SIDE["a"]  # banconota che resta; quella persa è LOSS
-BLACK, GREY, WAITING = (11, 11, 11), (112, 116, 126), (172, 175, 184)  # sui fondi chiari: testo, didascalie, passi non ancora detti
+BLACK, GREY = (11, 11, 11), (112, 116, 126)  # sui fondi chiari: testo, didascalie
 GLOWS = (((26, 40, 74), (40, 26, 20)), ((52, 24, 62), (14, 38, 52)), ((12, 50, 56), (48, 26, 40)), ((56, 32, 18), (22, 30, 66)))
 
 FONT_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
@@ -270,8 +270,8 @@ class Scene:
         return ImageDraw.Draw(img)
 
     def _header(self, draw, role: str = "hook", since: float = 1.0) -> None:
-        """Sull'apertura il nome della serie: il tema è già scritto in grande. Poi la domanda del video, che resta lì fino alla risposta
-        e al «fai così». Alla fine un fumetto: adesso parla chi guarda."""
+        """Sull'apertura il nome della serie: il tema è già scritto in grande. Poi la domanda del video, che resta lì fino alla risposta.
+        Alla fine un fumetto: adesso parla chi guarda."""
         if role in ("hook", "cta"):
             name, ft = "TOCCA A TE" if role == "cta" else c.FORMATS[self.format].upper(), font("bold", 32)
             w = ft.getlength(name) + 36
@@ -356,13 +356,8 @@ class Scene:
     def frame(self, t: float) -> Image.Image:
         img, b, ending = self._base(t), self.beat(t), t >= self.total - LOOP_S
         draw = self.pen(img)
-        if b["role"] == "todo":
-            if self.format == "CR":
-                for side, span in (("a", (0, H // 2)), ("b", (H // 2, H))):
-                    draw.rectangle((0, span[0], W, span[1]), fill=self._field(b, side, None))
-            self._todo(draw, b, t)
-        elif b["role"] == "cta" and not ending and self.format != "CR":  # nei dilemmi le due persone restano ai lati della domanda
-            self._ask(img, draw, b, t, (LEFT, STAGE[0], RIGHT, STAGE[1]))
+        if b["role"] == "cta" and not ending and self.format != "CR":  # nei dilemmi le due persone restano ai lati della domanda
+            self._ask(img, draw, b, t)
         else:
             getattr(self, f"_draw_{self.format.lower()}")(img, draw, t)
         self._leftovers(img, t)
@@ -378,68 +373,23 @@ class Scene:
         self._progress(draw, t)
         return img
 
-    # -- le due schede uguali per tutti i format: che cosa fare, che cosa scrivere --
+    # -- la domanda finale di QR e SM: che cosa scrivere, con un esempio --
 
-    PAPER_H = 218  # il documento disegnato nella scheda «fai così»
-
-    def _todo(self, draw, b: dict, t: float) -> None:
-        """«Fai così»: due o tre passi numerati, in vista da subito: quello di cui parla la voce si accende.
-        look è il foglio da aprire, con la riga da cercare: si evidenzia al passo look["at"], di solito il secondo."""
-        rise = int(140 * (1 - ease((t - b["start"]) / 0.28)))
-        x0, x1, y0, y1 = LEFT - 20, RIGHT + 20, BODY[0] + 8 + rise, BODY[1] + rise
-        draw.rounded_rectangle((x0, y0, x1, y1), 36, fill=INK)
-        ft = font("big", 62)
-        w = ft.getlength("FAI COSÌ") + 52
-        draw.rounded_rectangle((x0 + 28, y0 + 26, x0 + 28 + w, y0 + 118), 18, fill=ACCENT)
-        draw.text((x0 + 28 + w / 2, y0 + 72), "FAI COSÌ", font=ft, fill=BLACK, anchor="mm")
-        look, times = b.get("look"), steps_at(b)
-        top, bottom = y0 + 136, y1 - 24 - (self.PAPER_H + 12 if look else 0)
-        slot, room = (bottom - top) / len(times), x1 - x0 - 28 - 84 - 32
-        size = min(fit(step, "bold", room, 62, 34, 3, int(slot * 0.92))[0] for step in b["screen"])
-        for i, (step, at) in enumerate(zip(b["screen"], times)):
-            on = t >= at
-            cx, cy, r = x0 + 28 + 36, top + slot * (i + 0.5), 36 * (pop((t - at) / 0.22) if on else 0.92)
-            draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=ACCENT if on else WAITING)
-            draw.text((cx, cy), str(i + 1), font=font("big", max(int(46 * r / 36), 1)), fill=BLACK if on else INK, anchor="mm")
-            rows = balance(step, font("bold", size), room)
-            for j, row in enumerate(rows):
-                draw.text((x0 + 28 + 92, cy + (j - (len(rows) - 1) / 2) * size * 1.12), row, font=font("bold", size), fill=BLACK if on else WAITING, anchor="lm")
-        if look:
-            self._paper(draw, look, (x0 + 28, y1 - 24 - self.PAPER_H, x1 - 28, y1 - 24), t - times[min(look.get("at", 2), len(times)) - 1])
-
-    def _paper(self, draw, look: dict, box: tuple, since: float) -> None:
-        """Un foglio come quello vero, con la riga da cercare passata con l'evidenziatore."""
-        x0, y0, x1, y1 = box
-        draw.rounded_rectangle((x0, y0, x1, y1), 16, fill=(255, 255, 255), outline=(196, 199, 206), width=3)
-        draw.text((x0 + 26, y0 + 34), look["title"], font=font("bold", fit(look["title"], "bold", x1 - x0 - 52, 30, 20)[0]), fill=GREY, anchor="lm")
-        for y, share in ((y0 + 70, 0.72), (y1 - 26, 0.55)):
-            draw.rounded_rectangle((x0 + 26, y - 6, x0 + 26 + (x1 - x0 - 52) * share, y + 6), 6, fill=(222, 224, 229))
-        mid, half = (y0 + 88 + y1 - 44) / 2, (y1 - 44 - y0 - 88) / 2
-        mark = ease((since - 0.1) / 0.4)
-        if mark > 0:
-            draw.rounded_rectangle((x0 + 14, mid - half, x0 + 14 + (x1 - x0 - 28) * mark, mid + half), 12, fill=mix(ACCENT, INK, 0.45))
-        value = font("big", 56)
-        w = value.getlength(look["value"])
-        draw.text((x1 - 34, mid), look["value"], font=value, fill=BLACK if mark > 0.9 else WAITING, anchor="rm")
-        size, rows = fit(look["row"], "bold", int(x1 - x0 - w - 100), 46, 28, 2, int(half * 2))
-        for j, row in enumerate(rows):
-            draw.text((x0 + 34, mid + (j - (len(rows) - 1) / 2) * size * 1.1), row, font=font("bold", size), fill=BLACK if mark > 0 else GREY, anchor="lm")
-
-    def _ask(self, img, draw, b: dict, t: float, box: tuple) -> None:
-        """La domanda finale: che cosa scrivere, con un commento d'esempio che si scrive da solo e la freccia verso i comandi dell'app.
+    def _ask(self, img, draw, b: dict, t: float) -> None:
+        """La domanda, poi un commento d'esempio che si scrive da solo e la freccia verso i comandi dell'app.
         Se si chiede che cosa manca dal conto, il conto resta in vista."""
-        x0, y0, x1, y1 = box
+        x0, (y0, y1), x1 = LEFT, STAGE, RIGHT
         bill = self.steps if self.format == "QR" and self.script["comment_trigger"]["pattern"] == "COSA_MANCA" else []
         step, note = min(72, 320 // max(len(bill), 1)), max(min(280, int((y1 - y0) * 0.42)), 216)
         middle = y1 - note - 20 - step * len(bill)
         self._title(draw, b["screen"], t, b["start"], (x0, y0, x1, middle - 8), 150)
         for i, s in enumerate(bill):
             self._row(draw, s["label"], s["amount"], middle + step // 2 + i * step, step - 10, min(42, step // 2 + 6), ease((t - b["start"] - i * 0.05) / 0.2))
-        self._comment(img, draw, b.get("example", ""), t - b["start"] - 0.35, (x0, y1 - note, x1, y1))
+        self._comment(img, draw, b["example"], t - b["start"] - 0.35, (x0, y1 - note, x1, y1))
 
     def _comment(self, img, draw, text: str, since: float, box: tuple) -> None:
         k = pop(since / 0.25)
-        if not text or k <= 0:
+        if k <= 0:
             return
         x0, y0, x1, y1 = box
         grow = int((1 - k) * 30)
@@ -448,7 +398,8 @@ class Scene:
             return
         face, pad = avatar(), 24 if y1 - y0 > 240 else 12
         img.paste(face, (x0 + 26, y0 + pad), face)
-        draw.text((x0 + 26 + 84, y0 + pad + 38), "UN COMMENTO D'ESEMPIO", font=font("bold", 30), fill=GREY, anchor="lm")
+        draw.text((x0 + 26 + 84, y0 + pad + 20), "SCRIVILO NEI COMMENTI", font=font("bold", 38), fill=BLACK, anchor="lm")
+        draw.text((x0 + 26 + 84, y0 + pad + 57), "PER ESEMPIO:", font=font("bold", 26), fill=GREY, anchor="lm")
         size, rows = fit(text, "bold", x1 - x0 - 170, 58, 36, 2, y1 - y0 - pad - 90)
         left, count = max(int((since - 0.2) * 36), 0), len(rows)
         middle = (y0 + pad + 78 + y1 - 14) / 2
@@ -752,12 +703,12 @@ class Scene:
 
     @staticmethod
     def _wide(b: dict) -> bool:
-        return b["role"] in ("numbers", "twist", "payoff", "todo", "cta")
+        return b["role"] in ("numbers", "twist", "payoff")
 
     def _places(self, b: dict) -> dict:
-        """Le due persone e la fascia in mezzo, che si allarga quando contano le cifre o la domanda."""
+        """Le due persone e la fascia in mezzo, che si allarga quando contano le cifre."""
         (top, bottom), gap = {"hook": STAGE, "cta": (STAGE[0] + 14, STAGE[1])}.get(b["role"], BODY), 22
-        tall = (132 if b["role"] == "cta" else 122) if self._wide(b) else (276 if b["role"] == "hook" else 252)
+        tall = 122 if self._wide(b) else {"hook": 276, "cta": 256}.get(b["role"], 252)
         return {"a": (top, top + tall), "band": (top + tall + gap, bottom - tall - gap), "b": (bottom - tall, bottom)}
 
     def _draw_cr(self, img, draw, t):
@@ -775,21 +726,30 @@ class Scene:
             middle = (box["band"][0] + box["band"][1]) // 2
             for side, span in (("a", (0, middle)), ("b", (middle, H))):
                 draw.rectangle((0, span[0], W, span[1]), fill=self._field(b, side, speaking))
+        asked = self._asked(b, t)
         for side in "ab":
-            self._card(img, draw, t, b, side, box[side], voice)
+            self._card(img, draw, t, b, side, box[side], voice, asked == side)
         y0, y1 = box["band"]
         fill, ink = {"twist": (ACCENT, (11, 11, 11)), "payoff": (INK, (11, 11, 11))}.get(b["role"], (SURFACE, INK))
         draw.rounded_rectangle((LEFT - 20, y0, RIGHT + 20, y1), 24, fill=fill)
         if speaking:
             self._title(draw, [self.script["stake"]], t, b["start"] - 1, (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=True)
-        elif b["role"] == "cta":
-            self._ask(img, draw, b, t, (LEFT + 8, y0 + 18, RIGHT - 8, y1 - 26))
         elif self._wide(b):
             self._band_lines(draw, b["screen"], t, b["start"], (y0 + 30, y1 - 30), ink)
         else:
             wait = {"wait": answer - b["start"] - 0.10} if answer else {}
             start = t if b is not self.beat(t) else b["start"]  # rivedendo l'apertura si parte dalla sola prima riga
             self._title(draw, b["screen"], t, start, (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=b["role"] == "hook", **wait)
+
+    def _asked(self, b: dict, t: float) -> str | None:
+        """Nella domanda finale si accende chi la voce sta nominando, poi una volta per uno: tocca a chi guarda scegliere."""
+        if b["role"] != "cta":
+            return None
+        named = {side: next((w["start"] for w in b["words"] if plain(w["text"]) & plain(self.script["cast"][side]["name"])), b["start"]) for side in "ab"}
+        first, second = sorted("ab", key=named.get)
+        if t < named[second]:
+            return first if t >= named[first] else None
+        return (second, first)[int((t - named[second]) / 0.75) % 2]
 
     def _filmed(self, b: dict) -> bool:
         return self.broll is not None and b["role"] in BROLL_ROLES
@@ -814,16 +774,18 @@ class Scene:
             if i and len(lines) > 2:
                 draw.line((LEFT + 100, y0 + slot * i, RIGHT - 100, y0 + slot * i), fill=mix(ink, SURFACE if ink == INK else INK, 0.8), width=3)
 
-    def _card(self, img, draw, t, b, side, span, speaking):
+    def _card(self, img, draw, t, b, side, span, speaking, asked=False):
         person = self.script["cast"][side]
         (y0, y1), x0, x1 = span, LEFT, RIGHT
         if b["role"] == "hook":  # le carte arrivano dai lati, ma al fotogramma 0 si leggono già
             slide = int(60 * (1 - ease(t / 0.25))) * (-1 if side == "a" else 1)
             x0, x1 = x0 + slide, x1 + slide
-        if speaking == side:
+        if speaking == side or asked:
             y0 -= int(6 * abs(math.sin(t * 11)))
         if self._filmed(b):
             draw.rounded_rectangle((x0, y0, x1, y1), 30, fill=self._field(b, side, speaking))
+        if asked:
+            draw.rounded_rectangle((x0, y0, x1, y1), 30, outline=ACCENT, width=9)
         talking = speaking == side and any(w["start"] <= t < w["end"] for w in b["words"])
         tall = y1 - y0 > 210
         self._face(img, t, side, x1 - (122 if tall else 84), (y0 + y1) // 2, 204 if tall else 112, talking, b)
@@ -836,7 +798,7 @@ class Scene:
             draw.text((x0 + 32, y0 + 97), rows[0], font=font("bold", size), fill=INK, anchor="lm")
             return
         draw.text((x0 + 32, y0 + 56), rows[0], font=font("big", size), fill=INK, anchor="lm")
-        text = said[-1]["screen"][0] if said else person["tag"]
+        text = person["wants"] if b["role"] == "cta" else said[-1]["screen"][0] if said else person["tag"]  # alla fine, che cosa vuole
         size, rows = fit(text, "bold", room, 62 if said else 68, 34, 3, y1 - y0 - 112)
         y = (y0 + 96 + y1 - 10) / 2 - (len(rows) - 1) * size * 0.58
         for row in rows:

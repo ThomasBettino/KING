@@ -5,7 +5,7 @@
   "title": "1.000 contribuenti: quanti dichiarano più di te",
   "status": "pronto",
   "language": "it",
-  "topic": "CONTRIBUENTI SU 1.000",
+  "topic": "SU 1.000 ITALIANI, QUANTI DICHIARANO PIÙ DI TE?",
   "clear": {
     "about": "contribuent",
     "why": "dichiara"
@@ -14,10 +14,10 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 italiani. Adesso alzo lo stipendio.",
+      "voice": "Quanti italiani guadagnano più di 35.000 euro?",
       "screen": [
-        "1.000 ITALIANI",
-        "ALZO LO STIPENDIO"
+        "PIÙ DI 35.000 € L'ANNO:",
+        "QUANTI ITALIANI?"
       ]
     },
     "B": {
@@ -33,69 +33,64 @@
       "voice": "Su 1.000 italiani, quanti guadagnano più di te?",
       "screen": [
         "SU 1.000 ITALIANI",
-        "QUANTI PIÙ DI TE?"
+        "QUANTI GUADAGNANO PIÙ DI TE?"
       ]
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un contribuente. Resta acceso chi dichiara di più.",
+      "voice": "Ogni puntino è un contribuente. Alzo il reddito: chi dichiara meno si spegne.",
       "screen": [
-        "OGNI PUNTINO: UN CONTRIBUENTE",
-        "ACCESO CHI DICHIARA DI PIÙ"
+        "1 PUNTINO = 1 CONTRIBUENTE",
+        "CHI DICHIARA MENO SI SPEGNE"
       ],
       "remain": 1000
     },
     {
       "role": "stage",
-      "voice": "Più di 15.000 euro lordi: 640.",
+      "voice": "Sopra i 15.000 euro lordi: quasi due su tre.",
       "label": "PIÙ DI 15.000 € LORDI L'ANNO",
       "remain": 640
     },
     {
       "role": "stage",
-      "voice": "Più di 26.000: 373.",
-      "label": "PIÙ DI 26.000 €",
+      "voice": "Sopra i 26.000 euro: poco più di uno su tre.",
+      "label": "PIÙ DI 26.000 € LORDI L'ANNO",
       "remain": 373
     },
     {
       "role": "stage",
-      "voice": "35.000: 188.",
-      "label": "PIÙ DI 35.000 €",
+      "voice": "Sopra i 35.000: meno di uno su cinque.",
+      "label": "PIÙ DI 35.000 € LORDI L'ANNO",
       "remain": 188
     },
     {
       "role": "stage",
-      "voice": "50.000: 76.",
-      "label": "PIÙ DI 50.000 €",
+      "voice": "Sopra i 50.000: uno su tredici.",
+      "label": "PIÙ DI 50.000 € LORDI L'ANNO",
       "remain": 76
-    },
-    {
-      "role": "stage",
-      "voice": "100.000: 17.",
-      "label": "PIÙ DI 100.000 €",
-      "remain": 17
     }
   ],
   "payoff": {
-    "voice": "Con 35.000 euro lordi sei davanti a 812 persone su 1.000.",
+    "voice": "Con 35.000 euro lordi sei davanti a otto persone su dieci.",
     "screen": [
-      "CON 35.000 € LORDI",
-      "SEI DAVANTI A 812 SU 1.000"
+      "CON 35.000 € LORDI L'ANNO",
+      "SEI DAVANTI A 8 SU 10"
     ]
   },
   "cta": {
-    "voice": "Redditi dichiarati, eh. Il tuo dove si è spento?",
+    "voice": "Secondo te gli italiani guadagnano poco, o dichiarano poco? Scrivilo nei commenti.",
     "screen": [
-      "REDDITI DICHIARATI.",
-      "IL TUO A CHE CIFRA SI È SPENTO?"
-    ]
+      "GLI ITALIANI GUADAGNANO POCO",
+      "O DICHIARANO POCO?"
+    ],
+    "example": "Dichiarano poco. Vedo certe macchine…"
   },
   "loop": "Si riaccendono tutti e il primo filtro riparte: chi non ha seguito il suo puntino riguarda.",
   "data": {
     "start": 1000,
-    "end": 17,
+    "end": 76,
     "direction": "down",
     "checks": [
       {
@@ -111,15 +106,15 @@
         "tol": 0.5
       },
       {
-        "label": "più di 100.000",
-        "expr": "745615/42837963*1000",
-        "equals": 17,
+        "label": "davanti a, con 35.000",
+        "expr": "1000-188",
+        "equals": 812,
         "tol": 0.5
       },
       {
-        "label": "davanti a",
-        "expr": "1000-188",
-        "equals": 812,
+        "label": "uno su..., sopra i 50.000",
+        "expr": "1000/76",
+        "equals": 13,
         "tol": 0.5
       },
       {
@@ -135,7 +130,6 @@
       26000,
       35000,
       50000,
-      100000,
       188,
       76
     ]
@@ -160,9 +154,9 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "AUTO_COLLOCAZIONE",
-    "question": "Il tuo puntino a che cifra si è spento?",
-    "pinned": "Sono i redditi dichiarati nel 2025. Secondo te quanti di quei puntini guadagnano più di quello che dichiarano?"
+    "pattern": "SCHIERAMENTO",
+    "question": "Secondo te gli italiani guadagnano poco, o dichiarano poco?",
+    "pinned": "Sono redditi lordi di un anno, quelli dichiarati nel 2025. Il tuo puntino a che cifra si è spento?"
   },
   "share_trigger": {
     "send_to": "chi dice «io sono ceto medio»",
@@ -180,7 +174,7 @@
       ]
     },
     "instagram": {
-      "caption": "Resta acceso chi dichiara più della cifra sullo schermo.\n\nDati: MEF, redditi 2024, 42,8 milioni di contribuenti. Lordi, dichiarati.\nA che punto ti sei perso?",
+      "caption": "Resta acceso chi dichiara più della cifra sullo schermo.\n\nDati: MEF, redditi 2024, 42,8 milioni di contribuenti. Lordi, dichiarati.\nIl tuo puntino a che cifra si è spento?",
       "hashtags": [
         "#stipendio",
         "#redditi",
@@ -200,11 +194,13 @@
       ]
     }
   },
-  "risk_flags": [],
+  "risk_flags": [
+    "Si parla di redditi dichiarati: nessuna categoria va accusata di evasione."
+  ],
   "poll": {
-    "question": "Più di 50.000 € l'anno: quanti su 1.000?",
-    "a": "MENO DI 100",
-    "b": "PIÙ DI 100"
+    "question": "Gli italiani?",
+    "a": "GUADAGNANO POCO",
+    "b": "DICHIARANO POCO"
   },
   "replies": {
     "source": "MEF, dichiarazioni 2025 sui redditi del 2024: 42.837.963 contribuenti, redditi lordi dichiarati. Quale soglia ti ha sorpreso?",

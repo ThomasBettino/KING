@@ -5,7 +5,7 @@
   "title": "1.000 imprese nate nel 2017: quante sono vive",
   "status": "pronto",
   "language": "it",
-  "topic": "IMPRESE ANCORA APERTE",
+  "topic": "1.000 IMPRESE NUOVE: QUANTE DURANO CINQUE ANNI?",
   "clear": {
     "about": "impres",
     "why": "chiud"
@@ -14,10 +14,10 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 imprese aprono lo stesso anno. Guarda.",
+      "voice": "1.000 imprese aprono lo stesso anno. Guarda dopo cinque.",
       "screen": [
-        "1.000 IMPRESE",
-        "NATE LO STESSO ANNO"
+        "1.000 IMPRESE NUOVE",
+        "GUARDA DOPO 5 ANNI"
       ]
     },
     "B": {
@@ -40,9 +40,11 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Dicono tutti: su dieci imprese nuove, nove chiudono.",
+      "voice": "Ogni puntino è un'impresa: se chiude, si spegne. Dicono che ne chiudono nove su dieci.",
       "screen": [
-        "«9 SU 10 CHIUDONO»"
+        "1 PUNTINO = 1 IMPRESA",
+        "SE CHIUDE, SI SPEGNE",
+        "«NE CHIUDONO 9 SU 10»"
       ],
       "remain": 1000
     },
@@ -50,14 +52,6 @@
       "role": "stage",
       "voice": "Dopo un anno ne restano 812.",
       "label": "DOPO 1 ANNO",
-      "remain": 812
-    },
-    {
-      "role": "note",
-      "voice": "Ecco, dici: adesso crollano.",
-      "screen": [
-        "ADESSO CROLLANO?"
-      ],
       "remain": 812
     },
     {
@@ -78,15 +72,17 @@
   "payoff": {
     "voice": "Quasi una su due è ancora aperta. Non una su dieci.",
     "screen": [
-      "QUASI 1 SU 2 È APERTA",
+      "QUASI 1 SU 2 È ANCORA APERTA",
       "NON 1 SU 10"
     ]
   },
   "cta": {
-    "voice": "Oggi in Italia tu l'apriresti un'attività?",
+    "voice": "Oggi in Italia apriresti un'impresa tua, o meglio il posto fisso? Scrivilo nei commenti.",
     "screen": [
-      "TU L'APRIRESTI UN'ATTIVITÀ?"
-    ]
+      "UN'IMPRESA TUA",
+      "O MEGLIO IL POSTO FISSO?"
+    ],
+    "example": "Apro. Meglio rischiare che timbrare"
   },
   "loop": "Riaprono tutte: nuovo anno, altre mille serrande.",
   "data": {
@@ -127,7 +123,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Oggi in Italia tu l'apriresti un'attività?",
+    "question": "Oggi in Italia apriresti un'impresa tua, o meglio il posto fisso?",
     "pinned": "528 hanno chiuso in 5 anni. Se tu hai aperto o chiuso: qual è stato il costo che non avevi previsto?"
   },
   "share_trigger": {
@@ -168,9 +164,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Aprire un'impresa oggi?",
-    "a": "SÌ",
-    "b": "MAI"
+    "question": "Oggi in Italia?",
+    "a": "APRO UN'IMPRESA",
+    "b": "POSTO FISSO"
   },
   "replies": {
     "source": "Istat, imprese nate nel 2017: su 1.000, dopo un anno ne erano attive 812, dopo cinque 472. Nel tuo settore com'è?",

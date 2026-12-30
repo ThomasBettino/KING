@@ -5,9 +5,9 @@
   "title": "1.000 ore di lavoro: quante sono tue",
   "status": "pronto",
   "language": "it",
-  "topic": "1.000 ORE DI LAVORO",
+  "topic": "SU 1.000 ORE DI LAVORO, QUANTE SONO PER TE?",
   "clear": {
-    "about": "ore",
+    "about": "lavor",
     "why": "contributi"
   },
   "stock_query": "clock office worker typing",
@@ -43,9 +43,9 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Mille ore: 241 vanno in contributi dell'azienda.",
+      "voice": "Ogni puntino è un'ora di lavoro. 241 vanno nei contributi dell'azienda.",
       "screen": [
-        "1 PUNTINO = 1 ORA",
+        "1 PUNTINO = 1 ORA DI LAVORO",
         "CONTRIBUTI DELL'AZIENDA: 241"
       ],
       "remain": 759
@@ -66,31 +66,25 @@
     },
     {
       "role": "stage",
-      "voice": "Allo Stato, in Irpef: 147.",
+      "voice": "L'Irpef, la tassa sul reddito: 147.",
       "label": "DOPO L'IRPEF",
-      "remain": 542
-    },
-    {
-      "role": "note",
-      "voice": "Adesso mettile sul calendario.",
-      "screen": [
-        "METTILE SUL CALENDARIO"
-      ],
       "remain": 542
     }
   ],
   "payoff": {
-    "voice": "Fino al 16 giugno lavori per tasse e contributi. Dal 17 per te.",
+    "voice": "Te ne restano 542. È come lavorare per te solo dal 17 giugno.",
     "screen": [
-      "FINO AL 16 GIUGNO: TASSE E CONTRIBUTI",
-      "DAL 17 GIUGNO: PER TE"
+      "PER TE: 542 ORE SU 1.000",
+      "COME DIRE: DAL 17 GIUGNO"
     ]
   },
   "cta": {
-    "voice": "Per te quale sarebbe la data giusta?",
+    "voice": "Meglio meno tasse sullo stipendio, o una pensione più alta? Scrivilo nei commenti.",
     "screen": [
-      "QUALE SAREBBE LA DATA GIUSTA?"
-    ]
+      "MENO TASSE SULLO STIPENDIO",
+      "O UNA PENSIONE PIÙ ALTA?"
+    ],
+    "example": "Meno tasse. Alla pensione ci penso io"
   },
   "loop": "Riparte l'anno: primo gennaio, mille ore da rifare.",
   "data": {
@@ -182,8 +176,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "STIMA_PERSONALE",
-    "question": "Per te quale sarebbe la data giusta?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Meglio meno tasse sullo stipendio, o una pensione più alta?",
     "pinned": "Nelle 311 ore di contributi c'è soprattutto la pensione, nell'Irpef scuole e ospedali. Tu che cosa lasceresti così e che cosa no?"
   },
   "share_trigger": {
@@ -226,9 +220,9 @@
     "Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico."
   ],
   "poll": {
-    "question": "Le tasse?",
-    "a": "GIUSTE",
-    "b": "TROPPE"
+    "question": "Preferisci?",
+    "a": "MENO TASSE",
+    "b": "PIÙ PENSIONE"
   },
   "replies": {
     "source": "OCSE, Taxing Wages 2026: lavoratore single, retribuzione media, tasse e contributi al 45,8% del costo. Con i figli la data arriva prima. La tua quale sarà?",
@@ -279,7 +273,7 @@
     ],
     "open": [
       "Che giorno sarebbe il tuo, secondo te?",
-      "Meglio uno stipendio più alto o una pensione più alta?",
+      "Da che mese sarebbe giusto cominciare a lavorare per te?",
       "Quante ore alla settimana sono davvero tue?"
     ]
   }

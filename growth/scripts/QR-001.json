@@ -40,12 +40,12 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Sul conto il saldo resta uguale, ma i prezzi salgono. Ecco quanto perdi, e che cosa fare.",
+      "voice": "Nel 2021 hai 10.000 euro sul conto. Poi i prezzi salgono: è l'inflazione.",
       "screen": [
-        "IL SALDO RESTA UGUALE",
-        "MA I PREZZI SALGONO",
-        "ECCO QUANTO PERDI",
-        "E CHE COSA FARE"
+        "NEL 2021 HAI 10.000 €",
+        "SUL CONTO",
+        "POI I PREZZI SALGONO:",
+        "È L'INFLAZIONE"
       ]
     },
     {
@@ -68,26 +68,13 @@
       "MA OGGI VALGONO 8.065"
     ]
   },
-  "todo": {
-    "voice": "Cerca online il foglio informativo del tuo conto: la riga «tasso creditore» è quanto ti dà la banca. Se è zero, chiedi di meglio.",
-    "screen": [
-      "CERCA ONLINE IL FOGLIO INFORMATIVO DEL TUO CONTO",
-      "TROVA LA RIGA «TASSO CREDITORE»",
-      "SE È ZERO, CHIEDI DI MEGLIO ALLA BANCA"
-    ],
-    "look": {
-      "title": "FOGLIO INFORMATIVO DEL CONTO",
-      "row": "Tasso creditore annuo",
-      "value": "0,00%"
-    }
-  },
   "cta": {
-    "voice": "Quanto ti dà la tua banca? Scrivilo nei commenti.",
+    "voice": "Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione? Scrivilo nei commenti.",
     "screen": [
-      "QUANTO TI DÀ LA TUA BANCA?",
-      "SCRIVILO NEI COMMENTI"
+      "COSA PAGHI IL DOPPIO RISPETTO A 6 ANNI FA",
+      "PER COLPA DELL'INFLAZIONE?"
     ],
-    "example": "Il mio: 0%. E pago pure il canone!"
+    "example": "Il gelato. E le palline sono più piccole"
   },
   "loop": "Il contatore risale di scatto da 8.065 a 10.000 e ricade sulla prima frase dell'hook.",
   "data": {
@@ -150,20 +137,12 @@
       "confidence": "alta",
       "recheck": false,
       "note": "Il dato di dicembre 2026 esce il 15 gennaio 2027: aggiornare se il video viene ripubblicato."
-    },
-    {
-      "claim": "Nel foglio informativo di ogni conto la riga «tasso creditore annuo nominale» dice quanto paga la banca sulle somme depositate",
-      "source": "Banco BPM, foglio informativo del conto corrente",
-      "url": "https://www.bancobpm.it/DWN/trasparenza/Documenti/63635.pdf",
-      "as_of": "2026-12",
-      "confidence": "alta",
-      "recheck": false
     }
   ],
   "comment_trigger": {
     "pattern": "STIMA_PERSONALE",
-    "question": "Quanto ti dà la tua banca?",
-    "pinned": "Se non trovi la riga, cercala con il nome intero: «tasso creditore annuo nominale». Quanto dice il tuo?"
+    "question": "Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione?",
+    "pinned": "E c'è qualcosa che costa ancora come sei anni fa? Noi non l'abbiamo trovato."
   },
   "share_trigger": {
     "send_to": "chi dice «io non rischio, li tengo sul conto»",
@@ -172,7 +151,7 @@
   "source_line": "Fonte: Istat, indice FOI. Conto senza interessi, valori in euro di gennaio 2021",
   "platforms": {
     "tiktok": {
-      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021, e dove guardare quanto ti dà la tua banca.",
+      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi.",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -181,7 +160,7 @@
       ]
     },
     "instagram": {
-      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCome controllare il tuo conto: cerca online il suo foglio informativo e guarda la riga «tasso creditore». È quello che la banca ti dà ogni anno.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nIl tuo quanto dà?",
+      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nChe cosa paghi il doppio rispetto a sei anni fa?",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -191,7 +170,7 @@
     },
     "youtube": {
       "title": "10.000 € fermi sul conto dal 2021: quanto valgono oggi?",
-      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026, e come controllare il tuo: nel foglio informativo del conto, alla riga «tasso creditore». Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
+      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026. Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
       "tags": [
         "inflazione",
         "conto corrente",
@@ -212,14 +191,6 @@
   "replies": {
     "source": "Istat, indice FOI senza tabacchi, da gennaio 2021 a novembre 2026. Il conto: 10.000 × 102,9 / (105,1 × 1,214). Quale anno non ti torna?",
     "when": [
-      {
-        "about": "quanto dà la banca",
-        "match": "\\bzero\\b|\\bniente\\b|\\bnulla\\b|(^|\\s)0([.,]\\d+)? ?%|\\b0[.,]0",
-        "say": [
-          "E di canone quanto paghi? A volte il conto costa più di quello che dà.",
-          "Quindi i prezzi salgono e lui resta fermo. L'avevi mai guardato prima?"
-        ]
-      },
       {
         "about": "la tua cifra",
         "match": "\\b(ho|avevo|tengo|tenevo|fermi|conto|risparmi)\\b.{0,30}?{N}",
@@ -262,7 +233,7 @@
       },
       {
         "about": "cosa costa il doppio",
-        "match": "\\b(olio|bollett\\w+|luce|gas|caffe|affitt\\w+|spesa|pasta|benzina|voli|hotel|pizza|cornett\\w+|burro|cacao|cioccolat\\w+|ristorant\\w+)\\b",
+        "match": "\\b(olio|bollett\\w+|luce|gas|caffe|affitt\\w+|spesa|pasta|benzina|voli|hotel|pizza|cornett\\w+|burro|cacao|cioccolat\\w+|ristorant\\w+|gelat\\w+|cinema|bar|colazion\\w+|parrucchier\\w+|assicurazion\\w+)\\b",
         "say": [
           "Segnato. E c'è qualcosa che dal 2021 non è aumentato?",
           "Questa non ce l'avevo in lista. Ti ricordi quanto costava nel 2021?",

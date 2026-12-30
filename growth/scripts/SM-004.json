@@ -5,10 +5,10 @@
   "title": "Compleanni uguali: 1.000 uffici da 23 persone",
   "status": "pronto",
   "language": "it",
-  "topic": "UFFICI CON DUE COMPLEANNI UGUALI",
+  "topic": "SU 1.000 UFFICI, QUANTI HANNO DUE COMPLEANNI UGUALI?",
   "clear": {
     "about": "uffici",
-    "why": "uguali"
+    "why": "stesso"
   },
   "stock_query": "birthday candles office",
   "hooks": {
@@ -22,10 +22,10 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Sui compleanni il tuo istinto sbaglia.",
+      "voice": "Due compleanni uguali in ufficio? Pensi che sia raro.",
       "screen": [
-        "SUI COMPLEANNI",
-        "IL TUO ISTINTO SBAGLIA"
+        "2 COMPLEANNI UGUALI IN UFFICIO?",
+        "PENSI CHE SIA RARO"
       ]
     },
     "C": {
@@ -40,24 +40,24 @@
   "body": [
     {
       "role": "setup",
-      "voice": "In ogni ufficio sono in 23. Cerco due compleanni uguali.",
+      "voice": "Ogni puntino è un ufficio con 23 persone. Si accende se due compiono gli anni lo stesso giorno.",
       "screen": [
         "1 PUNTINO = 1 UFFICIO DA 23",
-        "CERCO DUE COMPLEANNI UGUALI"
+        "SI ACCENDE CON 2 COMPLEANNI UGUALI"
       ],
       "remain": 0
     },
     {
       "role": "stage",
-      "voice": "Accendo gli uffici dove succede: 507.",
+      "voice": "Succede in 507 uffici: più di uno su due.",
       "label": "CON 23 PERSONE",
       "remain": 507
     },
     {
       "role": "note",
-      "voice": "Non contare le persone: conta le coppie.",
+      "voice": "Contano le coppie, non le persone.",
       "screen": [
-        "NON CONTARE LE PERSONE: CONTA LE COPPIE"
+        "CONTANO LE COPPIE, NON LE PERSONE"
       ],
       "remain": 507
     },
@@ -71,30 +71,25 @@
     },
     {
       "role": "stage",
-      "voice": "Con 41 persone: 903.",
-      "label": "CON 41 PERSONE",
-      "remain": 903
-    },
-    {
-      "role": "stage",
-      "voice": "Con 60: 994.",
+      "voice": "Con 60 persone, quasi sempre.",
       "label": "CON 60 PERSONE",
       "remain": 994
     }
   ],
   "payoff": {
-    "voice": "Se siete in 60, due compleanni uguali sono quasi certi.",
+    "voice": "Se siete in 23, è testa o croce. Se siete in 60, è quasi certo.",
     "screen": [
-      "SE SIETE IN 60",
-      "È QUASI CERTO"
+      "IN 23: TESTA O CROCE",
+      "IN 60: QUASI CERTO"
     ]
   },
   "cta": {
-    "voice": "Tu quando compi gli anni? Aspetto il primo doppione.",
+    "voice": "In ufficio o in classe, ti è mai capitato un compleanno uguale al tuo? Scrivilo nei commenti.",
     "screen": [
-      "TU QUANDO COMPI GLI ANNI?",
-      "ASPETTO IL PRIMO DOPPIONE"
-    ]
+      "UN COMPLEANNO UGUALE AL TUO:",
+      "TI È MAI CAPITATO?"
+    ],
+    "example": "Sì, con il capo. E offro sempre io"
   },
   "loop": "Tutti gli uffici si spengono e la domanda riparte da zero.",
   "data": {
@@ -115,12 +110,6 @@
         "tol": 0.5
       },
       {
-        "label": "41 persone",
-        "expr": "compleanno(41)*1000",
-        "equals": 903,
-        "tol": 0.5
-      },
-      {
         "label": "60 persone",
         "expr": "compleanno(60)*1000",
         "equals": 994,
@@ -130,7 +119,6 @@
     "premises": [
       1000,
       23,
-      41,
       60,
       365
     ]
@@ -148,7 +136,7 @@
   ],
   "comment_trigger": {
     "pattern": "ESPERIMENTO_LIVE",
-    "question": "Tu quando compi gli anni?",
+    "question": "In ufficio o in classe, ti è mai capitato un compleanno uguale al tuo?",
     "pinned": "Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.",
     "pinned_instagram": "Giorno e mese, senza anno. Io dico che il doppione esce entro il ventesimo commento."
   },
@@ -189,7 +177,7 @@
     }
   },
   "risk_flags": [
-    "Su Instagram non chiedere di scrivere la data: è una richiesta di commento specifico, penalizzata."
+    "Il giorno del compleanno si propone solo nel commento fissato di TikTok e YouTube: su Instagram chiedere una data è una richiesta di commento specifico, penalizzata."
   ],
   "poll": {
     "question": "Stesso compleanno in ufficio?",

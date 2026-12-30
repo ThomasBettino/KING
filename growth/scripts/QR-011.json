@@ -5,7 +5,7 @@
   "title": "10 ore di straordinario: quanto resta",
   "status": "pronto",
   "language": "it",
-  "topic": "200 € DI STRAORDINARI",
+  "topic": "10 ORE DI STRAORDINARIO: QUANTO TI RESTA?",
   "clear": {
     "about": "straordinari",
     "why": "contributi"
@@ -14,7 +14,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 18. Meno 60. Ne valeva la pena?",
+      "voice": "Gli straordinari? 60 euro se ne vanno in Irpef.",
       "screen": [
         "I TUOI STRAORDINARI",
         "10 ORE, 200 € LORDI"
@@ -22,15 +22,15 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "10 ore in più, 200 euro. Lordi, però.",
+      "voice": "Straordinari, 200 euro. Lordi, però.",
       "screen": [
-        "10 ORE IN PIÙ: 200 €",
+        "STRAORDINARI: 200 €",
         "LORDI, PERÒ"
       ]
     },
     "C": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Dici sempre sì agli straordinari? Guarda la busta.",
+      "voice": "Dici sempre sì agli straordinari? Guarda la busta paga.",
       "screen": [
         "SEMPRE SÌ AGLI STRAORDINARI?",
         "GUARDA LA BUSTA PAGA"
@@ -40,56 +40,52 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Fai 10 ore di straordinario, a 20 euro l'una.",
+      "voice": "Fai 10 ore in più a 20 euro lordi: sono 200 euro. Ma non arrivano tutti a te.",
       "screen": [
-        "IMPONIBILE: 30.000 €",
-        "10 ORE A 20 € = 200 €"
+        "10 ORE IN PIÙ A 20 € = 200 €",
+        "MA NON ARRIVANO TUTTI A TE"
       ]
     },
     {
       "role": "drop",
-      "voice": "Contributi: 18.",
+      "voice": "I contributi: 18 euro.",
       "label": "CONTRIBUTI INPS",
       "amount": -18
     },
     {
       "role": "drop",
-      "voice": "L'Irpef ne prende 60.",
+      "voice": "L'Irpef: 60 euro.",
       "label": "IRPEF AL 33%",
       "amount": -60
     },
     {
       "role": "note",
-      "voice": "Perché si somma in cima al tuo reddito.",
+      "voice": "Sulle ore in più le tasse pesano di più.",
       "screen": [
-        "SI SOMMA IN CIMA AL REDDITO"
+        "SULLE ORE IN PIÙ PESANO DI PIÙ"
       ]
     },
     {
       "role": "drop",
-      "voice": "La detrazione cala di 16.",
-      "label": "DETRAZIONE CHE SCENDE",
-      "amount": -16
-    },
-    {
-      "role": "drop",
-      "voice": "Comune e regione: 4.",
-      "label": "ADDIZIONALI",
-      "amount": -4
+      "voice": "E altre tasse: 20.",
+      "label": "DETRAZIONI E ADDIZIONALI",
+      "amount": -20
     }
   ],
   "payoff": {
-    "voice": "In tasca 102 euro su 200. Dieci euro l'ora.",
+    "voice": "In tasca ti restano 102 euro. Dieci l'ora, non 20.",
     "screen": [
       "IN TASCA: 102 €",
       "10 € L'ORA, NON 20 €"
     ]
   },
   "cta": {
-    "voice": "Un'ora in più: quanto vuoi?",
+    "voice": "Per dieci euro l'ora, gli straordinari li fai o dici di no? Scrivilo nei commenti.",
     "screen": [
-      "UN'ORA IN PIÙ: A QUANTO?"
-    ]
+      "STRAORDINARI A 10 € L'ORA:",
+      "LI FAI O DICI DI NO?"
+    ],
+    "example": "Dico di no. Il divano paga meglio"
   },
   "loop": "Il capo si affaccia alla porta: «Ti fermi un'altra ora?».",
   "data": {
@@ -116,15 +112,15 @@
         "tol": 0.5
       },
       {
-        "label": "detrazione da lavoro che scende",
-        "expr": "(200-18.38)*1910/22000",
-        "equals": 16,
+        "label": "netto: via Irpef, detrazione che scende e addizionali al 2%",
+        "expr": "(200-18.38)*(1-0.33-1910/22000-0.02)",
+        "equals": 102,
         "tol": 0.5
       },
       {
-        "label": "addizionali, circa il 2%",
-        "expr": "(200-18.38)*0.02",
-        "equals": 4,
+        "label": "detrazione che scende e addizionali",
+        "expr": "200-18-60-102",
+        "equals": 20,
         "tol": 0.5
       },
       {
@@ -138,7 +134,8 @@
       200,
       20,
       30000
-    ]
+    ],
+    "label": "TI RESTANO"
   },
   "facts": [
     {
@@ -178,8 +175,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "STIMA_PERSONALE",
-    "question": "Un'ora in più: a quanto diresti di sì?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Per dieci euro l'ora, gli straordinari li fai o dici di no?",
     "pinned": "Conto senza figli e senza bonus. Su notte, festivi e turni c'è un'imposta ridotta al 15%: lì resta di più. Tu a quanto l'ora diresti di sì?"
   },
   "share_trigger": {
@@ -222,9 +219,9 @@
     "Tema fiscale: il conto è un esempio, non vale per ogni busta paga."
   ],
   "poll": {
-    "question": "Un'ora in più?",
-    "a": "SÌ, PAGATA",
-    "b": "A CASA"
+    "question": "Straordinari a 10 € l'ora?",
+    "a": "LI FACCIO",
+    "b": "DICO DI NO"
   },
   "replies": {
     "source": "Esempio con imponibile di 30.000 euro: contributi al 9,19%, Irpef al 33%, detrazione da lavoro che cala, addizionali intorno al 2%. La tua busta dice altro?",

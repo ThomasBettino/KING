@@ -39,7 +39,7 @@
   "rhythm": {
     "gap_s": 0.18,
     "reply_gap_s": 0.18,
-    "hold_s": {"payoff": 0.45, "todo": 0.6, "cta": 0.75},
+    "hold_s": {"payoff": 0.45, "cta": 0.75},
     "min_beat_s": {"hook": 1.5, "drop": 1.25, "stage": 1.6},
     "long_beat_s": 3.6,
     "cover_at_s": 1.4,

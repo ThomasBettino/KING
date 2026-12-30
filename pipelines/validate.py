@@ -17,15 +17,16 @@ if __package__ in (None, ""):
 
 from pipelines import common as c
 
-DURATION_RANGE = {"QR": (22, 40), "SM": (22, 40), "CR": (24, 42)}
+DURATION_RANGE = {"QR": (18, 36), "SM": (18, 36), "CR": (18, 38)}
 MAX_HOOK_S = 4.0  # poco più di dieci parole al passo della voce; a schermo le righe ci sono tutte entro 1,4 s
 SPARE_S = 0.15  # quanto la voce vera può scostarsi dal previsto prima che valga la pena dirlo
 MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
-PAYOFF_RANGE = (0.40, 0.75)  # dopo la risposta c'è ancora il motivo per restare: che cosa fare e come
-TOPIC_MAX, STAKE_MAX, LABEL_MAX, STEP_MAX, EXAMPLE_MAX = 58, 28, 22, 50, 44  # caratteri: oltre, a schermo diventano piccoli
+PAYOFF_RANGE = (0.50, 0.92)
+TOPIC_MAX, STAKE_MAX, LABEL_MAX, WANTS_MAX, EXAMPLE_MAX = 58, 28, 22, 34, 44  # caratteri: oltre, a schermo diventano piccoli
 MAX_FIGURES = {"beat": 2, "video": 8}  # cifre diverse da ricordare, anni esclusi: di più, e si perde il filo
 VAGUE = ("cosa", "cose", "euro", "puntini", "puntino", "quanto", "soldi")  # detti in ogni video: non dicono di che cosa parla questo
+GENERIC = {"cosa", "cose", "euro", "punti", "quant", "soldi", "quale", "quell", "quest", "secon", "megli", "oggi", "ogni", "sono", "come", "dove", "perch", "ragio", "tutti", "tutto", "altri", "altra", "anche", "della", "delle", "dello", "degli", "nella", "nelle", "dopo", "prima", "ancor", "paghi", "paga", "fare", "vuole"}  # inizi di parole che stanno bene con qualunque tema
 
 SLOW_OPENERS = re.compile(
     r"^\W*(ciao|salve|buongiorno|ehi|ragazzi|oggi (parliamo|vediamo|ti)|in questo video|benvenut|eccoci|allora|sapevi che|lo sapevi)", re.I
@@ -48,6 +49,7 @@ DAY_BOUND = re.compile(  # il calendario può spostarsi: vero il 5 gennaio, fals
     r"\b(il mese|l'anno|la settimana) (è|sta) (appena|per)\b|\boggi (parte|partono|inizia\w*|cominci\w*|scad\w*|esc\w+|fini\w+|entra\w*)\b",
     re.I,
 )
+HOMEWORK = re.compile(r"(?<!\bla )(?<!\buna )\b(calcola(te)?|moltiplica(te)?|somma(te)?|fa(i|te) (così|la somma|i conti|il conto))\b", re.I)  # chi guarda commenta, non fa i compiti
 SECOND_PERSON = re.compile(r"\b(tu|te|ti|tuo|tua|tuoi|tue|hai|sei|paghi|devi|puoi|vuoi|pensi|scopri|trovi|restituisci|dividi|prendi|dividete|voi)\b", re.I)
 
 LIMITS = {
@@ -77,11 +79,6 @@ class Report:
 def _lines(part) -> list:
     screen = part.get("screen", [])
     return [screen] if isinstance(screen, str) else list(screen)
-
-
-def _look(part) -> list:
-    """Le scritte del foglio disegnato nella scheda «fai così»."""
-    return [part["look"][k] for k in ("title", "row", "value") if part.get("look", {}).get(k)]
 
 
 def _catalog(name: str) -> set:
@@ -170,6 +167,12 @@ def _heard(word: str, *voices) -> bool:
     return bool(re.search(rf"\b{re.escape(plain(word))}", plain(" ".join(voices))))
 
 
+def _stems(text: str) -> set:
+    """Le parole che contano, ridotte all'inizio: «prezzo» e «prezzi» sono la stessa."""
+    text = text.lower().translate(str.maketrans("àèéìòóù", "aeeioou"))
+    return {w[:5] for w in re.findall(r"[a-z]{4,}", text)} - GENERIC
+
+
 def _check_clear(script, rep):
     """Chi vede il video una volta sola, con qualunque apertura, sente di che cosa si parla e perché la cifra cambia.
 
@@ -190,9 +193,9 @@ def _check_clear(script, rep):
 
 
 def _check_explained(script, rep):
-    """In ogni momento si sa di che cosa si parla, che cosa fare e come.
+    """In ogni momento si sa di che cosa si parla: topic è la domanda del video, sempre a schermo.
 
-    topic è la domanda del video, sempre a schermo. todo sono i passi da rifare a casa. Troppe cifre fanno perdere il filo."""
+    Troppe cifre fanno perdere il filo, e a chi guarda non si danno compiti: niente «calcola», niente «fai la somma»."""
     topic = script["topic"]
     if not topic.endswith("?") or len(topic) > TOPIC_MAX:
         rep.error(f"topic: serve la domanda del video, con il punto interrogativo e al massimo {TOPIC_MAX} caratteri: «{topic}»")
@@ -200,18 +203,14 @@ def _check_explained(script, rep):
     text = script.get("stake", "") if name == "stake" else script["data"].get("label", "")
     if script["format"] != "SM" and not 1 <= len(text) <= longest:
         rep.error(f"{name}: serve, al massimo {longest} caratteri: " + ("che cosa c'è in ballo, resta fra le due persone" if name == "stake" else "che cosa conta il numero grande"))
-    todo = script["todo"]
-    if not todo.get("voice") or not 2 <= len(_lines(todo)) <= 3:
-        rep.error("todo: servono due o tre passi, che cosa fare e come")
-    for step in _lines(todo):
-        if len(step) > STEP_MAX:
-            rep.error(f"todo: passo di {len(step)} caratteri, massimo {STEP_MAX}: «{step}»")
-    if "look" in todo and not all(todo["look"].get(k) for k in ("title", "row", "value")):
-        rep.error("todo.look: servono title, row e value, il foglio da aprire e la riga da cercare")
-    if not 1 <= todo.get("look", {}).get("at", 2) <= len(_lines(todo)):
-        rep.error("todo.look.at: è il numero del passo a cui si evidenzia la riga")
+    for side, person in script.get("cast", {}).items():
+        if not 1 <= len(person.get("wants", "")) <= WANTS_MAX:
+            rep.error(f"cast.{side}.wants: serve che cosa vuole {person['name']}, al massimo {WANTS_MAX} caratteri: nel finale chi guarda sceglie fra le due posizioni")
     said = {}
     for part in [*script["hooks"].values(), *c.parts(script)]:
+        for text in [part["voice"], *_lines(part)]:
+            if HOMEWORK.search(text):
+                rep.error(f"compito a chi guarda, «{HOMEWORK.search(text).group(0)}»: si racconta il caso e si chiede un parere, il conto lo facciamo noi")
         figures = {n for n in c.numbers_in(NOT_FIGURES.sub("", part["voice"])) if n > 12 and not 1900 <= n <= 2100}
         if len(figures) > MAX_FIGURES["beat"]:
             rep.error(f"{len(figures)} cifre in una frase, massimo {MAX_FIGURES['beat']}: «{part['voice'][:60]}»")
@@ -224,11 +223,19 @@ def _check_ending(script, rep):
     if not script["payoff"].get("voice"):
         rep.error("manca il payoff")
     cta = script["cta"]
-    if "?" not in cta["voice"]:
+    question, _, after = cta["voice"].rpartition("?")
+    if not question:
         rep.error("la CTA non fa una domanda")
-    if not _heard("commenti", cta["voice"]):
+    elif len(question.split()) < 5 or not _stems(question) & _stems(" ".join([script["topic"], *(p["voice"] for p in [*script["hooks"].values(), *c.parts(script)[:-1]])])):
+        rep.error(f"la domanda finale non si capisce da sola: «{question}?» deve nominare ciò di cui parla il video, con il confronto o le due posizioni")
+    if not _heard("commenti", after):
         rep.error("la CTA non dice dove rispondere: «Scrivilo nei commenti.»")
-    if not 8 <= len(cta.get("example", "")) <= EXAMPLE_MAX:
+    if script["format"] == "CR":
+        if not _heard("chi ha ragione", question):
+            rep.error("la CTA dei dilemmi chiede «Chi ha ragione, …?», con i nomi dei due")
+        elif not all(_stems(person["name"]) & _stems(question) for person in script["cast"].values()):
+            rep.error("la CTA non nomina tutti e due: a schermo si accende chi viene nominato")
+    elif not 8 <= len(cta.get("example", "")) <= EXAMPLE_MAX:
         rep.error(f"cta.example: serve un commento d'esempio, da 8 a {EXAMPLE_MAX} caratteri: si vede a schermo e fa capire che cosa scrivere")
     if not script.get("loop"):
         rep.warn("nessuna nota di loop: l'ultimo fotogramma deve riportare al primo")
@@ -357,8 +364,8 @@ def _check_numbers(script, known, rep):
     for hook in script["hooks"].values():
         texts += [hook["voice"], *_lines(hook)]
     for part in c.parts(script):
-        texts += [part["voice"], part.get("label", ""), part.get("example", ""), *_look(part), *_lines(part)]
-    texts += [script["topic"], script.get("stake", "")]
+        texts += [part["voice"], part.get("label", ""), part.get("example", ""), *_lines(part)]
+    texts += [script["topic"], script.get("stake", ""), *(person.get("wants", "") for person in script.get("cast", {}).values())]
     for fact in script["facts"]:
         known.update(c.numbers_in(fact["claim"]))
     trigger = script["comment_trigger"]
@@ -523,7 +530,7 @@ def _check_platforms(script, rep):
         rep.error("stesso testo su due piattaforme: vanno adattati")
 
 
-REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "todo", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
+REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
 
 
 def check_script(script: dict) -> Report:

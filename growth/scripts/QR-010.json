@@ -5,7 +5,7 @@
   "title": "2.000 € fatturati: quanti sono tuoi",
   "status": "pronto",
   "language": "it",
-  "topic": "2.000 € FATTURATI",
+  "topic": "FATTURI 2.000 €: QUANTI SONO DAVVERO TUOI?",
   "clear": {
     "about": "fattur",
     "why": "contributi"
@@ -14,7 +14,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 407. E hai appena fatturato.",
+      "voice": "Incassi una fattura? 407 euro non sono tuoi.",
       "screen": [
         "LA TUA FATTURA",
         "NON È TUTTA TUA"
@@ -22,7 +22,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "2.000 euro fatturati. Fermo: quanti sono tuoi?",
+      "voice": "2.000 euro fatturati in un mese. Quanti sono tuoi?",
       "screen": [
         "2.000 € FATTURATI",
         "QUANTI SONO TUOI?"
@@ -40,10 +40,10 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Partita IVA forfettaria: fatturi 2.000 euro in un mese.",
+      "voice": "Hai la partita IVA forfettaria e fatturi 2.000 euro in un mese. Ma non sono tutti tuoi.",
       "screen": [
-        "REGIME FORFETTARIO",
-        "2.000 € FATTURATI IN UN MESE"
+        "FORFETTARIO: FATTURI 2.000 €",
+        "MA NON SONO TUTTI TUOI"
       ]
     },
     {
@@ -54,7 +54,7 @@
     },
     {
       "role": "drop",
-      "voice": "Imposta: 173.",
+      "voice": "Le tasse: 173.",
       "label": "IMPOSTA AL 15%",
       "amount": -173
     },
@@ -64,32 +64,27 @@
       "screen": [
         "AD AGOSTO TI FERMI? NON FATTURI"
       ]
-    },
-    {
-      "role": "drop",
-      "voice": "Un mese di ferie: 118.",
-      "label": "UN MESE DI FERIE ALL'ANNO",
-      "amount": -118
     }
   ],
   "payoff": {
-    "voice": "Restano 1.302. Senza tredicesima, ferie pagate e liquidazione.",
+    "voice": "Ne restano 1.420. Senza ferie pagate, tredicesima e liquidazione.",
     "screen": [
-      "RESTANO 1.302 €",
-      "SENZA TREDICESIMA, FERIE, LIQUIDAZIONE"
+      "NE RESTANO 1.420 €",
+      "SENZA FERIE PAGATE E TREDICESIMA"
     ]
   },
   "cta": {
-    "voice": "Dipendente a 1.400, o così?",
+    "voice": "Meglio la partita IVA, o un posto fisso a 1.400 euro? Scrivilo nei commenti.",
     "screen": [
-      "DIPENDENTE A 1.400 €",
-      "O PARTITA IVA A 2.000 €?"
-    ]
+      "PARTITA IVA A 2.000 €",
+      "O POSTO FISSO A 1.400?"
+    ],
+    "example": "Partita IVA. Nessuno mi dice l'orario"
   },
   "loop": "Nuova fattura, di nuovo 2.000: il contatore risale e il mese ricomincia.",
   "data": {
     "start": 2000,
-    "end": 1302,
+    "end": 1420,
     "unit": "€",
     "checks": [
       {
@@ -111,15 +106,9 @@
         "tol": 0.5
       },
       {
-        "label": "prima delle ferie",
+        "label": "quello che resta",
         "expr": "2000-407-173",
         "equals": 1420,
-        "tol": 0.5
-      },
-      {
-        "label": "un mese di ferie diviso in dodici",
-        "expr": "1420/12",
-        "equals": 118,
         "tol": 0.5
       },
       {
@@ -132,7 +121,8 @@
     "premises": [
       2000,
       1400
-    ]
+    ],
+    "label": "SONO TUOI"
   },
   "facts": [
     {
@@ -156,7 +146,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Dipendente a 1.400 o partita IVA a 2.000?",
+    "question": "Meglio la partita IVA a 2.000 euro, o un posto fisso a 1.400?",
     "pinned": "Professionista in gestione separata INPS. Nei primi cinque anni l'imposta può scendere al 5%. Voi quanto mettete via di ogni fattura?"
   },
   "share_trigger": {
@@ -166,7 +156,7 @@
   "source_line": "Esempio: forfettario, gestione separata INPS 2026",
   "platforms": {
     "tiktok": {
-      "caption": "Partita IVA forfettaria: di 2.000 euro fatturati, quanti sono tuoi? Contributi, imposta e un mese di ferie.",
+      "caption": "Partita IVA forfettaria: di 2.000 euro fatturati, quanti sono tuoi? Contributi, imposta e ferie che nessuno ti paga.",
       "hashtags": [
         "#partitaiva",
         "#forfettario",
@@ -185,7 +175,7 @@
     },
     "youtube": {
       "title": "Partita IVA: di 2.000 € fatturati quanti sono tuoi?",
-      "description": "Contributi INPS, imposta sostitutiva e un mese senza fatture: quanto resta a un professionista in regime forfettario. Esempio con le aliquote 2026.",
+      "description": "Contributi INPS e imposta sostitutiva: quanto resta a un professionista in regime forfettario, senza ferie pagate né tredicesima. Esempio con le aliquote 2026.",
       "tags": [
         "partita iva",
         "regime forfettario",
@@ -200,8 +190,8 @@
   ],
   "poll": {
     "question": "Meglio?",
-    "a": "DIPENDENTE",
-    "b": "PARTITA IVA"
+    "a": "PARTITA IVA",
+    "b": "POSTO FISSO"
   },
   "replies": {
     "source": "Esempio: forfettario al 78%, gestione separata INPS al 26,07%, imposta al 15%. Con un'altra cassa il conto cambia. Tu quale hai?",
@@ -209,7 +199,7 @@
       {
         "about": "il tuo fatturato",
         "match": "\\b(fatturo|fatturat\\w|faccio|incasso|sono|con)\\b.{0,20}?{N}",
-        "calc": "N*0.651",
+        "calc": "N*0.71",
         "min": 500,
         "max": 7000,
         "say": [

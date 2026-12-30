@@ -2,10 +2,10 @@
   "id": "QR-004",
   "format": "QR",
   "niche": "soldi_lavoro",
-  "title": "1.500 € al mese a Milano, da solo",
+  "title": "1.500 € al mese a Milano: quanto resta",
   "status": "pronto",
   "language": "it",
-  "topic": "1.500 € AL MESE A MILANO",
+  "topic": "A MILANO CON 1.500 € AL MESE QUANTO TI RESTA?",
   "clear": {
     "about": "Milano",
     "why": "affitto"
@@ -14,18 +14,18 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.500 euro a Milano. Guarda quanto resta.",
+      "voice": "1.500 euro al mese a Milano. Quanto resta?",
       "screen": [
-        "1.500 € A MILANO",
+        "1.500 € AL MESE A MILANO",
         "QUANTO RESTA?"
       ]
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Con 1.500 euro a Milano non sei tu il problema.",
+      "voice": "Vivi a Milano? Non sei tu che spendi troppo.",
       "screen": [
-        "1.500 € A MILANO",
-        "NON SEI TU IL PROBLEMA"
+        "VIVI A MILANO?",
+        "NON SEI TU CHE SPENDI TROPPO"
       ]
     },
     "C": {
@@ -40,48 +40,51 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Stipendio netto: 1.500. Vivi da solo.",
+      "voice": "Vivi a Milano e prendi 1.500 euro netti al mese. Ecco dove vanno.",
       "screen": [
-        "STIPENDIO NETTO, VIVI DA SOLO"
+        "1.500 € NETTI AL MESE",
+        "ECCO DOVE VANNO"
       ]
     },
     {
       "role": "drop",
-      "voice": "Affitto: 704. Per una stanza.",
-      "label": "STANZA SINGOLA",
+      "voice": "L'affitto di una stanza: 704 euro.",
+      "label": "AFFITTO DI UNA STANZA",
       "amount": -704
     },
     {
       "role": "drop",
-      "voice": "Metro e tram: 39.",
-      "label": "METRO E TRAM",
+      "voice": "I mezzi pubblici: 39.",
+      "label": "MEZZI PUBBLICI",
       "amount": -39
     },
     {
       "role": "drop",
-      "voice": "Spesa al supermercato: 344.",
-      "label": "SPESA ALIMENTARE",
+      "voice": "La spesa al supermercato: 344.",
+      "label": "SPESA AL SUPERMERCATO",
       "amount": -344
     },
     {
       "role": "drop",
-      "voice": "Qualche cena fuori: 175.",
-      "label": "BAR E RISTORANTI",
+      "voice": "Cene fuori e weekend: 175.",
+      "label": "CENE FUORI E WEEKEND",
       "amount": -175
     }
   ],
   "payoff": {
-    "voice": "Restano 238 euro. E mancano bollette, telefono, vestiti e dentista.",
+    "voice": "Restano 238 euro. E mancano bollette, telefono e vestiti.",
     "screen": [
       "RESTANO 238 €",
-      "MANCANO BOLLETTE, TELEFONO, VESTITI, DENTISTA"
+      "MANCANO BOLLETTE, TELEFONO, VESTITI"
     ]
   },
   "cta": {
-    "voice": "Tu cosa taglieresti?",
+    "voice": "Con 1.500 euro a Milano ci resteresti, o te ne andresti? Scrivilo nei commenti.",
     "screen": [
-      "TU COSA TAGLIERESTI?"
-    ]
+      "CON 1.500 € A MILANO",
+      "CI RESTERESTI O TE NE ANDRESTI?"
+    ],
+    "example": "Resto. Ma il ristorante è la mia cucina"
   },
   "loop": "Arriva il nuovo stipendio: il contatore risale a 1.500 e ricomincia il mese.",
   "data": {
@@ -102,7 +105,8 @@
       39,
       344,
       175
-    ]
+    ],
+    "label": "TI RESTANO"
   },
   "facts": [
     {
@@ -133,8 +137,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "COSA_MANCA",
-    "question": "Tu cosa taglieresti?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Con 1.500 euro al mese a Milano ci resteresti, o te ne andresti?",
     "pinned": "Nella tua città quanto costa una stanza? La prossima puntata la facciamo lì."
   },
   "share_trigger": {
@@ -176,8 +180,8 @@
   "risk_flags": [],
   "poll": {
     "question": "1.500 € a Milano?",
-    "a": "CI VIVO",
-    "b": "IMPOSSIBILE"
+    "a": "RESTO",
+    "b": "ME NE VADO"
   },
   "replies": {
     "source": "Stanza: centro studi Immobiliare, agosto 2026. Spesa e cene: Istat 2025, media italiana di chi vive da solo fra 18 e 34 anni. Quale voce per te è sbagliata?",

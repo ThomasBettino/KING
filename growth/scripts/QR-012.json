@@ -5,16 +5,16 @@
   "title": "130 € di carrello: che cosa lasci giù",
   "status": "pronto",
   "language": "it",
-  "topic": "LA SPESA DEL 2021, OGGI",
+  "topic": "PER SPENDERE COME NEL 2021 CHE COSA LASCI ALLA CASSA?",
   "clear": {
-    "about": "cassa",
-    "why": "costava"
+    "about": "spesa",
+    "why": "costa"
   },
   "stock_query": "supermarket cart groceries checkout",
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 18 di caffè. Meno 7 di olio.",
+      "voice": "Alla cassa lasci giù 18 euro di caffè.",
       "screen": [
         "IL TUO CARRELLO",
         "NON CI STA TUTTO"
@@ -22,10 +22,10 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "130 euro di carrello. Guarda cosa devi lasciare.",
+      "voice": "130 euro di spesa. Prima costava molto meno.",
       "screen": [
-        "130 € DI CARRELLO",
-        "CHE COSA LASCI GIÙ?"
+        "130 € DI SPESA",
+        "PRIMA COSTAVA MOLTO MENO"
       ]
     },
     "C": {
@@ -40,43 +40,45 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Alla cassa fanno 130 euro. Tu ne hai 100.",
+      "voice": "Nel 2021 questa spesa costava 100 euro. Adesso costa 130, e tu ne hai 100.",
       "screen": [
-        "ALLA CASSA: 130 €",
-        "IN TASCA: 100 €"
+        "NEL 2021: 100 €. ADESSO: 130 €",
+        "E TU NE HAI 100"
       ]
     },
     {
       "role": "drop",
-      "voice": "Un chilo di caffè: costava 12, adesso 18.",
+      "voice": "Un chilo di caffè: 18 euro. Prima 12.",
       "label": "1 CHILO DI CAFFÈ",
       "amount": -18
     },
     {
       "role": "drop",
-      "voice": "Un litro d'olio: da 5 a 7 euro.",
+      "voice": "Un litro d'olio: 7. Prima 5.",
       "label": "1 LITRO D'OLIO",
       "amount": -7
     },
     {
       "role": "drop",
-      "voice": "Mancano altri 5 euro: scegli tu.",
+      "voice": "E altri 5 euro li scegli tu.",
       "label": "SCEGLI TU",
       "amount": -5
     }
   ],
   "payoff": {
-    "voice": "Adesso sono 100. Nel 2021 con 100 euro portavi via tutto.",
+    "voice": "Adesso sono 100 euro. Nel 2021 bastavano per tutto.",
     "screen": [
       "ADESSO SONO 100 €",
       "NEL 2021 BASTAVANO PER TUTTO"
     ]
   },
   "cta": {
-    "voice": "Che cosa hai smesso di comprare?",
+    "voice": "Che cosa hai tolto dalla spesa, per colpa dei prezzi? Scrivilo nei commenti.",
     "screen": [
-      "CHE COSA HAI SMESSO DI COMPRARE?"
-    ]
+      "COSA HAI TOLTO DALLA SPESA",
+      "PER COLPA DEI PREZZI?"
+    ],
+    "example": "Le cialde: di nuovo moka per tutti"
   },
   "loop": "Nuovo carrello, stessa cassa: il conto risale a 130.",
   "data": {
@@ -128,8 +130,10 @@
       }
     ],
     "premises": [
-      130
-    ]
+      130,
+      100
+    ],
+    "label": "ALLA CASSA"
   },
   "facts": [
     {
@@ -153,7 +157,7 @@
   ],
   "comment_trigger": {
     "pattern": "CONFESSIONE",
-    "question": "Che cosa hai smesso di comprare?",
+    "question": "Che cosa hai tolto dalla spesa, per colpa dei prezzi?",
     "pinned": "Sono 29,50 euro in più a settimana, 1.534 in un anno. Voi che cosa avete cambiato: il supermercato, la marca o il carrello?"
   },
   "share_trigger": {

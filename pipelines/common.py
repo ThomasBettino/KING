@@ -229,7 +229,7 @@ def beat_seconds(role: str, voice: str) -> float:
     return round(max(speech + RHYTHM["gap_s"] + RHYTHM["hold_s"].get(role, 0.0), RHYTHM["min_beat_s"].get(role, 1.0)), 2)
 
 
-AFTER_BODY = ("payoff", "todo", "cta")  # la risposta, che cosa fare e come, che cosa scrivere nei commenti
+AFTER_BODY = ("payoff", "cta")  # la risposta, poi la domanda a chi guarda
 
 
 def parts(script: dict) -> list:

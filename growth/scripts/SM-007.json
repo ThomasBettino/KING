@@ -5,10 +5,10 @@
   "title": "1.000 matrimoni: quanti reggono dieci anni",
   "status": "pronto",
   "language": "it",
-  "topic": "MATRIMONI DEL 2005",
+  "topic": "1.000 MATRIMONI: QUANTI REGGONO DIECI ANNI?",
   "clear": {
-    "about": "coppie",
-    "why": "separano"
+    "about": "coppi",
+    "why": "separa"
   },
   "stock_query": "wedding rings couple hands",
   "hooks": {
@@ -43,10 +43,11 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Coppie del 2005: in sette anni se ne separano 93.",
+      "voice": "Ogni puntino è una coppia: se si separa, si spegne. In sette anni sono 93.",
       "screen": [
-        "1 PUNTINO = 1 COPPIA",
-        "IN 7 ANNI: VIA 93"
+        "1 PUNTINO = 1 COPPIA DEL 2005",
+        "SE SI SEPARA, SI SPEGNE",
+        "IN 7 ANNI: 93"
       ],
       "remain": 907
     },
@@ -63,29 +64,22 @@
       "voice": "Invece no. Tre anni dopo, solo altre 17.",
       "label": "DOPO 10 ANNI",
       "remain": 890
-    },
-    {
-      "role": "note",
-      "voice": "Quel conto mescola separazioni e nozze di coppie diverse.",
-      "screen": [
-        "SEPARAZIONI DI OGGI, NOZZE DI OGGI",
-        "NON SONO LE STESSE COPPIE"
-      ],
-      "remain": 890
     }
   ],
   "payoff": {
-    "voice": "Dopo dieci anni ne restano 890. Quasi nove su dieci.",
+    "voice": "Dopo dieci anni ne restano 890: quasi nove su dieci.",
     "screen": [
       "DOPO 10 ANNI: 890 SU 1.000",
       "QUASI 9 SU 10"
     ]
   },
   "cta": {
-    "voice": "Secondo te qual è l'anno più difficile?",
+    "voice": "Per te è meglio il matrimonio, o basta convivere? Scrivilo nei commenti.",
     "screen": [
-      "L'ANNO PIÙ DIFFICILE?"
-    ]
+      "MEGLIO IL MATRIMONIO",
+      "O BASTA CONVIVERE?"
+    ],
+    "example": "Convivere. La festa la facciamo uguale"
   },
   "loop": "Mille coppie nuove davanti all'altare: tutti i puntini accesi, stessa domanda.",
   "data": {
@@ -161,8 +155,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "STIMA_PERSONALE",
-    "question": "Secondo te qual è l'anno più difficile?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Per te è meglio il matrimonio, o basta convivere?",
     "pinned": "La frase nasce da qui: nel 2024, 75.014 separazioni e 173.272 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?"
   },
   "share_trigger": {
@@ -206,9 +200,9 @@
     "Dopo i dieci anni le separazioni continuano: va detto a chi lo chiede."
   ],
   "poll": {
-    "question": "L'anno peggiore?",
-    "a": "IL PRIMO",
-    "b": "IL SETTIMO"
+    "question": "Per te?",
+    "a": "MATRIMONIO",
+    "b": "BASTA CONVIVERE"
   },
   "replies": {
     "source": "Istat: matrimoni celebrati nel 2005 e seguiti negli anni. Entro dieci anni si separa l'11%. Te ne aspettavi di più?",

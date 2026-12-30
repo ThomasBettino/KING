@@ -5,10 +5,10 @@
   "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni",
   "status": "pronto",
   "language": "it",
-  "topic": "MUTUO DA 200.000 €",
+  "topic": "DOPO 10 ANNI DI MUTUO QUANTO DEVI ANCORA?",
   "clear": {
     "about": "mutuo",
-    "why": "debito"
+    "why": "interessi"
   },
   "stock_query": "house keys hand apartment",
   "hooks": {
@@ -22,85 +22,79 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Hai un mutuo? All'inizio paghi soprattutto interessi.",
+      "voice": "Hai un mutuo? Il debito scende molto piano.",
       "screen": [
         "HAI UN MUTUO?",
-        "STAI PAGANDO INTERESSI"
+        "IL DEBITO SCENDE PIANO"
       ]
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Dopo dieci anni di mutuo, quanto devi ancora?",
+      "voice": "Paghi il mutuo da dieci anni: quanto ti manca?",
       "screen": [
         "10 ANNI DI MUTUO",
-        "QUANTO DEVI ANCORA?"
+        "QUANTO TI MANCA?"
       ]
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Le rate fanno 11.000 euro l'anno.",
+      "voice": "Hai chiesto 200.000 euro. Ma all'inizio le rate pagano soprattutto gli interessi.",
       "screen": [
-        "RATA: 917 € AL MESE",
-        "30 ANNI, TASSO FISSO 3,67%"
+        "917 € AL MESE PER 30 ANNI",
+        "ALL'INIZIO SOPRATTUTTO INTERESSI"
       ]
     },
     {
       "role": "drop",
-      "voice": "Dopo un anno il debito cala di 3.700.",
+      "voice": "Dopo un anno devi ancora 196.000 euro.",
+      "label": "DOPO 1 ANNO",
+      "amount": -3728,
       "screen": [
         "PAGATI: 11.006 €"
-      ],
-      "label": "DOPO 1 ANNO",
-      "amount": -3728
+      ]
     },
     {
       "role": "drop",
-      "voice": "Cinque anni: ne hai pagati 55.000.",
+      "voice": "Dopo cinque anni, 180.000.",
+      "label": "DOPO 5 ANNI",
+      "amount": -16359,
       "screen": [
         "PAGATI: 55.031 €"
-      ],
-      "label": "DOPO 5 ANNI",
-      "amount": -16359
+      ]
     },
     {
       "role": "drop",
-      "voice": "Otto anni: 88.000.",
-      "screen": [
-        "PAGATI: 88.049 €"
-      ],
-      "label": "DOPO 8 ANNI",
-      "amount": -13942
-    },
-    {
-      "role": "drop",
-      "voice": "Dieci anni: 110.000 euro pagati.",
+      "voice": "E dopo dieci anni di rate?",
+      "label": "DOPO 10 ANNI",
+      "amount": -24125,
       "screen": [
         "PAGATI: 110.061 €"
-      ],
-      "label": "DOPO 10 ANNI",
-      "amount": -10183
+      ]
     }
   ],
   "payoff": {
-    "voice": "Devi ancora 156.000 euro. Quasi 66.000 erano interessi.",
+    "voice": "Devi ancora 156.000 euro. E ne hai già pagati 110.000.",
     "screen": [
       "DEVI ANCORA 155.788 €",
-      "65.849 € ERANO INTERESSI"
+      "E NE HAI GIÀ PAGATI 110.061"
     ]
   },
   "cta": {
-    "voice": "Allora: affitto o mutuo?",
+    "voice": "Per te è meglio il mutuo o l'affitto? Scrivilo nei commenti.",
     "screen": [
-      "AFFITTO O MUTUO?"
-    ]
+      "PER TE È MEGLIO",
+      "IL MUTUO O L'AFFITTO?"
+    ],
+    "example": "Mutuo. Almeno alla fine la casa è mia"
   },
   "loop": "Il debito torna a 200.000 con lo stesso suono dell'apertura: nuova firma, si ricomincia.",
   "data": {
     "start": 200000,
     "end": 155788,
     "unit": "€",
+    "label": "DEVI ANCORA",
     "checks": [
       {
         "label": "rata a 30 anni",
@@ -118,12 +112,6 @@
         "label": "debito dopo 5 anni",
         "expr": "residuo(200000,0.0367,30,60)",
         "equals": 179913,
-        "tol": 1
-      },
-      {
-        "label": "debito dopo 8 anni",
-        "expr": "residuo(200000,0.0367,30,96)",
-        "equals": 165971,
         "tol": 1
       },
       {
@@ -145,15 +133,9 @@
         "tol": 0.5
       },
       {
-        "label": "calo fino all'ottavo",
-        "expr": "179913-165971",
-        "equals": 13942,
-        "tol": 0.5
-      },
-      {
         "label": "calo fino al decimo",
-        "expr": "165971-155788",
-        "equals": 10183,
+        "expr": "179913-155788",
+        "equals": 24125,
         "tol": 0.5
       },
       {
@@ -169,22 +151,10 @@
         "tol": 0.5
       },
       {
-        "label": "pagati in 8 anni",
-        "expr": "rata(200000,0.0367,30)*96",
-        "equals": 88049,
-        "tol": 0.5
-      },
-      {
         "label": "pagati in 10 anni",
         "expr": "rata(200000,0.0367,30)*120",
         "equals": 110061,
         "tol": 0.5
-      },
-      {
-        "label": "interessi in 10 anni",
-        "expr": "110061-(200000-155788)",
-        "equals": 65849,
-        "tol": 1
       },
       {
         "label": "rata a 20 anni",
@@ -199,33 +169,15 @@
         "tol": 1
       },
       {
-        "label": "voce: 11.000",
-        "expr": "round(11006/1000)*1000",
-        "equals": 11000,
+        "label": "voce: 196.000",
+        "expr": "round(196272/1000)*1000",
+        "equals": 196000,
         "tol": 0.5
       },
       {
-        "label": "voce: 3.700",
-        "expr": "round(3728/100)*100",
-        "equals": 3700,
-        "tol": 0.5
-      },
-      {
-        "label": "voce: 55.000",
-        "expr": "round(55031/1000)*1000",
-        "equals": 55000,
-        "tol": 0.5
-      },
-      {
-        "label": "voce: 88.000",
-        "expr": "round(88049/1000)*1000",
-        "equals": 88000,
-        "tol": 0.5
-      },
-      {
-        "label": "voce: 110.000",
-        "expr": "round(110061/1000)*1000",
-        "equals": 110000,
+        "label": "voce: 180.000",
+        "expr": "round(179913/1000)*1000",
+        "equals": 180000,
         "tol": 0.5
       },
       {
@@ -235,9 +187,9 @@
         "tol": 0.5
       },
       {
-        "label": "voce: 66.000",
-        "expr": "round(65849/1000)*1000",
-        "equals": 66000,
+        "label": "voce: 110.000",
+        "expr": "round(110061/1000)*1000",
+        "equals": 110000,
         "tol": 0.5
       }
     ],
@@ -269,7 +221,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Affitto o mutuo?",
+    "question": "Per te è meglio il mutuo o l'affitto?",
     "pinned": "A 20 anni la rata sale a 1.177 €, ma in tutto paghi 47.591 € in meno. Cambia la tua risposta?"
   },
   "share_trigger": {
@@ -298,7 +250,7 @@
     },
     "youtube": {
       "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni?",
-      "description": "Il debito residuo di un mutuo trentennale a tasso fisso 3,67% dopo 1, 5, 8 e 10 anni di rate. Calcolo con ammortamento alla francese. Tasso medio: ABI, ottobre 2026.",
+      "description": "Il debito residuo di un mutuo trentennale a tasso fisso 3,67% dopo 1, 5 e 10 anni di rate. Calcolo con ammortamento alla francese. Tasso medio: ABI, ottobre 2026.",
       "tags": [
         "mutuo",
         "piano di ammortamento",

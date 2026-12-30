@@ -5,10 +5,10 @@
   "title": "1.000 iscritti in palestra: quanti durano un anno",
   "status": "pronto",
   "language": "it",
-  "topic": "ISCRITTI IN PALESTRA",
+  "topic": "1.000 ISCRITTI IN PALESTRA: QUANTI DURANO UN ANNO?",
   "clear": {
     "about": "iscritt",
-    "why": "smesso"
+    "why": "smett"
   },
   "stock_query": "empty gym treadmill",
   "hooks": {
@@ -16,23 +16,23 @@
       "pattern": "NUMERO_SHOCK",
       "voice": "Questi 1.000 si sono iscritti in palestra oggi.",
       "screen": [
-        "1.000",
-        "ISCRITTI OGGI"
+        "1.000 ISCRITTI IN PALESTRA",
+        "TUTTI OGGI"
       ]
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
       "voice": "A marzo tu in palestra non ci vai più.",
       "screen": [
-        "A MARZO",
-        "HAI GIÀ SMESSO"
+        "A MARZO TU IN PALESTRA",
+        "NON CI VAI PIÙ"
       ]
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
       "voice": "1.000 iscritti in palestra: quanti durano un anno?",
       "screen": [
-        "1.000 ISCRITTI",
+        "1.000 ISCRITTI IN PALESTRA",
         "QUANTI DURANO UN ANNO?"
       ]
     }
@@ -40,10 +40,11 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un iscritto. Scegline uno: sei tu.",
+      "voice": "Ogni puntino è un iscritto: se smette, si spegne. Scegline uno: sei tu.",
       "screen": [
         "1 PUNTINO = 1 ISCRITTO",
-        "SCEGLI IL TUO"
+        "SE SMETTE, SI SPEGNE",
+        "SCEGLINE UNO: SEI TU"
       ],
       "remain": 1000
     },
@@ -51,14 +52,6 @@
       "role": "stage",
       "voice": "Dopo tre mesi hanno già smesso in 630.",
       "label": "DOPO 3 MESI",
-      "remain": 370
-    },
-    {
-      "role": "note",
-      "voice": "Vuol dire sette persone al giorno.",
-      "screen": [
-        "7 AL GIORNO SMETTONO"
-      ],
       "remain": 370
     },
     {
@@ -77,17 +70,19 @@
     }
   ],
   "payoff": {
-    "voice": "Ne restano meno di 40. Meno di uno su 25.",
+    "voice": "Dopo un anno ne restano meno di 40. Quasi tutti hanno smesso.",
     "screen": [
-      "MENO DI 40",
+      "NE RESTANO MENO DI 40",
       "SU 1.000"
     ]
   },
   "cta": {
-    "voice": "Tu quanti mesi hai resistito l'ultima volta?",
+    "voice": "Iscriversi in palestra a gennaio: buona idea, o soldi buttati? Scrivilo nei commenti.",
     "screen": [
-      "TU QUANTI MESI HAI RESISTITO?"
-    ]
+      "LA PALESTRA A GENNAIO:",
+      "BUONA IDEA O SOLDI BUTTATI?"
+    ],
+    "example": "Buona idea. Almeno per i primi dieci giorni"
   },
   "loop": "I puntini si riaccendono tutti insieme: chi ha perso il suo ne sceglie un altro e riguarda.",
   "data": {
@@ -108,21 +103,9 @@
         "tol": 0.5
       },
       {
-        "label": "al giorno per 90 giorni",
-        "expr": "630/90",
-        "equals": 7,
-        "tol": 0.5
-      },
-      {
         "label": "meno del 4% oltre 12 mesi",
         "expr": "1000*0.04",
         "equals": 40,
-        "tol": 0.5
-      },
-      {
-        "label": "uno su...",
-        "expr": "1000/40",
-        "equals": 25,
         "tol": 0.5
       }
     ],
@@ -143,8 +126,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "CONFESSIONE",
-    "question": "Tu quanti mesi hai resistito l'ultima volta?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Iscriversi in palestra a gennaio: buona idea, o soldi buttati?",
     "pinned": "Se hai superato i 12 mesi: cosa ti ha fatto restare?"
   },
   "share_trigger": {
@@ -185,9 +168,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "La palestra a marzo?",
-    "a": "CI VADO ANCORA",
-    "b": "HO SMESSO"
+    "question": "La palestra a gennaio?",
+    "a": "BUONA IDEA",
+    "b": "SOLDI BUTTATI"
   },
   "replies": {
     "source": "Sperandei e altri, 2016: 5.240 iscritti di una palestra di Rio de Janeiro. È il Brasile, non l'Italia: qui secondo te va meglio o peggio?",
@@ -245,6 +228,20 @@
         "match": "\\b(a casa|corro|corsa|nuoto|crossfit|pilates|yoga|padel|bici)\\b",
         "say": [
           "E lì quanto si dura? Con qualcuno che ti aspetta forse si molla di meno."
+        ]
+      },
+      {
+        "about": "soldi buttati",
+        "match": "buttat|sprec|soldi persi|inutil",
+        "say": [
+          "E chi ci va solo tre mesi li ha buttati, o qualcosa gli è rimasto?"
+        ]
+      },
+      {
+        "about": "buona idea",
+        "match": "buona idea|ha senso|meglio di niente|fa bene",
+        "say": [
+          "Allora il difficile è continuare: che cosa ti farebbe tornare anche a marzo?"
         ]
       }
     ],

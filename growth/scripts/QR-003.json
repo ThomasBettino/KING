@@ -2,10 +2,10 @@
   "id": "QR-003",
   "format": "QR",
   "niche": "soldi_lavoro",
-  "title": "Saldi: quanto resta di un −50%",
+  "title": "Saldi al −50%: quanto risparmi davvero",
   "status": "pronto",
   "language": "it",
-  "topic": "SCONTO 50%",
+  "topic": "IN SALDO AL −50% QUANTO RISPARMI DAVVERO?",
   "clear": {
     "about": "saldo",
     "why": "prezzo"
@@ -14,25 +14,25 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "Meno 50 per cento. Guarda quanto sconto resta.",
+      "voice": "Saldi, meno 50 per cento. Quanto risparmi davvero?",
       "screen": [
-        "SCONTO 50%",
-        "QUANTO NE RESTA?"
+        "SALDI: −50%",
+        "QUANTO RISPARMI DAVVERO?"
       ]
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Quel meno 50 prova a fregarti.",
+      "voice": "Quel meno 50 in vetrina prova a fregarti.",
       "screen": [
-        "QUEL −50%",
+        "QUEL −50% IN VETRINA",
         "PROVA A FREGARTI"
       ]
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Questo meno 50 è vero o è falso?",
+      "voice": "Questo saldo del 50 per cento è vero o falso?",
       "screen": [
-        "SCONTO 50%",
+        "SALDO DEL 50%",
         "VERO O FALSO?"
       ]
     }
@@ -40,102 +40,82 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Esempio: giacca da 120 euro, in saldo a 60.",
+      "voice": "Una giacca da 120 euro, in saldo a 60: sembra che ne risparmi 60.",
       "screen": [
-        "ESEMPIO: GIACCA DA 120 €",
-        "IN SALDO A 60 €"
+        "GIACCA DA 120 €, IN SALDO A 60",
+        "SEMBRA CHE NE RISPARMI 60"
       ]
     },
     {
       "role": "drop",
-      "voice": "Ma nei 30 giorni prima il prezzo era 79.",
-      "label": "30 GIORNI PRIMA: 79 €",
-      "amount": -26
+      "voice": "Ma un mese prima il prezzo era 79 euro.",
+      "label": "UN MESE PRIMA: 79 €",
+      "amount": -41
+    },
+    {
+      "role": "note",
+      "voice": "Per legge, lo sconto si conta da lì.",
+      "screen": [
+        "PER LEGGE SI CONTA DA LÌ"
+      ]
     },
     {
       "role": "drop",
-      "voice": "Aggiungi 6 euro di spedizione.",
-      "label": "SPEDIZIONE: 6 €",
-      "amount": -8
-    },
-    {
-      "role": "drop",
-      "voice": "E al Black Friday stava a 69.",
-      "label": "AL BLACK FRIDAY: 69 €",
-      "amount": -12
-    },
-    {
-      "role": "drop",
-      "voice": "Se poi non ti serviva...",
-      "label": "NON TI SERVIVA",
-      "amount": -4
+      "voice": "E poi paghi 6 euro di spedizione.",
+      "label": "SPEDIZIONE",
+      "amount": -6
     }
   ],
   "payoff": {
-    "voice": "Lo sconto è zero. E hai speso 66 euro.",
+    "voice": "Il risparmio vero è di 13 euro. Non di 60.",
     "screen": [
-      "SCONTO VERO: ZERO",
-      "SPESI: 66 €"
+      "RISPARMIO VERO: 13 €",
+      "NON 60"
     ]
   },
   "cta": {
-    "voice": "Cosa hai comprato in saldo e mai usato?",
+    "voice": "Per te i saldi sono un affare o una fregatura? Scrivilo nei commenti.",
     "screen": [
-      "COSA HAI COMPRATO IN SALDO E MAI USATO?"
-    ]
+      "PER TE I SALDI SONO",
+      "UN AFFARE O UNA FREGATURA?"
+    ],
+    "example": "Fregatura. Stesso prezzo di ottobre"
   },
-  "loop": "Lo sconto torna a 50% e il cartello si riaccende sulla prima frase.",
+  "loop": "Il risparmio torna a 60 euro e il cartello in vetrina si riaccende sulla prima frase.",
   "data": {
-    "start": 50,
-    "end": 0,
-    "unit": "%",
+    "start": 60,
+    "end": 13,
+    "unit": "€",
+    "label": "RISPARMI DAVVERO",
     "checks": [
       {
-        "label": "sconto da cartello",
+        "label": "sconto da cartello, in percentuale",
         "expr": "(120-60)/120*100",
         "equals": 50,
         "tol": 0.5
       },
       {
-        "label": "sul prezzo minimo dei 30 giorni",
-        "expr": "(79-60)/79*100",
-        "equals": 24,
+        "label": "risparmio da cartello",
+        "expr": "120-60",
+        "equals": 60,
         "tol": 0.5
       },
       {
-        "label": "con la spedizione",
-        "expr": "(79-66)/79*100",
-        "equals": 16,
+        "label": "risparmio sul prezzo di un mese prima",
+        "expr": "79-60",
+        "equals": 19,
         "tol": 0.5
       },
       {
-        "label": "rispetto al Black Friday",
-        "expr": "(69-66)/69*100",
-        "equals": 4,
-        "tol": 0.5
-      },
-      {
-        "label": "spesa totale",
-        "expr": "60+6",
-        "equals": 66,
+        "label": "risparmio vero, con la spedizione",
+        "expr": "79-(60+6)",
+        "equals": 13,
         "tol": 0.5
       },
       {
         "label": "primo calo",
-        "expr": "50-24",
-        "equals": 26,
-        "tol": 0.5
-      },
-      {
-        "label": "secondo calo",
-        "expr": "24-16",
-        "equals": 8,
-        "tol": 0.5
-      },
-      {
-        "label": "terzo calo",
-        "expr": "16-4",
-        "equals": 12,
+        "expr": "60-19",
+        "equals": 41,
         "tol": 0.5
       }
     ],
@@ -144,7 +124,6 @@
       60,
       79,
       6,
-      69,
       30
     ]
   },
@@ -168,8 +147,8 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "CONFESSIONE",
-    "question": "Cosa hai comprato in saldo e mai usato?",
+    "pattern": "SCHIERAMENTO",
+    "question": "Per te i saldi sono un affare o una fregatura?",
     "pinned": "Il cartello deve riportare il prezzo più basso dei 30 giorni prima. In negozio l'hai visto scritto?"
   },
   "share_trigger": {
@@ -188,7 +167,7 @@
       ]
     },
     "instagram": {
-      "caption": "Il −50% si conta dal prezzo giusto.\n\nPer legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo). Il resto lo fa il calcolo.\nPrezzi di esempio, regola vera.",
+      "caption": "Il −50% si conta dal prezzo giusto.\n\nPer legge il prezzo barrato è il più basso dei 30 giorni prima (art. 17-bis Codice del consumo).\nPrezzi di esempio, regola vera.",
       "hashtags": [
         "#saldi",
         "#saldi2027",
@@ -197,7 +176,7 @@
       ]
     },
     "youtube": {
-      "title": "Saldi 2027: quel −50% è vero? Il conto completo",
+      "title": "Saldi 2027: con il −50% quanto risparmi davvero?",
       "description": "Come leggere uno sconto del 50% con la regola del prezzo più basso nei 30 giorni precedenti (art. 17-bis Codice del consumo). I prezzi sono un esempio.",
       "tags": [
         "saldi 2027",
@@ -213,8 +192,8 @@
   ],
   "poll": {
     "question": "I saldi?",
-    "a": "CONTROLLO PRIMA",
-    "b": "MI FIDO"
+    "a": "UN AFFARE",
+    "b": "UNA FREGATURA"
   },
   "replies": {
     "source": "Art. 17-bis del Codice del consumo: sul cartello va il prezzo più basso dei 30 giorni prima. La giacca è un esempio inventato. Tu hai un caso vero?",
@@ -238,7 +217,7 @@
         "about": "black friday",
         "match": "black ?friday",
         "say": [
-          "Nell'esempio al Black Friday stava a 69, quasi come in saldo. Tu compri a novembre o aspetti gennaio?"
+          "Fra novembre e gennaio, tu dove hai trovato i prezzi più bassi davvero?"
         ]
       },
       {
@@ -252,7 +231,7 @@
         "about": "comprato e mai usato",
         "match": "mai (mess|usat|indossat)|cartellino|\\b(scarp\\w|giacc\\w|cappott\\w|vestit\\w|borsa|jeans|magli\\w+|tuta|costume|sci)\\b",
         "say": [
-          "Mai usato vuol dire sconto zero. Con il cartellino ancora attaccato?",
+          "Se resta nell'armadio, anche scontato è costato caro. Ha ancora il cartellino attaccato?",
           "Quella sta nell'armadio di tutti. Buttata, regalata o la tieni «che non si sa mai»?"
         ]
       }
