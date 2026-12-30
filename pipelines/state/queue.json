@@ -440,10 +440,8 @@
       "content_id": "SM-004",
       "hook": "A",
       "publish_at": "2027-01-02T17:30:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -451,7 +449,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-02_storia_poll": {
       "id": "2027-01-02_storia_poll",
@@ -488,10 +492,8 @@
       "content_id": "SM-004",
       "hook": "B",
       "publish_at": "2027-01-02T19:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -499,7 +501,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-02_instagram_SM-004_C": {
       "id": "2027-01-02_instagram_SM-004_C",
@@ -508,10 +516,8 @@
       "content_id": "SM-004",
       "hook": "C",
       "publish_at": "2027-01-02T20:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -519,7 +525,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-02_storia_question": {
       "id": "2027-01-02_storia_question",
@@ -559,10 +571,8 @@
       "content_id": "QR-005",
       "hook": "B",
       "publish_at": "2027-01-03T12:45:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -570,7 +580,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_youtube_QR-005_A": {
       "id": "2027-01-03_youtube_QR-005_A",
@@ -579,10 +595,8 @@
       "content_id": "QR-005",
       "hook": "A",
       "publish_at": "2027-01-03T13:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -590,7 +604,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_instagram_QR-005_C": {
       "id": "2027-01-03_instagram_QR-005_C",
@@ -599,10 +619,8 @@
       "content_id": "QR-005",
       "hook": "C",
       "publish_at": "2027-01-03T13:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -610,7 +628,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_storia_teaser": {
       "id": "2027-01-03_storia_teaser",
@@ -621,7 +645,6 @@
       "publish_at": "2027-01-03T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "video da produrre",
         "storia da produrre"
       ],
       "attempts": 0,
@@ -646,10 +669,8 @@
       "content_id": "CR-003",
       "hook": "A",
       "publish_at": "2027-01-03T17:30:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -657,7 +678,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:25:49+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_storia_poll": {
       "id": "2027-01-03_storia_poll",
@@ -694,10 +721,8 @@
       "content_id": "CR-003",
       "hook": "B",
       "publish_at": "2027-01-03T19:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -705,7 +730,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:26:15+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_instagram_CR-003_C": {
       "id": "2027-01-03_instagram_CR-003_C",
@@ -714,10 +745,8 @@
       "content_id": "CR-003",
       "hook": "C",
       "publish_at": "2027-01-03T20:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -725,7 +754,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:27:56+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-03_storia_question": {
       "id": "2027-01-03_storia_question",
@@ -765,10 +800,8 @@
       "content_id": "QR-002",
       "hook": "C",
       "publish_at": "2027-01-04T12:45:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -776,7 +809,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:31:30+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-04_youtube_QR-002_B": {
       "id": "2027-01-04_youtube_QR-002_B",
@@ -785,10 +824,8 @@
       "content_id": "QR-002",
       "hook": "B",
       "publish_at": "2027-01-04T13:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -796,7 +833,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:29:23+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-04_instagram_QR-002_A": {
       "id": "2027-01-04_instagram_QR-002_A",
@@ -805,10 +848,8 @@
       "content_id": "QR-002",
       "hook": "A",
       "publish_at": "2027-01-04T13:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -816,7 +857,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:27:56+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-04_storia_teaser": {
       "id": "2027-01-04_storia_teaser",
@@ -827,7 +874,6 @@
       "publish_at": "2027-01-04T13:45:00+01:00",
       "status": "draft",
       "reasons": [
-        "video da produrre",
         "storia da produrre"
       ],
       "attempts": 0,
@@ -920,10 +966,8 @@
       "content_id": "SM-002",
       "hook": "A",
       "publish_at": "2027-01-04T20:00:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -931,7 +975,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T15:31:30+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-04_storia_question": {
       "id": "2027-01-04_storia_question",

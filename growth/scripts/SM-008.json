@@ -134,17 +134,17 @@
       "url": "https://www.anvur.it/sites/default/files/2026-03/Rapporto-sul-sistema-della-formazione-superiore-e-della-ricerca-2026-web.pdf",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Letto dai riassunti: aprire il rapporto e controllare le tre percentuali della coorte."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: laureati e abbandoni anche su Tecnica della Scuola; gli iscritti sono quello che manca a cento."
     },
     {
-      "claim": "Laurea entro tre anni: il 36,2% delle matricole 2018/19, il 32,1% di quelle 2020/21",
+      "claim": "Laurea entro tre anni: il 36,2% delle matricole 2018/19 delle triennali",
       "source": "ANVUR, Rapporto 2026 (via Italpress)",
       "url": "https://www.italpress.com/?p=663388",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Controllare che le due coorti siano quelle delle triennali."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: Tecnica della Scuola scrive «solo il 36%»."
     }
   ],
   "comment_trigger": {

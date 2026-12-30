@@ -119,12 +119,12 @@
   "facts": [
     {
       "claim": "Matrimoni del 2005: il 9,3% si è interrotto con una separazione entro 7 anni, l'11% entro 10",
-      "source": "Istat, Matrimoni, separazioni e divorzi, anno 2014",
-      "url": "https://www.istat.it/comunicato-stampa/matrimoni-separazioni-e-divorzi-anno-2014/",
+      "source": "Istat, Matrimoni, separazioni e divorzi, anno 2014; Separazioni e divorzi, anno 2012",
+      "url": "https://www.istat.it/it/files/2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf",
       "as_of": "2015",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Letto dai riassunti: aprire il comunicato e controllare le due percentuali della coorte 2005."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: l'11% entro dieci anni è nel rapporto sul 2014, il 9,3% entro sette in quello sul 2012 (https://www.istat.it/it/files/2014/06/separazioni-divorzi_2012PC.pdf)."
     },
     {
       "claim": "Dopo dieci anni restano 914 matrimoni religiosi su 1.000 e 841 civili, sempre fra quelli del 2005",
@@ -132,17 +132,17 @@
       "url": "https://www.istat.it/it/files//2016/11/matrimoni-separazioni-divorzi-2015.pdf",
       "as_of": "2015",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Serve solo per una risposta ai commenti."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026. Serve solo per una risposta ai commenti."
     },
     {
-      "claim": "Nel 2024 in Italia 173.272 matrimoni e 75.014 separazioni",
-      "source": "Istat, Matrimoni, unioni civili, separazioni e divorzi, anno 2024",
-      "url": "https://www.istat.it/wp-content/uploads/2026/01/MATRIMONI-UNIONI-SEPARAZIONI-DIVORZI_anno-2024.pdf",
-      "as_of": "2024",
+      "claim": "Nel 2025 in Italia 165.542 matrimoni e 77.771 separazioni",
+      "source": "Istat, Matrimoni, unioni civili, separazioni e divorzi, anno 2025 (17 dicembre 2026)",
+      "url": "https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/",
+      "as_of": "2025",
       "confidence": "alta",
-      "recheck": true,
-      "note": "È il confronto da cui nasce «uno su due»."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026. È il confronto da cui nasce «uno su due»."
     },
     {
       "claim": "Nel 2014 le separazioni erano 319,5 ogni 1.000 matrimoni, contando tutte le durate",
@@ -150,14 +150,14 @@
       "url": "https://www.istat.it/it/files//2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf",
       "as_of": "2014",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Tasso di separazione totale: serve per chi chiede che cosa succede dopo i dieci anni."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026. Tasso di separazione totale: serve per chi chiede che cosa succede dopo i dieci anni."
     }
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
     "question": "Per te è meglio il matrimonio, o basta convivere?",
-    "pinned": "La frase nasce da qui: nel 2024, 75.014 separazioni e 173.272 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?"
+    "pinned": "La frase nasce da qui: nel 2025, 77.771 separazioni e 165.542 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?"
   },
   "share_trigger": {
     "send_to": "gli sposi dell'estate scorsa",

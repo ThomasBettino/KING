@@ -132,7 +132,7 @@
       "as_of": "2026",
       "confidence": "alta",
       "recheck": true,
-      "note": "La circolare 2027 esce di solito fra gennaio e febbraio: controllare se l'aliquota cambia."
+      "note": "Riletto il 30 dicembre 2026: circolare INPS 8 del 3 febbraio 2026. Quella del 2027 esce di solito fra gennaio e febbraio: controllare se l'aliquota è cambiata."
     },
     {
       "claim": "Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti",
@@ -140,8 +140,8 @@
       "url": "https://fiscomania.com/coefficiente-di-redditivita/",
       "as_of": "2026",
       "confidence": "media",
-      "recheck": true,
-      "note": "Il 78% vale per le attività professionali: altre attività hanno coefficienti diversi."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: la legge di bilancio 2027 alza la soglia a 100.000 €, non l'imposta. Il 78% vale per i professionisti: altre attività hanno coefficienti diversi."
     }
   ],
   "comment_trigger": {

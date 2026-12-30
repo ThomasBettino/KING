@@ -1,6 +1,7 @@
 """Dashboard e calcolatore: una pagina per file, dati al sicuro, niente richieste verso l'esterno."""
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -8,10 +9,11 @@ import shutil
 import subprocess
 import unittest
 
-from apps import calculator, dashboard
+from apps import calculator, dashboard, preview
 from growth.analytics import business
 from pipelines import common as c
 from pipelines.tests.helpers import Sandbox
+from pipelines.video_factory import qa
 
 BROWSER = r"""
 const { chromium } = require('playwright');
@@ -92,8 +94,29 @@ class Pages(Sandbox):
         c.write_json(path, site)
         self.assertEqual(calculator.page_data()["form"]["action"], "https://posta.example/modulo")
 
+    def test_anteprima_con_quello_che_esce(self):
+        """Una storia per riquadro, con orari, testi e primo commento della coda; quelle non pronte restano fuori e vengono dette."""
+        for hook in "ABC":
+            folder = self.ready_video("SM-001", hook)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=orange:s=360x640:r=10:d=0.4", "-c:v", "libx264", "-preset", "ultrafast", str(folder / "video.mp4")], check=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(folder / "video.mp4"), "-frames:v", "1", str(folder / "cover.jpg")], check=True)
+            meta = c.read_json(folder / "metadata.json")
+            c.write_json(folder / "metadata.json", {**meta, "file": {**meta["file"], "sha256": qa.sha256(folder / "video.mp4"), "size_bytes": (folder / "video.mp4").stat().st_size}})
+        old = self.root / "apps" / "anteprima" / "QR-099_A.mp4"
+        old.parent.mkdir(parents=True)
+        old.write_bytes(b"settimana scorsa")
+        out, shown, waiting = preview.build("2027-01-01", "2027-01-02", "https://guida.example")
+        self.assertEqual(([s["id"] for s in shown], [s["id"] for s in waiting]), (["SM-001"], ["QR-001", "CR-001", "SM-004"]))
+        self.assertEqual({f.name for f in out.iterdir()}, {"index.html", "segno.png", "SM-001_A.mp4", "SM-001_A.jpg"})
+        page, script = (out / "index.html").read_text(encoding="utf-8"), c.load_scripts()["SM-001"]
+        for text in ("I video dal 1° al 2 gennaio", "1 storia, 3 post", "<b>12:45</b> TikTok", "<b>13:15</b> Instagram", script["platforms"]["youtube"]["title"], script["comment_trigger"]["pinned"], 'href="https://guida.example"'):
+            self.assertIn(html.unescape(text), html.unescape(page))
+        self.assertEqual(re.findall(r"__[A-Z]+__|<script src", page), [])
+        self.assertEqual(preview.build("2027-01-01", "2027-01-01", "javascript:alert(1)")[0], out)
+        self.assertNotIn("javascript:", (out / "index.html").read_text(encoding="utf-8"))
+
     def test_nessuna_risorsa_esterna(self):
-        for name in ("dashboard", "calcolatore"):
+        for name in ("dashboard", "calcolatore", "anteprima"):
             template = (c.REPO_ROOT / "apps" / f"{name}.template.html").read_text(encoding="utf-8")
             self.assertEqual(re.findall(r'(?:src|href)="(?:https?:)?//[^"]*"|url\((?!data:)[^)]*\)|\bfetch\(|XMLHttpRequest|innerHTML|document\.cookie|localStorage', template), [], name)
 

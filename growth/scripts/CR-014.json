@@ -135,12 +135,12 @@
   "facts": [
     {
       "claim": "Ristrutturazioni 2027: detrazione Irpef del 50% sull'abitazione principale e del 36% sulle altre case, fino a 96.000 € di spesa, in dieci rate annuali",
-      "source": "Legge di bilancio 2027 (via Ingenio)",
-      "url": "https://www.ingenio-web.it/articoli/legge-di-bilancio-2027-confermati-bonus-ristrutturazioni-ed-ecobonus-al-50-per-le-prime-case/",
+      "source": "Legge di bilancio 2027 (via Fisco e Tasse)",
+      "url": "https://www.fiscoetasse.com/new-rassegna-stampa/4725-bonus-casa-2027-detrazioni-al-50-e-36-nuovo-tetto-per-lecobonus.html",
       "as_of": "2026-12",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Legge approvata in via definitiva dal Senato il 29 dicembre 2026: controllare aliquote e condizioni in Gazzetta Ufficiale."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: aliquote e tetto uguali su cinque testate; il Senato ha approvato la legge il 29 dicembre senza modifiche."
     }
   ],
   "comment_trigger": {

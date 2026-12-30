@@ -1,6 +1,6 @@
 # Lotto 01, 15 script
 
-Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 3, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
+Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 2, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
@@ -442,7 +442,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Stesso lavoro, 300 euro di differenza. Dal 7 giugno 2026 si può chiedere per iscritto la paga media di chi fa lo stesso lavoro, divisa per sesso (D.Lgs. 96/2026). Senza fare nomi. Storia inventata, conti veri. #stipendio #lavoro #trasparenzasalariale #colleghi
 - **YouTube Shorts.** Il collega prende 300 € in più: cosa puoi chiedere per legge — Stesso lavoro, paga diversa: cosa prevede il D.Lgs. 96/2026 sulla trasparenza degli stipendi. Storia inventata, conti veri.
 - **Numeri e fonti.**
-  - Dal 7 giugno 2026 chi lavora può chiedere per iscritto i livelli retributivi medi, divisi per sesso, di chi fa lo stesso lavoro o uno di pari valore; risposta entro due mesi ([D.Lgs. 96/2026, art. 7 (guida Direttiva trasparenza)](https://www.direttivatrasparenza.it/blog/dlgs-96-2026-testo-guida-articoli), 2026-06) **da ricontrollare**
+  - Dal 7 giugno 2026 chi lavora può chiedere per iscritto i livelli retributivi medi, divisi per sesso, di chi fa lo stesso lavoro o uno di pari valore; risposta entro due mesi ([D.Lgs. 96/2026, art. 7 (via IPSOA)](https://www.ipsoa.it/documents/quotidiano/2026/06/03/trasparenza-retributiva-parita-nuove-regole-vigore-7-giugno), 2026-06)
 
 ## SM-005. 1.000 € di benzina: quanti sono tasse
 

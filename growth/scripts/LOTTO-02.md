@@ -1,6 +1,6 @@
 # Lotto 02, 14 script
 
-Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 24, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
+Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 1, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
@@ -47,8 +47,8 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Non sono i regali a mangiarsi la tredicesima. Stima Confesercenti di dicembre 2026, riportata a 1.000 euro. La voce più grande è la solita: la casa. #tredicesima #soldi #risparmio #casa
 - **YouTube Shorts.** 1.000 € di tredicesima: dove sono finiti? — Casa, mutui, conti in sospeso e regali: come se ne va la tredicesima degli italiani, riportata a 1.000 euro. Fonte: Confesercenti, stima di dicembre 2026.
 - **Numeri e fonti.**
-  - Tredicesime 2026: 54,6 miliardi netti. Il 38% va a casa e famiglia, bollette comprese, 16,5 miliardi a mutui e conti in sospeso, il 14,3% ai regali ([Confesercenti, stima di dicembre 2026 (via Avvenire)](https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936), 2026-12) **da ricontrollare**
-  - Il 17,5% delle tredicesime 2026 va a risparmio e investimenti ([Confesercenti, stima di dicembre 2026 (via Avvenire)](https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936), 2026-12) **da ricontrollare**
+  - Tredicesime 2026: 54,6 miliardi netti. Il 38% va a casa e famiglia, bollette comprese, 16,5 miliardi a mutui e conti in sospeso, il 14,3% ai regali ([Confesercenti, stima di dicembre 2026 (via Avvenire)](https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936), 2026-12)
+  - Il 17,5% delle tredicesime 2026 va a risparmio e investimenti ([Confesercenti, stima di dicembre 2026 (via Avvenire)](https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936), 2026-12)
 
 ## SM-023. 1.000 pensionati: quanti sotto i 1.000 euro
 
@@ -76,9 +76,9 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** «Metà dei pensionati è sotto i 1.000 euro»: la frase gira da anni, i numeri dicono altro. Dati INPS 2025, importi lordi. La metà sono gli assegni, non le persone: uno su tre ne riceve più di uno. #pensione #pensionati #inps #soldi
 - **YouTube Shorts.** 1.000 pensionati: quanti prendono meno di 1.000 € al mese? — Le pensioni italiane per fascia di importo, un puntino per pensionato. Fonte: INPS, Osservatorio sulle prestazioni pensionistiche, dati 2025, importi lordi.
 - **Numeri e fonti.**
-  - Nel 2025 i pensionati sono 16.405.073: il 27,5% ha redditi da pensione sotto i 1.000 € lordi al mese ([INPS, Osservatorio sulle prestazioni pensionistiche, dati 2025](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html), 2025) **da ricontrollare**
-  - Fra 1.000 e 1.500 € sono 2.871.778 pensionati (17,5%), da 5.000 € in su 477.654 (2,9%) ([INPS, dati 2025 (via Orizzonte Scuola)](https://www.orizzontescuola.it/pensioni-nel-2025-spesa-a-3724-miliardi-23-oltre-164-milioni-i-beneficiari-persiste-il-divario-di-genere-i-dati-inps/), 2025) **da ricontrollare**
-  - Sotto i 1.000 € è il 53% delle singole pensioni; il 32% dei pensionati ne riceve due o più ([INPS, dati 2025 (via Focus Risparmio)](https://www.focusrisparmio.com/news/inps-pensioni-osservatorio-2025), 2025) **da ricontrollare**
+  - Nel 2025 i pensionati sono 16.405.073: il 27,5% ha redditi da pensione sotto i 1.000 € lordi al mese ([INPS, Osservatorio sulle prestazioni pensionistiche, dati 2025](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html), 2025)
+  - Fra 1.000 e 1.500 € sono 2.871.778 pensionati (17,5%), da 5.000 € in su 477.654 (2,9%) ([INPS, dati 2025 (via Orizzonte Scuola)](https://www.orizzontescuola.it/pensioni-nel-2025-spesa-a-3724-miliardi-23-oltre-164-milioni-i-beneficiari-persiste-il-divario-di-genere-i-dati-inps/), 2025)
+  - Sotto i 1.000 € è il 53% delle singole pensioni; il 32% dei pensionati ne riceve due o più ([INPS, dati 2025 (via Focus Risparmio)](https://www.focusrisparmio.com/news/inps-pensioni-osservatorio-2025), 2025)
 - **Attenzione.** Tema sensibile: nessun giudizio su chi prende poco o tanto, nessuno slogan politico.
 
 ## CR-014. L'idraulico: 500 € con la fattura, 400 senza
@@ -108,7 +108,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** «Con la fattura sono 500, senza faccio 400.» La frase che abbiamo sentito tutti. Poi c'è la detrazione: 50% sulla prima casa, in dieci anni, se rifai l'impianto e paghi con bonifico. Senza fattura non c'è neanche una garanzia da far valere. Storia inventata, conti veri. #casa #ristrutturazione #bonuscasa #soldi
 - **YouTube Shorts.** Idraulico: 500 € con fattura o 400 € senza? Il conto vero — Sconto senza fattura o detrazione in dieci anni: quanto si paga davvero per rifare le tubature del bagno. Detrazione del 50% sulla prima casa, legge di bilancio 2027. Storia inventata, conti veri.
 - **Numeri e fonti.**
-  - Ristrutturazioni 2027: detrazione Irpef del 50% sull'abitazione principale e del 36% sulle altre case, fino a 96.000 € di spesa, in dieci rate annuali ([Legge di bilancio 2027 (via Ingenio)](https://www.ingenio-web.it/articoli/legge-di-bilancio-2027-confermati-bonus-ristrutturazioni-ed-ecobonus-al-50-per-le-prime-case/), 2026-12) **da ricontrollare**
+  - Ristrutturazioni 2027: detrazione Irpef del 50% sull'abitazione principale e del 36% sulle altre case, fino a 96.000 € di spesa, in dieci rate annuali ([Legge di bilancio 2027 (via Fisco e Tasse)](https://www.fiscoetasse.com/new-rassegna-stampa/4725-bonus-casa-2027-detrazioni-al-50-e-36-nuovo-tetto-per-lecobonus.html), 2026-12)
 - **Attenzione.** Non deve sembrare un invito a pagare in nero: il payoff dà ragione alla fattura.
 - **Attenzione.** Vale per la manutenzione straordinaria (rifare le tubature), non per riparare un rubinetto: lo dice il commento fissato.
 
@@ -169,7 +169,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** A casa dei suoi non ha mai pagato niente. Poi una sera sua madre gli chiede 300 euro. Lui si offende. Lei non gli dice il perché. In Italia si esce di casa in media a 30,2 anni (Eurostat, 2025). Storia inventata, conti veri. #famiglia #genitori #convivenza #soldi
 - **YouTube Shorts.** 28 anni, lavora e vive coi suoi: deve pagare l'affitto? — La madre gli chiede 300 euro al mese, lui minaccia di andarsene. Quello che non sa cambia tutto. Storia inventata, conti veri.
 - **Numeri e fonti.**
-  - Nel 2025 si esce di casa in media a 30,2 anni in Italia e a 26,3 nella Ue ([Eurostat, settembre 2026 (via Open)](https://www.open.online/2026/09/22/eta-giovani-lasciare-casa-italia-eurostat/), 2025) **da ricontrollare**
+  - Nel 2025 si esce di casa in media a 30,2 anni in Italia e a 26,3 nella Ue ([Eurostat, settembre 2026 (via Open)](https://www.open.online/2026/09/22/eta-giovani-lasciare-casa-italia-eurostat/), 2025)
 
 ## QR-014. Il divano a tasso zero: quanto lo paghi
 
@@ -198,7 +198,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Zero interessi non vuol dire zero spese. Esempio con le condizioni di un'offerta reale del 2026: 12 rate, incasso, bollo, comunicazioni. La riga che le somma tutte si chiama TAEG. #tassozero #rate #casa #soldi
 - **YouTube Shorts.** Divano a tasso zero: quanto paghi davvero? — Interessi zero, ma incasso rata, imposta di bollo e comunicazioni si pagano: il conto di un finanziamento in 12 rate e la differenza fra TAN e TAEG. Esempio con le condizioni di un'offerta reale del 2026.
 - **Numeri e fonti.**
-  - Offerta 2026 a TAN 0%: 2.500 € in 12 rate da 208,34 €, più 4 € d'incasso a rata e 16 € di imposta di bollo; totale dovuto 2.567,28 €, TAEG 5,07% ([Fiditalia, esempio rappresentativo di un'offerta 2026](https://www.fiditalia.it/pdf/piazzetta_2026.pdf), 2026) **da ricontrollare**
+  - Offerta 2026 a TAN 0%: 2.500 € in 12 rate da 208,34 €, più 4 € d'incasso a rata e 16 € di imposta di bollo; totale dovuto 2.567,28 €, TAEG 5,07% ([Fiditalia, esempio rappresentativo di un'offerta 2026](https://www.fiditalia.it/pdf/piazzetta_2026.pdf), 2026)
 - **Attenzione.** Non nominare il marchio dell'offerta a schermo né nelle didascalie.
 
 ## QR-011. 10 ore di straordinario: quanto resta
@@ -229,10 +229,10 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Quando ti chiedono un'ora in più, il conto lo fai sul lordo o sul netto? Esempio: imponibile di 30.000 euro, 10 ore a 20 euro, addizionali intorno al 2%. Maggiorazioni per notte, festivi e turni seguono regole diverse. #straordinari #lavoro #stipendio #colleghi
 - **YouTube Shorts.** 10 ore di straordinario: quanto ti resta davvero? — Contributi, Irpef, detrazione che cala e addizionali: dove finiscono 200 euro lordi di straordinari con un imponibile di 30.000 euro. Regole Irpef 2027.
 - **Numeri e fonti.**
-  - Irpef 2027: 33% sulla parte di reddito fra 28.000 e 55.000 € ([Legge di bilancio 2027 (via QuiFinanza)](https://quifinanza.it/fisco-tasse/irpef-33-2027-fino-55000-euro/1029238/), 2027) **da ricontrollare**
-  - Detrazione per lavoro dipendente fra 28.000 e 50.000 €: 1.910 × (50.000 − reddito) / 22.000 ([Fiscomania, detrazioni da lavoro dipendente](https://fiscomania.com/detrazioni-per-redditi-da-lavoro-dipendente/), 2026) **da ricontrollare**
-  - Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda ([INPS, aliquote 2026 (via Centro Fiscale)](https://centrofiscale.com/contributi-inps-busta-paga-2026/), 2026) **da ricontrollare**
-  - Maggiorazioni per notte, festivi e turni: nel 2027 imposta sostitutiva del 15% fino a 1.500 € l'anno, con reddito fino a 40.000 € ([TiConsiglio, detassazione 2027](https://www.ticonsiglio.com/detassazione-straordinari-2027/), 2027) **da ricontrollare**
+  - Irpef 2027: 33% sulla parte di reddito fra 28.000 e 55.000 € ([Legge di bilancio 2027 (via Euronews)](https://it.euronews.com/2026/12/29/legge-di-bilancio-2027-approvata-in-senato-ci-sono-il-taglio-irpef-le-pensioni-a-64-anni-e), 2027)
+  - Detrazione per lavoro dipendente fra 28.000 e 50.000 €: 1.910 × (50.000 − reddito) / 22.000 ([Fiscomania, detrazioni da lavoro dipendente](https://fiscomania.com/detrazioni-per-redditi-da-lavoro-dipendente/), 2026)
+  - Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda ([INPS, aliquote 2026 (via Centro Fiscale)](https://centrofiscale.com/contributi-inps-busta-paga-2026/), 2026)
+  - Maggiorazioni per notte, festivi e turni: nel 2027 imposta sostitutiva del 15% fino a 1.500 € l'anno, con reddito fino a 40.000 € ([Legge di bilancio 2027 (via MySolution)](https://www.mysolution.it/lavoro/approfondimenti/opinioni/2026/12/manovra-2027-detassazione-del-lavoro-notturno-festivo-e-a-turni/), 2027)
 - **Attenzione.** Tema fiscale: il conto è un esempio, non vale per ogni busta paga.
 
 ## SM-007. 1.000 matrimoni: quanti reggono dieci anni
@@ -255,16 +255,16 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Commento d'esempio, a schermo.** «Convivere. La festa la facciamo uguale»
 - **Loop.** Mille coppie nuove davanti all'altare: tutti i puntini accesi, stessa domanda.
-- **Commenti.** Per te è meglio il matrimonio, o basta convivere? (`SCHIERAMENTO`). Primo commento: La frase nasce da qui: nel 2024, 75.014 separazioni e 173.272 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?
+- **Commenti.** Per te è meglio il matrimonio, o basta convivere? (`SCHIERAMENTO`). Primo commento: La frase nasce da qui: nel 2025, 77.771 separazioni e 165.542 nozze. Ma non sono le stesse coppie. Voi da quanti anni state insieme?
 - **A chi si manda.** Gli sposi dell'estate scorsa: è una buona notizia, con i numeri Istat sotto.
 - **TikTok.** È vero che un matrimonio su due finisce? 1.000 coppie sposate nel 2005, seguite per dieci anni. Dati Istat. #matrimonio #coppia #sposi #statistica
 - **Instagram Reels.** La frase la dice sempre qualcuno, di solito al pranzo di nozze. Dati Istat: matrimoni del 2005, seguiti per dieci anni. Il conto sbagliato divide le separazioni di quest'anno per le nozze di quest'anno: non sono le stesse coppie. #matrimonio #sposi #coppia #nozze
 - **YouTube Shorts.** È vero che un matrimonio su due finisce? — Mille coppie sposate nel 2005, un puntino per coppia: quante si separano dopo 7 e dopo 10 anni. Fonte: Istat.
 - **Numeri e fonti.**
-  - Matrimoni del 2005: il 9,3% si è interrotto con una separazione entro 7 anni, l'11% entro 10 ([Istat, Matrimoni, separazioni e divorzi, anno 2014](https://www.istat.it/comunicato-stampa/matrimoni-separazioni-e-divorzi-anno-2014/), 2015) **da ricontrollare**
-  - Dopo dieci anni restano 914 matrimoni religiosi su 1.000 e 841 civili, sempre fra quelli del 2005 ([Istat, Matrimoni, separazioni e divorzi, anno 2015](https://www.istat.it/it/files//2016/11/matrimoni-separazioni-divorzi-2015.pdf), 2015) **da ricontrollare**
-  - Nel 2024 in Italia 173.272 matrimoni e 75.014 separazioni ([Istat, Matrimoni, unioni civili, separazioni e divorzi, anno 2024](https://www.istat.it/wp-content/uploads/2026/01/MATRIMONI-UNIONI-SEPARAZIONI-DIVORZI_anno-2024.pdf), 2024) **da ricontrollare**
-  - Nel 2014 le separazioni erano 319,5 ogni 1.000 matrimoni, contando tutte le durate ([Istat, Matrimoni, separazioni e divorzi, anno 2014](https://www.istat.it/it/files//2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf), 2014) **da ricontrollare**
+  - Matrimoni del 2005: il 9,3% si è interrotto con una separazione entro 7 anni, l'11% entro 10 ([Istat, Matrimoni, separazioni e divorzi, anno 2014; Separazioni e divorzi, anno 2012](https://www.istat.it/it/files/2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf), 2015)
+  - Dopo dieci anni restano 914 matrimoni religiosi su 1.000 e 841 civili, sempre fra quelli del 2005 ([Istat, Matrimoni, separazioni e divorzi, anno 2015](https://www.istat.it/it/files//2016/11/matrimoni-separazioni-divorzi-2015.pdf), 2015)
+  - Nel 2025 in Italia 165.542 matrimoni e 77.771 separazioni ([Istat, Matrimoni, unioni civili, separazioni e divorzi, anno 2025 (17 dicembre 2026)](https://www.istat.it/comunicato-stampa/matrimoni-unioni-civili-separazioni-e-divorzi-anno-2025/), 2025)
+  - Nel 2014 le separazioni erano 319,5 ogni 1.000 matrimoni, contando tutte le durate ([Istat, Matrimoni, separazioni e divorzi, anno 2014](https://www.istat.it/it/files//2015/11/Matrimoni-separazioni-e-divorzi-2014.pdf), 2014)
 - **Attenzione.** Tema personale: nessun giudizio su chi si è separato.
 - **Attenzione.** Dopo i dieci anni le separazioni continuano: va detto a chi lo chiede.
 
@@ -295,7 +295,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Nessuno te lo dice, tutti ci pensano: quanto si mette nella busta? Un invitato costa in media 238 euro (rapporto Matrimonio.com 2026). Lui ne mette 100, e il viaggio se l'è pagato. Storia inventata, conti veri. #matrimonio #sposi #nozze #soldi
 - **YouTube Shorts.** Busta al matrimonio: 100 € bastano? — Gli sposi spendono in media 238 euro a invitato, lui ne mette 100 nella busta. Chi ha ragione? Storia inventata, costo medio dal rapporto Matrimonio.com 2026.
 - **Numeri e fonti.**
-  - Costo medio di un matrimonio in Italia: 238 € a invitato, il 6% in più dell'anno prima ([Matrimonio.com, Rapporto 2026 (via DiLei)](https://dilei.it/matrimonio/quanto-costa-sposarsi-italia-2026/2218856/), 2026) **da ricontrollare**
+  - Costo medio di un matrimonio in Italia: 238 € a invitato, il 6% in più dell'anno prima ([Matrimonio.com, Rapporto 2026 (via DiLei)](https://dilei.it/matrimonio/quanto-costa-sposarsi-italia-2026/2218856/), 2026)
 
 ## SM-008. 1.000 matricole: quante si laureano in tre anni
 
@@ -324,8 +324,8 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Se sei fuori corso, prima di sentirti in ritardo guarda i puntini. Dati ANVUR 2026: matricole 2018/19 delle triennali, seguite per sei anni. #università #fuoricorso #laurea #studenti
 - **YouTube Shorts.** Laurea in tre anni: su 1.000 matricole, quante ce la fanno? — Mille matricole del 2018 seguite per sei anni, un puntino l'una: chi lascia, chi è ancora iscritto, chi si laurea in tempo. Fonte: ANVUR, Rapporto 2026.
 - **Numeri e fonti.**
-  - Matricole 2018/19 delle triennali: dopo sei anni il 62,7% è laureato, il 26,4% ha lasciato, il 10,9% è ancora iscritto ([ANVUR, Rapporto sul sistema della formazione superiore 2026](https://www.anvur.it/sites/default/files/2026-03/Rapporto-sul-sistema-della-formazione-superiore-e-della-ricerca-2026-web.pdf), 2025) **da ricontrollare**
-  - Laurea entro tre anni: il 36,2% delle matricole 2018/19, il 32,1% di quelle 2020/21 ([ANVUR, Rapporto 2026 (via Italpress)](https://www.italpress.com/?p=663388), 2025) **da ricontrollare**
+  - Matricole 2018/19 delle triennali: dopo sei anni il 62,7% è laureato, il 26,4% ha lasciato, il 10,9% è ancora iscritto ([ANVUR, Rapporto sul sistema della formazione superiore 2026](https://www.anvur.it/sites/default/files/2026-03/Rapporto-sul-sistema-della-formazione-superiore-e-della-ricerca-2026-web.pdf), 2025)
+  - Laurea entro tre anni: il 36,2% delle matricole 2018/19 delle triennali ([ANVUR, Rapporto 2026 (via Italpress)](https://www.italpress.com/?p=663388), 2025)
 - **Attenzione.** Non far sentire in colpa chi è fuori corso: il dato serve a togliere un peso.
 
 ## CR-007. 500 € prestati a un amico
@@ -385,7 +385,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **YouTube Shorts.** Partita IVA: di 2.000 € fatturati quanti sono tuoi? — Contributi INPS e imposta sostitutiva: quanto resta a un professionista in regime forfettario, senza ferie pagate né tredicesima. Esempio con le aliquote 2026.
 - **Numeri e fonti.**
   - Gestione separata INPS 2026: contributi al 26,07% per i professionisti senza un'altra cassa ([INPS, aliquote contributive 2026](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html), 2026) **da ricontrollare**
-  - Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti ([Fiscomania, coefficienti di redditività](https://fiscomania.com/coefficiente-di-redditivita/), 2026) **da ricontrollare**
+  - Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti ([Fiscomania, coefficienti di redditività](https://fiscomania.com/coefficiente-di-redditivita/), 2026)
 - **Attenzione.** Non consigliare né sconsigliare di aprire la partita IVA.
 
 ## QR-012. 130 € di carrello: che cosa lasci giù
@@ -415,8 +415,8 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** Stesso carrello, cinque anni dopo. Trentuno prodotti per una coppia con un figlio, prezzi medi di luglio 2021 e luglio 2026 (Il Sole 24 Ore). Per spendere come allora, qualcosa resta sullo scaffale. #spesa #supermercato #costodellavita #prezzi
 - **YouTube Shorts.** Stessa spesa del 2021: quanto costa oggi? — Trentuno prodotti, lo stesso carrello, cinque anni di prezzi: che cosa bisogna togliere per spendere come nel 2021. Dati: Il Sole 24 Ore, agosto 2026.
 - **Numeri e fonti.**
-  - Spesa settimanale di 31 prodotti per una coppia con un figlio: da 100 € a luglio 2021 a 129,50 € a luglio 2026 (+29,5%) ([Il Sole 24 Ore, agosto 2026 (via Soldionline)](https://www.soldionline.it/notizie/macroeconomia/carrello-della-spesa-295-in-5-anni-i-prodotti-che-pesano-di-piu), 2026-07) **da ricontrollare**
-  - Prezzi medi, luglio 2021 e luglio 2026: caffè da 11,64 a 17,55 € al chilo, olio extravergine da 4,73 a 6,97 € al litro ([Il Sole 24 Ore, agosto 2026 (via Money.it)](https://www.money.it/zucchine-caffe-fragole-i-20-prodotti-che-sono-aumentati-di-piu-in-5-anni), 2026-07) **da ricontrollare**
+  - Spesa settimanale di 31 prodotti per una coppia con un figlio: da 100 € a luglio 2021 a 129,50 € a luglio 2026 (+29,5%) ([Il Sole 24 Ore, agosto 2026 (via Soldionline)](https://www.soldionline.it/notizie/macroeconomia/carrello-della-spesa-295-in-5-anni-i-prodotti-che-pesano-di-piu), 2026-07)
+  - Prezzi medi, luglio 2021 e luglio 2026: caffè da 11,64 a 17,55 € al chilo, olio extravergine da 4,73 a 6,97 € al litro ([Il Sole 24 Ore, agosto 2026 (via Money.it)](https://www.money.it/zucchine-caffe-fragole-i-20-prodotti-che-sono-aumentati-di-piu-in-5-anni), 2026-07)
 
 ## SM-014. 1.000 giorni tuoi: quanti li passi online
 
@@ -446,5 +446,5 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 - **Instagram Reels.** I puntini accesi alla fine sono i giorni che ti restano davvero. Media di chi va online in Italia: 2 ore e 46 minuti al giorno (Audicom, giugno 2026). Sonno 8 ore, lavoro 40 ore a settimana: sono un esempio. #telefono #tempolibero #abitudini #statistica
 - **YouTube Shorts.** 1.000 giorni della tua vita: quanti li passi online? — Sonno, lavoro, schermo: mille giorni, un puntino per giorno. Tempo medio online: Audicom, giugno 2026. Sonno e lavoro sono un esempio.
 - **Numeri e fonti.**
-  - Giugno 2026: chi va online ci passa in media 2 ore e 46 minuti al giorno, fra telefono e computer ([Audicom (via Affaritaliani)](https://www.affaritaliani.it/mediatech/quanto-tempo-passiamo-online-dati-audicom.html), 2026-06) **da ricontrollare**
+  - Giugno 2026: chi va online ci passa in media 2 ore e 46 minuti al giorno, fra telefono e computer ([Audicom (via Affaritaliani)](https://www.affaritaliani.it/mediatech/quanto-tempo-passiamo-online-dati-audicom.html), 2026-06)
 - **Attenzione.** Nessun tono da predica: chi guarda è online anche adesso.

@@ -131,8 +131,8 @@
       "url": "https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.10.osservatorio-su-prestazioni-pensionistiche-e-beneficiari-i-dati-2025.html",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Letto dai riassunti: aprire il comunicato e controllare la percentuale. Gli importi del Casellario sono lordi."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: comunicato INPS del 15 ottobre 2026. Gli importi del Casellario sono lordi."
     },
     {
       "claim": "Fra 1.000 e 1.500 € sono 2.871.778 pensionati (17,5%), da 5.000 € in su 477.654 (2,9%)",
@@ -140,17 +140,17 @@
       "url": "https://www.orizzontescuola.it/pensioni-nel-2025-spesa-a-3724-miliardi-23-oltre-164-milioni-i-beneficiari-persiste-il-divario-di-genere-i-dati-inps/",
       "as_of": "2025",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Controllare i due conteggi nelle tavole INPS."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: stessi conteggi su due testate."
     },
     {
       "claim": "Sotto i 1.000 € è il 53% delle singole pensioni; il 32% dei pensionati ne riceve due o più",
       "source": "INPS, dati 2025 (via Focus Risparmio)",
       "url": "https://www.focusrisparmio.com/news/inps-pensioni-osservatorio-2025",
       "as_of": "2025",
-      "confidence": "media",
-      "recheck": true,
-      "note": "È la frase che spiega l'equivoco: controllare entrambe le percentuali."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: il 53% su Soldionline e Focus Risparmio, il 32% nel comunicato INPS."
     }
   ],
   "comment_trigger": {

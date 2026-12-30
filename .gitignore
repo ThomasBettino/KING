@@ -48,3 +48,4 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 /apps/dashboard_reale.html
+/apps/anteprima/

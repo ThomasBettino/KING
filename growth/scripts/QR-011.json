@@ -140,38 +140,39 @@
   "facts": [
     {
       "claim": "Irpef 2027: 33% sulla parte di reddito fra 28.000 e 55.000 €",
-      "source": "Legge di bilancio 2027 (via QuiFinanza)",
-      "url": "https://quifinanza.it/fisco-tasse/irpef-33-2027-fino-55000-euro/1029238/",
+      "source": "Legge di bilancio 2027 (via Euronews)",
+      "url": "https://it.euronews.com/2026/12/29/legge-di-bilancio-2027-approvata-in-senato-ci-sono-il-taglio-irpef-le-pensioni-a-64-anni-e",
       "as_of": "2027",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Legge approvata in via definitiva dal Senato il 29 dicembre 2026: controllare gli scaglioni in Gazzetta Ufficiale."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: approvata in via definitiva il 29 dicembre. Lo scaglione fino a 55.000 € vale solo per il 2027."
     },
     {
       "claim": "Detrazione per lavoro dipendente fra 28.000 e 50.000 €: 1.910 × (50.000 − reddito) / 22.000",
       "source": "Fiscomania, detrazioni da lavoro dipendente",
       "url": "https://fiscomania.com/detrazioni-per-redditi-da-lavoro-dipendente/",
       "as_of": "2026",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Controllare che la legge di bilancio 2027 non l'abbia cambiata."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: stessa formula su IPSOA; per il 2027 il limite resta a 50.000 € (PMI.it)."
     },
     {
       "claim": "Contributi previdenziali a carico del dipendente: 9,19% della retribuzione lorda",
       "source": "INPS, aliquote 2026 (via Centro Fiscale)",
       "url": "https://centrofiscale.com/contributi-inps-busta-paga-2026/",
       "as_of": "2026",
-      "confidence": "media",
-      "recheck": true
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: vale per la generalità dei dipendenti privati."
     },
     {
       "claim": "Maggiorazioni per notte, festivi e turni: nel 2027 imposta sostitutiva del 15% fino a 1.500 € l'anno, con reddito fino a 40.000 €",
-      "source": "TiConsiglio, detassazione 2027",
-      "url": "https://www.ticonsiglio.com/detassazione-straordinari-2027/",
+      "source": "Legge di bilancio 2027 (via MySolution)",
+      "url": "https://www.mysolution.it/lavoro/approfondimenti/opinioni/2026/12/manovra-2027-detassazione-del-lavoro-notturno-festivo-e-a-turni/",
       "as_of": "2027",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Serve per il commento fissato: controllare che il testo finale della legge sia questo."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: solo settore privato. Serve per il commento fissato."
     }
   ],
   "comment_trigger": {

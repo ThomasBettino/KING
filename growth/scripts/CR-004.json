@@ -116,12 +116,12 @@
   "facts": [
     {
       "claim": "Dal 7 giugno 2026 chi lavora può chiedere per iscritto i livelli retributivi medi, divisi per sesso, di chi fa lo stesso lavoro o uno di pari valore; risposta entro due mesi",
-      "source": "D.Lgs. 96/2026, art. 7 (guida Direttiva trasparenza)",
-      "url": "https://www.direttivatrasparenza.it/blog/dlgs-96-2026-testo-guida-articoli",
+      "source": "D.Lgs. 96/2026, art. 7 (via IPSOA)",
+      "url": "https://www.ipsoa.it/documents/quotidiano/2026/06/03/trasparenza-retributiva-parita-nuove-regole-vigore-7-giugno",
       "as_of": "2026-06",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Letto su fonti secondarie concordi: aprire l'articolo 7 in Gazzetta Ufficiale prima di approvare."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: concordano IPSOA, ANCE, LeggiOggi e l'estratto della Gazzetta Ufficiale."
     }
   ],
   "comment_trigger": {

@@ -130,17 +130,17 @@
       "url": "https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936",
       "as_of": "2026-12",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Letto dai riassunti di tre testate: aprire l'articolo e controllare le quattro cifre."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: totale, mutui e regali anche su Soldionline e L'Adige, casa e famiglia su Avvenire (20,7 miliardi)."
     },
     {
       "claim": "Il 17,5% delle tredicesime 2026 va a risparmio e investimenti",
       "source": "Confesercenti, stima di dicembre 2026 (via Avvenire)",
       "url": "https://www.avvenire.it/attualita/la-tredicesima-vale-piu-di-54-miliardi-ma-un-terzo-se-ne-va-gia-in-mutui-bollette-e-spese-fisse_116936",
       "as_of": "2026-12",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Una sola testata riporta questa quota, ma coincide con quello che resta togliendo le altre tre."
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: è anche quello che resta togliendo le altre tre voci."
     }
   ],
   "comment_trigger": {

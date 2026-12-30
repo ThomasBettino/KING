@@ -151,8 +151,8 @@
       "url": "https://www.affaritaliani.it/mediatech/quanto-tempo-passiamo-online-dati-audicom.html",
       "as_of": "2026-06",
       "confidence": "alta",
-      "recheck": true,
-      "note": "Una parte di quel tempo è lavoro: lo dice il commento fissato."
+      "recheck": false,
+      "note": "Riletto il 30 dicembre 2026: 37,7 milioni di persone nel giorno medio. Una parte di quel tempo è lavoro: lo dice il commento fissato."
     }
   ],
   "comment_trigger": {

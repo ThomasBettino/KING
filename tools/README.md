@@ -26,5 +26,6 @@ Quanto fidarsi:
 |---|---|---|
 | `apps/dashboard.html` | Il pannello di controllo: agenti, coda dei video, calendario, curve di retention, test, obiettivo, strada verso il milione. Si apre con un doppio clic, senza server | `python3 -m apps.dashboard` (lo fa già ogni giro) |
 | `apps/calcolatore.html` | «Quanto ti resta?»: la pagina pubblica da mettere in bio, che trasforma le views in contatti | `python3 -m apps.calculator` |
+| `apps/anteprima/` | I video in partenza, da guardare prima di dire «vai»: una storia per riquadro, con orari, testi e primo commento, in copie leggere per il telefono. Resta fuori da git e si può pubblicare come pagina privata | `python3 -m apps.preview 2027-01-01 2027-01-05` |
 
 Con dati veri la dashboard esce come `apps/dashboard_reale.html`, che resta fuori da git. Il calcolatore si configura in `growth/monetization/site.json`: nome, indirizzo, modulo della newsletter, link affiliati.
