@@ -5,27 +5,27 @@
   "title": "Restituisci 1.000 € trovati: ti spetta qualcosa?",
   "status": "pronto",
   "language": "it",
-  "topic": "PORTAFOGLIO CON 1.000 €",
+  "topic": "TROVI 1.000 € E LI RESTITUISCI: TI SPETTA QUALCOSA?",
+  "stake": "NEL PORTAFOGLIO: 1.000 €",
   "clear": {
     "about": "portafoglio"
   },
   "stock_query": "wallet on the ground street",
   "cast": {
     "a": {
-      "name": "TU",
+      "name": "ANNA",
       "voice": "f",
-      "tag": "L'HAI TROVATO"
+      "tag": "L'HA TROVATO",
+      "wants": "MI SPETTA UN PREMIO"
     },
     "b": {
       "name": "IL PROPRIETARIO",
       "voice": "m",
-      "tag": "TI DICE GRAZIE"
+      "tag": "L'HA PERSO",
+      "wants": "BASTA UN GRAZIE"
     }
   },
   "scenario": true,
-  "only_platforms": [
-    "tiktok"
-  ],
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
@@ -55,10 +55,10 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Nel portafoglio ci sono 1.000 euro e un documento. Lo riporti.",
+      "voice": "Anna trova un portafoglio con 1.000 euro e lo riporta al proprietario.",
       "screen": [
-        "1.000 € E UN DOCUMENTO",
-        "TU LO RIPORTI"
+        "ANNA TROVA UN PORTAFOGLIO",
+        "E LO RIPORTA AL PROPRIETARIO"
       ]
     },
     {
@@ -77,27 +77,28 @@
     },
     {
       "role": "twist",
-      "voice": "Però l'hai tenuto in casa tre settimane prima di chiamare.",
+      "voice": "Però quei soldi erano la pensione della madre di lui.",
       "screen": [
-        "L'HAI TENUTO IN CASA",
-        "TRE SETTIMANE"
+        "PERÒ QUEI SOLDI ERANO",
+        "LA PENSIONE DELLA MADRE DI LUI"
       ]
     }
   ],
   "payoff": {
-    "voice": "Il codice civile dice che, se lo chiedi, il premio ti spetta: 50 euro su 1.000.",
+    "voice": "Per la legge, se Anna lo chiede, le spetta un premio: 50 euro.",
     "screen": [
-      "CODICE CIVILE, ART. 930",
-      "SE LO CHIEDI: 50 €"
+      "PER LA LEGGE, SE LO CHIEDE:",
+      "UN PREMIO DI 50 €"
     ]
   },
   "cta": {
-    "voice": "Tu li chiederesti?",
+    "voice": "Chi ha ragione, Anna o il proprietario? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "TU LI CHIEDERESTI?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
-  "loop": "Dal silenzio della domanda si torna al portafoglio per terra.",
+  "loop": "Dalla domanda si torna al portafoglio per terra.",
   "data": {
     "checks": [
       {
@@ -112,6 +113,9 @@
       930
     ]
   },
+  "only_platforms": [
+    "tiktok"
+  ],
   "facts": [
     {
       "claim": "Art. 930 codice civile: il premio al ritrovatore è un decimo fino a 5,16 € e un ventesimo sul di più, se lo chiede",
@@ -124,9 +128,9 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "REGOLA_DI_CASA",
-    "question": "Tu li chiederesti?",
-    "pinned": "E se il portafoglio fosse stato di un pensionato?"
+    "pattern": "SCHIERAMENTO",
+    "question": "Chi ha ragione, Anna o il proprietario?",
+    "pinned": "Il premio c'è solo se lo chiedi. Tu lo chiederesti, sapendo che erano la pensione di sua madre?"
   },
   "share_trigger": {
     "send_to": "l'amico troppo onesto e quello che no",
@@ -146,15 +150,15 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Trovi 1.000 €: chiedi i 50?",
+    "question": "Trovi 1.000 €: chiedi un premio?",
     "a": "SÌ",
     "b": "NO"
   },
   "replies": {
     "source": "Storia inventata. La regola è l'articolo 930 del codice civile: su 1.000 euro il premio è 50, se lo chiedi. Lo sapevi?",
     "sides": {
-      "a": "con ricompensa",
-      "b": "gratis"
+      "a": "con il premio",
+      "b": "basta un grazie"
     },
     "when": [
       {
@@ -184,8 +188,8 @@
         "about": "si chiede",
         "match": "\\bchied\\w+|mi spett\\w+|\\bcerto\\b|giusto",
         "say": [
-          "E se il portafoglio fosse di un pensionato, li chiederesti lo stesso?",
-          "Anche dopo averlo tenuto in casa tre settimane?"
+          "Anche sapendo che erano la pensione di sua madre?",
+          "E quanto chiederesti: 50 euro o di più?"
         ],
         "side": "a"
       }

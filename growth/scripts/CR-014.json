@@ -5,31 +5,34 @@
   "title": "L'idraulico: 500 € con la fattura, 400 senza",
   "status": "pronto",
   "language": "it",
-  "topic": "CON O SENZA FATTURA",
+  "topic": "IDRAULICO: 500 € CON FATTURA O 400 SENZA?",
+  "stake": "SCONTO: 100 €",
   "clear": {
     "about": "fattura"
   },
   "stock_query": "plumber fixing bathroom pipes",
   "cast": {
     "a": {
-      "name": "L'IDRAULICO",
+      "name": "FRANCO",
       "voice": "m",
-      "tag": "SENZA: 400 €"
+      "tag": "VUOLE LO SCONTO",
+      "wants": "SENZA FATTURA: 100 € SUBITO"
     },
     "b": {
-      "name": "TU",
+      "name": "MARTA",
       "voice": "f",
-      "tag": "100 € IN MENO"
+      "tag": "VUOLE LA FATTURA",
+      "wants": "CON FATTURA: 250 € INDIETRO"
     }
   },
   "scenario": true,
   "hooks": {
     "A": {
       "pattern": "CONFLITTO_DIRETTO",
-      "voice": "«Sono 500 con la fattura.» «E senza?»",
+      "voice": "«Senza fattura ci fa lo sconto!» «E le tasse chi le paga?»",
       "screen": [
-        "«500 CON LA FATTURA»",
-        "«E SENZA?»"
+        "«SENZA FATTURA CI FA LO SCONTO!»",
+        "«E LE TASSE CHI LE PAGA?»"
       ]
     },
     "B": {
@@ -52,46 +55,47 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Tubi del bagno: 500 euro con la fattura.",
+      "voice": "Franco e Marta rifanno i tubi: 500 euro con fattura, 400 senza.",
       "screen": [
-        "TUBI DEL BAGNO DA RIFARE",
-        "CON LA FATTURA: 500 €"
+        "RIFANNO I TUBI DEL BAGNO",
+        "500 € CON FATTURA, 400 SENZA"
       ]
     },
     {
       "role": "side_a",
-      "voice": "Senza, ti faccio 400.",
-      "screen": [
-        "SENZA: 400 €"
-      ]
-    },
-    {
-      "role": "side_b",
       "voice": "Cento euro in meno: affare fatto.",
       "screen": [
         "100 € IN MENO: AFFARE FATTO"
       ]
     },
     {
-      "role": "twist",
-      "voice": "Però con la fattura il fisco te ne ridà 250.",
+      "role": "side_b",
+      "voice": "E se si rompe di nuovo, a chi lo dici?",
       "screen": [
-        "CON LA FATTURA",
-        "IL FISCO TE NE RIDÀ 250"
+        "E SE SI ROMPE DI NUOVO?"
+      ]
+    },
+    {
+      "role": "twist",
+      "voice": "Però con la fattura il fisco ne ridà 250, in dieci anni.",
+      "screen": [
+        "PERÒ CON LA FATTURA",
+        "IL FISCO NE RIDÀ 250 IN 10 ANNI"
       ]
     }
   ],
   "payoff": {
-    "voice": "25 euro l'anno per dieci anni: ne paghi 250, non 400.",
+    "voice": "Con la fattura alla fine paghi 250 euro, ma ci vogliono dieci anni.",
     "screen": [
-      "25 € L'ANNO PER 10 ANNI",
-      "ALLA FINE PAGHI 250 €, NON 400"
+      "CON FATTURA: ALLA FINE 250 €",
+      "MA CI VOGLIONO 10 ANNI"
     ]
   },
   "cta": {
-    "voice": "Tu cosa scegli, fattura o sconto?",
+    "voice": "Chi ha ragione, Franco o Marta? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "FATTURA O SCONTO?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
   "loop": "Suona il campanello: altro idraulico, stessa domanda.",
@@ -101,12 +105,6 @@
         "label": "detrazione del 50%",
         "expr": "500*0.5",
         "equals": 250,
-        "tol": 0.5
-      },
-      {
-        "label": "rata annua",
-        "expr": "250/10",
-        "equals": 25,
         "tol": 0.5
       },
       {
@@ -130,7 +128,8 @@
     ],
     "premises": [
       500,
-      400
+      400,
+      100
     ]
   },
   "facts": [
@@ -146,7 +145,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Tu cosa scegli, fattura o sconto?",
+    "question": "Chi ha ragione, Franco o Marta?",
     "pinned": "Vale per la prima casa, se rifai l'impianto, paghi con bonifico e hai abbastanza Irpef da scalare. A te quante volte hanno chiesto «con o senza»?"
   },
   "share_trigger": {

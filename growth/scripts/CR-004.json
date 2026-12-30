@@ -5,21 +5,24 @@
   "title": "Il collega prende 300 € in più",
   "status": "pronto",
   "language": "it",
-  "topic": "STESSO LAVORO, PAGA DIVERSA",
+  "topic": "STESSO LAVORO, PAGA DIVERSA: È GIUSTO?",
+  "stake": "300 € IN PIÙ AL COLLEGA",
   "clear": {
     "about": "collega"
   },
   "stock_query": "colleagues office desk talking",
   "cast": {
     "a": {
-      "name": "TU",
+      "name": "LAURA",
       "voice": "f",
-      "tag": "300 € IN MENO"
+      "tag": "300 € IN MENO",
+      "wants": "STESSO LAVORO, STESSA PAGA"
     },
     "b": {
       "name": "IL CAPO",
       "voice": "m",
-      "tag": "DECIDE LUI"
+      "tag": "DECIDE LUI",
+      "wants": "PAGO DI PIÙ CHI LO CHIEDE"
     }
   },
   "scenario": true,
@@ -52,10 +55,10 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Sono 300 euro al mese: 3.900 in un anno.",
+      "voice": "Laura e un collega fanno lo stesso lavoro. Lui prende 300 euro in più al mese.",
       "screen": [
-        "300 € × 13 MENSILITÀ",
-        "3.900 € L'ANNO"
+        "LAURA E UN COLLEGA: STESSO LAVORO",
+        "LUI PRENDE 300 € IN PIÙ AL MESE"
       ]
     },
     {
@@ -67,32 +70,32 @@
     },
     {
       "role": "side_b",
-      "voice": "Lui l'ha chiesto. Tu no.",
+      "voice": "Lui l'aumento l'ha chiesto. Tu no.",
       "screen": [
         "LUI L'HA CHIESTO. TU NO"
       ]
     },
     {
       "role": "twist",
-      "voice": "E il collega te l'aveva detto in confidenza.",
+      "voice": "Però il collega a Laura l'aveva detto in confidenza.",
       "screen": [
-        "TE L'AVEVA DETTO",
+        "PERÒ IL COLLEGA GLIEL'AVEVA DETTO",
         "IN CONFIDENZA"
       ]
     }
   ],
   "payoff": {
-    "voice": "Non serve fare il suo nome: puoi chiedere per iscritto la paga media del tuo ruolo. Hanno due mesi.",
+    "voice": "Per legge Laura può chiedere la paga media di chi fa il suo lavoro. Senza fare nomi.",
     "screen": [
-      "NON SERVE FARE IL SUO NOME",
-      "CHIEDI PER ISCRITTO LA PAGA MEDIA",
-      "RISPOSTA ENTRO 2 MESI"
+      "PER LEGGE PUÒ CHIEDERE LA PAGA MEDIA",
+      "SENZA FARE NOMI"
     ]
   },
   "cta": {
-    "voice": "Tu parli o stai zitto?",
+    "voice": "Chi ha ragione, Laura o il capo? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "PARLI O STAI ZITTO?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
   "loop": "La porta dell'ufficio si chiude e riparte: «Stesso lavoro...».",
@@ -123,7 +126,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Tu parli o stai zitto?",
+    "question": "Chi ha ragione, Laura o il capo?",
     "pinned": "La media che ti danno è divisa per sesso e riguarda chi fa lo stesso lavoro. Nella tua azienda lo sapevate?"
   },
   "share_trigger": {
@@ -171,8 +174,8 @@
   "replies": {
     "source": "D.Lgs. 96/2026, articolo 7: si chiede per iscritto e rispondono entro due mesi, con la media di chi fa lo stesso lavoro. Da voi l'hanno detto?",
     "sides": {
-      "a": "va dal capo",
-      "b": "sta zitto"
+      "a": "stessa paga",
+      "b": "chi chiede prende"
     },
     "when": [
       {
@@ -209,8 +212,7 @@
         "say": [
           "Zitti però sono 3.900 euro l'anno. Per quanti anni?",
           "E l'ultimo giorno il motivo glielo dici?"
-        ],
-        "side": "b"
+        ]
       },
       {
         "about": "parlo",
@@ -218,8 +220,25 @@
         "say": [
           "E quando il capo ti chiede chi te l'ha detto?",
           "Prima la richiesta scritta o prima il caffè col capo?"
+        ]
+      },
+      {
+        "about": "stessa paga",
+        "match": "stess[ao] (paga|cifra|stipendio|lavoro)|ingiust|parita|non e giusto",
+        "say": [
+          "E se il collega ha dieci anni di esperienza in più, cambia qualcosa?",
+          "Allora gli stipendi andrebbero detti a tutti. Da voi si potrebbe?"
         ],
         "side": "a"
+      },
+      {
+        "about": "chi chiede prende",
+        "match": "l'ha chiesto|(doveva|poteva|basta(va)?) chied\\w+|si e venduto|contrattat|chi non chiede",
+        "say": [
+          "E chi non sa di poterlo chiedere, resta indietro per sempre?",
+          "Quindi conviene chiederlo ogni anno. Tu l'hai fatto?"
+        ],
+        "side": "b"
       }
     ],
     "open": [

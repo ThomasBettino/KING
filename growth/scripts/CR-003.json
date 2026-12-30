@@ -5,21 +5,24 @@
   "title": "Conto alla romana: 18 € mangiati, 40 € pagati",
   "status": "pronto",
   "language": "it",
-  "topic": "CONTO: 240 € IN 6",
+  "topic": "CONTO ALLA ROMANA O OGNUNO PAGA IL SUO?",
+  "stake": "CONTO: 240 € IN 6",
   "clear": {
     "about": "conto"
   },
   "stock_query": "friends restaurant table bill",
   "cast": {
     "a": {
-      "name": "TU",
+      "name": "CHIARA",
       "voice": "f",
-      "tag": "MARGHERITA"
+      "tag": "MARGHERITA: 18 €",
+      "wants": "OGNUNO PAGA IL SUO"
     },
     "b": {
-      "name": "GLI ALTRI",
+      "name": "GLI AMICI",
       "voice": "m",
-      "tag": "TAGLIATA E VINO"
+      "tag": "TAGLIATA E VINO",
+      "wants": "SI DIVIDE IN PARTI UGUALI"
     }
   },
   "scenario": true,
@@ -52,15 +55,15 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Sei amici, 240 euro di conto: 40 a testa.",
+      "voice": "Sei amici a cena, conto da 240 euro. Diviso fa 40 a testa.",
       "screen": [
-        "6 AMICI, CONTO DA 240 €",
-        "40 € A TESTA"
+        "6 AMICI A CENA, CONTO DA 240 €",
+        "DIVISO: 40 € A TESTA"
       ]
     },
     {
       "role": "side_a",
-      "voice": "Io ho preso una margherita e l'acqua.",
+      "voice": "Io ho preso una margherita e l'acqua: 18 euro.",
       "screen": [
         "MARGHERITA E ACQUA: 18 €"
       ]
@@ -74,33 +77,33 @@
     },
     {
       "role": "numbers",
-      "voice": "Sono 22 euro in più. A cena ogni mese: 264 l'anno.",
+      "voice": "Chiara paga 22 euro in più, per la tagliata degli altri.",
       "screen": [
-        "+22 € A CENA",
-        "264 € L'ANNO"
+        "CHIARA PAGA 22 € IN PIÙ",
+        "PER LA TAGLIATA DEGLI ALTRI"
       ]
     },
     {
       "role": "twist",
-      "voice": "Però l'ultima volta la tagliata l'avevi presa tu.",
+      "voice": "Però l'ultima volta la tagliata l'aveva presa lei.",
       "screen": [
-        "L'ULTIMA VOLTA",
-        "LA TAGLIATA ERA TUA"
+        "PERÒ L'ULTIMA VOLTA",
+        "LA TAGLIATA ERA SUA"
       ]
     }
   ],
   "payoff": {
-    "voice": "Quella sera avevi risparmiato 15 euro. Su due cene ci perdi 7, non 22.",
+    "voice": "Ognuno il suo: nessuno ci rimette. Alla romana: nessuno fa i conti.",
     "screen": [
-      "QUELLA SERA: 15 € RISPARMIATI",
-      "SU DUE CENE PERDI 7 €, NON 22"
+      "OGNUNO IL SUO: NESSUNO CI RIMETTE",
+      "ALLA ROMANA: NESSUNO FA I CONTI"
     ]
   },
   "cta": {
-    "voice": "Paghi e zitto, o ognuno il suo?",
+    "voice": "Chi ha ragione, Chiara o gli amici? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "PAGHI E ZITTO",
-      "O OGNUNO IL SUO?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
   "loop": "Arriva un altro conto sul tavolo: stessa frase, stessa faccia.",
@@ -117,36 +120,17 @@
         "expr": "40-18",
         "equals": 22,
         "tol": 0.5
-      },
-      {
-        "label": "in un anno",
-        "expr": "22*12",
-        "equals": 264,
-        "tol": 0.5
-      },
-      {
-        "label": "risparmio dell'altra volta",
-        "expr": "55-40",
-        "equals": 15,
-        "tol": 0.5
-      },
-      {
-        "label": "saldo su due cene",
-        "expr": "22-15",
-        "equals": 7,
-        "tol": 0.5
       }
     ],
     "premises": [
       240,
-      18,
-      55
+      18
     ]
   },
   "facts": [],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Paghi e zitto, o ognuno il suo?",
+    "question": "Chi ha ragione, Chiara o gli amici?",
     "pinned": "Dichiarate: tagliata o margherita?",
     "pinned_instagram": "La regola del vostro gruppo qual è?"
   },
@@ -210,7 +194,7 @@
         "about": "cambia amici",
         "match": "non (ci )?esco|cambi\\w amici|amici sbagliat|trova altri",
         "say": [
-          "Per 7 euro su due cene? Qual è la cifra oltre la quale si cambia compagnia?"
+          "Per 22 euro a cena? Qual è la cifra oltre la quale si cambia compagnia?"
         ]
       },
       {

@@ -58,10 +58,10 @@
     },
     {
       "role": "note",
-      "voice": "Un assegno su due è più basso, ma c'è chi ne prende due.",
+      "voice": "Un assegno su due è sotto i 1.000, ma tanti ne prendono due.",
       "screen": [
-        "PIÙ BASSO 1 ASSEGNO SU 2",
-        "MA C'È CHI NE PRENDE DUE"
+        "1 ASSEGNO SU 2: SOTTO I 1.000 €",
+        "MA TANTI NE PRENDONO DUE"
       ],
       "remain": 275
     }

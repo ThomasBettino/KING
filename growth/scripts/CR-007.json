@@ -5,21 +5,24 @@
   "title": "500 € prestati a un amico",
   "status": "pronto",
   "language": "it",
-  "topic": "500 € A UN AMICO",
+  "topic": "500 € PRESTATI A UN AMICO: LI RICHIEDI O NO?",
+  "stake": "PRESTITO: 500 €",
   "clear": {
-    "about": "prestit"
+    "about": "prest"
   },
   "stock_query": "friends snow mountain ski",
   "cast": {
     "a": {
-      "name": "TU",
+      "name": "ELENA",
       "voice": "f",
-      "tag": "HAI PRESTATO 500 €"
+      "tag": "HA PRESTATO 500 €",
+      "wants": "PRIMA MI RIDAI I SOLDI"
     },
     "b": {
       "name": "L'AMICO",
       "voice": "m",
-      "tag": "IN SETTIMANA BIANCA"
+      "tag": "IN SETTIMANA BIANCA",
+      "wants": "TE LI RIDÒ CON CALMA"
     }
   },
   "scenario": true,
@@ -52,10 +55,10 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Prestito di tre mesi fa. Silenzio. Poi, le foto dalla neve.",
+      "voice": "Elena presta 500 euro a un amico. Tre mesi dopo vede le sue foto sulla neve.",
       "screen": [
-        "3 MESI DI SILENZIO",
-        "POI LE FOTO DALLA NEVE"
+        "ELENA PRESTA 500 € A UN AMICO",
+        "3 MESI DOPO: LE FOTO SULLA NEVE"
       ]
     },
     {
@@ -76,23 +79,23 @@
       "role": "twist",
       "voice": "Però la settimana bianca gliel'ha regalata la ragazza.",
       "screen": [
-        "LA SETTIMANA BIANCA?",
+        "PERÒ LA SETTIMANA BIANCA",
         "GLIEL'HA REGALATA LA RAGAZZA"
       ]
     }
   ],
   "payoff": {
-    "voice": "A 50 euro al mese te li ridà in dieci mesi. Nessuno dei due l'ha proposto.",
+    "voice": "Con 50 euro al mese finiva in dieci mesi. Ma nessuno dei due l'ha proposto.",
     "screen": [
-      "50 € AL MESE: 10 MESI",
+      "50 € AL MESE: FINIVA IN 10 MESI",
       "NESSUNO DEI DUE L'HA PROPOSTO"
     ]
   },
   "cta": {
-    "voice": "Glieli chiedi o lasci perdere?",
+    "voice": "Chi ha ragione, Elena o l'amico? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "GLIELI CHIEDI",
-      "O LASCI PERDERE?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
   "loop": "Arriva un altro messaggio: «Mi presti qualcosa?».",
@@ -122,7 +125,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Glieli chiedi o lasci perdere?",
+    "question": "Chi ha ragione, Elena o l'amico?",
     "pinned": "Il messaggio che sblocca tutto: «Facciamo 50 euro al mese, cominciamo dal mese prossimo?» Voi l'avete mai mandato?"
   },
   "share_trigger": {
@@ -170,8 +173,8 @@
   "replies": {
     "source": "Storia inventata, conti veri: 500 euro a 50 al mese sono dieci mesi. A te quanto devono ancora?",
     "sides": {
-      "a": "li chiede indietro",
-      "b": "lascia perdere"
+      "a": "prima i soldi",
+      "b": "con calma"
     },
     "when": [
       {
@@ -208,12 +211,20 @@
         "say": [
           "Fino a che cifra lasceresti perdere?",
           "E la prossima volta che te li chiede?"
+        ]
+      },
+      {
+        "about": "con calma",
+        "match": "con calma|senza fretta|appena (puo|posso)|e regalata|e un regalo|dagli tempo|non c'entra",
+        "say": [
+          "E dopo quanti mesi «con calma» diventa «mai»?",
+          "Ma una foto in meno, almeno quella, no?"
         ],
         "side": "b"
       },
       {
-        "about": "glieli chiedo",
-        "match": "\\bchied\\w+|glieli|li voglio|insist|pretend|ogni mese",
+        "about": "prima i soldi",
+        "match": "\\bchied\\w+|glieli|li voglio|insist|pretend|ogni mese|prima (i|mi|li)|i soldi li ha",
         "say": [
           "Con un messaggio o di persona?",
           "E se risponde «appena posso», quanto aspetti?"

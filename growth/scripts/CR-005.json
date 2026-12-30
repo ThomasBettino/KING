@@ -5,7 +5,8 @@
   "title": "Il figlio di 28 anni in casa: deve pagare?",
   "status": "pronto",
   "language": "it",
-  "topic": "28 ANNI, ANCORA IN CASA",
+  "topic": "A 28 ANNI DAI TUOI: È GIUSTO PAGARE 300 € AL MESE?",
+  "stake": "300 € AL MESE",
   "clear": {
     "about": "figlio"
   },
@@ -14,12 +15,14 @@
     "a": {
       "name": "LA MADRE",
       "voice": "f",
-      "tag": "CHIEDE 300 €"
+      "tag": "CHIEDE 300 €",
+      "wants": "CHI LAVORA PAGA"
     },
     "b": {
-      "name": "LUI, 28 ANNI",
+      "name": "IL FIGLIO",
       "voice": "m",
-      "tag": "GUADAGNA 1.600 €"
+      "tag": "GUADAGNA 1.600 €",
+      "wants": "UN FIGLIO NON PAGA"
     }
   },
   "scenario": true,
@@ -52,17 +55,17 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Il figlio prende 1.600 euro. A casa zero.",
+      "voice": "Il figlio ha 28 anni e guadagna 1.600 euro. In casa non mette niente.",
       "screen": [
-        "GUADAGNA 1.600 € AL MESE",
-        "A CASA METTE ZERO"
+        "28 ANNI, GUADAGNA 1.600 €",
+        "IN CASA NON METTE NIENTE"
       ]
     },
     {
       "role": "side_a",
-      "voice": "Luce, gas e spesa: ne voglio 300.",
+      "voice": "Luce, gas e spesa: voglio 300 euro al mese.",
       "screen": [
-        "LUCE, GAS, SPESA: 300 €"
+        "LUCE, GAS E SPESA: 300 € AL MESE"
       ]
     },
     {
@@ -74,24 +77,25 @@
     },
     {
       "role": "twist",
-      "voice": "Però quei 300 li mette su un libretto per lui.",
+      "voice": "Però quei soldi la madre li mette da parte per lui.",
       "screen": [
-        "LEI LI METTE DA PARTE",
-        "SU UN LIBRETTO. PER LUI"
+        "PERÒ LEI QUEI SOLDI",
+        "LI METTE DA PARTE PER LUI"
       ]
     }
   ],
   "payoff": {
-    "voice": "In due anni sono 7.200 euro: la caparra di casa sua. Lui non lo sa.",
+    "voice": "In due anni sono 7.200 euro: la caparra per una casa sua. Ma lui non lo sa.",
     "screen": [
-      "IN 2 ANNI: 7.200 €",
-      "LUI NON LO SA"
+      "IN 2 ANNI: 7.200 € PER LA SUA CASA",
+      "MA LUI NON LO SA"
     ]
   },
   "cta": {
-    "voice": "Doveva dirglielo, o ha fatto bene?",
+    "voice": "Chi ha ragione, la madre o il figlio? Scrivi nei commenti con chi stai, e perché.",
     "screen": [
-      "DOVEVA DIRGLIELO?"
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
     ]
   },
   "loop": "Un'altra cena, un altro mese: «Da oggi paghi...».",
@@ -123,7 +127,7 @@
   ],
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
-    "question": "Doveva dirglielo o ha fatto bene?",
+    "question": "Chi ha ragione, la madre o il figlio?",
     "pinned": "In Italia si esce di casa in media a 30,2 anni. A casa vostra chi lavora versa qualcosa?",
     "pinned_instagram": "Genitori e figli: a casa vostra la regola qual è?"
   },
@@ -208,7 +212,7 @@
       },
       {
         "about": "chi lavora paga",
-        "match": "\\b(giusto|paghi|pagare|deve|contribui\\w+|versa\\w*|ha ragione lei|fa bene)\\b",
+        "match": "\\b(giusto|paghi|pagare|deve|contribui\\w+|versa\\w*|fa bene|mamma ha ragione)\\b",
         "say": [
           "E la cifra giusta qual è: una quota fissa o una parte dello stipendio?",
           "Anche se sta mettendo via i soldi per andarsene?"
