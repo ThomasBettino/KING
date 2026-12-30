@@ -129,7 +129,7 @@ class Voice(ToneSandbox):
         api = FakeApi()
         self.addCleanup(api.close)
         api.on("POST", "/v1/text-to-speech/voce-n/with-timestamps", [*answers, read])
-        chosen = {"engine": "elevenlabs", "model": "modello", "settings": {}, "n": {"name": "Adriatico", "id": "voce-n"}, "f": {"name": "Lei", "id": "voce-f"}, "m": {"name": "Lui", "id": "voce-m"}}
+        chosen = {"engine": "elevenlabs", "model": "modello", "n": {"name": "Adriatico", "id": "voce-n"}, "f": {"name": "Lei", "id": "voce-f"}, "m": {"name": "Lui", "id": "voce-m"}}
         for patch in (
             mock.patch.dict(voice.ENGINES, {"elevenlabs": voice.ElevenLabs, "prova": Tone}), mock.patch.dict(voice.VOICE, chosen, clear=True), mock.patch.dict(os.environ, ELEVENLABS_API_KEY="chiave-di-prova"),
             mock.patch.multiple(voice.ElevenLabs, host=api.url, pauses=(0, 0)),
@@ -152,7 +152,7 @@ class Voice(ToneSandbox):
         factory.speak(script, "A", "auto")
         factory.speak(script, "B", "auto")
         self.assertEqual(len(api.seen), len(beats) + 1, "si paga a carattere: con un'altra apertura si legge solo quella")
-        with mock.patch.dict(voice.VOICE, {"settings": {"speed": 1.1}}):
+        with mock.patch.dict(voice.VOICE["n"], {"settings": {"speed": 1.1}}):
             factory.speak(script, "A", "auto")
         self.assertEqual((len(api.seen), api.seen[-1].json["voice_settings"]), (2 * len(beats) + 1, {"speed": 1.1}), "impostazioni nuove: si rilegge tutto")
 
@@ -183,7 +183,9 @@ class Voice(ToneSandbox):
         self.assertTrue(voice.synth(voice.ElevenLabs(), "Due tentativi a vuoto, poi risponde.", "n").words)
         self.assertEqual(len(api.seen), 3)
         api.on("GET", "/v1/user/subscription", [{"tier": "starter", "character_count": 1600, "character_limit": 30000}, refused(401, "missing_permissions")])
-        self.assertIn("[ok] Voce: Adriatico di ElevenLabs. piano starter, crediti rimasti 28.400 su 30.000", credentials.doctor(online=True)[0])
+        self.assertIn("[ok] Voce: Adriatico di ElevenLabs. funziona, piano starter, crediti rimasti 28.400 su 30.000", credentials.doctor(online=True)[0])
+        self.assertIn("[ok] Voce: Adriatico di ElevenLabs. funziona. Per vedere qui i crediti", credentials.doctor(online=True)[0], "leggere basta: i crediti sono un di più")
+        self.eleven(refused(401, "missing_permissions"))
         self.assertIn("[NO] Voce: Adriatico di ElevenLabs. chiave presente ma alla chiave manca un permesso", credentials.doctor(online=True)[0])
 
     def test_mancano_le_voci_dei_personaggi(self):

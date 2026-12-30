@@ -23,14 +23,15 @@
     "keep_pause_s": 0.16
   },
   "voice": {
-    "note": "La voce dei video. Finché non si può usare, il video si fa lo stesso con una di riserva, per vederlo, ma non esce. n è il narratore, f e m sono i due personaggi di «Chi ha ragione?». settings vuoto: le impostazioni di chi ha creato la voce. Per tornare a quella gratuita: engine kokoro.",
+    "note": "La voce dei video. Finché non si può usare, il video si fa lo stesso con una di riserva, per vederlo, ma non esce. n è il narratore, f e m sono i due personaggi di «Chi ha ragione?». settings: quelle di chi ha creato la voce, tutte, con la velocità alzata al passo dei video. Se se ne scrive solo una, ElevenLabs riporta le altre ai valori di fabbrica. Per tornare alla voce gratuita: engine kokoro.",
     "engine": "elevenlabs",
     "model": "eleven_multilingual_v2",
-    "settings": {},
-    "n": {"name": "Adriatico", "id": "covxL85MSd0uUrktE45z"}
+    "n": {"name": "Adriatico", "id": "covxL85MSd0uUrktE45z", "settings": {"stability": 0.42, "similarity_boost": 1.0, "style": 0.62, "use_speaker_boost": false, "speed": 1.15}},
+    "f": {"name": "Sara", "id": "uV2Bhcm1HwmAqPqkbjfl", "settings": {"stability": 0.53, "similarity_boost": 0.56, "style": 0.13, "use_speaker_boost": true, "speed": 1.12}},
+    "m": {"name": "Thomas", "id": "CITWdMEsnRduEUkNWXQv", "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.07}}
   },
   "estimate": {
-    "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 29 dicembre 2026 su 286 frasi con la voce Kokoro: errore medio 0,09 s. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
+    "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 29 dicembre 2026 su 286 frasi con la voce Kokoro: errore medio 0,09 s. Ricontrollato il 30 dicembre su 90 frasi con Adriatico: 0,20 s, perché recita e cambia passo; i valori rifatti su di lui sbagliavano di più sulle aperture, quindi restano questi. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
     "syllable_s": 0.16,
     "stop_s": 0.12,
     "comma_s": 0.05

@@ -142,7 +142,7 @@
       "script": "CR-003",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Conto alla romana: paghi 40 o paghi il tuo?",
+      "voice": "Conto alla romana: paghi 40 o solo il tuo?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

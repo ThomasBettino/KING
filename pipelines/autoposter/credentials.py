@@ -94,7 +94,7 @@ GROUPS = [
         ],
         [
             "elevenlabs.io: serve un piano a pagamento, almeno Starter. Quello gratuito non dà né le voci della libreria né l'uso commerciale.",
-            "API Keys, crea una chiave e accendi i permessi Text to Speech, Voices, Models e User: di partenza sono spenti.",
+            "API Keys, crea una chiave e accendi i permessi Text to Speech, che serve a leggere, e User, che serve a vedere i crediti rimasti: di partenza sono spenti.",
         ],
     ),
     Group(
@@ -176,7 +176,7 @@ def doctor(online: bool = False) -> tuple:
         state = engine.licence
         if online and isinstance(engine, voice.ElevenLabs):
             try:
-                state = engine.credits()
+                state = engine.check()
             except (voice.VoiceError, OSError, KeyError) as exc:
                 talks, state = False, f"chiave presente ma {mask(exc)}"
         lines.append(f"[{'NO' if not talks else '!!' if advice else 'ok'}] Voce: {voice.label()}. " + ". ".join(x for x in (state, advice) if x))

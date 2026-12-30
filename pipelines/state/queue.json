@@ -181,10 +181,8 @@
       "content_id": "QR-001",
       "hook": "A",
       "publish_at": "2027-01-01T19:15:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -222,6 +220,11 @@
           "at": "2026-12-30T09:07:26+01:00",
           "from": "ready",
           "to": "draft"
+        },
+        {
+          "at": "2026-12-30T10:18:18+01:00",
+          "from": "draft",
+          "to": "ready"
         }
       ]
     },
@@ -318,10 +321,8 @@
       "content_id": "CR-001",
       "hook": "A",
       "publish_at": "2027-01-02T12:45:00+01:00",
-      "status": "draft",
-      "reasons": [
-        "video da produrre"
-      ],
+      "status": "ready",
+      "reasons": [],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -329,7 +330,13 @@
       "remote_id": null,
       "url": null,
       "published_at": null,
-      "history": []
+      "history": [
+        {
+          "at": "2026-12-30T10:18:18+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
     },
     "2027-01-02_youtube_CR-001_C": {
       "id": "2027-01-02_youtube_CR-001_C",

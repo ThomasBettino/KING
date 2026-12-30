@@ -261,7 +261,7 @@ class ElevenLabs(Engine):
     around = True
     host = "https://api.elevenlabs.io"
     hints = (  # dal codice d'errore a che cosa fare
-        ("permissions", "alla chiave manca un permesso: su ElevenLabs, API Keys, menu «…» accanto alla chiave, Edit, accendi Text to Speech, Voices, Models e User"),
+        ("permissions", "alla chiave manca un permesso: su ElevenLabs, API Keys, menu «…» accanto alla chiave, Edit, accendi Text to Speech"),
         ("api_key", "la chiave ELEVENLABS_API_KEY non è valida"),
         ("quota", "crediti finiti: si rinnovano ogni mese, oppure serve un piano più grande"),
         ("voice_not_found", "la voce non c'è più: scegline un'altra in growth/library/presets.json"),
@@ -277,14 +277,14 @@ class ElevenLabs(Engine):
         return None if os.environ.get("ELEVENLABS_API_KEY") else "manca ELEVENLABS_API_KEY"
 
     def settings(self, role):
-        return f"{self.voices.get(role)}|{VOICE['model']}|{json.dumps(VOICE['settings'], sort_keys=True)}"
+        return json.dumps([self.voices.get(role), VOICE["model"], VOICE.get(role, {}).get("settings")], sort_keys=True)
 
     def ask(self, path: str, payload: dict | None = None) -> dict:
         for pause in (*self.pauses, None):
             try:
                 return json.loads(_post(self.host + path, {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, payload))
             except urllib.error.HTTPError as exc:
-                if pause is None or exc.code not in (429, 500, 502, 503, 504):
+                if pause is None or exc.code not in (409, 429, 500, 502, 503, 504):
                     raise VoiceError(self.refusal(exc)) from exc
                 time.sleep(pause)
         raise AssertionError("l'ultimo giro finisce sempre con una risposta o un errore")
@@ -299,16 +299,20 @@ class ElevenLabs(Engine):
             codes = ""
         return next((text for code, text in self.hints if re.search(code, codes)), f"errore {exc.code}: {body[:160]}")
 
-    def credits(self) -> str:
-        """Quanto si può ancora leggere questo mese. Serve il permesso User."""
-        plan = self.ask("/v1/user/subscription")
-        return f"piano {plan['tier']}, crediti rimasti {c.num_it(plan['character_limit'] - plan['character_count'])} su {c.num_it(plan['character_limit'])}"
+    def check(self) -> str:
+        """Una prova vera: legge una parola, che costa un paio di crediti, e dice quanti ne restano se la chiave li può vedere."""
+        self.speak("Prova.", "n")
+        try:
+            plan = self.ask("/v1/user/subscription")
+        except VoiceError:
+            return "funziona. Per vedere qui i crediti rimasti, accendi alla chiave il permesso User"
+        return f"funziona, piano {plan['tier']}, crediti rimasti {c.num_it(plan['character_limit'] - plan['character_count'])} su {c.num_it(plan['character_limit'])}"
 
     def speak(self, text, role, before="", after=""):
         if role not in self.voices:
             raise VoiceError(f"manca la voce «{role}» in growth/library/presets.json")
         payload = {"text": text, "model_id": VOICE["model"], "seed": 1}
-        payload.update({k: v for k, v in (("voice_settings", VOICE["settings"]), ("previous_text", before), ("next_text", after)) if v})
+        payload.update({k: v for k, v in (("voice_settings", VOICE[role].get("settings")), ("previous_text", before), ("next_text", after)) if v})
         data = self.ask(f"/v1/text-to-speech/{self.voices[role]}/with-timestamps?output_format=mp3_44100_128", payload)
         align, events, word, begin = data.get("alignment") or data.get("normalized_alignment") or {}, [], "", 0.0
         for ch, start, end in zip(*(align.get(name, ()) for name in ("characters", "character_start_times_seconds", "character_end_times_seconds"))):

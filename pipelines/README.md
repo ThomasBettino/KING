@@ -34,12 +34,14 @@ La durata la decide la voce: ogni frase è un file a sé, e immagini, sottotitol
 
 | Voce | Costo | Come si accende |
 |---|---|---|
-| ElevenLabs, quella scelta | un credito a carattere; serve un piano a pagamento, anche per l'uso commerciale | `ELEVENLABS_API_KEY` |
+| ElevenLabs, quella scelta | un credito ogni 4 o 5 caratteri; serve un piano a pagamento, anche per l'uso commerciale | `ELEVENLABS_API_KEY` |
 | La tua, registrata: vince su tutte | niente | `growth/scripts/vo/QR-001_hookA.wav` e `QR-001_corpo.wav` (vanno bene anche mp3 e m4a) |
 | Kokoro, in locale | niente, licenza Apache 2.0 | `"engine": "kokoro"` in `presets.json`, poi `--scarica-voce` |
 | OpenAI | a consumo; va dichiarato che la voce è sintetica | `"engine": "openai"` in `presets.json`, `OPENAI_API_KEY` |
 
-**Quanto si spende.** Un video con le sue tre aperture sono circa 460 caratteri, un mese intero circa 29.000. Ogni frase si paga una volta sola: resta in `growth/media_ready/.cache`, e se correggi uno script si rileggono la frase nuova e le due accanto.
+**Quanto si spende.** Un video con le sue tre aperture sono circa 460 caratteri, un mese intero circa 29.000: con Adriatico, Sara e Thomas fanno 6.300 crediti, sui 30.000 del piano Starter (misurato il 30 dicembre 2026 con il contatore che ElevenLabs manda a ogni lettura). Ogni frase si paga una volta sola: resta in `growth/media_ready/.cache`, e se correggi uno script si rileggono la frase nuova e le due accanto.
+
+**Provare un'altra voce.** Chiamare una voce della libreria la aggiunge da sola alle «My Voices» dell'account: dopo le prove vanno tolte quelle che non servono.
 
 Edge-TTS si può sentire con `--voce edge`, ma il video resta una bozza: Microsoft non dà un permesso d'uso commerciale.
 
@@ -134,4 +136,4 @@ Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`
 - **TikTok** non dà ai programmi né i commenti né il tempo guardato: si fanno a mano, [ecco come](../growth/analytics/README.md#tiktok-a-mano). Nelle bozze la didascalia non passa: si copia dal `foglio`.
 - **Storie Instagram:** gli adesivi interattivi non esistono nell'API. Il sondaggio si vota rispondendo alla storia, le idee si chiedono sotto l'ultimo Reel.
 - **Etichette dei commenti:** su 59 commenti mai visti prima ne ha riconosciuti 45. Non ha mai nascosto una critica, ma una volta non ha capito che una persona stava male: `da-leggere` va aperto ogni giorno.
-- **La voce Kokoro** è stata controllata da un riconoscitore vocale, che ha trascritto alla lettera 240 frasi su 282 e capito tutte le cifre tranne una. Nessuna persona l'ha ancora ascoltata su tutti i video.
+- **La voce** è stata controllata da un riconoscitore vocale: su 98 frasi lette da Adriatico, Sara e Thomas ne ha trascritte 92 alla lettera e ha capito tutte le cifre. Le altre 180 circa non sono ancora state lette: si pagano quando si produce il video.

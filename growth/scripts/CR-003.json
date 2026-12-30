@@ -42,7 +42,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Conto alla romana: paghi 40 o paghi il tuo?",
+      "voice": "Conto alla romana: paghi 40 o solo il tuo?",
       "screen": [
         "ALLA ROMANA",
         "O OGNUNO IL SUO?"

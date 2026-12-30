@@ -11,7 +11,8 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 - Scrivere la cifra già sul primo fotogramma, alta almeno 55 pixel: chi guarda senza audio capisce il tema prima della voce. *(controllato a ogni render)*
 - Dire subito perché la cifra cambia: «poi i prezzi salgono», e solo dopo «ne hai persi 311». Ogni apertura deve portare allo stesso punto di partenza, perché il corpo è lo stesso. *(controllato dal validatore, campo `clear`)*
 - Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 282 frasi)*
-- Dare aria alla cifra: «2.100 euro» a metà battuta è stato capito «210», «Altre 109» è diventato «19». Funziona a fine frase, o dopo una virgola.
+- Dare aria alla cifra, a fine frase o dopo una virgola: «Altre 109» è diventato «19». E riascoltarla quando cambia la voce: «a te restano 2.100» con quella di adesso si confonde con «200», e basta aggiungere «euro».
+- Rileggere a orecchio le parole ripetute: in «paghi 40 o paghi il tuo?» la voce inciampava, «paghi 40 o solo il tuo?» esce pulita. *(riconoscitore su 98 frasi lette da Adriatico, Sara e Thomas: 92 alla lettera, tutte le cifre giuste)*
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
 - Calcolare le durate sulla voce vera, mai a occhio: con la vecchia stima i video duravano 3 secondi in più e 23 aperture su 87 superavano i 3,4 secondi. *(286 frasi sintetizzate; ora l'errore è di un decimo di secondo a frase)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
