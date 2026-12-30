@@ -181,8 +181,10 @@
       "content_id": "QR-001",
       "hook": "A",
       "publish_at": "2027-01-01T19:15:00+01:00",
-      "status": "ready",
-      "reasons": [],
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -215,6 +217,11 @@
           "at": "2026-12-29T15:33:43+01:00",
           "from": "draft",
           "to": "ready"
+        },
+        {
+          "at": "2026-12-30T09:07:26+01:00",
+          "from": "ready",
+          "to": "draft"
         }
       ]
     },
@@ -1139,6 +1146,215 @@
           "IL CONTO DELLA CENA",
           "IL REGALO DI GRUPPO",
           "L'AUTO PRESTATA"
+        ]
+      }
+    },
+    "2027-01-06_tiktok_SM-003_A": {
+      "id": "2027-01-06_tiktok_SM-003_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "SM-003",
+      "hook": "A",
+      "publish_at": "2027-01-06T12:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_youtube_SM-003_C": {
+      "id": "2027-01-06_youtube_SM-003_C",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "SM-003",
+      "hook": "C",
+      "publish_at": "2027-01-06T13:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_instagram_SM-003_B": {
+      "id": "2027-01-06_instagram_SM-003_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "SM-003",
+      "hook": "B",
+      "publish_at": "2027-01-06T13:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_storia_teaser": {
+      "id": "2027-01-06_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-003",
+      "hook": "B",
+      "publish_at": "2027-01-06T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "video da produrre",
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "SM-003",
+        "hook": "B"
+      }
+    },
+    "2027-01-06_youtube_QR-004_A": {
+      "id": "2027-01-06_youtube_QR-004_A",
+      "kind": "feed",
+      "platform": "youtube",
+      "content_id": "QR-004",
+      "hook": "A",
+      "publish_at": "2027-01-06T17:30:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-004",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_storia_poll": {
+      "id": "2027-01-06_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "QR-004",
+      "hook": "A",
+      "publish_at": "2027-01-06T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "QR-004",
+        "question": "1.500 € a Milano?",
+        "a": "CI VIVO",
+        "b": "IMPOSSIBILE"
+      }
+    },
+    "2027-01-06_tiktok_QR-004_B": {
+      "id": "2027-01-06_tiktok_QR-004_B",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "QR-004",
+      "hook": "B",
+      "publish_at": "2027-01-06T19:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-004",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_instagram_QR-004_C": {
+      "id": "2027-01-06_instagram_QR-004_C",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "QR-004",
+      "hook": "C",
+      "publish_at": "2027-01-06T20:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "1 fatto da confermare: python3 -m pipelines.autoposter fatti QR-004",
+        "video da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": []
+    },
+    "2027-01-06_storia_question": {
+      "id": "2027-01-06_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-003",
+      "hook": "A",
+      "publish_at": "2027-01-06T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "SM-003",
+        "question": "SU 1.000 PERSONE, QUANTE…?",
+        "examples": [
+          "…LEGGONO I TERMINI",
+          "…PAGANO IL CANONE",
+          "…FINISCONO UN CORSO"
         ]
       }
     }

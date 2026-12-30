@@ -68,8 +68,22 @@ def turns(script: dict, beat: dict) -> list:
     return [(beat["voice"], "n")]
 
 
+def lines(script: dict, beats: list) -> list:
+    """Per ogni beat [(frase, voce, frase prima, frase dopo)]: chi legge sa che cosa c'è intorno, e l'intonazione non riparte da capo.
+
+    Valgono solo le frasi vicine della stessa voce. L'apertura non fa mai da «prima»: ce ne sono tre, e il corpo si legge una volta sola.
+    """
+    said = [turns(script, b) for b in beats]
+    alone = [x[0] if len(x) == 1 else ("", "") for x in said]
+
+    def near(i: int, role: str) -> str:
+        return alone[i][0] if 0 < i < len(alone) and alone[i][1] == role else ""
+
+    return [[(text, role, near(i - 1, role), near(i + 1, role)) for text, role in x] for i, x in enumerate(said)]
+
+
 def speak(script: dict, hook: str, wanted: str):
-    """Voce di tutti i beat con lo stesso motore; se uno si blocca si passa al successivo."""
+    """Voce di tutti i beat con lo stesso motore; se una voce di riserva si blocca si passa alla successiva."""
     beats = c.timeline(script, hook)
     texts = [b["voice"] for b in beats]
     human = voice.recorded(script["id"], hook, texts) if wanted in ("auto", "umana") else None
@@ -80,13 +94,13 @@ def speak(script: dict, hook: str, wanted: str):
     errors = []
     for engine in voice.candidates(wanted):
         try:
-            said = [voice.join([voice.synth(engine, text, role) for text, role in turns(script, b)]) for b in beats]
-            info = {"engine": engine.name, "synthetic": True, "draft": engine.draft, "licence": engine.licence, "voices": engine.voices}
+            said = [voice.join([voice.synth(engine, *line) for line in beat]) for beat in lines(script, beats)]
+            info = {"engine": engine.name, "synthetic": True, "draft": voice.reserve(engine), "licence": engine.licence, "voices": engine.voices}
             if errors:
                 info["skipped"] = errors
             return beats, said, info
         except Exception as exc:
-            errors.append(f"{engine.name}: {type(exc).__name__}: {str(exc)[:120]}")
+            errors.append(f"{engine.name}: " + ("" if isinstance(exc, voice.VoiceError) else f"{type(exc).__name__}: ") + str(exc)[:200])
             print(f"  voce {errors[-1]}")
     raise voice.VoiceError("; ".join(errors) or voice.advice())
 
@@ -216,7 +230,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
 
         blockers = list(checks["errors"])
         if voice_info["draft"]:
-            blockers.append(f"voce di prova ({voice_info['engine']}): rifare con Kokoro, ElevenLabs, OpenAI o voce registrata")
+            blockers.append(f"voce di riserva ({voice_info['engine']}): si pubblica solo con {voice.label()} o con una voce registrata")
         cut_times = scenes.cuts(beats) + [total]
         meta = {
             "schema_version": "2026.1",
@@ -250,7 +264,7 @@ def build(script: dict, hook: str, engine: str = "auto", use_stock: bool = True,
 
 
 def is_current(script: dict, hook: str) -> bool:
-    """True se il video c'è già, è integro, corrisponde allo script di oggi e non si può fare con una voce migliore."""
+    """True se il video c'è già, è integro, corrisponde allo script di oggi e non aspetta la voce scelta."""
     meta = qa.load_metadata(folder(script["id"], hook))
     path = folder(script["id"], hook) / "video.mp4"
     if not (meta and path.exists() and meta["script_hash"] == script_hash(script) and path.stat().st_size == meta["file"]["size_bytes"]):

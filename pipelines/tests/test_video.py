@@ -1,6 +1,7 @@
 """Fabbrica video: tempi, sottotitoli, zone sicure, clip di sfondo e un render vero in miniatura."""
 from __future__ import annotations
 
+import base64
 import contextlib
 import copy
 import hashlib
@@ -16,6 +17,7 @@ import numpy as np
 
 from pipelines import common as c
 from pipelines import validate
+from pipelines.autoposter import credentials
 from pipelines.tests.helpers import FakeApi, Sandbox
 from pipelines.video_factory import captions, factory, qa, scenes, sound, stock, voice
 from pipelines.video_factory.presets import safe_area
@@ -44,9 +46,9 @@ class Tone(voice.Engine):
 class ToneSandbox(Sandbox):
     def setUp(self):
         super().setUp()
-        patch = mock.patch.dict(voice.ENGINES, {"prova": Tone}, clear=True)
-        patch.start()
-        self.addCleanup(patch.stop)
+        for patch in (mock.patch.dict(voice.ENGINES, {"prova": Tone}, clear=True), mock.patch.dict(voice.VOICE, {"engine": "prova"})):
+            patch.start()
+            self.addCleanup(patch.stop)
 
     def beats(self, script, hook="A"):
         beats, said, _ = factory.speak(script, hook, "auto")
@@ -115,6 +117,84 @@ class Voice(ToneSandbox):
         self.assertAlmostEqual(new["estimate"]["syllable_s"], 1 / (4 * voice.MAX_TEMPO), delta=0.01)
         self.assertEqual({**old, "estimate": 0}, {**new, "estimate": 0})
 
+    def eleven(self, *answers):
+        """ElevenLabs finto: un decimo di secondo a carattere, nella forma dell'API vera."""
+        def read(request):
+            text = request.json["text"]
+            samples = np.sin(np.arange(int(len(text) * 0.1 * voice.RATE)) / 40).astype(np.float32) * 0.4
+            marks = [round(i * 0.1, 2) for i in range(len(text) + 1)]
+            align = {"characters": list(text), "character_start_times_seconds": marks[:-1], "character_end_times_seconds": marks[1:]}
+            return {"audio_base64": base64.b64encode(voice._wav_bytes(samples)).decode(), "alignment": align, "normalized_alignment": align}
+
+        api = FakeApi()
+        self.addCleanup(api.close)
+        api.on("POST", "/v1/text-to-speech/voce-n/with-timestamps", [*answers, read])
+        chosen = {"engine": "elevenlabs", "model": "modello", "settings": {}, "n": {"name": "Adriatico", "id": "voce-n"}, "f": {"name": "Lei", "id": "voce-f"}, "m": {"name": "Lui", "id": "voce-m"}}
+        for patch in (
+            mock.patch.dict(voice.ENGINES, {"elevenlabs": voice.ElevenLabs, "prova": Tone}), mock.patch.dict(voice.VOICE, chosen, clear=True), mock.patch.dict(os.environ, ELEVENLABS_API_KEY="chiave-di-prova"),
+            mock.patch.multiple(voice.ElevenLabs, host=api.url, pauses=(0, 0)),
+        ):  # fmt: skip
+            patch.start()
+            self.addCleanup(patch.stop)
+        return api
+
+    def test_voce_scelta_letta_da_elevenlabs(self):
+        api, script = self.eleven(), c.load_scripts()["QR-001"]
+        beats, said, info = factory.speak(script, "A", "auto")
+        self.assertEqual((info["engine"], info["draft"], len(api.seen)), ("elevenlabs", False, len(beats)))
+        sent = [r.json for r in api.seen]
+        self.assertEqual(api.seen[0].headers["xi-api-key"], "chiave-di-prova")
+        self.assertIn("diecimila euro", sent[0]["text"], "le cifre arrivano già in lettere")
+        self.assertEqual((sent[0]["next_text"], "previous_text" in sent[0], "previous_text" in sent[1]), (sent[1]["text"], False, False))
+        self.assertNotIn("voice_settings", sent[0], "senza scelte nostre valgono le impostazioni di chi ha creato la voce")
+        self.assertEqual(sent[3]["previous_text"], sent[2]["text"])
+        self.assertEqual([w.text for w in said[1].words], beats[1]["voice"].split(), "i tempi delle parole li dà la voce")
+        factory.speak(script, "A", "auto")
+        factory.speak(script, "B", "auto")
+        self.assertEqual(len(api.seen), len(beats) + 1, "si paga a carattere: con un'altra apertura si legge solo quella")
+        with mock.patch.dict(voice.VOICE, {"settings": {"speed": 1.1}}):
+            factory.speak(script, "A", "auto")
+        self.assertEqual((len(api.seen), api.seen[-1].json["voice_settings"]), (2 * len(beats) + 1, {"speed": 1.1}), "impostazioni nuove: si rilegge tutto")
+
+    def test_elevenlabs_senza_i_tempi_delle_parole(self):
+        api = self.eleven()
+        audio = base64.b64encode(voice._wav_bytes(np.sin(np.arange(2 * voice.RATE) / 40).astype(np.float32) * 0.4)).decode()
+        api.on("POST", "/v1/text-to-speech/voce-n/with-timestamps", {"audio_base64": audio, "alignment": None, "normalized_alignment": None})
+        speech = voice.synth(voice.ElevenLabs(), "Tempi stimati dalle sillabe.", "n")
+        self.assertEqual((speech.timing, [w.text for w in speech.words]), ("stimati", ["Tempi", "stimati", "dalle", "sillabe."]))
+
+    def test_elevenlabs_dice_che_cosa_fare(self):
+        def refused(status: int, code: str, message="in inglese"):
+            return status, {"detail": {"type": "un_tipo", "code": "un_codice", "status": code, "message": message}}
+
+        busy = refused(429, "too_many_concurrent_requests", "Your current subscription is associated with a maximum of 2 concurrent requests.")
+        for answers, said, calls in (
+            ([refused(401, "missing_permissions")], "accendi Text to Speech", 1),
+            ([refused(401, "quota_exceeded")], "crediti finiti", 1),
+            ([refused(402, "paid_plan_required")], "piano a pagamento", 1),
+            ([busy, busy, busy], "è occupato", 3),
+            ([(422, {"detail": [{"loc": ["body", "seed"], "msg": "campo sbagliato"}]})], "errore 422: .*campo sbagliato", 1),
+        ):
+            api = self.eleven(*answers)
+            with mock.patch("builtins.print"), self.assertRaisesRegex(voice.VoiceError, said):
+                factory.speak(c.load_scripts()["QR-001"], "A", "auto")
+            self.assertEqual(len(api.seen), calls)
+        api = self.eleven(busy, busy)
+        self.assertTrue(voice.synth(voice.ElevenLabs(), "Due tentativi a vuoto, poi risponde.", "n").words)
+        self.assertEqual(len(api.seen), 3)
+        api.on("GET", "/v1/user/subscription", [{"tier": "starter", "character_count": 1600, "character_limit": 30000}, refused(401, "missing_permissions")])
+        self.assertIn("[ok] Voce: Adriatico di ElevenLabs. piano starter, crediti rimasti 28.400 su 30.000", credentials.doctor(online=True)[0])
+        self.assertIn("[NO] Voce: Adriatico di ElevenLabs. chiave presente ma alla chiave manca un permesso", credentials.doctor(online=True)[0])
+
+    def test_mancano_le_voci_dei_personaggi(self):
+        self.eleven()
+        self.assertIsNone(voice.advice())
+        del voice.VOICE["f"], voice.VOICE["m"]
+        self.assertIn("una voce di donna e una voce di uomo", voice.advice())
+        self.assertIn("[!!] Voce: Adriatico di ElevenLabs", credentials.doctor()[0], "gli altri format escono: è un avviso, non un blocco")
+        with mock.patch("builtins.print"), self.assertRaisesRegex(voice.VoiceError, "manca la voce «f»"):
+            factory.speak(c.load_scripts()["CR-001"], "A", "auto")
+
     def test_motore_che_si_blocca(self):
         class Broken(Tone):
             name = "rotto"
@@ -122,12 +202,16 @@ class Voice(ToneSandbox):
             def speak(self, text, role):
                 raise OSError("servizio irraggiungibile")
 
-        with mock.patch.dict(voice.ENGINES, {"rotto": Broken, "prova": Tone}, clear=True), mock.patch("builtins.print"):
-            _, _, info = factory.speak(c.load_scripts()["QR-001"], "A", "auto")
-        self.assertEqual(info["engine"], "prova")
+        def speak(chosen: str, **engines):
+            with mock.patch.dict(voice.ENGINES, engines, clear=True), mock.patch.dict(voice.VOICE, {"engine": chosen}), mock.patch("builtins.print"):
+                return factory.speak(c.load_scripts()["QR-001"], "A", "auto")[2]
+
+        info = speak("assente", rotto=Broken, prova=Tone)
+        self.assertEqual((info["engine"], info["draft"]), ("prova", True), "manca la voce scelta: si vede il video con una di riserva, ma non esce")
         self.assertIn("servizio irraggiungibile", info["skipped"][0])
-        with mock.patch.dict(voice.ENGINES, {"rotto": Broken}, clear=True), mock.patch("builtins.print"), self.assertRaises(voice.VoiceError):
-            factory.speak(c.load_scripts()["QR-001"], "A", "auto")
+        self.assertFalse(speak("prova", rotto=Broken, prova=Tone)["draft"])
+        with self.assertRaisesRegex(voice.VoiceError, "servizio irraggiungibile"):
+            speak("rotto", rotto=Broken, prova=Tone)  # la voce scelta c'è ma si è fermata: si riprova, non si rimedia con un'altra
 
     def test_voce_registrata_vince(self):
         script = c.load_scripts()["QR-001"]
@@ -276,7 +360,7 @@ class Openings(ToneSandbox):
 
     def test_botta_e_risposta(self):
         said = []
-        with mock.patch.object(voice, "synth", side_effect=lambda engine, text, role, real=voice.synth: said.append((text, role)) or real(engine, text, role)):
+        with mock.patch.object(voice, "synth", side_effect=lambda engine, text, role, *near, real=voice.synth: said.append((text, role)) or real(engine, text, role, *near)):
             scene, beats = self.scene("CR-001", "CONFLITTO_DIRETTO", "«Hai mangiato due pizze.» «E allora?»", ["«DUE PIZZE»", "«E ALLORA?»"])
         cast = scene.script["cast"]
         self.assertEqual(said[:2], [("«Hai mangiato due pizze.»", cast["a"]["voice"]), ("«E allora?»", cast["b"]["voice"])])
@@ -417,7 +501,7 @@ class Render(ShortScript):
         with mock.patch.object(Tone, "draft", True), mock.patch.object(validate, "check_script", return_value=validate.Report()), mock.patch.object(factory, "encode", self.fake_encode):
             meta = factory.build(self.short_script(), "A", use_stock=False)
         self.assertFalse(meta["publishable"])
-        self.assertIn("voce di prova", " ".join(meta["blockers"]))
+        self.assertIn("voce di riserva (prova)", " ".join(meta["blockers"]))
         self.assertIsNone(meta["test"], "la prima settimana è il confronto: niente da applicare")
 
     def test_la_prova_della_settimana_si_ricontrolla_sul_video(self):

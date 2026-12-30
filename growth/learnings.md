@@ -32,7 +32,7 @@ Le righe a mano restano finché un dato nostro non le smentisce. Il blocco in fo
 
 - Che un contatore che scende trattenga più della media: è l'ipotesi di partenza dei primi tre test.
 - Che i dilemmi portino più commenti dei conti.
-- Che la voce sintetica non costi retention: nessuna persona l'ha ancora ascoltata su un campione vero.
+- Che la voce sintetica non costi retention. Quella gratuita non è piaciuta alla prima persona che ha ascoltato un video: adesso è Adriatico di ElevenLabs, e su un pubblico vero non l'ha ancora sentita nessuno.
 
 <!-- AUTO:verdetti -->
 Nessun dato vero ancora: il Critico scrive qui dopo i primi verdetti, 72 ore dopo l'ultimo post di ogni test.

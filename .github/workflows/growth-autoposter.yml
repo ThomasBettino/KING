@@ -55,7 +55,7 @@ jobs:
         run: |
           command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -yqq ffmpeg; }
           pip install --quiet -r pipelines/requirements.txt
-          python3 -m pipelines.video_factory --scarica-voce
+          if grep -q '"engine": "kokoro"' growth/library/presets.json; then python3 -m pipelines.video_factory --scarica-voce; fi
 
       - name: Produce e pubblica
         id: giro
@@ -70,9 +70,6 @@ jobs:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           MEDIA_PUBLIC_BASE_URL: ${{ vars.MEDIA_PUBLIC_BASE_URL }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
-          ELEVENLABS_VOICE_ID_F: ${{ secrets.ELEVENLABS_VOICE_ID_F }}
-          ELEVENLABS_VOICE_ID_M: ${{ secrets.ELEVENLABS_VOICE_ID_M }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}

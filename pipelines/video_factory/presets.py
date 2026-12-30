@@ -7,9 +7,9 @@ from pathlib import Path
 
 PATH = Path(__file__).resolve().parents[2] / "growth" / "library" / "presets.json"
 PRESETS = json.loads(PATH.read_text(encoding="utf-8"))
-VIDEO, AUDIO, RHYTHM, CAPTIONS, ZONES = (PRESETS[name] for name in ("video", "audio", "rhythm", "captions", "safe_zones"))
+VIDEO, AUDIO, VOICE, RHYTHM, CAPTIONS, ZONES = (PRESETS[name] for name in ("video", "audio", "voice", "rhythm", "captions", "safe_zones"))
 W, H = VIDEO["width"], VIDEO["height"]
-DIGEST = hashlib.sha256(json.dumps([PRESETS[name] for name in ("video", "audio", "rhythm", "captions", "palette")] + [ZONES["platforms"]], sort_keys=True).encode()).hexdigest()[:12]
+DIGEST = hashlib.sha256(json.dumps([PRESETS[name] for name in ("video", "audio", "voice", "rhythm", "captions", "palette")] + [ZONES["platforms"]], sort_keys=True).encode()).hexdigest()[:12]
 
 
 def color(name: str) -> tuple:

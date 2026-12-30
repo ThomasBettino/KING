@@ -21,8 +21,8 @@ KEYS = ("syllable_s", "stop_s", "comma_s")
 
 
 def lines(count: int) -> list:
-    """[(frase, voce)] prese a intervalli regolari da tutti gli script."""
-    seen = sorted({turn for s in c.load_scripts().values() for h in c.HOOKS for b in c.timeline(s, h) for turn in factory.turns(s, b)})
+    """Frasi prese a intervalli regolari da tutti gli script, lette come nel video: con le frasi vicine."""
+    seen = sorted({line for s in c.load_scripts().values() for h in c.HOOKS for beat in factory.lines(s, c.timeline(s, h)) for line in beat})
     return seen[:: max(len(seen) // count, 1)][:count]
 
 
@@ -30,7 +30,7 @@ def measure(count: int, wanted: str = "auto") -> dict:
     engine = next(iter(voice.candidates(wanted)), None)
     if engine is None:
         raise voice.VoiceError(voice.advice() or "nessuna voce disponibile")
-    said = [(text, voice.synth(engine, text, role).seconds) for text, role in lines(count)]
+    said = [(line[0], voice.synth(engine, *line).seconds) for line in lines(count)]
     table = np.array([[c.syllables(text), *c.pauses(text)] for text, _ in said], dtype=float)
     seconds = np.array([length for _, length in said])
     found = np.linalg.lstsq(table, seconds, rcond=None)[0]

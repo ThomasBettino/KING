@@ -22,6 +22,13 @@
     "max_pause_s": 0.28,
     "keep_pause_s": 0.16
   },
+  "voice": {
+    "note": "La voce dei video. Finché non si può usare, il video si fa lo stesso con una di riserva, per vederlo, ma non esce. n è il narratore, f e m sono i due personaggi di «Chi ha ragione?». settings vuoto: le impostazioni di chi ha creato la voce. Per tornare a quella gratuita: engine kokoro.",
+    "engine": "elevenlabs",
+    "model": "eleven_multilingual_v2",
+    "settings": {},
+    "n": {"name": "Adriatico", "id": "covxL85MSd0uUrktE45z"}
+  },
   "estimate": {
     "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 29 dicembre 2026 su 286 frasi con la voce Kokoro: errore medio 0,09 s. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
     "syllable_s": 0.16,

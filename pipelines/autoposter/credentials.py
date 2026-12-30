@@ -85,15 +85,16 @@ GROUPS = [
     ),
     Group(
         "voce",
-        "Voce narrante (ne basta una; Kokoro in locale non ha chiavi)",
+        "Voce narrante (quella scelta è scritta in growth/library/presets.json)",
         [
-            Key("ELEVENLABS_API_KEY", "Voce più naturale. Uso commerciale solo con piano a pagamento."),
-            Key("ELEVENLABS_VOICE_ID", "Voce del narratore."),
-            Key("ELEVENLABS_VOICE_ID_F", "Facoltativa: voce femminile per «Chi ha ragione?»."),
-            Key("ELEVENLABS_VOICE_ID_M", "Facoltativa: voce maschile per «Chi ha ragione?»."),
-            Key("OPENAI_API_KEY", "In alternativa a ElevenLabs."),
+            Key("ELEVENLABS_API_KEY", "La voce dei video. Senza, si producono con una voce di riserva e non escono."),
+            Key("OPENAI_API_KEY", "Solo se scegli una voce di OpenAI."),
             Key("KOKORO_DIR", "Cartella della voce gratuita, se diversa da ~/.cache/kokoro. Si scarica con «python3 -m pipelines.video_factory --scarica-voce»."),
             Key("WHISPER_MODEL", "Facoltativa, per esempio small: tempi parola per parola con faster-whisper quando la voce non li dà (OpenAI o voce registrata)."),
+        ],
+        [
+            "elevenlabs.io: serve un piano a pagamento, almeno Starter. Quello gratuito non dà né le voci della libreria né l'uso commerciale.",
+            "API Keys, crea una chiave e accendi i permessi Text to Speech, Voices, Models e User: di partenza sono spenti.",
         ],
     ),
     Group(
@@ -167,12 +168,19 @@ def doctor(online: bool = False) -> tuple:
     lines.append(f"[!!] {late}" if late else f"[ok] Il giorno 1 è {c.date_it(c.parse_day(c.day_one()), True, 'il')}")
     tool = factory.missing_tool()
     lines.append(f"[{'NO' if tool else 'ok'}] Montaggio: {tool or 'ffmpeg'}")
-    engines = [e for e in voice.candidates() if not e.draft]
-    if engines:
-        lines.append(f"[{'ok' if engines[0].commercial else '!!'}] Voce: {engines[0].name}. {engines[0].licence}")
+    talks, advice = voice.publishable(), voice.advice()
+    if not talks:
+        lines.append(f"[NO] Voce: {advice}")
     else:
-        lines.append(f"[NO] Voce: {voice.advice()}")
-    ready = ready and bool(engines) and not tool
+        engine = voice.candidates()[0]
+        state = engine.licence
+        if online and isinstance(engine, voice.ElevenLabs):
+            try:
+                state = engine.credits()
+            except (voice.VoiceError, OSError, KeyError) as exc:
+                talks, state = False, f"chiave presente ma {mask(exc)}"
+        lines.append(f"[{'NO' if not talks else '!!' if advice else 'ok'}] Voce: {voice.label()}. " + ". ".join(x for x in (state, advice) if x))
+    ready = ready and talks and not tool
     stock = [k for k in ("PEXELS_API_KEY", "PIXABAY_API_KEY") if os.environ.get(k)]
     lines.append(f"[{'ok' if stock else '--'}] Clip di sfondo: {', '.join(stock) if stock else 'nessuna chiave, si usa la grafica generata (va bene così)'}")
     radar, model = os.environ.get("YOUTUBE_API_KEY"), os.environ.get("ANTHROPIC_MODEL")

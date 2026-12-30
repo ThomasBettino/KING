@@ -1,4 +1,4 @@
-# Radar del 29/12/2026
+# Radar del 30/12/2026
 
 Lo riscrive lo Scout. Qui ci sono solo le nostre conclusioni: titoli, nomi e numeri degli altri restano fuori dal repository.
 
@@ -29,3 +29,4 @@ Nessun segnale da fuori: serve almeno YOUTUBE_API_KEY, gratuita.
 | 18/01 | Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro | SM-019, CR-015, QR-023 |  |
 | 31/01 | Ultimo giorno per chiedere l'esenzione dal canone Rai | SM-006 |  |
 | 14/02 | San Valentino | CR-023, CR-008, SM-007 |  |
+| 16/02 | Festival di Sanremo, dal 16 al 20 febbraio | SM-024 |  |

@@ -13,6 +13,8 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import wave
 from dataclasses import dataclass, field
@@ -21,7 +23,7 @@ from pathlib import Path
 import numpy as np
 
 from pipelines import common as c
-from pipelines.video_factory.presets import AUDIO
+from pipelines.video_factory.presets import AUDIO, VOICE
 from pipelines.video_factory.qa import sha256
 
 RATE = 48000
@@ -221,8 +223,9 @@ def trim_silence(speech: Speech) -> Speech:
 
 # --- motori -------------------------------------------------------------------
 
-def _post(url: str, headers: dict, payload: dict) -> bytes:
-    req = urllib.request.Request(url, json.dumps(payload).encode(), {"Content-Type": "application/json", **headers})
+def _post(url: str, headers: dict, payload: dict | None = None) -> bytes:
+    """Senza payload è una lettura."""
+    req = urllib.request.Request(url, None if payload is None else json.dumps(payload).encode(), {"Content-Type": "application/json", **headers})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.read()
 
@@ -235,10 +238,15 @@ class Engine:
     commercial = True  # False: nessun permesso scritto per l'uso commerciale
     licence = ""
     voices: dict = {}
+    around = False  # True: speak riceve anche la frase prima e quella dopo, e l'intonazione non riparte da capo
 
     def available(self) -> str | None:
         """None se si può usare, altrimenti il motivo."""
         return None
+
+    def settings(self, role: str) -> str:
+        """Tutto ciò che cambia il suono, oltre al testo: se cambia, la frase va riletta."""
+        return str(self.voices.get(role))
 
     def speak(self, text: str, role: str) -> tuple:
         """Restituisce (campioni a 48 kHz, eventi [(parola, inizio, fine)])."""
@@ -246,24 +254,64 @@ class Engine:
 
 
 class ElevenLabs(Engine):
+    """Le voci e il modello si scelgono in growth/library/presets.json. Si paga a carattere: una frase già letta non si ripaga."""
+
     name = "elevenlabs"
     licence = "Uso commerciale solo con piano a pagamento ElevenLabs"
+    around = True
+    host = "https://api.elevenlabs.io"
+    hints = (  # dal codice d'errore a che cosa fare
+        ("permissions", "alla chiave manca un permesso: su ElevenLabs, API Keys, menu «…» accanto alla chiave, Edit, accendi Text to Speech, Voices, Models e User"),
+        ("api_key", "la chiave ELEVENLABS_API_KEY non è valida"),
+        ("quota", "crediti finiti: si rinnovano ogni mese, oppure serve un piano più grande"),
+        ("voice_not_found", "la voce non c'è più: scegline un'altra in growth/library/presets.json"),
+        ("paid_plan|payment|subscription|unusual_activity", "le voci della libreria chiedono un piano a pagamento"),
+        ("concurrent|busy|rate_limit", "ElevenLabs è occupato: riprova fra qualche minuto"),
+    )
+    pauses = (2, 5, 15)  # secondi fra un tentativo e l'altro, se il servizio è occupato
 
     def __init__(self):
-        default = os.environ.get("ELEVENLABS_VOICE_ID", "")
-        self.voices = {"n": default, "f": os.environ.get("ELEVENLABS_VOICE_ID_F") or default, "m": os.environ.get("ELEVENLABS_VOICE_ID_M") or default}
+        self.voices = {role: VOICE[role]["id"] for role in "nfm" if role in VOICE}
 
     def available(self):
-        if not os.environ.get("ELEVENLABS_API_KEY"):
-            return "manca ELEVENLABS_API_KEY"
-        return None if self.voices["n"] else "manca ELEVENLABS_VOICE_ID"
+        return None if os.environ.get("ELEVENLABS_API_KEY") else "manca ELEVENLABS_API_KEY"
 
-    def speak(self, text, role):
-        url = f"https://api.elevenlabs.io/v1/text-to-speech/{self.voices[role]}/with-timestamps?output_format=mp3_44100_128"
-        raw = _post(url, {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, {"text": text, "model_id": os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")})
-        data = json.loads(raw)
-        align, events, word, begin = data["alignment"], [], "", 0.0
-        for ch, start, end in zip(align["characters"], align["character_start_times_seconds"], align["character_end_times_seconds"]):
+    def settings(self, role):
+        return f"{self.voices.get(role)}|{VOICE['model']}|{json.dumps(VOICE['settings'], sort_keys=True)}"
+
+    def ask(self, path: str, payload: dict | None = None) -> dict:
+        for pause in (*self.pauses, None):
+            try:
+                return json.loads(_post(self.host + path, {"xi-api-key": os.environ["ELEVENLABS_API_KEY"]}, payload))
+            except urllib.error.HTTPError as exc:
+                if pause is None or exc.code not in (429, 500, 502, 503, 504):
+                    raise VoiceError(self.refusal(exc)) from exc
+                time.sleep(pause)
+        raise AssertionError("l'ultimo giro finisce sempre con una risposta o un errore")
+
+    def refusal(self, exc: urllib.error.HTTPError) -> str:
+        """Che cosa fare. Si guardano i codici e non la frase: «subscription», per esempio, c'è anche dove il piano non c'entra."""
+        body = exc.read().decode(errors="replace")
+        try:
+            detail = json.loads(body)["detail"]
+            codes = " ".join(str(detail.get(name)) for name in ("status", "code", "type"))
+        except (ValueError, KeyError, TypeError, AttributeError):
+            codes = ""
+        return next((text for code, text in self.hints if re.search(code, codes)), f"errore {exc.code}: {body[:160]}")
+
+    def credits(self) -> str:
+        """Quanto si può ancora leggere questo mese. Serve il permesso User."""
+        plan = self.ask("/v1/user/subscription")
+        return f"piano {plan['tier']}, crediti rimasti {c.num_it(plan['character_limit'] - plan['character_count'])} su {c.num_it(plan['character_limit'])}"
+
+    def speak(self, text, role, before="", after=""):
+        if role not in self.voices:
+            raise VoiceError(f"manca la voce «{role}» in growth/library/presets.json")
+        payload = {"text": text, "model_id": VOICE["model"], "seed": 1}
+        payload.update({k: v for k, v in (("voice_settings", VOICE["settings"]), ("previous_text", before), ("next_text", after)) if v})
+        data = self.ask(f"/v1/text-to-speech/{self.voices[role]}/with-timestamps?output_format=mp3_44100_128", payload)
+        align, events, word, begin = data.get("alignment") or data.get("normalized_alignment") or {}, [], "", 0.0
+        for ch, start, end in zip(*(align.get(name, ()) for name in ("characters", "character_start_times_seconds", "character_end_times_seconds"))):
             if ch.isspace():
                 if word:
                     events.append((word, begin, end))
@@ -311,6 +359,9 @@ class Edge(Engine):
         except ImportError:
             return "pacchetto edge-tts non installato"
         return None
+
+    def settings(self, role):
+        return f"{self.voices.get(role)}|{os.environ.get('EDGE_RATE', '')}"
 
     def speak(self, text, role):
         import edge_tts
@@ -431,7 +482,7 @@ def _wav_at(samples, rate: int) -> bytes:
         return path.read_bytes()
 
 
-# In ordine di preferenza. Kokoro prima di Edge: se il modello c'è, la licenza è più sicura.
+# Quella scelta è in presets.json; le altre, in quest'ordine, fanno da riserva.
 ENGINES = {"elevenlabs": ElevenLabs, "openai": OpenAI, "kokoro": Kokoro, "edge": Edge, "pico": Pico}
 
 
@@ -440,7 +491,7 @@ def cache_dir() -> Path:
 
 
 def candidates(wanted: str = "auto") -> list:
-    """Motori utilizzabili, in ordine di preferenza."""
+    """La voce scelta. Se non si può usare, quelle di riserva in ordine di preferenza."""
     if wanted != "auto":
         if wanted not in ENGINES:
             raise VoiceError(f"motore {wanted} sconosciuto: {', '.join(ENGINES)}")
@@ -449,32 +500,52 @@ def candidates(wanted: str = "auto") -> list:
         if reason:
             raise VoiceError(f"motore {wanted}: {reason}")
         return [engine]
-    return [e for e in (cls() for cls in ENGINES.values()) if e.available() is None]
+    usable = [e for e in (cls() for cls in ENGINES.values()) if e.available() is None]
+    return [e for e in usable if not reserve(e)] or usable
+
+
+def label() -> str:
+    """La voce scelta, con il suo nome."""
+    name = VOICE.get("n", {}).get("name")
+    return f"{name} di ElevenLabs" if VOICE["engine"] == "elevenlabs" else VOICE["engine"]
+
+
+def reserve(engine: Engine) -> bool:
+    """Una voce diversa da quella scelta serve a vedere il video, non a pubblicarlo."""
+    return engine.draft or engine.name != VOICE["engine"]
 
 
 def publishable() -> bool:
-    """C'è almeno una voce che si può pubblicare?"""
-    return any(not engine.draft for engine in candidates())
+    """La voce scelta si può usare?"""
+    return any(not reserve(engine) for engine in candidates())
 
 
 def advice() -> str | None:
-    """Che cosa fare quando non c'è una voce pubblicabile."""
+    """Che cosa fare quando la voce scelta non si può usare, o non basta per tutti i video."""
+    chosen = ENGINES.get(VOICE["engine"])
     if publishable():
-        return None
-    start = "La voce installata serve solo per le prove" if candidates() else "Non c'è ancora una voce"
-    return f"{start}. Quella gratuita si scarica una volta sola: python3 -m pipelines.video_factory --scarica-voce"
+        lost = [f"una voce di {who}" for role, who in (("f", "donna"), ("m", "uomo")) if role not in chosen().voices]
+        return f"Per i due personaggi di «Chi ha ragione?» manca {' e '.join(lost)}: si scelgono in growth/library/presets.json. Gli altri video escono" if lost else None
+    reason = (chosen().available() or "serve solo per le prove") if chosen else "non esiste"
+    steps = {
+        "elevenlabs": "La chiave si crea su elevenlabs.io e va in .env. Per usare invece la voce gratuita: engine «kokoro» in growth/library/presets.json",
+        "kokoro": "Si scarica una volta sola: python3 -m pipelines.video_factory --scarica-voce",
+    }
+    start = "I video si fanno con una voce di riserva e non escono" if candidates() else "Non c'è nemmeno una voce di riserva"
+    return ". ".join(x for x in (f"La voce scelta è {label()}: {reason}", start, steps.get(VOICE["engine"])) if x)
 
 
-def synth(engine: Engine, text: str, role: str) -> Speech:
-    """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole."""
+def synth(engine: Engine, text: str, role: str, before: str = "", after: str = "") -> Speech:
+    """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole. before e after: le frasi vicine, della stessa voce."""
     read = c.spoken(text)
-    key = hashlib.sha256(f"3|{engine.name}|{engine.voices.get(role)}|{role}|{read}|{os.environ.get('EDGE_RATE', '')}".encode()).hexdigest()[:20]
+    near = [c.spoken(before), c.spoken(after)] if engine.around else []
+    key = hashlib.sha256("|".join(["4", engine.name, engine.settings(role), role, read, *near]).encode()).hexdigest()[:20]
     path = cache_dir() / f"{key}.npz"
     if path.exists():
         with np.load(path, allow_pickle=False) as data:
             samples, events = data["samples"], json.loads(str(data["events"]))
     else:
-        samples, events = engine.speak(read, role)
+        samples, events = engine.speak(read, role, *near)
         path.parent.mkdir(parents=True, exist_ok=True)
         np.savez(path, samples=samples.astype(np.float32), events=json.dumps(events))
     words, timing = map_events(text, events), "motore"

@@ -2,20 +2,19 @@
 
 ## Installare
 
-Serve Python 3.10 o più recente (3.9 basta con una voce diversa da Kokoro) e ffmpeg.
+Serve Python 3.10 o più recente e ffmpeg.
 
 ```bash
 sudo apt install ffmpeg python3-venv                 # su Mac: brew install ffmpeg
 python3 -m venv .venv && source .venv/bin/activate   # il secondo comando si ripete a ogni nuovo terminale
 pip install -r pipelines/requirements.txt
-python3 -m pipelines.video_factory --scarica-voce    # voce italiana gratuita, 350 MB, una volta sola
-cp .env.example .env
+cp .env.example .env                                 # poi ELEVENLABS_API_KEY: è la voce dei video
 python3 -m pipelines.autoposter doctor               # che cosa manca ancora
 ```
 
 Su Windows: `winget install ffmpeg`, l'ambiente si attiva con `.venv\Scripts\activate` e al posto di `python3` si scrive `python`. Su Windows e Mac non l'ho potuto provare: il codice non usa niente che esista solo su Linux, ma il primo giro va guardato.
 
-Fin qui non serve nessuna chiave: si producono i video, si prova la giornata, si pubblica a mano con il foglio pronto.
+Senza la chiave della voce i video si possono vedere lo stesso, con una voce di riserva (`python3 -m pipelines.video_factory --scarica-voce`, gratuita, 350 MB), ma non escono. Per le piattaforme non serve ancora niente: si prova la giornata e si pubblica a mano con il foglio pronto.
 
 ## Fare un video
 
@@ -31,14 +30,16 @@ La durata la decide la voce: ogni frase è un file a sé, e immagini, sottotitol
 
 ### La voce
 
-La prima disponibile, in quest'ordine:
+È **Adriatico, di ElevenLabs**, scelto dopo aver ascoltato il primo video: sta scritto alla voce `voice` di `growth/library/presets.json`, insieme al modello, alle impostazioni e alle voci dei due personaggi di «Chi ha ragione?» (`f` e `m`). Se quella voce non si può usare, il video si fa con una di riserva, per vederlo, ma non esce: nessuno sente una voce che non hai scelto.
 
 | Voce | Costo | Come si accende |
 |---|---|---|
-| La tua, registrata | niente | `growth/scripts/vo/QR-001_hookA.wav` e `QR-001_corpo.wav` (vanno bene anche mp3 e m4a) |
-| ElevenLabs | a consumo; uso commerciale solo con piano a pagamento | `ELEVENLABS_API_KEY`, `ELEVENLABS_VOICE_ID` |
-| OpenAI | a consumo; va dichiarato che la voce è sintetica | `OPENAI_API_KEY` |
-| Kokoro, in locale | niente, licenza Apache 2.0 | `--scarica-voce` |
+| ElevenLabs, quella scelta | un credito a carattere; serve un piano a pagamento, anche per l'uso commerciale | `ELEVENLABS_API_KEY` |
+| La tua, registrata: vince su tutte | niente | `growth/scripts/vo/QR-001_hookA.wav` e `QR-001_corpo.wav` (vanno bene anche mp3 e m4a) |
+| Kokoro, in locale | niente, licenza Apache 2.0 | `"engine": "kokoro"` in `presets.json`, poi `--scarica-voce` |
+| OpenAI | a consumo; va dichiarato che la voce è sintetica | `"engine": "openai"` in `presets.json`, `OPENAI_API_KEY` |
+
+**Quanto si spende.** Un video con le sue tre aperture sono circa 460 caratteri, un mese intero circa 29.000. Ogni frase si paga una volta sola: resta in `growth/media_ready/.cache`, e se correggi uno script si rileggono la frase nuova e le due accanto.
 
 Edge-TTS si può sentire con `--voce edge`, ma il video resta una bozza: Microsoft non dà un permesso d'uso commerciale.
 

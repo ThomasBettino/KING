@@ -50,15 +50,21 @@ class FirstRun(Sandbox):
             self.assertIn("apt install ffmpeg", place)
 
     def test_senza_voce(self):
-        with mock.patch.dict(voice.ENGINES, {}, clear=True):
-            self.assertIn("Non c'è ancora una voce", voice.advice())
-            self.assertIn("--scarica-voce", credentials.doctor()[0])
-            with self.assertRaisesRegex(voice.VoiceError, "--scarica-voce"):
+        engines, cast = {"elevenlabs": voice.ElevenLabs, "kokoro": voice.Kokoro}, {"f": {"id": "lei"}, "m": {"id": "lui"}}
+        with mock.patch.dict(voice.ENGINES, engines, clear=True):
+            text, ready = credentials.doctor()
+            self.assertRegex(text, r"\[NO\] Voce: La voce scelta è Adriatico di ElevenLabs: manca ELEVENLABS_API_KEY\. Non c'è nemmeno")
+            self.assertFalse(ready)
+            with self.assertRaisesRegex(voice.VoiceError, "elevenlabs.io"):
                 factory.speak(c.load_scripts()["QR-001"], "A", "auto")
-        with mock.patch.dict(voice.ENGINES, {"pico": voice.Pico}, clear=True), mock.patch.object(voice.Pico, "available", return_value=None):
-            self.assertIn("solo per le prove", voice.advice())
-        with mock.patch.dict(voice.ENGINES, {"kokoro": voice.Kokoro}, clear=True), mock.patch.object(voice.Kokoro, "available", return_value=None):
-            self.assertIsNone(voice.advice())
+            with mock.patch.dict(voice.VOICE, {"engine": "kokoro"}):
+                self.assertIn("--scarica-voce", voice.advice())
+        with mock.patch.dict(voice.ENGINES, engines, clear=True), mock.patch.object(voice.Kokoro, "available", return_value=None):
+            self.assertIn("non escono", voice.advice(), "una voce diversa da quella scelta non basta per pubblicare")
+            with mock.patch.dict(os.environ, ELEVENLABS_API_KEY="chiave"), mock.patch.dict(voice.VOICE, cast):
+                self.assertIsNone(voice.advice())
+            with mock.patch.dict(voice.VOICE, {"engine": "kokoro"}):
+                self.assertIsNone(voice.advice())
 
     def test_voce_da_scaricare_senza_il_suo_pacchetto(self):
         out = io.StringIO()
