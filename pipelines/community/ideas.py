@@ -75,7 +75,7 @@ def collect(voices: list, scripts: dict, dataset: str) -> dict:
     costs = c.read_json(c.P.intel / "cities.json")["cities"]
     done = {s["title"] for s in scripts.values()}
     for city, group in by_city.items():
-        title, missing = f"1.500 € al mese a {city}, da solo", rule["city_min_comments"] - len(group)
+        title, missing = followups.city_title(city), rule["city_min_comments"] - len(group)
         ready = "script già scritto" if title in done else f"mancano {missing} richieste" if missing > 0 else "pronto da generare" if city in costs else f"servono stanza media e abbonamento ai mezzi di {city} in market_intel/cities.json"
         ideas.append(summary("citta", "citta-" + re.sub(r"\W+", "-", clean(city)), title, group, "QR", city=city, next=ready))
     for sid in sorted({v["script"] for v in voices if v.get("side")}):
@@ -90,7 +90,7 @@ def collect(voices: list, scripts: dict, dataset: str) -> dict:
         else:
             ready = "script già scritto" if any(s.get("variant_of") == sid and s["format"] == "SM" for s in scripts.values()) else "pronto da generare"
         names = base["replies"]["sides"]
-        ideas.append(summary("conteggio", f"conteggio-{sid.lower()}", f"Vi ho contati: {names['a']} o {names['b']}?", group, "SM", votes=votes, base=sid, next=ready))
+        ideas.append(summary("conteggio", f"conteggio-{sid.lower()}", followups.count_title(names), group, "SM", votes=votes, base=sid, next=ready))
     # i casi già previsti dallo script tornano fra le idee solo se hanno acceso una discussione
     rest = [v for v in voices if v["label"] in (QUESTION, DEBATE) and not v.get("city") and (heat(v) >= rule["idea_min_heat"] or not (v.get("side") or v.get("answered_by_rule")))]
     for word, found in clusters(rest, scripts):

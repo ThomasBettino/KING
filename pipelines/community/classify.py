@@ -68,6 +68,7 @@ class Verdict:
     signals: list = field(default_factory=list)
     human: str = ""  # motivo per cui deve rispondere una persona
     against: bool = False
+    side: str = ""  # nei dilemmi, con chi dice di stare: lo riempie reply.judge, che sa sotto quale video sta il commento
 
     @property
     def evident_spam(self) -> bool:

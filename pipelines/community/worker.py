@@ -27,8 +27,8 @@ from pipelines.autoposter import credentials, post_queue
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError, mask
 from pipelines.community import ideas, llm
-from pipelines.community.classify import DEBATE, INFO, PRAISE, QUESTION, SPAM, Verdict, classify, clean
-from pipelines.community.reply import Memory, Reply, choose, remember
+from pipelines.community.classify import DEBATE, INFO, PRAISE, QUESTION, SPAM, Verdict, clean
+from pipelines.community.reply import Memory, Reply, choose, judge, remember
 
 PLATFORMS = ("youtube", "instagram")
 CADENCE = ((3, 5), (24, 60), (168, 360))  # entro N ore dall'uscita, una lettura ogni M minuti
@@ -115,7 +115,7 @@ def decide(comments: list, script: dict, post: dict, cities: dict, room: int) ->
     """Che cosa fare di ogni commento nuovo. `room`: risposte ancora possibili in questo giro."""
     copies = Counter(clean(x["text"]) for x in comments)
     memory = Memory(dict(post["used"]), dict(post["birthdays"]))  # copia: una frase conta come usata solo quando parte davvero
-    judged = [(x, classify(x["text"], copies[clean(x["text"])])) for x in comments]
+    judged = [(x, judge(x["text"], script, copies[clean(x["text"])])) for x in comments]
     in_order = script["replies"].get("birthdays")  # il doppione è il secondo arrivato: conta l'ordine
     judged.sort(key=lambda pair: (PRIORITY[pair[1].label], 0 if in_order else -ideas.heat(pair[0]), pair[0]["at"]))
     out, left = [], min(room, POST_LIMIT - post["replies"])

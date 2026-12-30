@@ -13,8 +13,8 @@ from pipelines import build_calendar, validate
 from pipelines import common as c
 from pipelines.autoposter import post_queue, scheduler
 from pipelines.community import followups, ideas, llm, worker
-from pipelines.community.classify import LABELS, SPAM, classify, clean
-from pipelines.community.reply import Memory, choose
+from pipelines.community.classify import DEBATE, LABELS, QUESTION, SPAM, classify, clean
+from pipelines.community.reply import Memory, choose, judge, stance
 from pipelines.tests.helpers import DROP, LiveSandbox, Sandbox, claude_says
 
 
@@ -58,7 +58,7 @@ class Replies(unittest.TestCase):
         self.cities = worker.load_cities(self.scripts)
 
     def answer(self, sid, text, memory=None):
-        return choose(classify(text), text, self.scripts[sid], memory or Memory(), self.cities)
+        return choose(judge(text, self.scripts[sid]), text, self.scripts[sid], memory or Memory(), self.cities)
 
     def test_ogni_risposta_rispetta_le_regole(self):
         """I 243 commenti di prova sotto ogni video: mai un numero inventato, un link, una frase troppo lunga."""
@@ -87,6 +87,36 @@ class Replies(unittest.TestCase):
     def test_schieramento(self):
         self.assertEqual(self.answer("CR-001", "50 e 50 sempre").side, "a")
         self.assertEqual(self.answer("CR-001", "in proporzione allo stipendio").side, "b")
+
+    def test_con_chi_sta(self):
+        """Il video chiede «Scrivi nei commenti con chi stai»: vale il nome, il pronome e il torto dell'altro, non il nome buttato lì."""
+        cases = {
+            "CR-002": {
+                "a": ("Sto con Sara", "sto con sara ❤️", "ha ragione lei", "Luca ha torto", "Sto con Sara, non con Luca", "Do ragione a Sara", "Sara", "Sara perché il biglietto è suo", "team Sara"),
+                "b": ("Io sto con Luca, l'ha promesso", "Luca ha pienamente ragione", "Per me Luca, perché l'ha promesso", "Sto dalla parte di Luca", "Ha torto Sara", "ragione a Luca", "ha ragione lui, ma lei è stata furba"),
+                "": ("non sto con Luca", "Ha ragione Luca?", "chi ha ragione Sara o Luca?", "Sara, sei una tirchia", "Sara e Luca hanno torto tutti e due", "Sara non ha ragione", "se Sara ha ragione allora anche io", "Dipende", "quelli che stanno con Luca sono matti"),
+            },
+            "CR-003": {"a": ("sto con Chiara", "Gli amici hanno torto"), "b": ("sto con gli amici", "hanno ragione loro"), "": ("sono a cena con gli amici", "io con gli amici faccio alla romana")},
+            "CR-005": {"a": ("ha ragione la mamma",), "b": ("sto col figlio",), "": ("mio figlio paga", "Io sono una madre e ho fatto uguale")},
+            "CR-006": {"a": ("sto con la sposa",), "b": ("Sto con l'invitato", "ha ragione l'invitato"), "": ("la sposa è venale",)},
+        }  # fmt: skip
+        for sid, sides in cases.items():
+            for side, texts in sides.items():
+                for text in texts:
+                    self.assertEqual(stance(clean(text), self.scripts[sid]), side, (sid, text))
+        self.assertEqual({stance(clean("sto con Sara"), self.scripts[sid]) for sid in ("QR-001", "SM-001")}, {""}, "vale solo nei dilemmi")
+
+    def test_chi_dice_con_chi_sta_discute(self):
+        """«Sto con Sara ❤️» è un voto, non un complimento: riceve una risposta sulla sua posizione e si conta."""
+        verdict = judge("Sto con Sara ❤️", self.scripts["CR-002"])
+        self.assertEqual((verdict.label, verdict.side), (DEBATE, "a"))
+        self.assertEqual((judge("Ha ragione Luca?", self.scripts["CR-002"]).label, judge("Contattami su WhatsApp +39 351 234 5678, sto con Sara", self.scripts["CR-002"]).side), (QUESTION, ""))
+        for sid in (i for i in self.scripts if i.startswith("CR")):
+            for side, person in self.scripts[sid]["cast"].items():
+                reply = self.answer(sid, f"ha ragione {person['name'].lower()}")
+                ready = [say for rule in self.scripts[sid]["replies"]["when"] if rule.get("side") == side for say in rule["say"]]
+                self.assertEqual(reply.side, side, (sid, person["name"]))
+                self.assertIn(reply.text, ready, (sid, person["name"]))
 
     def test_non_ripete_e_non_finge(self):
         memory, seen = Memory(), []
@@ -239,6 +269,14 @@ class Live(LiveSandbox):
         self.assertEqual(len(self.api.calls("POST", "/ig/c1/replies")), 1)
         self.assertEqual(self.api.calls("POST", "/ig/c2")[0].form, {"hide": "true"})
 
+    def test_i_voti_si_contano(self):
+        self.comments = [("c1", "Sto con Giulia ❤️"), ("c2", "ha ragione lui"), ("c3", "Giulia o Marco?"), ("c4", "bel video")]
+        self.item(status="published", sid="CR-001", when="2027-01-06T18:00:00", remote_id="VIDEO2", published_at=c.parse_dt("2027-01-06T18:00:00").isoformat(), url="https://www.youtube.com/shorts/VIDEO2")
+        self.api.on("GET", "/yt/commentThreads", lambda r: {"items": [self.thread(*x) for x in self.comments] if r.query["videoId"] == "VIDEO2" else []})
+        self.go()
+        idea = next(x for x in c.read_json(c.P.comment_ideas)["ideas"] if x.get("base") == "CR-001")
+        self.assertEqual((idea["votes"]["a"], idea["votes"]["b"]), (1, 1))
+
     def test_cinque_richieste_diventano_uno_script_in_calendario(self):
         asks = ("fate Roma", "e a Roma?", "Roma per favore, con lo stesso stipendio", "prossima Roma!", "a roma come si vive con 1500?")
         before = set(c.load_scripts())
@@ -277,6 +315,9 @@ class Growth(Sandbox):
         script = c.load_scripts()[made[0]]
         self.assertEqual((script["format"], script["data"]["end"]), ("SM", 1000 - round(12 / 105 * 1000) - round(45 / 105 * 1000)))
         self.assertTrue(validate.check_script(script).ok)
+        base = c.load_scripts()["CR-001"]
+        self.assertEqual((script["topic"], script["body"][0]["voice"]), (base["topic"], base["body"][0]["voice"]), "chi non ha visto il dilemma se lo sente raccontare")
+        self.assertIn("tu da che parte stai?", script["cta"]["voice"])
 
     def test_senza_una_vera_lite_niente_conteggio(self):
         for a, b, expected in ((95, 5, "risultato scontato"), (30, 20, "mancano 50")):
@@ -315,8 +356,10 @@ class Growth(Sandbox):
             self.assertEqual((city, report.errors, report.warnings), (city, [], []))
         for sid in [i for i in scripts if i.startswith("CR")]:
             for votes in ({"a": 118, "b": 160, "altro": 34}, {"a": 80, "b": 75, "altro": 0}):
-                report = validate.check_script(followups.count_script("SM-024", scripts[sid], votes, "https://x.invalid", "2027-01-12"))
+                script = followups.count_script("SM-024", scripts[sid], votes, "https://x.invalid", "2027-01-12")
+                report = validate.check_script(script)
                 self.assertEqual((sid, report.errors), (sid, []))
+                self.assertEqual(validate.script_platforms(script), validate.script_platforms(scripts[sid]) if scripts[sid].get("blocked_platforms") else list(c.PLATFORMS), "se il caso non può stare su una piattaforma, nemmeno il suo conteggio")
 
     def test_niente_dati_personali(self):
         text = ideas.anonymise("ciao @mario.rossi scrivimi a tizio@mail.it o al 347 123 4567 https://x.y/z grazie")

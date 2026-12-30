@@ -8,7 +8,7 @@ from dataclasses import dataclass, field
 
 from pipelines import common as c
 from pipelines import validate
-from pipelines.community.classify import INFO, PRAISE, QUESTION, SPAM, Verdict, clean
+from pipelines.community.classify import DEBATE, INFO, PRAISE, QUESTION, SPAM, Verdict, classify, clean
 
 NUMBER = r"(?<![\d.,])(?P<n>\d{1,3}(?:\.\d{3})+|\d+(?:[.,]\d+)?)\s?(?P<k>k\b|mila)?"
 CALC_REUSE = 3  # una frase con il conto dentro cambia ogni volta: si può riusare un po'
@@ -46,6 +46,69 @@ class Memory:
 
     def free(self, key: str) -> bool:
         return self.used.get(key, 0) < (CALC_REUSE if "{r}" in key else 1)
+
+
+# --- con chi sta --------------------------------------------------------------------
+# Il video chiede «Chi ha ragione, Sara o Luca? Scrivi nei commenti con chi stai». Qui {w} è il nome di uno dei due.
+
+SURE = r"(?: (?:tutta la vita|totalmente|completamente|assolutamente|decisamente|pienamente|sempre|proprio|ovviamente|sicuramente|anch'io|anche io|al 100 ?%|100 ?%|al cento per cento))*"
+WITH, OF, TO = r"(?:con |col |coi |per )", r"(?:di |del |dello |della |dell'|dei |degli |delle )", r"(?:a |ad |al |allo |alla |all'|ai |agli |alle )"
+AGREES = [
+    rf"\b(?:sto|stiamo|starei|resto|mi schiero){SURE} {WITH}{{w}}",
+    rf"\bdalla parte {OF}{{w}}",
+    rf"\b(?:d.?accordo|concordo|solidale){SURE} {WITH}{{w}}",
+    r"\b(?:team|forza|viva|grande|scelgo|voto|tifo|difendo|appoggio|sostengo) (?:per )?{w}",
+    r"\b(?:la penso|farei|faccio|avrei fatto)(?: (?:esattamente|proprio))? come {w}",
+    r"(?<!chi )(?<!se )\b(?:ha|hanno|aveva)(?: \w+){0,2} ragion\w*(?: da vendere)?(?: (?:anche|solo|sicuramente|ovviamente|assolutamente|decisamente))? {w}",
+    rf"(?:^|\b(?:do|darei|diamo) (?:\w+ )?)ragione {TO}{{w}}",
+    r"(?<!se )\b{w}(?: \w+){0,2} (?:ha|hanno|aveva)(?: \w+){0,2} ragion\w*",
+    r"\b{w} (?:tutta la vita|al 100|100 ?%|al cento per cento|senza (?:alcun )?dubbi\w?|a mani basse|for president|forever)",
+]
+DISAGREES = [r"\b{w}(?: \w+){0,2} (?:ha|hanno|aveva)(?: \w+){0,2} torto", r"\b(?:ha|hanno|aveva)(?: \w+){0,2} torto(?: marcio)? {w}", r"\b{w}(?: \w+)? sbaglia(?:no)?\b", r"\bsbaglia(?:no)? {w}"]
+ALONE = (  # «Sara.», «Per me Luca, perché l'ha promesso»: con un punto di domanda, o se le parla, non vale
+    rf"^(?:(?:secondo me|per me|io dico|io|direi|dico|beh|ovviamente|assolutamente|sicuramente|decisamente|chiaramente)[,:]? )*{WITH}?{{w}}"
+    r"(?:[^\w#]*$|[.!:;]|,? (?:perche|senza dubbi\w?|ovvi\w+|sempre|assolutamente|sicuramente)\b)"
+)
+ALSO = {"madre": ("mamma",), "sposa": ("sposi",), "invitato": ("invitati",)}  # come altro li chiama chi commenta
+
+
+def _called(script: dict) -> dict:
+    """Come chi commenta chiama i due: il nome, con o senza articolo, e «lei» o «lui» quando non si confondono."""
+    cast, out = script.get("cast", {}), {}
+    for side, person in cast.items():
+        name, voices = clean(person["name"]), [p["voice"] for p in cast.values()]
+        many = name.startswith(("i ", "gli ", "le "))
+        pronoun = ["loro"] if many else [{"f": "lei", "m": "lui"}[person["voice"]]] if len(set(voices)) == 2 else []
+        bare = re.sub(r"^(?:il|lo|la|i|gli|le) |^l'", "", name)
+        names = "|".join(map(re.escape, (bare, *ALSO.get(bare, ()))))
+        out[side] = rf"(?:(?:il |lo |la |i |gli |le |l')?(?:{names})" + "".join(f"|{p}" for p in pronoun) + r")\b(?!\s*\?)"
+    return out
+
+
+def stance(text: str, script: dict) -> str:
+    """Con chi dice di stare: «a», «b», o niente se non lo dice, se nomina tutti e due o se nega. `text` è già passato da clean()."""
+    called = _called(script)
+    if not called or any(re.search(rf"\b{called[x]} (?:o|e|ed) {called[y]}", text) for x, y in ("ab", "ba")):
+        return ""
+    text = re.sub(r"\b(?:non|ne)\b[^,.;:!?]*", "#", text)  # «non sto con Luca» non dice con chi sta
+    found = set()
+    for side, who in called.items():
+        other = "b" if side == "a" else "a"
+        found |= {side for shape in AGREES if re.search(shape.replace("{w}", who), text)}
+        found |= {other for shape in DISAGREES if re.search(shape.replace("{w}", who), text)}
+        if "?" not in text and re.search(ALONE.replace("{w}", who), text):
+            found.add(side)
+    return found.pop() if len(found) == 1 else ""
+
+
+def judge(text: str, script: dict, copies: int = 1) -> Verdict:
+    """L'etichetta di un commento, sapendo sotto quale video sta. Chi dice con chi sta discute, anche se ci mette un cuore."""
+    verdict = classify(text, copies)
+    if verdict.label != SPAM:
+        verdict.side = stance(clean(text), script)
+    if verdict.side and verdict.label in (QUESTION, PRAISE):
+        verdict.label = DEBATE
+    return verdict
 
 
 # --- lettura del commento ---------------------------------------------------------
@@ -121,10 +184,13 @@ def _options(verdict: Verdict, text: str, script: dict, memory: Memory, cities: 
             day, month = map(int, reply.birthday.split("/"))
             say = "Eccolo, il doppione: {d} è già uscito qui sotto, dopo {t} compleanni. Te l'aspettavi così presto?"
             return [("doppione", say, {"d": f"{day} {c.MONTHS[month - 1]}", "t": total})] if seen else []
+    reply.side = verdict.side
     for rule in bank["when"]:
-        shown = match_rule(rule, text)
+        side, shown = rule.get("side", ""), match_rule(rule, text)
+        if verdict.side and side:  # ha già detto con chi sta: gli si risponde da lì, qualunque parola abbia usato
+            shown = {} if side == verdict.side else None
         if shown is not None:
-            reply.side = reply.side or rule.get("side", "")
+            reply.side = reply.side or side
             out += [(rule["about"], say, shown) for say in rule["say"]]
     reply.city = asked_city(text, script, cities)
     if reply.city:  # altra città: i conti di questo video non valgono

@@ -658,6 +658,7 @@ class Scene:
         b, lit = self.beat(t), self._lit(t)
         before = self._lit(max(t - 0.14, 0))
         final = b["role"] == "payoff"
+        told = b.get("big", False)  # si racconta il caso, in grande: il numero arriva quando si parla dei puntini
         x0 = CX - self.COLS * self.PITCH / 2
         for dot in range(1000):
             row, col = divmod(dot, self.COLS)
@@ -681,8 +682,8 @@ class Scene:
             lines, start = (lines, b["start"]) if b["role"] == "hook" else (self.beats[0]["screen"], t)
             self._title(draw, lines, t, start, (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=True, struck=struck)
             return
-        if final:
-            self._title(draw, lines, t, b["start"], (LEFT, BODY[0], RIGHT, self.DOTS_TOP - 14), 170)
+        if final or told:
+            self._title(draw, lines, t, b["start"], (LEFT, BODY[0], RIGHT, self.DOTS_TOP - 14), 170 if final else 120)
             return
         counter(draw, c.num_it(round(lit)), CX, BODY[0] + 66, 150, INK)
         shown, since = ([b["label"]], b["start"]) if b.get("label") else page(b, t)
