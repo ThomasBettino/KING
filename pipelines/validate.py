@@ -24,6 +24,7 @@ MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete de
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
 PAYOFF_RANGE = (0.50, 0.92)
 TOPIC_MAX, STAKE_MAX, LABEL_MAX, WANTS_MAX, EXAMPLE_MAX = 58, 28, 22, 34, 44  # caratteri: oltre, a schermo diventano piccoli
+POLL_MAX, CHOICE_MAX = 60, 22
 MAX_FIGURES = {"beat": 2, "video": 8}  # cifre diverse da ricordare, anni esclusi: di più, e si perde il filo
 VAGUE = ("cosa", "cose", "euro", "puntini", "puntino", "quanto", "soldi")  # detti in ogni video: non dicono di che cosa parla questo
 GENERIC = {"cosa", "cose", "euro", "punti", "quant", "soldi", "quale", "quell", "quest", "secon", "megli", "oggi", "ogni", "sono", "come", "dove", "perch", "ragio", "tutti", "tutto", "altri", "altra", "anche", "della", "delle", "dello", "degli", "nella", "nelle", "dopo", "prima", "ancor", "paghi", "paga", "fare", "vuole"}  # inizi di parole che stanno bene con qualunque tema
@@ -237,6 +238,11 @@ def _check_ending(script, rep):
             rep.error("la CTA non nomina tutti e due: a schermo si accende chi viene nominato")
     elif not 8 <= len(cta.get("example", "")) <= EXAMPLE_MAX:
         rep.error(f"cta.example: serve un commento d'esempio, da 8 a {EXAMPLE_MAX} caratteri: si vede a schermo e fa capire che cosa scrivere")
+    poll = script["poll"]
+    if not poll["question"].endswith("?") or len(poll["question"].split()) < 5 or len(poll["question"]) > POLL_MAX:
+        rep.error(f"poll.question: chi guarda la storia non ha visto il video, serve una domanda intera fino a {POLL_MAX} caratteri: «{poll['question']}»")
+    if poll["a"] == poll["b"] or not all(1 <= len(poll[side]) <= CHOICE_MAX for side in ("a", "b")):
+        rep.error(f"poll: servono due risposte diverse, al massimo {CHOICE_MAX} caratteri l'una")
     if not script.get("loop"):
         rep.warn("nessuna nota di loop: l'ultimo fotogramma deve riportare al primo")
     trigger = script.get("comment_trigger", {})
@@ -365,7 +371,7 @@ def _check_numbers(script, known, rep):
         texts += [hook["voice"], *_lines(hook)]
     for part in c.parts(script):
         texts += [part["voice"], part.get("label", ""), part.get("example", ""), *_lines(part)]
-    texts += [script["topic"], script.get("stake", ""), *(person.get("wants", "") for person in script.get("cast", {}).values())]
+    texts += [script["topic"], script.get("stake", ""), *(person.get("wants", "") for person in script.get("cast", {}).values()), *script["poll"].values()]
     for fact in script["facts"]:
         known.update(c.numbers_in(fact["claim"]))
     trigger = script["comment_trigger"]
@@ -435,12 +441,13 @@ def _check_replies(script, known, rep):
 
 
 def _check_spoiler(script, rep):
-    """La cifra finale non può comparire nell'hook né nelle didascalie."""
+    """La cifra finale non può comparire nell'hook, nelle didascalie o nel sondaggio, che esce prima del Reel."""
     end = script["data"].get("end")
     if not end or end <= 12:
         return
     early = [(f"hook {k}", " ".join([h["voice"], *_lines(h)])) for k, h in script["hooks"].items()]
     early += [(f"didascalia {p}", x.get("caption", "") + " " + x.get("title", "")) for p, x in script["platforms"].items()]
+    early.append(("sondaggio della storia", " ".join(script["poll"].values())))
     for where, text in early:
         if float(end) in c.numbers_in(text):
             rep.error(f"{where}: svela il numero del payoff ({c.num_it(end)})")
@@ -468,8 +475,9 @@ def _check_policy(script, rep):
     speech = [p["voice"] for p in parts] + [line for p in parts for line in _lines(p)] + [script["topic"], script["cta"].get("example", "")]
     trigger = script["comment_trigger"]
     speech += [trigger["pinned"], trigger.get("pinned_instagram", "")]
+    story = list(script["poll"].values())  # solo su Instagram: non conta per i divieti di TikTok
     captions = [x.get("caption", "") + " " + x.get("description", "") + " " + x.get("title", "") for x in script["platforms"].values()]
-    for text in speech + captions:
+    for text in speech + story + captions:
         bait = ENGAGEMENT_BAIT.search(text)
         if bait:
             rep.error(f"richiesta esplicita di interazione («{bait.group(0)}»): Meta la penalizza")
@@ -530,7 +538,7 @@ def _check_platforms(script, rep):
         rep.error("stesso testo su due piattaforme: vanno adattati")
 
 
-REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
+REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "poll", "platforms", "source_line")
 
 
 def check_script(script: dict) -> Report:

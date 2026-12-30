@@ -189,7 +189,7 @@
     "Non consigliare né sconsigliare di aprire la partita IVA."
   ],
   "poll": {
-    "question": "Meglio?",
+    "question": "Meglio la partita IVA, o il posto fisso?",
     "a": "PARTITA IVA",
     "b": "POSTO FISSO"
   },

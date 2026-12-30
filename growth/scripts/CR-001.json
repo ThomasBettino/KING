@@ -186,9 +186,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Affitto in coppia?",
+    "question": "In coppia l'affitto come si divide?",
     "a": "METÀ E METÀ",
-    "b": "IN PROPORZIONE"
+    "b": "IN BASE ALLO STIPENDIO"
   },
   "replies": {
     "source": "Storia inventata, conti veri: affitto 1.000 €, stipendi 2.600 e 1.300. In proporzione fa 667 e 333. Dov'è che non ti torna?",

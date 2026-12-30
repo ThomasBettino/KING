@@ -198,7 +198,7 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "La spesa oggi?",
+    "question": "I prezzi salgono: al supermercato che cosa fai?",
     "a": "COMPRO MENO",
     "b": "COMPRO ALTRO"
   },

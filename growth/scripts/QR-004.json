@@ -179,7 +179,7 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "1.500 € a Milano?",
+    "question": "Con 1.500 € al mese a Milano: resti, o te ne vai?",
     "a": "RESTO",
     "b": "ME NE VADO"
   },

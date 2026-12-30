@@ -1,7 +1,7 @@
 {
   "schema_version": "2026.1",
   "dataset": "MOCK_ONLY",
-  "updated_at": "2026-12-29T11:17:29+01:00",
+  "updated_at": "2026-12-30T14:58:30+01:00",
   "comments_read": 27,
   "rules": {
     "city_min_comments": 5,
@@ -31,7 +31,7 @@
     {
       "id": "citta-roma",
       "kind": "citta",
-      "title": "1.500 € al mese a Roma, da solo",
+      "title": "1.500 € al mese a Roma: quanto resta",
       "format": "QR",
       "comments": 5,
       "likes": 30,
@@ -108,7 +108,7 @@
       "next": "argomento da scrivere: serve la risposta con una fonte"
     },
     {
-      "id": "tema-caparr-dov-mett",
+      "id": "tema-caparr-mett-tr",
       "kind": "domanda accesa",
       "title": "«E la caparra? tre mesi di caparra dove li metti»",
       "format": "QR",
@@ -127,7 +127,7 @@
     {
       "id": "citta-napoli",
       "kind": "citta",
-      "title": "1.500 € al mese a Napoli, da solo",
+      "title": "1.500 € al mese a Napoli: quanto resta",
       "format": "QR",
       "comments": 1,
       "likes": 1,
@@ -145,7 +145,7 @@
     {
       "id": "citta-bologna",
       "kind": "citta",
-      "title": "1.500 € al mese a Bologna, da solo",
+      "title": "1.500 € al mese a Bologna: quanto resta",
       "format": "QR",
       "comments": 1,
       "likes": 0,

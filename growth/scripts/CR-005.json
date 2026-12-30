@@ -169,9 +169,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Coi genitori: si paga?",
-    "a": "SÌ",
-    "b": "NO"
+    "question": "Un figlio che lavora paga qualcosa in casa dei suoi?",
+    "a": "SÌ, È GIUSTO",
+    "b": "NO, È UN FIGLIO"
   },
   "replies": {
     "source": "Storia inventata, conti veri: 300 euro al mese per due anni fanno 7.200. Da voi chi lavora versa qualcosa?",

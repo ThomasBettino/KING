@@ -173,9 +173,9 @@
     "Nessun invito a giocare."
   ],
   "poll": {
-    "question": "Regali un biglietto e vince?",
-    "a": "DIVIDE",
-    "b": "È SUO"
+    "question": "Regali un biglietto della lotteria e vince: si divide?",
+    "a": "SÌ, A METÀ",
+    "b": "NO, È UN REGALO"
   },
   "replies": {
     "source": "Storia inventata. La regola: di norma il biglietto regalato è un regalo e la vincita va a chi lo ha ricevuto. Fra amici però basta la legge?",

@@ -14,16 +14,16 @@
 | 2027-01-03_tiktok_QR-005_B | 0,76 | piace ma non si inoltra | condivisioni: 0,15% contro 0,61% di mediana | discesa regolare |
 | 2027-01-04_tiktok_QR-002_C | 0,79 | hook debole nei primi 2 secondi | scorrono via nei primi 3 s: 63,0% contro 40,7% di mediana | discesa regolare |
 | 2027-01-04_youtube_QR-002_B | 0,80 | hook debole nei primi 2 secondi | scorrono via nei primi 3 s: 51,0% contro 32,9% di mediana | discesa regolare |
-| 2027-01-04_tiktok_SM-002_C | 0,80 | pacing lento | arrivano alla fine: 17,2% contro 35,0% di mediana | 10,0-11,0 s, −13 punti, su «Più di 26.000: 373.» |
+| 2027-01-04_tiktok_SM-002_C | 0,80 | pacing lento | arrivano alla fine: 17,2% contro 35,0% di mediana | 10,0-11,0 s, −13 punti, su «Sopra i 26.000 euro: poco più di uno su tre.» |
 | 2027-01-07_youtube_SM-005_A | 0,84 | nessuna regola scattata |  | discesa regolare |
-| 2027-01-04_youtube_SM-002_B | 0,84 | pacing lento | arrivano alla fine: 25,5% contro 45,9% di mediana | 10,0-11,0 s, −15 punti, su «Più di 26.000: 373.» |
-| 2027-01-07_tiktok_SM-005_B | 0,89 | pacing lento | arrivano alla fine: 24,2% contro 35,0% di mediana | 8,0-9,0 s, −11 punti, su «Via l'Iva: altri 180.» |
+| 2027-01-04_youtube_SM-002_B | 0,84 | pacing lento | arrivano alla fine: 25,5% contro 45,9% di mediana | 10,0-11,0 s, −15 punti, su «Sopra i 26.000 euro: poco più di uno su tre.» |
+| 2027-01-07_tiktok_SM-005_B | 0,89 | pacing lento | arrivano alla fine: 24,2% contro 35,0% di mediana | 8,0-9,0 s, −11 punti, su «Poi l'Iva: altri 180.» |
 | 2027-01-02_instagram_SM-004_C | 0,92 | nessuna regola scattata |  | discesa regolare |
 | 2027-01-05_tiktok_QR-003_A | 0,92 | nessuna regola scattata |  | discesa regolare |
-| 2027-01-06_youtube_QR-004_A | 0,93 | payoff deludente | persi al secondo nel payoff: 12,6% contro 1,7% di mediana | 16,0-17,0 s, −11 punti, su «Restano 238 euro. E mancano bollette, telefono, » |
+| 2027-01-06_youtube_QR-004_A | 0,93 | payoff deludente | persi al secondo nel payoff: 11,5% contro 1,7% di mediana | 16,0-17,0 s, −11 punti, su «Restano 238 euro. E mancano bollette, telefono e» |
 | 2027-01-06_instagram_SM-003_B | 0,93 | manca conflitto o curiosità | commenti: 0,07% contro 0,19% di mediana | discesa regolare |
-| 2027-01-04_instagram_SM-002_A | 0,93 | pacing lento | arrivano alla fine: 12,2% contro 26,4% di mediana | 10,0-11,0 s, −10 punti, su «Più di 26.000: 373.» |
-| 2027-01-05_instagram_CR-002_A | 0,94 | payoff deludente | persi al secondo nel payoff: 13,3% contro 2,5% di mediana | 17,0-18,0 s, −6 punti, su «Di norma incassa chi l'ha ricevuto. Luca ha spes» |
+| 2027-01-04_instagram_SM-002_A | 0,93 | pacing lento | arrivano alla fine: 12,2% contro 26,4% di mediana | 10,0-11,0 s, −10 punti, su «Sopra i 26.000 euro: poco più di uno su tre.» |
+| 2027-01-05_instagram_CR-002_A | 0,94 | payoff deludente | persi al secondo nel payoff: 11,9% contro 2,5% di mediana | 17,0-18,0 s, −6 punti, su «Di norma, per la legge, la vincita è di Sara. Ma» |
 | 2027-01-06_tiktok_QR-004_B | 0,95 | nessuna regola scattata |  | discesa regolare |
 | 2027-01-06_tiktok_SM-003_A | 0,97 | manca conflitto o curiosità | commenti: 0,04% contro 0,20% di mediana | discesa regolare |
 | 2027-01-05_instagram_QR-003_B | 0,97 | video non idoneo alla distribuzione | segnalato: has_watermark | discesa regolare |

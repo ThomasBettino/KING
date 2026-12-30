@@ -164,8 +164,8 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Oggi in Italia?",
-    "a": "APRO UN'IMPRESA",
+    "question": "Oggi in Italia: un'impresa tua, o il posto fisso?",
+    "a": "UN'IMPRESA MIA",
     "b": "POSTO FISSO"
   },
   "replies": {

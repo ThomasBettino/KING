@@ -6,7 +6,7 @@
     {
       "id": "SCHIERAMENTO",
       "what": "Due posizioni entrambe difendibili, senza dare la nostra.",
-      "question": "Affitto o mutuo?",
+      "question": "Per chi comincia adesso è meglio l'affitto, o il mutuo?",
       "why_it_works": "Si risponde in una parola e si litiga nelle risposte.",
       "risk": "Se una parte è ovvia, muore in 10 commenti.",
       "test": "Prima di pubblicare scrivere il miglior argomento per entrambe le parti: se una non arriva a 10 parole, cambiare dilemma."
@@ -14,7 +14,7 @@
     {
       "id": "REGOLA_DI_CASA",
       "what": "Chiede come si fa a casa di chi guarda.",
-      "question": "E voi come dividete?",
+      "question": "In coppia, voi come dividete l'affitto?",
       "why_it_works": "Tutti hanno una regola e pensano che sia quella normale.",
       "risk": "Risposte tutte uguali se la regola è unica.",
       "test": "Devono esistere almeno 3 regole diverse in giro."
@@ -22,7 +22,7 @@
     {
       "id": "STIMA_PERSONALE",
       "what": "Chiede una cifra o un oggetto, non un'opinione.",
-      "question": "Qual è la cosa che oggi paghi il doppio?",
+      "question": "Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione?",
       "why_it_works": "Costa zero fatica e ogni risposta ne provoca un'altra.",
       "risk": "Chiedere quanto si guadagna o si possiede blocca: si chiede il prezzo di una cosa.",
       "test": "Si risponde in meno di 5 secondi senza vergogna?"
@@ -30,7 +30,7 @@
     {
       "id": "AUTO_COLLOCAZIONE",
       "what": "Chi guarda trova sé stesso nel grafico.",
-      "question": "Il tuo puntino a che cifra si è spento?",
+      "question": "Dopo quanti mesi di palestra si è spento il tuo puntino?",
       "why_it_works": "Trasforma un dato in un fatto personale; chi non l'ha seguito riguarda.",
       "risk": "Troppo intimo su salute o reddito esatto.",
       "test": "La risposta deve essere una soglia, mai un dato preciso su di sé."
@@ -38,7 +38,7 @@
     {
       "id": "COSA_MANCA",
       "what": "Errore controllato e dichiarato: nel conto manca una voce, e lo diciamo.",
-      "question": "Quale voce ho dimenticato?",
+      "question": "Nel conto della settimana bianca, quale spesa ho dimenticato?",
       "why_it_works": "Correggere è il commento più veloce che esista.",
       "risk": "Mai sbagliare un dato vero per finta: chi corregge avrebbe ragione e il canale perde fiducia.",
       "test": "La voce mancante è dichiarata nel video o nel commento fissato."
@@ -46,7 +46,7 @@
     {
       "id": "CONFESSIONE",
       "what": "Ammettere una piccola debolezza comune.",
-      "question": "Cosa hai comprato in saldo e mai usato?",
+      "question": "Che cosa hai comprato in saldo e non hai mai usato?",
       "why_it_works": "Fa ridere, non espone, si legge come un elenco.",
       "risk": "Se fa sentire stupidi, si tace.",
       "test": "Lo racconteresti a cena?"
@@ -54,7 +54,7 @@
     {
       "id": "ESPERIMENTO_LIVE",
       "what": "I commenti sono l'esperimento.",
-      "question": "Tu quando compi gli anni? Aspetto il primo doppione.",
+      "question": "Quando compi gli anni? Vediamo dopo quanti commenti ne escono due uguali.",
       "why_it_works": "Ogni commento cambia il risultato: si torna a controllare. La domanda dice che cosa scrivere, il conteggio lo facciamo noi.",
       "risk": "Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione.",
       "test": "Il risultato si vede entro 50 commenti."
@@ -62,7 +62,7 @@
     {
       "id": "PREVISIONE",
       "what": "Si dice come finirà prima della parte 2.",
-      "question": "Fra un mese quanto costerà?",
+      "question": "Fra un mese quanto costerà un litro di benzina?",
       "why_it_works": "Porta le persone al video successivo.",
       "risk": "Se la parte 2 non esce, si perde fiducia.",
       "test": "La parte 2 è già in calendario."

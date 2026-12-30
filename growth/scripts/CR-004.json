@@ -167,8 +167,8 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Il collega prende di più: tu?",
-    "a": "PARLO",
+    "question": "Un collega fa il tuo lavoro e prende di più: che fai?",
+    "a": "PARLO COL CAPO",
     "b": "STO ZITTO"
   },
   "replies": {

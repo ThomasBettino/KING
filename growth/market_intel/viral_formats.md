@@ -40,24 +40,24 @@ Le legge la fabbrica e le controlla il validatore. Stanno in [structures.json](.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,2-4,0 s | una volta | La cifra di partenza e chi la perde. Il saldo finale non si nomina. |
-| premessa | 2,4-4,2 s | una volta | Di che cosa si parla e perché la cifra sta per scendere, in una frase che regge con qualunque apertura. |
-| calo | 1,4-4,0 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. Se il motivo è sempre lo stesso, lo ha già detto il setup. |
+| premessa | 3,0-6,6 s | una volta | Il caso: chi, quanto, da quando, e perché la cifra scende, in parole semplici. Regge con qualunque apertura. |
+| calo | 1,4-4,0 s | da 2 a 5 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. Se il motivo è sempre lo stesso, lo ha già detto il setup. |
 | nota | 1,9-4,0 s | facoltativa | Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato. |
-| finale | 3,5-6,6 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
-| domanda | 2,1-4,5 s | una volta | Una domanda che si risponde con una cifra o un oggetto, e che si capisce da sola. |
+| finale | 3,5-6,6 s | una volta | La risposta alla domanda del topic, in parole semplici. |
+| domanda | 3,0-7,2 s | una volta | Una domanda che basta da sola: di che cosa, rispetto a quando, per colpa di che cosa («che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione?»), o due posizioni fra cui scegliere. Poi «Scrivilo nei commenti». example è un commento d'esempio, come lo scriverebbe una persona. |
 
 Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
-**Su 1.000** (`SM`, 18-34 secondi). Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva. Griglia di 1.000 puntini: quelli che si spengono cadono e fanno mucchio, il numero in alto scende con loro.
+**Su 1.000** (`SM`, 18-36 secondi). Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva. Griglia di 1.000 puntini: quelli che si spengono cadono e fanno mucchio, il numero in alto scende con loro.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,1-4,0 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma. |
-| premessa | 2,1-4,7 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. Regge con qualunque apertura. |
+| premessa | 2,1-6,6 s | una volta | Che cos'è un puntino e perché si spegne, oppure la frase fatta da smentire. Regge con qualunque apertura. |
 | passaggio | 1,9-4,0 s | da 2 a 5 volte | Un passaggio, una cifra, e che cosa è successo a chi si è spento. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
 | nota | 1,7-4,2 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
 | finale | 4,0-6,6 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
-| domanda | 2,5-4,5 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
+| domanda | 3,0-7,2 s | una volta | Una domanda che basta da sola: due posizioni fra cui scegliere, o una cosa di sé che si dice senza vergogna. Poi «Scrivilo nei commenti». example è un commento d'esempio. |
 
 Loop: i puntini si riaccendono tutti insieme.
 
@@ -66,13 +66,13 @@ Loop: i puntini si riaccendono tutti insieme.
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
 | hook | 2,4-4,0 s | una volta | La lite è già iniziata: una cifra e un'ingiustizia. |
-| la lite | 2,8-4,7 s | una volta | I fatti, con i numeri, senza prendere parte. Chi arriva da qualunque apertura capisce che cosa c'è in ballo. |
+| la lite | 2,8-6,0 s | una volta | Il caso, come lo racconteresti a un amico: chi sono i due, che cosa è successo, quanto c'è in ballo. Senza prendere parte. |
 | parla uno | 1,4-4,0 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
 | parla l'altro | 1,4-4,0 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
-| il conto | 4,0-5,5 s | facoltativa | Il conto che nessuno dei due ha fatto. |
+| il conto | 3,0-6,6 s | facoltativa | Il conto che nessuno dei due ha fatto, o che cosa propone chi non è d'accordo. |
 | colpo di scena | 2,8-5,0 s | una volta | Il fatto nuovo che sposta la ragione dall'altra parte. |
-| finale | 5,0-6,8 s | una volta | Un numero, una legge o una terza soluzione. Mai «dipende». |
-| domanda | 1,9-3,5 s | una volta | Le due posizioni, una per riga. Senza dire la nostra. |
+| finale | 4,0-7,2 s | una volta | Un numero, una legge o le due ragioni messe una accanto all'altra, in parole semplici. Mai «dipende», mai la nostra. |
+| domanda | 3,0-6,4 s | una volta | «Chi ha ragione, lei o lui?», con i nomi, poi si chiede di scrivere con chi si sta e perché. A schermo ognuno ha accanto quello che vuole: cast.a.wants e cast.b.wants. |
 
 Loop: arriva un altro conto: stessa frase, stessa faccia.
 <!-- /AUTO:ossature -->
@@ -100,14 +100,14 @@ Il commento nasce dal contenuto. Le richieste esplicite, «tagga un amico» o «
 <!-- AUTO:inneschi -->
 | Innesco | Che cosa chiede | Esempio | Il rischio | La prova prima di usarlo |
 |---|---|---|---|---|
-| `SCHIERAMENTO` | Due posizioni entrambe difendibili, senza dare la nostra. | Affitto o mutuo? | Se una parte è ovvia, muore in 10 commenti. | Prima di pubblicare scrivere il miglior argomento per entrambe le parti: se una non arriva a 10 parole, cambiare dilemma. |
-| `REGOLA_DI_CASA` | Chiede come si fa a casa di chi guarda. | E voi come dividete? | Risposte tutte uguali se la regola è unica. | Devono esistere almeno 3 regole diverse in giro. |
-| `STIMA_PERSONALE` | Chiede una cifra o un oggetto, non un'opinione. | Qual è la cosa che oggi paghi il doppio? | Chiedere quanto si guadagna o si possiede blocca: si chiede il prezzo di una cosa. | Si risponde in meno di 5 secondi senza vergogna? |
-| `AUTO_COLLOCAZIONE` | Chi guarda trova sé stesso nel grafico. | Il tuo puntino a che cifra si è spento? | Troppo intimo su salute o reddito esatto. | La risposta deve essere una soglia, mai un dato preciso su di sé. |
-| `COSA_MANCA` | Errore controllato e dichiarato: nel conto manca una voce, e lo diciamo. | Quale voce ho dimenticato? | Mai sbagliare un dato vero per finta: chi corregge avrebbe ragione e il canale perde fiducia. | La voce mancante è dichiarata nel video o nel commento fissato. |
-| `CONFESSIONE` | Ammettere una piccola debolezza comune. | Cosa hai comprato in saldo e mai usato? | Se fa sentire stupidi, si tace. | Lo racconteresti a cena? |
-| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Tu quando compi gli anni? Aspetto il primo doppione. | Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
-| `PREVISIONE` | Si dice come finirà prima della parte 2. | Fra un mese quanto costerà? | Se la parte 2 non esce, si perde fiducia. | La parte 2 è già in calendario. |
+| `SCHIERAMENTO` | Due posizioni entrambe difendibili, senza dare la nostra. | Per chi comincia adesso è meglio l'affitto, o il mutuo? | Se una parte è ovvia, muore in 10 commenti. | Prima di pubblicare scrivere il miglior argomento per entrambe le parti: se una non arriva a 10 parole, cambiare dilemma. |
+| `REGOLA_DI_CASA` | Chiede come si fa a casa di chi guarda. | In coppia, voi come dividete l'affitto? | Risposte tutte uguali se la regola è unica. | Devono esistere almeno 3 regole diverse in giro. |
+| `STIMA_PERSONALE` | Chiede una cifra o un oggetto, non un'opinione. | Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione? | Chiedere quanto si guadagna o si possiede blocca: si chiede il prezzo di una cosa. | Si risponde in meno di 5 secondi senza vergogna? |
+| `AUTO_COLLOCAZIONE` | Chi guarda trova sé stesso nel grafico. | Dopo quanti mesi di palestra si è spento il tuo puntino? | Troppo intimo su salute o reddito esatto. | La risposta deve essere una soglia, mai un dato preciso su di sé. |
+| `COSA_MANCA` | Errore controllato e dichiarato: nel conto manca una voce, e lo diciamo. | Nel conto della settimana bianca, quale spesa ho dimenticato? | Mai sbagliare un dato vero per finta: chi corregge avrebbe ragione e il canale perde fiducia. | La voce mancante è dichiarata nel video o nel commento fissato. |
+| `CONFESSIONE` | Ammettere una piccola debolezza comune. | Che cosa hai comprato in saldo e non hai mai usato? | Se fa sentire stupidi, si tace. | Lo racconteresti a cena? |
+| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Quando compi gli anni? Vediamo dopo quanti commenti ne escono due uguali. | Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
+| `PREVISIONE` | Si dice come finirà prima della parte 2. | Fra un mese quanto costerà un litro di benzina? | Se la parte 2 non esce, si perde fiducia. | La parte 2 è già in calendario. |
 <!-- /AUTO:inneschi -->
 
 ## Che cosa cambia da una piattaforma all'altra

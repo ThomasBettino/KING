@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 from pipelines import common as c
+from pipelines.community.followups import month_costs
 
 HERE = Path(__file__).parent
 FONT = c.REPO_ROOT / "pipelines" / "assets" / "fonts" / "Anton-Regular.ttf"
@@ -27,7 +28,6 @@ ITEMS = [
     ("rate", "Rate e prestiti", ""),
     ("resto", "Tutto il resto", "vestiti, dentista, regali"),
 ]
-LABELS = {"casa": "STANZA SINGOLA", "mezzi": "METRO E TRAM", "spesa": "SPESA ALIMENTARE", "fuori": "BAR E RISTORANTI"}  # voci di QR-004
 
 
 def https(url: str) -> str:
@@ -39,13 +39,12 @@ def averages() -> tuple:
     """(città -> {casa, mezzi, note, fonti}, medie uguali per tutte, fonti comuni)."""
     book = c.read_json(c.P.intel / "cities.json")
     script = c.read_json(c.P.scripts / f"{book['base_script']}.json")
-    drops = {b["label"]: -b["amount"] for b in script["body"] if b.get("amount", 0) < 0}
+    rent, ride, food, out = month_costs(script)
     room, fare, istat = script["facts"]
-    cities = {"Milano": {"casa": drops[LABELS["casa"]], "casa_del": room["as_of"], "mezzi": drops[LABELS["mezzi"]], "mezzi_del": fare["as_of"], "sources": [[room["source"], https(room["url"])], [fare["source"], https(fare["url"])]]}}
+    cities = {"Milano": {"casa": rent, "casa_del": room["as_of"], "mezzi": ride, "mezzi_del": fare["as_of"], "sources": [[room["source"], https(room["url"])], [fare["source"], https(fare["url"])]]}}
     for name, city in book["cities"].items():
         cities[name] = {"casa": round(city["room"]), "casa_del": city["room_as_of"], "mezzi": round(city["pass"]), "mezzi_del": city["pass_as_of"], "sources": [[city["room_source"], https(city["room_url"])], [f"Abbonamento {city['pass_name']}", https(city["pass_url"])]]}
-    common = {key: drops[LABELS[key]] for key in ("spesa", "fuori")}
-    return dict(sorted(cities.items(), key=lambda pair: -pair[1]["casa"])), common, [[f"{istat['source']}: persona sola, 18-34 anni", https(istat["url"])]]
+    return dict(sorted(cities.items(), key=lambda pair: -pair[1]["casa"])), {"spesa": food, "fuori": out}, [[f"{istat['source']}: persona sola, 18-34 anni", https(istat["url"])]]
 
 
 def page_data() -> dict:

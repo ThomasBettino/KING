@@ -70,6 +70,17 @@ class Scripts(Sandbox):
             ("CR-002", put(["blocked_platforms"], []), "gioco o lotterie|mancano i testi"),
             ("SM-001", put(["clear", "about"], "puntini"), "serve una parola precisa, non «puntini»"),
             ("QR-001", put(["clear"], {"about": "conto"}), "clear.why: serve una parola precisa"),
+            ("QR-001", put(["topic"], "10.000 EURO FERMI DAL 2021"), "topic: serve la domanda del video"),
+            ("QR-001", put(["topic"], "QUANTO VALGONO " * 4 + "?"), "al massimo 58 caratteri"),
+            ("QR-001", put(["data", "label"], ""), "data.label: serve"),
+            ("CR-001", put(["stake"], ""), "stake: serve"),
+            ("CR-001", put(["cast", "a", "wants"], ""), "cast.a.wants: serve che cosa vuole GIULIA"),
+            ("QR-001", put(["cta", "example"], "Sì"), "cta.example: serve un commento d'esempio"),
+            ("QR-001", put(["poll", "question"], "I soldi sul conto?"), "chi guarda la storia non ha visto il video"),
+            ("QR-001", put(["poll", "question"], "Diecimila euro fermi sul conto: li lasci lì oppure li usi per qualcosa?"), "una domanda intera fino a 60 caratteri"),
+            ("QR-001", put(["poll", "b"], "LI LASCIO LÌ"), "due risposte diverse"),
+            ("QR-001", put(["poll", "question"], "Ne restano 8.065 €: li lasci lì, o li usi?"), "sondaggio della storia: svela il numero del payoff"),
+            ("SM-001", put(["body", 0, "voice"], "Su 1.000 iscritti, 630 smettono e 370 restano."), "3 cifre in una frase, massimo 2"),
         ]
         for sid, change, expected in cases:
             self.assertRegex(self.broken(sid, change), expected)
@@ -89,6 +100,35 @@ class Scripts(Sandbox):
 
         self.assertRegex(self.broken("QR-001", late), "va detto entro il primo calo")
         self.assertEqual(self.broken("CR-001", lambda s: s.update(clear={"about": "AFFÌTTO"})), "", "maiuscole e accenti non contano, e un dilemma non ha un perché")
+
+    def test_la_domanda_finale_basta_da_sola(self):
+        """Chi ha visto la prima versione non ha capito «cosa paghi di più oggi?». La domanda dice di che cosa si parla, e dove rispondere."""
+        def ending(voice):
+            return lambda s: s["cta"].update(voice=voice)
+
+        cases = [
+            ("QR-001", "Cosa paghi di più oggi? Scrivilo nei commenti.", "non si capisce da sola"),
+            ("QR-001", "E tu che ne pensi? Scrivilo nei commenti.", "non si capisce da sola"),
+            ("QR-001", "Che cosa paghi il doppio rispetto al 2021, per colpa dell'inflazione?", "non dice dove rispondere"),
+            ("QR-001", "Che cosa paghi il doppio rispetto al 2021, per colpa dell'inflazione? Scrivilo nei commenti.", ""),
+            ("CR-001", "Affitto a metà, o in base allo stipendio? Scrivi nei commenti.", "chiede «Chi ha ragione"),
+            ("CR-001", "Chi ha ragione, Giulia o lui? Scrivi nei commenti con chi stai, e perché.", "non nomina tutti e due"),
+        ]
+        for sid, voice, expected in cases:
+            found = self.broken(sid, ending(voice))
+            self.assertRegex(found, expected) if expected else self.assertEqual(found, "", voice)
+
+    def test_nessun_compito_a_chi_guarda(self):
+        """I conti li facciamo noi: chi guarda commenta. Vale per la voce e per lo schermo."""
+        for text in ("Calcola quanto hai perso.", "Fai la somma dei tuoi abbonamenti.", "Moltiplicate per dodici.", "Fai così: guarda lo scontrino."):
+            self.assertIn("compito a chi guarda", self.broken("QR-001", lambda s, text=text: s["body"][0].update(voice=text)), text)
+            self.assertIn("compito a chi guarda", self.broken("QR-001", lambda s, text=text: s["payoff"]["screen"].append(text.upper())), text)
+        for text in ("La somma la facciamo noi", "Così fan tutti"):
+            self.assertNotIn("compito", self.broken("QR-001", lambda s, text=text: s["payoff"]["screen"].append(text.upper())), text)
+        for sid, script in self.scripts.items():
+            said = " ".join([script["cta"]["voice"], *script["cta"]["screen"]]).lower()
+            self.assertIn("nei commenti", said, sid)
+            self.assertNotIn("fai così", said, sid)
 
     def test_aperture_con_la_loro_immagine(self):
         """SMENTITA, CONTO_IN_CORSO e CONFLITTO_DIRETTO disegnano ciò che la frase dice: se manca, il video non avrebbe senso."""
@@ -121,13 +161,14 @@ class Scripts(Sandbox):
     def test_prova_non_applicata(self):
         """Ogni regola del registro ferma uno script che non la rispetta, e chi la rispetta passa."""
         rules = {t["id"]: t for t in c.read_json(c.P.registry)["tests"] if "rule" in t}
-        quoted = copy.deepcopy(self.scripts["CR-001"])
-        quoted["payoff"]["voice"] = "Prova con: «la differenza la metto io»."
+        quoted, missing = copy.deepcopy(self.scripts["CR-001"]), copy.deepcopy(self.scripts["QR-004"])
+        quoted["payoff"]["voice"] = "Il giudice direbbe: «la differenza la metti tu»."
+        missing["comment_trigger"]["pattern"] = "COSA_MANCA"
         cases = [
-            ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,5", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
-            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", r"dura 2\d,\d s, serve fra 20 e 23", None),
+            ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,5", "QR-010"), ("T-QR-3", "QR-004", "dal più grande al più piccolo", "QR-012"),
+            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", missing), ("T-QR-5", "QR-001", r"dura 3\d,\d s, serve fra 21 e 25", None),
             ("T-SM-2", "SM-001", "hook A: i puntini non si spengono", "SM-008"), ("T-SM-5", "SM-001", "stage: 2 volte, ne servono da 4 a 5", None),
-            ("T-CR-2", "CR-001", r"twist: comincia al secondo 1\d,\d, serve fra 10 e 12", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
+            ("T-CR-2", "CR-001", r"twist: comincia al secondo 2\d,\d, serve fra 12 e 15", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
         ]  # fmt: skip
         self.assertEqual(sorted(rules), sorted(row[0] for row in cases), "ogni regola ha il suo caso")
         for tid, wrong, expected, right in cases:
@@ -232,6 +273,22 @@ class Calendar(Sandbox):
         fresh = again()
         self.assertEqual([[s["posts"] for s in d["slots"]] for d in fresh["days"]], [[s["posts"] for s in d["slots"]] for d in self.calendar["days"]], "anche da zero gli orari e la rotazione degli hook sono quelli")
         self.assertEqual(build_calendar.check(fresh, c.load_scripts(), c.load_backlog()), [])
+
+    def test_titoli_e_sondaggi_seguono_gli_script(self):
+        """Riscritto uno script, il calendario prende il titolo nuovo. Il sondaggio solo da oggi in poi: quelli di prima sono già usciti così."""
+        scripts = c.load_scripts()
+        self.assertEqual(build_calendar.align(self.calendar, scripts), 0, "rilanciare python3 -m agents --senza-video")
+        polls = {d["date"]: next(s for s in d["stories"] if s["type"] == "poll") for d in self.calendar["days"]}
+        titles = {s["content_id"]: s for d in self.calendar["days"] for s in d["slots"] if s.get("content_id")}
+        before, after = polls["2027-01-04"], polls["2027-01-11"]
+        for story in (before, after):
+            scripts[story["content_id"]].update(title="Titolo nuovo", poll={"question": "Domanda nuova, scritta per intero?", "a": "SÌ", "b": "NO"})
+        self.at("2027-01-08T09:00:00")
+        self.assertEqual(build_calendar.align(self.calendar, scripts), 3, "due titoli e un sondaggio")
+        self.assertEqual(build_calendar.align(self.calendar, scripts), 0)
+        self.assertEqual({titles[story["content_id"]]["title"] for story in (before, after)}, {"Titolo nuovo"})
+        self.assertNotIn("Domanda nuova", before["question"])
+        self.assertEqual((after["type"], after["question"], after["b"]), ("poll", "Domanda nuova, scritta per intero?", "NO"))
 
     def test_errori_trovati(self):
         def broken(change):

@@ -50,7 +50,7 @@ def stake(script: dict) -> str:
         return euro(data["start"], data["unit"])
     if script["format"] == "SM":
         return "1.000"
-    return script["topic"].rsplit(": ", 1)[-1]
+    return script["stake"].rsplit(": ", 1)[-1]
 
 
 def write(draw, text: str, box: tuple, color, stroke=None, rows: int = 2, size: int = 520) -> None:

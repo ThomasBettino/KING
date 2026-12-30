@@ -187,9 +187,9 @@
     "Le accise finanziano spesa pubblica: la domanda deve restare aperta."
   ],
   "poll": {
-    "question": "Meno accise, meno servizi?",
-    "a": "TAGLIO",
-    "b": "LASCIO COSÌ"
+    "question": "Meno tasse sulla benzina, ma meno servizi: ci stai?",
+    "a": "SÌ, TAGLIA",
+    "b": "NO, LASCIA COSÌ"
   },
   "replies": {
     "source": "MASE, prezzi medi della settimana 13-19 dicembre 2026: 1.867,71 € ogni 1.000 litri, di cui 672,90 di accisa e 336,80 di Iva. Tu dove fai il pieno?",

@@ -45,7 +45,7 @@ class Card:
         for i, row in enumerate(rows):
             k = 1.0 if i == 0 else ease((t - 0.1 - i * 0.2) / 0.16)
             if k > 0:
-                draw.text((W // 2, 560 + (i - (len(rows) - 1) / 2) * size * 1.12), row, font=font("big", int(size * (1.15 - 0.15 * k))), fill=INK, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
+                draw.text((W // 2, 560 + (i - (len(rows) - 1) / 2) * size * 1.26), row, font=font("big", int(size * (1.15 - 0.15 * k))), fill=INK, anchor="mm", stroke_width=5, stroke_fill=(0, 0, 0))
         (self._poll if poll else self._box)(draw, t)
         call = "RISPONDI ALLA STORIA: A O B?" if poll else "SCRIVILA SOTTO L'ULTIMO REEL"
         size, rows = fit(call, "bold", 900, 56, 36)

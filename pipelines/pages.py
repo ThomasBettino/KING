@@ -65,6 +65,10 @@ def script_page(sid: str, script: dict, when: dict) -> str:
     out += [c.md_table(["Hook", "Voce", "A schermo", "Schema"], [[k, h["voice"], " / ".join(h["screen"]), f"`{h['pattern']}`"] for k, h in script["hooks"].items()]), ""]
     out += [c.md_table(["Secondi", "Parte", "Voce", "A schermo"], [[seconds(b), ROLES.get(b["role"], b["role"]), b["voice"], " / ".join(b.get("screen", []))] for b in c.timeline(script, "A")[1:]]), ""]
     trigger, share = script["comment_trigger"], script["share_trigger"]
+    if "cast" in script:
+        out.append("- **Le due posizioni.** " + ". ".join(f"{person['name'].capitalize()}: «{person['wants'].lower()}»" for person in script["cast"].values()) + ".")
+    else:
+        out.append(f"- **Commento d'esempio, a schermo.** «{script['cta']['example']}»")
     out += [f"- **Loop.** {script['loop']}", f"- **Commenti.** {trigger['question']} (`{trigger['pattern']}`). Primo commento: {trigger['pinned']}", f"- **A chi si manda.** {share['send_to'][0].upper()}{share['send_to'][1:]}: {share['why']}."]
     for platform, copy in script["platforms"].items():
         text = f"{copy['title']} — {copy['description']}" if platform == "youtube" else f"{copy['caption']} {' '.join(copy['hashtags'])}"

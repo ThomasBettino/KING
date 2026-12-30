@@ -24,7 +24,7 @@
       "pattern": "ACCUSA_DIRETTA",
       "voice": "Due compleanni uguali in ufficio? Pensi che sia raro.",
       "screen": [
-        "2 COMPLEANNI UGUALI IN UFFICIO?",
+        "2 COMPLEANNI UGUALI?",
         "PENSI CHE SIA RARO"
       ]
     },
@@ -180,7 +180,7 @@
     "Il giorno del compleanno si propone solo nel commento fissato di TikTok e YouTube: su Instagram chiedere una data è una richiesta di commento specifico, penalizzata."
   ],
   "poll": {
-    "question": "Stesso compleanno in ufficio?",
+    "question": "Nel tuo ufficio due compleanni uguali: può succedere?",
     "a": "SÌ, SUCCEDE",
     "b": "IMPOSSIBILE"
   },

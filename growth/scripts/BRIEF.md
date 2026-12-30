@@ -14,7 +14,8 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 - Dare aria alla cifra, a fine frase o dopo una virgola: «Altre 109» è diventato «19». Prima di dare la colpa alla voce, rallentare l'audio: il riconoscitore scrive «210» anche quando si sente bene «duemilacento».
 - Rileggere a orecchio le parole ripetute: in «paghi 40 o paghi il tuo?» la voce inciampava, «paghi 40 o solo il tuo?» esce pulita. *(riconoscitore vocale su tutte le frasi già lette)*
 - Parlare spediti, mai di corsa: ogni frase fra 6 e 6,8 sillabe al secondo, con un respiro fra l'una e l'altra. A 7,4 di media, con punte di 9,7 e le pause tagliate, il primo video con la voce nuova non si riusciva a seguire. Se una frase è lunga si accorcia il testo, non si accelera la voce. *(il montaggio non fa passare niente di più veloce)*
-- Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
+- Raccontare il caso come a un amico, prima dei numeri: chi, che cosa succede, quanto c'è in ballo. Nei dilemmi si finisce sempre con «Chi ha ragione, Giulia o Marco?», e accanto a ogni nome si legge che cosa vuole. *(controllato dal validatore, campi `stake` e `wants`)*
+- Chiudere con una domanda che basta da sola: di che cosa, rispetto a quando, per colpa di che cosa, oppure due posizioni fra cui scegliere. «Cosa paghi di più oggi?» non l'ha capita nemmeno chi aveva appena visto il video; «che cosa paghi il doppio rispetto al 2021, per colpa dell'inflazione?» sì. Poi si dice dove rispondere, con un commento d'esempio a schermo. *(controllato dal validatore, `cta`)*
 - Calcolare le durate sulla voce vera, mai a occhio: con la prima stima i video duravano 3 secondi in più e un'apertura su quattro superava il limite. *(105 frasi lette dalle voci di adesso: l'errore medio è di due decimi di secondo a frase, perché recitano)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
 
@@ -25,6 +26,7 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 - Mettere cifre o titoli sotto i comandi delle app: nella prima versione grafica quattro elementi finivano coperti. Ora `tools/safezone.py` ferma il render.
 - Allungare un video per riempire: nei dati pubblici la durata sposta poco le views, un secondo morto dopo il payoff costa completamento.
 - Dare per scontato quello che sa solo chi ha scritto lo script: nel primo video di prova 10.000 euro diventavano 8.065 senza che nessuno dicesse «prezzi», e la prima persona che l'ha visto non ha capito né il senso né che cosa fare. Lo stesso difetto era in 16 script su 29.
+- Dare compiti a chi guarda: la scheda «Fai così» e le frasi «calcola» e «fai la somma» sono state provate e tolte lo stesso giorno. I conti li fa il video, chi guarda dice da che parte sta. *(bloccato dal validatore)*
 - Usare a voce una sigla che a orecchio si perde: «TAEG» è stato capito «tag». La sigla va a schermo, a voce si dice «il tasso vero».
 - Svelare nell'hook o in didascalia il numero finale: toglie il motivo per restare.
 - Mettere in prova una modifica che i video di confronto hanno già, o giudicarla con un numero che non la può vedere: cinque prove su quindici erano così, riscritte prima di partire.
@@ -32,11 +34,11 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 
 ## Ossature
 
-**CR, Chi ha ragione?** (18-38 s): hook 2,4-4,0 s, conflict 2,8-4,7 s, side_a 1,4-4,0 s, side_b 1,4-4,0 s, numbers 4,0-5,5 s (da 0 a 1), twist 2,8-5,0 s, payoff 5,0-6,8 s, cta 1,9-3,5 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
+**CR, Chi ha ragione?** (18-38 s): hook 2,4-4,0 s, conflict 2,8-6,0 s, side_a 1,4-4,0 s, side_b 1,4-4,0 s, numbers 3,0-6,6 s (da 0 a 1), twist 2,8-5,0 s, payoff 4,0-7,2 s, cta 3,0-6,4 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
 
-**SM, Su 1.000** (18-34 s): hook 2,1-4,0 s, setup 2,1-4,7 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 2,5-4,5 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
+**SM, Su 1.000** (18-36 s): hook 2,1-4,0 s, setup 2,1-6,6 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 3,0-7,2 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
 
-**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 2,4-4,2 s, drop 1,4-4,0 s (da 2 a 6), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 2,1-4,5 s. Una cifra che scende: si resta per vedere il saldo.
+**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 3,0-6,6 s, drop 1,4-4,0 s (da 2 a 5), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 3,0-7,2 s. Una cifra che scende: si resta per vedere il saldo.
 
 ## CR-008: Il primo appuntamento da 90 €
 
@@ -253,7 +255,7 @@ Esce mercoledì 20 gennaio, slot 1.
 
 **Domanda finale:** «Avresti detto più o meno di 50?» **Da mandare a:** chi cerca i sintomi su internet
 
-**Prova della settimana, T-SM-4:** L'ultima frase invita a ritrovare il proprio puntino («riguarda dov'era il tuo»). I puntini che si riaccendono ci sono già in tutti i video.
+**Prova della settimana, T-SM-4:** Il payoff si rivolge a chi guarda («se ci vai ancora, sei uno di questi 40»), senza dargli niente da fare.
 
 ## QR-008: Un pacchetto al giorno per 10 anni
 
@@ -272,7 +274,7 @@ Esce mercoledì 20 gennaio, slot 2.
 
 **Domanda finale:** «Tu con quei soldi cosa avresti preso?» **Da mandare a:** l'amico che «smette lunedì»
 
-**Prova della settimana, T-QR-4:** La domanda finale chiede che cosa manca dal conto, in tutto il lotto.
+**Prova della settimana, T-QR-4:** La domanda finale chiede che cosa manca dal conto, detta per intero («Che cosa manca da questi 1.500 euro al mese a Milano?»), in tutto il lotto.
 
 ## CR-011: La colletta per il capo
 
@@ -291,7 +293,7 @@ Esce giovedì 21 gennaio, slot 1.
 
 **Domanda finale:** «Tu li metti?» **Da mandare a:** il gruppo dell'ufficio
 
-**Prova della settimana, T-CR-4:** Il payoff finisce con la frase già pronta da dire in quella situazione, fra «».
+**Prova della settimana, T-CR-4:** Il payoff finisce con una battuta di uno dei due, fra «».
 
 ## SM-013: Il gioco delle tre porte
 
@@ -310,4 +312,4 @@ Esce giovedì 21 gennaio, slot 2.
 
 **Domanda finale:** «Tu cambieresti?» **Da mandare a:** chi dice «è 50 e 50»
 
-**Prova della settimana, T-SM-4:** L'ultima frase invita a ritrovare il proprio puntino («riguarda dov'era il tuo»). I puntini che si riaccendono ci sono già in tutti i video.
+**Prova della settimana, T-SM-4:** Il payoff si rivolge a chi guarda («se ci vai ancora, sei uno di questi 40»), senza dargli niente da fare.

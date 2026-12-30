@@ -73,8 +73,9 @@ class Pages(Sandbox):
     def test_medie_del_calcolatore_uguali_ai_video(self):
         data = calculator.page_data()
         drops = {b["label"]: -b["amount"] for b in c.load_scripts()["QR-004"]["body"] if b.get("amount", 0) < 0}
+        said = {word: amount for word in ("STANZA", "MEZZI", "SUPERMERCATO", "CENE") for label, amount in drops.items() if word in label}
         milan = data["cities"]["Milano"]
-        self.assertEqual((milan["casa"], milan["mezzi"], data["common"]["spesa"], data["common"]["fuori"]), (drops["STANZA SINGOLA"], drops["METRO E TRAM"], drops["SPESA ALIMENTARE"], drops["BAR E RISTORANTI"]))
+        self.assertEqual((milan["casa"], milan["mezzi"], data["common"]["spesa"], data["common"]["fuori"]), tuple(said.values()))
         self.assertEqual(set(data["cities"]) - {"Milano"}, set(c.read_json(c.P.intel / "cities.json")["cities"]))
 
     def test_modulo_e_link_solo_se_completi(self):

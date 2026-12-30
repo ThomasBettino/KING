@@ -150,9 +150,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "Trovi 1.000 €: chiedi un premio?",
-    "a": "SÌ",
-    "b": "NO"
+    "question": "Trovi 1.000 € e li restituisci: ti spetta un premio?",
+    "a": "SÌ, MI SPETTA",
+    "b": "BASTA UN GRAZIE"
   },
   "replies": {
     "source": "Storia inventata. La regola è l'articolo 930 del codice civile: su 1.000 euro il premio è 50, se lo chiedi. Lo sapevi?",

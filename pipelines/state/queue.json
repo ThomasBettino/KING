@@ -149,8 +149,10 @@
       "content_id": "QR-001",
       "hook": "A",
       "publish_at": "2027-01-01T18:00:00+01:00",
-      "status": "ready",
-      "reasons": [],
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
       "attempts": 0,
       "next_try": null,
       "last_error": null,
@@ -163,13 +165,18 @@
           "at": "2026-12-29T00:55:10+01:00",
           "from": "draft",
           "to": "ready"
+        },
+        {
+          "at": "2026-12-30T15:03:41+01:00",
+          "from": "ready",
+          "to": "draft"
         }
       ],
       "story": {
         "type": "poll",
         "time": "18:00",
         "content_id": "QR-001",
-        "question": "I soldi sul conto?",
+        "question": "10.000 € fermi sul conto: li lasci lì, o li usi?",
         "a": "LI LASCIO LÌ",
         "b": "LI USO"
       }
@@ -448,7 +455,7 @@
         "type": "poll",
         "time": "18:00",
         "content_id": "SM-004",
-        "question": "Stesso compleanno in ufficio?",
+        "question": "Nel tuo ufficio due compleanni uguali: può succedere?",
         "a": "SÌ, SUCCEDE",
         "b": "IMPOSSIBILE"
       }
@@ -658,8 +665,8 @@
         "type": "poll",
         "time": "18:00",
         "content_id": "CR-003",
-        "question": "Conto alla romana?",
-        "a": "SÌ",
+        "question": "A cena con gli amici, il conto come si divide?",
+        "a": "IN PARTI UGUALI",
         "b": "OGNUNO IL SUO"
       }
     },
@@ -869,9 +876,9 @@
         "type": "poll",
         "time": "18:00",
         "content_id": "SM-002",
-        "question": "Più di 50.000 € l'anno: quanti su 1.000?",
-        "a": "MENO DI 100",
-        "b": "PIÙ DI 100"
+        "question": "Gli italiani guadagnano poco, o dichiarano poco?",
+        "a": "GUADAGNANO POCO",
+        "b": "DICHIARANO POCO"
       }
     },
     "2027-01-04_tiktok_SM-002_C": {
@@ -1078,9 +1085,9 @@
         "type": "poll",
         "time": "18:00",
         "content_id": "CR-002",
-        "question": "Regali un biglietto e vince?",
-        "a": "DIVIDE",
-        "b": "È SUO"
+        "question": "Regali un biglietto della lotteria e vince: si divide?",
+        "a": "SÌ, A METÀ",
+        "b": "NO, È UN REGALO"
       }
     },
     "2027-01-05_tiktok_CR-002T_C": {
@@ -1287,9 +1294,9 @@
         "type": "poll",
         "time": "18:00",
         "content_id": "QR-004",
-        "question": "1.500 € a Milano?",
-        "a": "CI VIVO",
-        "b": "IMPOSSIBILE"
+        "question": "Con 1.500 € al mese a Milano: resti, o te ne vai?",
+        "a": "RESTO",
+        "b": "ME NE VADO"
       }
     },
     "2027-01-06_tiktok_QR-004_B": {

@@ -180,9 +180,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "La busta copre il piatto?",
-    "a": "DEVE",
-    "b": "È UN REGALO"
+    "question": "Al matrimonio la busta deve coprire il tuo posto?",
+    "a": "SÌ, DEVE",
+    "b": "NO, È UN REGALO"
   },
   "replies": {
     "source": "Storia inventata. I 238 euro a invitato sono la media 2026 di un portale di nozze: tutta la festa divisa per gli invitati. Dalle tue parti è di più o di meno?",

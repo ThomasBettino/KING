@@ -40,9 +40,15 @@ def city_title(city: str) -> str:
     return f"1.500 € al mese a {city}: quanto resta"
 
 
+def month_costs(base: dict) -> tuple:
+    """Le quattro spese di QR-004, nell'ordine in cui le dice il video: stanza, mezzi, supermercato, cene fuori."""
+    room, ride, food, out = (-b["amount"] for b in base["body"] if b["role"] == "drop")
+    return room, ride, food, out
+
+
 def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
     """Stesso stipendio e stessa spesa di QR-004, cambiano la stanza e i mezzi: il payoff è il confronto con Milano."""
-    rent, ride, food, out = [-b["amount"] for b in base["body"] if b["role"] == "drop"]
+    rent, ride, food, out = month_costs(base)
     room, fare = round(data["room"]), round(data["pass"])
     start, milan = base["data"]["start"], base["data"]["end"]
     end = start - room - fare - food - out
@@ -82,7 +88,7 @@ def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
         "instagram": {"caption": f"Avete chiesto {city}: stesso stipendio, stesso conto.\n\nDati: Immobiliare.it Insights ({month_name(data['room_as_of'])}), Istat 2025, tariffa {data['pass_name']}.\nSpesa e cene sono la media italiana di chi vive da solo fra 18 e 34 anni.", "hashtags": [f"#{tag}", "#affitto", "#costodellavita", "#fuorisede"]},
         "youtube": {"title": f"Vivere a {city} con {money} € al mese: quanto resta?", "description": f"Stanza singola, mezzi, spesa e qualche cena: un mese a {city} con {money} euro netti, confrontato con Milano. Fonti: Immobiliare.it Insights, Istat, {data['pass_name']}.", "tags": [f"vivere a {city.lower()}", f"affitto {city.lower()}", "costo della vita", f"stipendio {start} euro", "stanza singola"]},
     }  # fmt: skip
-    s["poll"] = {"question": f"Con {money} € al mese?", "a": "MILANO", "b": big}
+    s["poll"] = {"question": f"Con {money} € al mese: meglio Milano, o {city}?", "a": "MILANO", "b": big}
     total, old = start - end, start - milan
     s["replies"] = swap(base["replies"], {**here, str(milan): end, str(old): total})
     s["replies"]["source"] = f"Stanza: centro studi Immobiliare, {month_name(data['room_as_of'])}. Spesa e cene: Istat 2025, media italiana di chi vive da solo fra 18 e 34 anni. Quale voce per te è sbagliata?"

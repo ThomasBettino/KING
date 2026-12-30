@@ -44,10 +44,14 @@ Voce
 - Il testo deve valere in qualunque giorno esca: mai «domani», «ieri», «da oggi», «questa settimana», nemmeno nelle didascalie. Fra «» un personaggio può dirli.
 
 Chiarezza
-- Chi vede il video una volta sola, senza aver letto niente, deve capirlo. Il video parte con uno dei tre hook a caso, quindi la prima frase del corpo deve reggere da sola con ognuno.
+- Chi vede il video una volta sola, senza aver letto niente, deve capirlo. Racconta il caso come a un amico: chi, che cosa succede, quanti soldi, da quando e perché la cifra cambia. Frasi intere, parole di tutti i giorni; un termine tecnico si spiega subito («le accise, la tassa sui carburanti»).
+- Il video parte con uno dei tre hook a caso, quindi la prima frase del corpo deve reggere da sola con ognuno.
+- topic: la domanda del video in maiuscolo, con il punto interrogativo, al massimo 58 caratteri. Resta a schermo dall'inizio alla fine.
 - clear.about: la parola che dice di che cosa si parla. Si deve sentire entro la prima frase del corpo, qualunque sia l'hook. Mai una parola vaga come «euro» o «soldi».
 - clear.why: la parola che dice perché la cifra cambia («prezzi», «affitto», «contributi»). Si deve sentire entro il primo calo o passaggio.
-- La domanda finale si capisce da sola: chi legge solo quella sa già che cosa rispondere.
+- label, dove c'è: che cosa conta il numero grande, al massimo 22 caratteri («TI RESTANO»). stake, nei dilemmi: che cosa c'è in ballo, al massimo 28 caratteri («AFFITTO: 1.000 € AL MESE»).
+- Al massimo due cifre per frase e otto cifre diverse in tutto il video.
+- Mai compiti a chi guarda: niente «calcola», «somma», «fai i conti», «fai così». I conti li facciamo noi, chi guarda dice la sua.
 
 Hook
 - Tre hook, nell'ordine A, B, C, ognuno con il pattern assegnato. Al massimo 12 parole.
@@ -63,8 +67,13 @@ Cifre
 - Usa solo i fatti forniti: in used_facts metti i loro numeri d'ordine.
 
 Finale
-- Il payoff cade fra il 55% e il 92% del video e dà la risposta, senza «dipende». La cifra finale non compare in hook, didascalie e titolo.
-- La cta è una domanda a cui si risponde in cinque secondi.
+- Il payoff cade fra il 50% e il 92% del video e risponde alla domanda del topic in parole semplici, senza «dipende». La cifra finale non compare in hook, didascalie e titolo.
+- La cta è una domanda che si capisce da sola: chi legge solo quella sa già che cosa rispondere. Nomina ciò di cui parla il video, con il confronto e il motivo («Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione?»), oppure mette davanti due posizioni difendibili. Mai «E tu che ne pensi?».
+- Subito dopo la domanda, «Scrivilo nei commenti.». Nei dilemmi la cta è sempre «Chi ha ragione, X o Y? Scrivi nei commenti con chi stai, e perché.», con i nomi dei due.
+- example: un commento d'esempio da 8 a 44 caratteri, come lo scriverebbe una persona con le sue ragioni («Resto. Ma il ristorante è la mia cucina»). Si vede a schermo sotto la domanda.
+- wants, nei dilemmi: che cosa vuole ognuno dei due, al massimo 34 caratteri. Si legge accanto al suo nome mentre si chiede chi ha ragione.
+- comment_trigger.question è la stessa domanda della cta.
+- poll: il sondaggio della storia, per chi il video non l'ha visto. question è una domanda intera, almeno 5 parole e al massimo 60 caratteri, senza la cifra del payoff; a e b sono le due risposte in maiuscolo, al massimo 22 caratteri l'una.
 
 Testi
 - Didascalie diverse per ogni piattaforma, al massimo 5 hashtag. TikTok sotto i 150 caratteri, prima riga di Instagram sotto i 125, titolo YouTube sotto i 70.
@@ -97,14 +106,15 @@ def shape(fmt: str) -> dict:
     extra = {"QR": {"label": TEXT, "amount": WHOLE}, "SM": {"label": TEXT, "remain": WHOLE}, "CR": {}}[fmt]
     ends = {"QR": {"start": WHOLE, "end": WHOLE, "unit": TEXT}, "SM": {"start": WHOLE, "end": WHOLE, "direction": one_of("down", "up")}, "CR": {}}[fmt]
     moving = {"remain": WHOLE} if fmt == "SM" else {}  # diverso da start: i puntini cambiano già nell'apertura
-    person = closed(name=TEXT, voice=one_of("f", "m"), tag=TEXT)
+    person = closed(name=TEXT, voice=one_of("f", "m"), tag=TEXT, wants=TEXT)
     reply = {"about": TEXT, "match": TEXT, "say": lines, **({"side": one_of(*SIDES)} if fmt == "CR" else {})}
-    only = {"cast": closed(a=person, b=person), "sides": closed(a=TEXT, b=TEXT)} if fmt == "CR" else {}
+    only = {"QR": {"label": TEXT}, "SM": {}, "CR": {"stake": TEXT, "cast": closed(a=person, b=person), "sides": closed(a=TEXT, b=TEXT)}}[fmt]
+    example = {} if fmt == "CR" else {"example": TEXT}  # nei dilemmi a schermo ci sono le due posizioni
     copy = closed(caption=TEXT, hashtags=lines)
     clear = closed(about=TEXT, **({} if fmt == "CR" else {"why": TEXT}))
     return closed(
         title=TEXT, topic=TEXT, clear=clear, stock_query=TEXT, **only, hooks=many(closed(pattern=one_of(*catalog["hook_patterns"]), **spoken, **moving)),
-        body=many(closed(role=one_of(*roles), **spoken, **extra)), payoff=closed(**spoken), cta=closed(**spoken), loop=TEXT, **ends,
+        body=many(closed(role=one_of(*roles), **spoken, **extra)), payoff=closed(**spoken), cta=closed(**spoken, **example), loop=TEXT, **ends,
         checks=many(closed(label=TEXT, expr=TEXT, equals=NUMBER)), premises=many(NUMBER), used_facts=many(WHOLE), source_line=TEXT,
         comment_trigger=closed(pattern=one_of(*catalog["comment_triggers"]), question=TEXT, pinned=TEXT), share_trigger=closed(send_to=TEXT, why=TEXT),
         tiktok=copy, instagram=copy, youtube=closed(title=TEXT, description=TEXT, tags=lines), poll=closed(question=TEXT, a=TEXT, b=TEXT),
@@ -124,12 +134,13 @@ def to_draft(script: dict) -> dict:
     def part(beat: dict) -> dict:
         return {"voice": beat["voice"], "screen": list(beat.get("screen", []))}
 
-    out = {k: script[k] for k in ("title", "topic", "clear", "stock_query", "cast", "loop", "source_line", "poll", "risk_flags") if k in fields}
+    out = {k: script[k] for k in ("title", "topic", "clear", "stake", "stock_query", "cast", "loop", "source_line", "poll", "risk_flags") if k in fields}
     out["hooks"] = [{"pattern": h["pattern"], **part(h), **({"remain": h.get("remain", data["start"])} if fmt == "SM" else {})} for h in (script["hooks"][k] for k in c.HOOKS)]
     blank = {"label": "", "amount": 0, "remain": 0}
     out["body"] = [{"role": b["role"], **part(b), **{k: b.get(k, blank[k]) for k in fields["body"]["items"]["properties"] if k in blank}} for b in script["body"]]
-    out.update(payoff=part(script["payoff"]), cta=part(script["cta"]), used_facts=list(range(len(script["facts"]))), premises=data.get("premises", []))
-    out.update({k: data[k] for k in ("start", "end", "unit", "direction") if k in fields})
+    ending = {k: script["cta"][k] for k in ("example",) if k in fields["cta"]["properties"]}
+    out.update(payoff=part(script["payoff"]), cta={**part(script["cta"]), **ending}, used_facts=list(range(len(script["facts"]))), premises=data.get("premises", []))
+    out.update({k: data[k] for k in ("start", "end", "unit", "direction", "label") if k in fields})
     out["checks"] = [{k: x[k] for k in ("label", "expr", "equals")} for x in data["checks"]]
     out["comment_trigger"] = {k: script["comment_trigger"][k] for k in ("pattern", "question", "pinned")}
     out["share_trigger"] = {k: script["share_trigger"][k] for k in ("send_to", "why")}
@@ -158,10 +169,10 @@ def to_script(draft: dict, topic: dict, facts: list) -> dict:
     used = [facts[n] for n in dict.fromkeys(draft["used_facts"]) if 0 <= n < len(facts)]
     script = {
         "id": topic["id"], "format": fmt, "niche": topic["niche"], "title": draft["title"].strip(), "status": "pronto", "language": "it", "topic": draft["topic"].strip(), "clear": draft["clear"], "stock_query": draft["stock_query"], "born_from": "brief",
-        **({"cast": draft["cast"]} if fmt == "CR" else {}), **({"scenario": True} if "inventat" in draft["source_line"].lower() else {}),
+        **({"stake": draft["stake"].strip(), "cast": draft["cast"]} if fmt == "CR" else {}), **({"scenario": True} if "inventat" in draft["source_line"].lower() else {}),
         "hooks": {key: part("hook", h, pattern=h["pattern"], **({"remain": h["remain"]} if h.get("remain", draft.get("start")) != draft.get("start") else {})) for key, h in zip(c.HOOKS, draft["hooks"])},
-        "body": body, "payoff": part("payoff", draft["payoff"]), "cta": part("cta", draft["cta"]), "loop": draft["loop"],
-        "data": {**{k: draft[k] for k in ("start", "end", "unit", "direction") if k in draft}, "checks": [{**x, "tol": 0.5} for x in draft["checks"]], "premises": draft["premises"]},
+        "body": body, "payoff": part("payoff", draft["payoff"]), "cta": {**part("cta", draft["cta"]), **({"example": draft["cta"]["example"].strip()} if "example" in draft["cta"] else {})}, "loop": draft["loop"],
+        "data": {**{k: draft[k] for k in ("start", "end", "unit", "direction", "label") if k in draft}, "checks": [{**x, "tol": 0.5} for x in draft["checks"]], "premises": draft["premises"]},
         "facts": [{**f, "recheck": True} for f in used], "comment_trigger": draft["comment_trigger"], "share_trigger": draft["share_trigger"], "source_line": draft["source_line"],
         "platforms": {name: draft[name] for name in c.PLATFORMS}, "risk_flags": draft["risk_flags"], "poll": draft["poll"],
         "replies": {"source": draft["replies"]["source"], **({"sides": draft["sides"]} if fmt == "CR" else {}), "when": [{k: v for k, v in r.items() if v} for r in draft["replies"]["when"]], "open": draft["replies"]["open"]},

@@ -304,13 +304,15 @@ def check(calendar: dict, scripts: dict, backlog: dict) -> list:
     return errors
 
 
-def refresh_status(calendar: dict, scripts: dict) -> int:
-    """Quando uno script viene scritto, il suo slot passa da TO_WRITE a SCRIPTED."""
-    changed = 0
+def align(calendar: dict, scripts: dict) -> int:
+    """Porta in calendario quello che è cambiato negli script: scritto o no, titolo e, per le storie da oggi in poi, il sondaggio."""
+    changed, today = 0, c.now().date().isoformat()
     for day in calendar["days"]:
-        for slot in day["slots"]:
-            if slot["status"] == "TO_WRITE" and slot["content_id"] in scripts:
-                slot["status"], slot["title"] = "SCRIPTED", scripts[slot["content_id"]]["title"]
+        pairs = [(slot, {"status": "SCRIPTED", "title": scripts[slot["content_id"]]["title"]}) for slot in day["slots"] if slot.get("content_id") in scripts]
+        pairs += [(story, scripts[story["content_id"]]["poll"]) for story in day["stories"] if story["type"] == "poll" and story["content_id"] in scripts and day["date"] >= today]
+        for old, new in pairs:
+            if any(old[key] != value for key, value in new.items()):
+                old.update(new)
                 changed += 1
     return changed
 
@@ -370,7 +372,7 @@ def main(argv=None) -> int:
         print(f"{c.rel(path)} non esiste: aggiungi --scrivi")
         return 1
     data = c.read_json(path)
-    if refresh_status(data, scripts):
+    if align(data, scripts):
         c.write_json(path, data)
     errors = check(data, scripts, backlog)
     slots = [s for d in data["days"] for s in d["slots"] if s["status"] != "CONDITIONAL"]

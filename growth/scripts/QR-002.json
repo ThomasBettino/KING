@@ -187,9 +187,9 @@
     "Tema fiscale: tenere entrambe le letture (pensione e servizi), nessuno slogan politico."
   ],
   "poll": {
-    "question": "Metà in tasse e pensione?",
-    "a": "GIUSTO",
-    "b": "TROPPO"
+    "question": "Tasse e pensione tolte dallo stipendio: giuste, o troppe?",
+    "a": "GIUSTE",
+    "b": "TROPPE"
   },
   "replies": {
     "source": "OCSE, Taxing Wages 2026: lavoratore single, retribuzione media, cuneo al 45,8%. Con figli o bonus il conto cambia. La tua situazione qual è?",

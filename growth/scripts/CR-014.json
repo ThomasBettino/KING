@@ -31,7 +31,7 @@
       "pattern": "CONFLITTO_DIRETTO",
       "voice": "«Senza fattura ci fa lo sconto!» «E le tasse chi le paga?»",
       "screen": [
-        "«SENZA FATTURA CI FA LO SCONTO!»",
+        "«SENZA FATTURA: SCONTO!»",
         "«E LE TASSE CHI LE PAGA?»"
       ]
     },
@@ -189,9 +189,9 @@
     "Vale per la manutenzione straordinaria (rifare le tubature), non per riparare un rubinetto: lo dice il commento fissato."
   ],
   "poll": {
-    "question": "Fattura?",
-    "a": "SEMPRE",
-    "b": "DIPENDE"
+    "question": "L'idraulico ti fa lo sconto senza fattura: che fai?",
+    "a": "PRENDO LO SCONTO",
+    "b": "VOGLIO LA FATTURA"
   },
   "replies": {
     "source": "Legge di bilancio 2027: detrazione del 50% sulla prima casa, 36% sulle altre, in dieci rate annuali, pagando con bonifico. Per te cambia la scelta?",

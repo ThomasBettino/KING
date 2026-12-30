@@ -97,10 +97,10 @@ def current_calendars() -> dict:
 
 
 def check_calendars(say) -> int:
-    """Errori nei mesi da oggi in poi. Gli slot il cui script esiste passano a SCRIPTED."""
+    """Errori nei mesi da oggi in poi, dopo aver allineato titoli, stato e sondaggi agli script di adesso."""
     scripts, backlog, wrong = c.load_scripts(), c.load_backlog(), 0
     for path, calendar in current_calendars().items():
-        if build_calendar.refresh_status(calendar, scripts):
+        if build_calendar.align(calendar, scripts):
             c.write_json(path, calendar)
         errors = build_calendar.check(calendar, scripts, backlog)
         for text in errors:

@@ -43,7 +43,7 @@
       "script": "CR-001",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Lei guadagna il doppio di lui. Affitto a metà?",
+      "voice": "Lei guadagna il doppio di lui. L'affitto si divide a metà?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -70,7 +70,7 @@
       "script": "CR-002",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Un regalo da 5 euro ne vale 5 milioni.",
+      "voice": "Regali un biglietto da 5 euro. Vince 5 milioni.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -259,7 +259,7 @@
       "script": "CR-014",
       "hook": "A",
       "pattern": "CONFLITTO_DIRETTO",
-      "voice": "«Sono 500 con la fattura.» «E senza?»",
+      "voice": "«Senza fattura ci fa lo sconto!» «E le tasse chi le paga?»",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -286,7 +286,7 @@
       "script": "QR-001",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "10.000 euro fermi sul conto. Guarda quanto resta.",
+      "voice": "10.000 euro fermi sul conto? Ogni anno valgono meno.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -295,7 +295,7 @@
       "script": "QR-001",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Se hai soldi fermi sul conto, li stai perdendo.",
+      "voice": "Tieni i soldi fermi sul conto? Ne perdi ogni anno.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -304,7 +304,7 @@
       "script": "QR-001",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "10.000 euro del 2021. Quanto valgono oggi?",
+      "voice": "Quanto valgono oggi 10.000 euro del 2021?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -313,7 +313,7 @@
       "script": "QR-002",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro per il tuo lavoro. Guarda quanti ne arrivano.",
+      "voice": "L'azienda paga 1.000 euro per te. Quanti ne arrivano?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -322,7 +322,7 @@
       "script": "QR-002",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Il tuo stipendio vero non è quello che pensi.",
+      "voice": "All'azienda costi quasi il doppio di quello che prendi.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -331,7 +331,7 @@
       "script": "QR-002",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 euro che costi, quanti ne prendi?",
+      "voice": "Su 1.000 euro che costi all'azienda, quanti ne prendi?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -340,7 +340,7 @@
       "script": "QR-003",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Meno 50 per cento. Guarda quanto sconto resta.",
+      "voice": "Saldi, meno 50 per cento. Quanto risparmi davvero?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -349,7 +349,7 @@
       "script": "QR-003",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Quel meno 50 prova a fregarti.",
+      "voice": "Quel meno 50 in vetrina prova a fregarti.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -358,7 +358,7 @@
       "script": "QR-003",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Questo meno 50 è vero o è falso?",
+      "voice": "Questo saldo del 50 per cento è vero o falso?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -367,7 +367,7 @@
       "script": "QR-004",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.500 euro a Milano. Guarda quanto resta.",
+      "voice": "1.500 euro al mese a Milano. Quanto resta?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -376,7 +376,7 @@
       "script": "QR-004",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Con 1.500 euro a Milano non sei tu il problema.",
+      "voice": "Vivi a Milano? Non sei tu che spendi troppo.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -403,7 +403,7 @@
       "script": "QR-005",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Hai un mutuo? All'inizio paghi soprattutto interessi.",
+      "voice": "Hai un mutuo? Il debito scende molto piano.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -412,7 +412,7 @@
       "script": "QR-005",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Dopo dieci anni di mutuo, quanto devi ancora?",
+      "voice": "Paghi il mutuo da dieci anni: quanto ti manca?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -421,7 +421,7 @@
       "script": "QR-006",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 380. Meno 302. Addio.",
+      "voice": "Tredicesima: meno 380 di casa. E poi?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -430,7 +430,7 @@
       "script": "QR-006",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro di tredicesima. Guarda dove sono finiti.",
+      "voice": "1.000 euro di tredicesima. Dove sono finiti?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -448,7 +448,7 @@
       "script": "QR-010",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 407. E hai appena fatturato.",
+      "voice": "Incassi una fattura? 407 euro non sono tuoi.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -457,7 +457,7 @@
       "script": "QR-010",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "2.000 euro fatturati. Fermo: quanti sono tuoi?",
+      "voice": "2.000 euro fatturati in un mese. Quanti sono tuoi?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -475,7 +475,7 @@
       "script": "QR-011",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 18. Meno 60. Ne valeva la pena?",
+      "voice": "Gli straordinari? 60 euro se ne vanno in Irpef.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -484,7 +484,7 @@
       "script": "QR-011",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "10 ore in più, 200 euro. Lordi, però.",
+      "voice": "Straordinari, 200 euro. Lordi, però.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -493,7 +493,7 @@
       "script": "QR-011",
       "hook": "C",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Dici sempre sì agli straordinari? Guarda la busta.",
+      "voice": "Dici sempre sì agli straordinari? Guarda la busta paga.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -502,7 +502,7 @@
       "script": "QR-012",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 18 di caffè. Meno 7 di olio.",
+      "voice": "Alla cassa lasci giù 18 euro di caffè.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -511,7 +511,7 @@
       "script": "QR-012",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "130 euro di carrello. Guarda cosa devi lasciare.",
+      "voice": "130 euro di spesa. Prima costava molto meno.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -529,7 +529,7 @@
       "script": "QR-014",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Meno 48, meno 16. A tasso zero.",
+      "voice": "Compri a tasso zero? 48 euro sono di spese.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -538,7 +538,7 @@
       "script": "QR-014",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Tasso zero. Ma paghi 67 euro in più.",
+      "voice": "Divano a tasso zero. Ma paghi 67 euro in più.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -583,7 +583,7 @@
       "script": "SM-002",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 italiani. Adesso alzo lo stipendio.",
+      "voice": "Quanti italiani guadagnano più di 35.000 euro?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -610,7 +610,7 @@
       "script": "SM-003",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 imprese aprono lo stesso anno. Guarda.",
+      "voice": "1.000 imprese aprono lo stesso anno. Guarda dopo cinque.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -646,7 +646,7 @@
       "script": "SM-004",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Sui compleanni il tuo istinto sbaglia.",
+      "voice": "Due compleanni uguali in ufficio? Pensi che sia raro.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -664,7 +664,7 @@
       "script": "SM-005",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 euro di benzina. Adesso spengo le tasse.",
+      "voice": "1.000 euro di benzina: guarda quanti sono tasse.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -763,7 +763,7 @@
       "script": "SM-014",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 giorni ne passi online 50 o più di 100?",
+      "voice": "Su 1.000 giorni, online ne passi più o meno di 100?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

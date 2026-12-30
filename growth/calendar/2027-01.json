@@ -85,7 +85,7 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-001",
-          "question": "I soldi sul conto?",
+          "question": "10.000 € fermi sul conto: li lasci lì, o li usi?",
           "a": "LI LASCIO LÌ",
           "b": "LI USO"
         },
@@ -167,7 +167,7 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "SM-004",
-          "question": "Stesso compleanno in ufficio?",
+          "question": "Nel tuo ufficio due compleanni uguali: può succedere?",
           "a": "SÌ, SUCCEDE",
           "b": "IMPOSSIBILE"
         },
@@ -248,8 +248,8 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "CR-003",
-          "question": "Conto alla romana?",
-          "a": "SÌ",
+          "question": "A cena con gli amici, il conto come si divide?",
+          "a": "IN PARTI UGUALI",
           "b": "OGNUNO IL SUO"
         },
         {
@@ -329,9 +329,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "SM-002",
-          "question": "Più di 50.000 € l'anno: quanti su 1.000?",
-          "a": "MENO DI 100",
-          "b": "PIÙ DI 100"
+          "question": "Gli italiani guadagnano poco, o dichiarano poco?",
+          "a": "GUADAGNANO POCO",
+          "b": "DICHIARANO POCO"
         },
         {
           "type": "question",
@@ -355,7 +355,7 @@
           "content_id": "QR-003",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Saldi: quanto resta di un −50%",
+          "title": "Saldi al −50%: quanto risparmi davvero",
           "status": "SCRIPTED",
           "test_id": "T-QR-1",
           "order": 3,
@@ -411,9 +411,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "CR-002",
-          "question": "Regali un biglietto e vince?",
-          "a": "DIVIDE",
-          "b": "È SUO"
+          "question": "Regali un biglietto della lotteria e vince: si divide?",
+          "a": "SÌ, A METÀ",
+          "b": "NO, È UN REGALO"
         },
         {
           "type": "question",
@@ -462,7 +462,7 @@
           "content_id": "QR-004",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "1.500 € al mese a Milano, da solo",
+          "title": "1.500 € al mese a Milano: quanto resta",
           "status": "SCRIPTED",
           "test_id": "T-QR-1",
           "order": 4,
@@ -493,9 +493,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-004",
-          "question": "1.500 € a Milano?",
-          "a": "CI VIVO",
-          "b": "IMPOSSIBILE"
+          "question": "Con 1.500 € al mese a Milano: resti, o te ne vai?",
+          "a": "RESTO",
+          "b": "ME NE VADO"
         },
         {
           "type": "question",
@@ -574,9 +574,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "SM-005",
-          "question": "Un litro di benzina: più di metà è tasse?",
-          "a": "SÌ",
-          "b": "NO"
+          "question": "Meno tasse sulla benzina, ma meno servizi: ci stai?",
+          "a": "SÌ, TAGLIA",
+          "b": "NO, LASCIA COSÌ"
         },
         {
           "type": "question",
@@ -655,9 +655,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-006",
-          "question": "La tredicesima?",
-          "a": "FINITA",
-          "b": "NE HO ANCORA"
+          "question": "La tredicesima: l'hai spesa, o messa da parte?",
+          "a": "SPESA",
+          "b": "MESSA DA PARTE"
         },
         {
           "type": "question",
@@ -736,9 +736,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "SM-018",
-          "question": "Le tasse?",
-          "a": "GIUSTE",
-          "b": "TROPPE"
+          "question": "Meno tasse sullo stipendio, o una pensione più alta?",
+          "a": "MENO TASSE",
+          "b": "PIÙ PENSIONE"
         },
         {
           "type": "question",
@@ -817,9 +817,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "CR-005",
-          "question": "Coi genitori: si paga?",
-          "a": "SÌ",
-          "b": "NO"
+          "question": "Un figlio che lavora paga qualcosa in casa dei suoi?",
+          "a": "SÌ, È GIUSTO",
+          "b": "NO, È UN FIGLIO"
         },
         {
           "type": "question",
@@ -898,9 +898,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-011",
-          "question": "Un'ora in più?",
-          "a": "SÌ, PAGATA",
-          "b": "A CASA"
+          "question": "Il capo ti chiede ore in più, pagate: le fai?",
+          "a": "LE FACCIO",
+          "b": "DICO DI NO"
         },
         {
           "type": "question",
@@ -979,9 +979,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "SM-008",
-          "question": "In corso?",
-          "a": "SÌ",
-          "b": "FUORI CORSO"
+          "question": "Laurearsi fuori corso: di chi è la colpa?",
+          "a": "DI CHI STUDIA",
+          "b": "DELL'UNIVERSITÀ"
         },
         {
           "type": "question",
@@ -1060,9 +1060,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "CR-007",
-          "question": "500 € a un amico?",
-          "a": "PRESTATI",
-          "b": "REGALATI"
+          "question": "Un amico ti deve 500 € e va a sciare: glieli chiedi?",
+          "a": "SÌ, SUBITO",
+          "b": "ASPETTO"
         },
         {
           "type": "question",
@@ -1141,7 +1141,7 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-012",
-          "question": "La spesa oggi?",
+          "question": "I prezzi salgono: al supermercato che cosa fai?",
           "a": "COMPRO MENO",
           "b": "COMPRO ALTRO"
         },

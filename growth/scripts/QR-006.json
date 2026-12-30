@@ -186,7 +186,7 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "La tredicesima?",
+    "question": "La tredicesima: l'hai spesa, o messa da parte?",
     "a": "SPESA",
     "b": "MESSA DA PARTE"
   },

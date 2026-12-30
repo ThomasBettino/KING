@@ -771,7 +771,7 @@ class Scene:
             size = int(size * (1.2 - 0.2 * ease(k)))
             color = ACCENT if ink == INK and i == len(lines) - 1 else ink
             for j, row in enumerate(rows):
-                draw.text((CX, y0 + slot * (i + 0.5) + (j - (len(rows) - 1) / 2) * size * 1.12), row, font=font("big", size), fill=color, anchor="mm")
+                draw.text((CX, y0 + slot * (i + 0.5) + (j - (len(rows) - 1) / 2) * size * 1.2), row, font=font("big", size), fill=color, anchor="mm")
             if i and len(lines) > 2:
                 draw.line((LEFT + 100, y0 + slot * i, RIGHT - 100, y0 + slot * i), fill=mix(ink, SURFACE if ink == INK else INK, 0.8), width=3)
 

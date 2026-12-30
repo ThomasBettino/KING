@@ -166,9 +166,9 @@
   },
   "risk_flags": [],
   "poll": {
-    "question": "500 € a un amico?",
-    "a": "PRESTATI",
-    "b": "REGALATI"
+    "question": "Un amico ti deve 500 € e va a sciare: glieli chiedi?",
+    "a": "SÌ, SUBITO",
+    "b": "ASPETTO"
   },
   "replies": {
     "source": "Storia inventata, conti veri: 500 euro a 50 al mese sono dieci mesi. A te quanto devono ancora?",

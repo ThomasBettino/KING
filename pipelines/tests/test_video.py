@@ -17,7 +17,8 @@ import numpy as np
 
 from pipelines import common as c
 from pipelines import validate
-from pipelines.autoposter import credentials
+from pipelines.autoposter import credentials, stories
+from pipelines.community import followups
 from pipelines.tests.helpers import FakeApi, Sandbox
 from pipelines.video_factory import captions, factory, qa, scenes, sound, stock, voice
 from pipelines.video_factory.presets import safe_area
@@ -341,6 +342,18 @@ class SafeZone(ToneSandbox):
                     seen = [text for _, text in safezone.Measured(script, "A", beats).boxes(beat["end"] - 0.05)]
                     self.assertEqual([text for text in seen if text in part["screen"]], part["screen"], sid)
 
+    def test_i_sondaggi_delle_storie_si_leggono(self):
+        """Domande intere su tre righe: accenti, virgole e riquadri delle risposte non si toccano."""
+        left, top, right, bottom = safe_area("storie")
+        for sid, script in c.load_scripts().items():
+            seen = []
+            with mock.patch.object(stories.ImageDraw, "Draw", lambda img, *_, seen=seen: safezone.Ruler(img, seen)):
+                stories.Card({"type": "poll", **script["poll"]}).frame(3.0)
+            self.assertEqual(safezone.overlaps(seen), [], sid)
+            self.assertTrue(all(box[0] >= left and box[1] >= top and box[2] <= right and box[3] <= bottom for box, _ in seen), sid)
+            question = [box for box, _ in seen[1 : [text for _, text in seen].index("A")]]  # fra la pillola e la prima risposta
+            self.assertTrue(370 < question[0][1] and question[-1][3] < 780, sid)
+
     def test_il_contatore_arriva_al_payoff(self):
         for sid, script in c.load_scripts().items():
             if script["format"] == "QR":
@@ -410,6 +423,20 @@ class Openings(ToneSandbox):
         self.assertEqual((moving._lit(0.0), round(moving._lit(beats[0]["end"] - 0.01))), (1000, target))
         self.assertLess(moving._lit(0.3), 1000)
         self.assertIn((0.0, "crackle"), sound.cues(beats, "SM"))
+
+
+    def test_il_caso_si_racconta_prima_del_numero(self):
+        """Il video che conta i commenti: prima il dilemma in grande, il 1.000 solo quando si parla dei puntini."""
+        script = followups.count_script("SM-024", c.load_scripts()["CR-001"], {"a": 118, "b": 160, "altro": 34}, "https://x.invalid", "2027-01-12")
+        view = safezone.Measured(script, "A", safezone.rehearse(script, "A"))
+        texts = lambda beat: [text for _, text in view.boxes(beat["end"] - 0.05)]  # noqa: E731
+        case, sides, dots = view.beats[1:4]
+        self.assertTrue({"PRENDONO CASA INSIEME", "AFFITTO: 1.000 € AL MESE"} <= set(texts(case)), texts(case))
+        self.assertIn("«METÀ E METÀ»", texts(sides))
+        for beat, counted in ((case, False), (sides, False), (dots, True)):
+            self.assertEqual("0" in texts(beat), counted, "il contatore si disegna una cifra per volta")
+        for hook in c.HOOKS:
+            self.assertEqual(safezone.check_script(script, hook), [])
 
 
 class Stock(ToneSandbox):
@@ -524,7 +551,7 @@ class Render(ShortScript):
             self.assertIn(said, factory.describe(meta))
 
     def test_una_voce_lenta_fa_scattare_l_avviso_sull_apertura(self):
-        with mock.patch.object(Tone, "pace", 3.5), mock.patch.object(factory, "encode", self.fake_encode):
+        with mock.patch.object(Tone, "pace", 4.0), mock.patch.multiple(voice, SLOWEST=4.0, FASTEST=4.5), mock.patch.object(factory, "encode", self.fake_encode):
             slow = factory.build(c.load_scripts()["QR-006"], "B", use_stock=False)
         self.assertTrue(slow["publishable"], "è un avviso, non un blocco")
         self.assertRegex(factory.describe(slow), r"Attenzione: apertura di \d,\d s, massimo 4,0")
