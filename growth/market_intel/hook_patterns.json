@@ -3,7 +3,7 @@
   "note": "Un pattern per variante A/B/C: così ogni lotto misura quale leva ferma lo scroll, non quale frase. Le regole di scrittura sotto sono controllate da pipelines/validate.py.",
   "rules": {
     "max_words": 12,
-    "max_seconds": 3.4,
+    "max_seconds": 4.0,
     "must_have_one_of": [
       "un numero",
       "la seconda persona",

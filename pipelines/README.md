@@ -45,7 +45,9 @@ La durata la decide la voce: ogni frase è un file a sé, e immagini, sottotitol
 
 Edge-TTS si può sentire con `--voce edge`, ma il video resta una bozza: Microsoft non dà un permesso d'uso commerciale.
 
-Se passi a un'altra voce sintetica, lancia una volta `python3 -m tools.calibrate --scrivi`: rimisura quanto durano le frasi, e il validatore torna a giudicare gli hook sui 3,4 secondi veri. Con la tua voce non serve: il video prende i tempi dal file, e se un'apertura dura troppo il controllo finale lo dice.
+**Più lento o più veloce.** Il passo vale per tutti i video e sta in `growth/library/presets.json`: `speed` di ognuna delle tre voci; `syllables_per_s`, il minimo e il massimo a cui il montaggio riporta ogni frase (da 6 a 6,8 sillabe al secondo, pause escluse); `keep_pause_s`, `gap_s` e `reply_gap_s`, il respiro dentro e fra le frasi. I primi video arrivavano a 9,7 e non si riusciva a seguirli.
+
+Dopo un cambio di voce o di passo lancia una volta `python3 -m tools.calibrate --scrivi`, che rimisura quanto durano le frasi, e poi `python3 -m pipelines.validate`, che dice quali aperture superano i 4 secondi: si accorcia il testo, non si accelera la voce. Con la tua voce non serve: il video prende i tempi dal file, e se un'apertura dura troppo il controllo finale lo dice.
 
 La voce registrata è la mossa che rende di più: il rischio principale di questo progetto è che una voce sintetica su una grafica sempre uguale venga saltata nel primo secondo.
 
@@ -136,4 +138,4 @@ Per vederlo al lavoro senza chiavi: `python3 -m pipelines.community giro --mock`
 - **TikTok** non dà ai programmi né i commenti né il tempo guardato: si fanno a mano, [ecco come](../growth/analytics/README.md#tiktok-a-mano). Nelle bozze la didascalia non passa: si copia dal `foglio`.
 - **Storie Instagram:** gli adesivi interattivi non esistono nell'API. Il sondaggio si vota rispondendo alla storia, le idee si chiedono sotto l'ultimo Reel.
 - **Etichette dei commenti:** su 59 commenti mai visti prima ne ha riconosciuti 45. Non ha mai nascosto una critica, ma una volta non ha capito che una persona stava male: `da-leggere` va aperto ogni giorno.
-- **La voce** è stata controllata da un riconoscitore vocale: su 98 frasi lette da Adriatico, Sara e Thomas ne ha trascritte 92 alla lettera e ha capito tutte le cifre. Le altre 180 circa non sono ancora state lette: si pagano quando si produce il video.
+- **La voce** è stata controllata da un riconoscitore vocale: su 113 frasi lette da Adriatico, Sara e Thomas al passo di adesso ne ha trascritte 109 alla lettera. L'unica cifra sbagliata, «210» per 2.100, è un errore suo: rallentando l'audio la scrive giusta. Le altre 160 circa non sono ancora state lette: si pagano quando si produce il video.

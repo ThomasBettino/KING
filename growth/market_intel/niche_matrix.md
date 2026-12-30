@@ -89,7 +89,7 @@ Questo dice che la scelta non dipende da un voto messo male. Non dice che i voti
 
 | Se succede | Vuol dire | Si fa |
 |---|---|---|
-| Al primo verdetto «Quanto resta» ha la quota guardata peggiore dei tre | il contatore non tiene, il voto 8 era sbagliato | si accorciano i cali a 2 secondi: è già il test della settimana dopo |
+| Al primo verdetto «Quanto resta» ha la quota guardata peggiore dei tre | il contatore non tiene, il voto 8 era sbagliato | si accorciano i cali a 2,5 secondi: è già il test della settimana dopo |
 | «Chi ha ragione?» prende meno commenti di «Quanto resta» | si litiga sui numeri, non sulle persone | i dilemmi passano dentro i conti, con una cifra in gioco |
 | Il radar trova in 21 giorni più di 20 video esplosi con un saldo a schermo | lo spazio libero non c'è | si cambia forma, non tema |
 | TikTok limita un video sui soldi | la regola è più larga di come l'ho letta | quel tema resta su Instagram e YouTube, come per la lotteria di CR-002 |

@@ -42,9 +42,9 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Idraulico: 500 con la fattura o 400 senza?",
+      "voice": "500 con la fattura o 400 senza?",
       "screen": [
-        "500 € CON FATTURA",
+        "IDRAULICO: 500 € CON FATTURA",
         "O 400 € SENZA?"
       ]
     }

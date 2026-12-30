@@ -39,12 +39,12 @@ Le legge la fabbrica e le controlla il validatore. Stanno in [structures.json](.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
-| hook | 2,0-3,4 s | una volta | La cifra di partenza e chi la perde. Il saldo finale non si nomina. |
-| premessa | 2,0-3,6 s | una volta | Di che cosa si parla e perché la cifra sta per scendere, in una frase che regge con qualunque apertura. |
-| calo | 1,2-3,9 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. Se il motivo è sempre lo stesso, lo ha già detto il setup. |
-| nota | 1,6-3,4 s | facoltativa | Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato. |
-| finale | 3,0-5,6 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
-| domanda | 1,8-3,8 s | una volta | Una domanda che si risponde con una cifra o un oggetto, e che si capisce da sola. |
+| hook | 2,2-4,0 s | una volta | La cifra di partenza e chi la perde. Il saldo finale non si nomina. |
+| premessa | 2,4-4,2 s | una volta | Di che cosa si parla e perché la cifra sta per scendere, in una frase che regge con qualunque apertura. |
+| calo | 1,4-4,0 s | da 2 a 6 volte | Una spesa per volta, con nome e importo. Una sola frase per calo. Se il motivo è sempre lo stesso, lo ha già detto il setup. |
+| nota | 1,9-4,0 s | facoltativa | Un colpo di scena fra due cali: qualcosa che chi guarda dava per scontato. |
+| finale | 3,5-6,6 s | una volta | Il saldo, più il confronto che lo rende personale (giorni di lavoro, un'altra città). |
+| domanda | 2,1-4,5 s | una volta | Una domanda che si risponde con una cifra o un oggetto, e che si capisce da sola. |
 
 Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
@@ -52,12 +52,12 @@ Loop: il contatore torna pieno e riparte dalla prima parola dell'hook.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
-| hook | 1,8-3,4 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma. |
-| premessa | 1,8-4,0 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. Regge con qualunque apertura. |
-| passaggio | 1,6-3,5 s | da 2 a 5 volte | Un passaggio, una cifra, e che cosa è successo a chi si è spento. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
-| nota | 1,4-3,6 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
-| finale | 3,4-5,6 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
-| domanda | 2,2-3,8 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
+| hook | 2,1-4,0 s | una volta | Mille persone o cose, uguali a chi guarda. Il numero finale non si nomina. Con remain diverso dalla partenza i puntini cambiano dal primo fotogramma. |
+| premessa | 2,1-4,7 s | una volta | Che cos'è un puntino, oppure la frase fatta da smentire. Regge con qualunque apertura. |
+| passaggio | 1,9-4,0 s | da 2 a 5 volte | Un passaggio, una cifra, e che cosa è successo a chi si è spento. I puntini vanno sempre nello stesso verso. Se si spengono già nell'hook ne basta uno. |
+| nota | 1,7-4,2 s | da 0 a 2 volte | Anticipa il pensiero di chi guarda e lo ribalta. |
+| finale | 4,0-6,6 s | una volta | Quanti restano, detto anche in parole semplici: quasi uno su due. |
+| domanda | 2,5-4,5 s | una volta | Tu dove ti saresti spento? Una soglia, mai un dato intimo. |
 
 Loop: i puntini si riaccendono tutti insieme.
 
@@ -65,14 +65,14 @@ Loop: i puntini si riaccendono tutti insieme.
 
 | Parte | Durata | Quante | Che cosa deve fare |
 |---|---|---|---|
-| hook | 2,0-3,4 s | una volta | La lite è già iniziata: una cifra e un'ingiustizia. |
-| la lite | 2,4-4,0 s | una volta | I fatti, con i numeri, senza prendere parte. Chi arriva da qualunque apertura capisce che cosa c'è in ballo. |
-| parla uno | 1,2-3,5 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
-| parla l'altro | 1,2-3,5 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
-| il conto | 3,4-4,6 s | facoltativa | Il conto che nessuno dei due ha fatto. |
-| colpo di scena | 2,4-4,2 s | una volta | Il fatto nuovo che sposta la ragione dall'altra parte. |
-| finale | 4,2-5,8 s | una volta | Un numero, una legge o una terza soluzione. Mai «dipende». |
-| domanda | 1,6-3,0 s | una volta | Le due posizioni, una per riga. Senza dire la nostra. |
+| hook | 2,4-4,0 s | una volta | La lite è già iniziata: una cifra e un'ingiustizia. |
+| la lite | 2,8-4,7 s | una volta | I fatti, con i numeri, senza prendere parte. Chi arriva da qualunque apertura capisce che cosa c'è in ballo. |
+| parla uno | 1,4-4,0 s | una volta | La battuta di chi si sente derubato. Frase che si direbbe davvero. |
+| parla l'altro | 1,4-4,0 s | una volta | La battuta dell'altro. Deve reggere: se fa ridere e basta, il dilemma è morto. |
+| il conto | 4,0-5,5 s | facoltativa | Il conto che nessuno dei due ha fatto. |
+| colpo di scena | 2,8-5,0 s | una volta | Il fatto nuovo che sposta la ragione dall'altra parte. |
+| finale | 5,0-6,8 s | una volta | Un numero, una legge o una terza soluzione. Mai «dipende». |
+| domanda | 1,9-3,5 s | una volta | Le due posizioni, una per riga. Senza dire la nostra. |
 
 Loop: arriva un altro conto: stessa frase, stessa faccia.
 <!-- /AUTO:ossature -->

@@ -42,12 +42,13 @@
       "role": "setup",
       "voice": "Esempio: giacca da 120 euro, in saldo a 60.",
       "screen": [
-        "ESEMPIO: GIACCA DA 120 € A 60 €"
+        "ESEMPIO: GIACCA DA 120 €",
+        "IN SALDO A 60 €"
       ]
     },
     {
       "role": "drop",
-      "voice": "Per legge conta il prezzo più basso dei 30 giorni prima: 79.",
+      "voice": "Ma nei 30 giorni prima il prezzo era 79.",
       "label": "30 GIORNI PRIMA: 79 €",
       "amount": -26
     },

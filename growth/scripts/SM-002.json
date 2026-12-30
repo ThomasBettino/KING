@@ -42,14 +42,15 @@
       "role": "setup",
       "voice": "Ogni puntino è un contribuente. Resta acceso chi dichiara di più.",
       "screen": [
-        "RESTA ACCESO CHI DICHIARA DI PIÙ"
+        "OGNI PUNTINO: UN CONTRIBUENTE",
+        "ACCESO CHI DICHIARA DI PIÙ"
       ],
       "remain": 1000
     },
     {
       "role": "stage",
-      "voice": "Più di 15.000 euro lordi l'anno: 640.",
-      "label": "PIÙ DI 15.000 € LORDI",
+      "voice": "Più di 15.000 euro lordi: 640.",
+      "label": "PIÙ DI 15.000 € LORDI L'ANNO",
       "remain": 640
     },
     {

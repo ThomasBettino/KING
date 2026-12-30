@@ -42,7 +42,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "500 euro a un amico: li rivedi, sì o no?",
+      "voice": "500 euro a un amico: li rivedi o no?",
       "screen": [
         "500 € A UN AMICO",
         "LI RIVEDI, SÌ O NO?"

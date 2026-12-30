@@ -26,10 +26,10 @@
   "hooks": {
     "A": {
       "pattern": "CONFLITTO_DIRETTO",
-      "voice": "«Solo cento euro in busta?» «È un regalo, non un biglietto.»",
+      "voice": "«Solo cento euro in busta?» «È un regalo!»",
       "screen": [
         "«SOLO 100 € IN BUSTA?»",
-        "«È UN REGALO, NON UN BIGLIETTO»"
+        "«È UN REGALO!»"
       ]
     },
     "B": {

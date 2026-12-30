@@ -312,7 +312,7 @@ class Growth(Sandbox):
         scripts, book = c.load_scripts(), c.read_json(c.P.intel / "cities.json")
         for city, data in book["cities"].items():
             report = validate.check_script(followups.city_script("QR-013", city, data, scripts["QR-004"]))
-            self.assertEqual((city, report.errors), (city, []))
+            self.assertEqual((city, report.errors, report.warnings), (city, [], []))
         for sid in [i for i in scripts if i.startswith("CR")]:
             for votes in ({"a": 118, "b": 160, "altro": 34}, {"a": 80, "b": 75, "altro": 0}):
                 report = validate.check_script(followups.count_script("SM-024", scripts[sid], votes, "https://x.invalid", "2027-01-12"))

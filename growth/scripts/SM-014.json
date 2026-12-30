@@ -30,7 +30,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 giorni, online ne passi 50 o più di 100?",
+      "voice": "Su 1.000 giorni ne passi online 50 o più di 100?",
       "screen": [
         "SU 1.000 GIORNI, ONLINE",
         "50 O PIÙ DI 100?"

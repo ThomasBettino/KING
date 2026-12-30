@@ -57,7 +57,8 @@
       "role": "conflict",
       "voice": "Nel portafoglio ci sono 1.000 euro e un documento. Lo riporti.",
       "screen": [
-        "1.000 € E UN DOCUMENTO"
+        "1.000 € E UN DOCUMENTO",
+        "TU LO RIPORTI"
       ]
     },
     {

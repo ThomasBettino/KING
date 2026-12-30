@@ -55,7 +55,7 @@ class Scripts(Sandbox):
             ("QR-001", put(["body", 1, "amount"], -1), "contatore arriva a"),
             ("SM-001", put(["data", "end"], 41), "puntini finiscono a"),
             ("QR-001", put(["hooks", "A", "voice"], "Ciao ragazzi, oggi parliamo di 100 euro"), "apertura lenta"),
-            ("QR-001", put(["hooks", "A", "voice"], "1.500 euro al mese a Firenze. Guarda quanto resta."), "hook A: 3,6 s, massimo 3,4"),
+            ("QR-001", put(["hooks", "A", "voice"], "1.500 euro al mese a Firenze. Guarda quanto resta."), "hook A: 4,1 s, massimo 4,0"),
             ("QR-001", put(["hooks", "B", "pattern"], self.scripts["QR-001"]["hooks"]["A"]["pattern"]), "stesso pattern"),
             ("QR-001", put(["cta", "voice"], "Tagga un amico che spende troppo?"), "richiesta esplicita di interazione"),
             ("QR-001", put(["cta"], {"voice": "Ecco fatto.", "screen": ["ECCO FATTO"]}), "non fa una domanda"),
@@ -124,10 +124,10 @@ class Scripts(Sandbox):
         quoted = copy.deepcopy(self.scripts["CR-001"])
         quoted["payoff"]["voice"] = "Prova con: «la differenza la metto io»."
         cases = [
-            ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,0", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
-            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", r"dura 2\d,\d s, serve fra 18 e 20", None),
+            ("T-QR-2", "QR-001", r"drop: dura \d,\d s, massimo 2,5", "QR-010"), ("T-QR-3", "QR-001", "dal più grande al più piccolo", "QR-012"),
+            ("T-QR-4", "QR-001", "di tipo STIMA_PERSONALE, serve COSA_MANCA", "QR-004"), ("T-QR-5", "QR-001", r"dura 2\d,\d s, serve fra 20 e 23", None),
             ("T-SM-2", "SM-001", "hook A: i puntini non si spengono", "SM-008"), ("T-SM-5", "SM-001", "stage: 2 volte, ne servono da 4 a 5", None),
-            ("T-CR-2", "CR-001", r"twist: comincia al secondo 1\d", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
+            ("T-CR-2", "CR-001", r"twist: comincia al secondo 1\d,\d, serve fra 10 e 12", "CR-005"), ("T-CR-4", "CR-001", "manca la frase da dire", quoted),
         ]  # fmt: skip
         self.assertEqual(sorted(rules), sorted(row[0] for row in cases), "ogni regola ha il suo caso")
         for tid, wrong, expected, right in cases:
@@ -136,10 +136,10 @@ class Scripts(Sandbox):
                 self.assertEqual(validate.off_test(self.scripts.get(right, right) if isinstance(right, str) else right, rules[tid]), [])
 
     def test_tempi_veri_con_un_po_di_tolleranza(self):
-        script, rule = self.scripts["QR-010"], {"part": "drop", "max_seconds": 2.0}
+        script, rule = self.scripts["QR-010"], {"part": "drop", "max_seconds": 2.5}
         beats = c.timeline(script, "A")
         drop = next(b for b in beats if b["role"] == "drop")
-        for length, problems in ((2.1, 0), (2.3, 1)):
+        for length, problems in ((2.6, 0), (2.8, 1)):
             drop["end"] = drop["start"] + length
             self.assertEqual(len(validate.test_problems(script, "A", rule, beats)), problems)
 

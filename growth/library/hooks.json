@@ -43,7 +43,7 @@
       "script": "CR-001",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Lei 2.600, lui 1.300. Affitto a metà?",
+      "voice": "Lei guadagna il doppio di lui. Affitto a metà?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -52,7 +52,7 @@
       "script": "CR-001",
       "hook": "B",
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Se dividete l'affitto a metà, uno dei due ci rimette.",
+      "voice": "Dividete l'affitto a metà? Uno dei due ci rimette.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -61,7 +61,7 @@
       "script": "CR-001",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Affitto in coppia: a metà, o in base allo stipendio?",
+      "voice": "Affitto in coppia: a metà o in base allo stipendio?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -88,7 +88,7 @@
       "script": "CR-002",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Biglietto regalato, 5 milioni vinti: dividi o no?",
+      "voice": "Biglietto regalato vince 5 milioni: dividi o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -151,7 +151,7 @@
       "script": "CR-004",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "Stesso lavoro. Il tuo collega prende 300 euro in più.",
+      "voice": "Stesso lavoro. Al collega 300 euro in più.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -196,7 +196,7 @@
       "script": "CR-005",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "A 28 anni dai tuoi: l'affitto si paga, sì o no?",
+      "voice": "A 28 anni dai tuoi: l'affitto si paga o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -205,7 +205,7 @@
       "script": "CR-006",
       "hook": "A",
       "pattern": "CONFLITTO_DIRETTO",
-      "voice": "«Solo cento euro in busta?» «È un regalo, non un biglietto.»",
+      "voice": "«Solo cento euro in busta?» «È un regalo!»",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -250,7 +250,7 @@
       "script": "CR-007",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "500 euro a un amico: li rivedi, sì o no?",
+      "voice": "500 euro a un amico: li rivedi o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -277,7 +277,7 @@
       "script": "CR-014",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Idraulico: 500 con la fattura o 400 senza?",
+      "voice": "500 con la fattura o 400 senza?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -304,7 +304,7 @@
       "script": "QR-001",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "10.000 euro del 2021: quanto valgono oggi?",
+      "voice": "10.000 euro del 2021. Quanto valgono oggi?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -502,7 +502,7 @@
       "script": "QR-012",
       "hook": "A",
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Via il caffè, meno 18. Via l'olio, meno 7.",
+      "voice": "Meno 18 di caffè. Meno 7 di olio.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -637,7 +637,7 @@
       "script": "SM-004",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 uffici, 23 persone. Stesso compleanno: quanti?",
+      "voice": "Su 1.000 uffici, quanti con due compleanni uguali?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -655,7 +655,7 @@
       "script": "SM-004",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "23 persone: due con lo stesso compleanno, sì o no?",
+      "voice": "23 persone: due compleanni uguali, sì o no?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -763,7 +763,7 @@
       "script": "SM-014",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Su 1.000 giorni, online ne passi 50 o più di 100?",
+      "voice": "Su 1.000 giorni ne passi online 50 o più di 100?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -808,7 +808,7 @@
       "script": "SM-023",
       "hook": "B",
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 pensionati. Guarda quanti stanno sotto i 1.000 euro.",
+      "voice": "1.000 pensionati. Quanti stanno sotto i 1.000 euro?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

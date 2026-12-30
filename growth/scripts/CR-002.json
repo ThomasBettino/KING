@@ -45,7 +45,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Biglietto regalato, 5 milioni vinti: dividi o no?",
+      "voice": "Biglietto regalato vince 5 milioni: dividi o no?",
       "screen": [
         "5 MILIONI VINTI",
         "DIVIDI O NO?"
@@ -70,9 +70,9 @@
     },
     {
       "role": "side_a",
-      "voice": "Un regalo è un regalo. Se perdeva, te lo riportavo?",
+      "voice": "Un regalo è un regalo. Se perdeva te lo riportavo?",
       "screen": [
-        "SE PERDEVA, TE LO RIPORTAVO?"
+        "SE PERDEVA TE LO RIPORTAVO?"
       ]
     },
     {

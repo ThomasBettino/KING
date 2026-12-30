@@ -20,10 +20,10 @@
 | 2027-01-07_tiktok_SM-005_B | 0,89 | pacing lento | arrivano alla fine: 24,2% contro 35,0% di mediana | 8,0-9,0 s, −11 punti, su «Via l'Iva: altri 180.» |
 | 2027-01-02_instagram_SM-004_C | 0,92 | nessuna regola scattata |  | discesa regolare |
 | 2027-01-05_tiktok_QR-003_A | 0,92 | nessuna regola scattata |  | discesa regolare |
-| 2027-01-06_youtube_QR-004_A | 0,93 | payoff deludente | persi al secondo nel payoff: 13,1% contro 1,7% di mediana | 16,0-17,0 s, −11 punti, su «Restano 238 euro. E mancano bollette, telefono, » |
+| 2027-01-06_youtube_QR-004_A | 0,93 | payoff deludente | persi al secondo nel payoff: 12,6% contro 1,7% di mediana | 16,0-17,0 s, −11 punti, su «Restano 238 euro. E mancano bollette, telefono, » |
 | 2027-01-06_instagram_SM-003_B | 0,93 | manca conflitto o curiosità | commenti: 0,07% contro 0,19% di mediana | discesa regolare |
 | 2027-01-04_instagram_SM-002_A | 0,93 | pacing lento | arrivano alla fine: 12,2% contro 26,4% di mediana | 10,0-11,0 s, −10 punti, su «Più di 26.000: 373.» |
-| 2027-01-05_instagram_CR-002_A | 0,94 | payoff deludente | persi al secondo nel payoff: 13,2% contro 2,5% di mediana | 17,0-18,0 s, −6 punti, su «Di norma incassa chi l'ha ricevuto. Luca ha spes» |
+| 2027-01-05_instagram_CR-002_A | 0,94 | payoff deludente | persi al secondo nel payoff: 13,3% contro 2,5% di mediana | 17,0-18,0 s, −6 punti, su «Di norma incassa chi l'ha ricevuto. Luca ha spes» |
 | 2027-01-06_tiktok_QR-004_B | 0,95 | nessuna regola scattata |  | discesa regolare |
 | 2027-01-06_tiktok_SM-003_A | 0,97 | manca conflitto o curiosità | commenti: 0,04% contro 0,20% di mediana | discesa regolare |
 | 2027-01-05_instagram_QR-003_B | 0,97 | video non idoneo alla distribuzione | segnalato: has_watermark | discesa regolare |

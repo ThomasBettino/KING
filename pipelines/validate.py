@@ -18,7 +18,7 @@ if __package__ in (None, ""):
 from pipelines import common as c
 
 DURATION_RANGE = {"QR": (18, 36), "SM": (18, 34), "CR": (18, 38)}
-MAX_HOOK_S = 3.4
+MAX_HOOK_S = 4.0  # poco più di dieci parole al passo della voce; a schermo le righe ci sono tutte entro 1,4 s
 SPARE_S = 0.15  # quanto la voce vera può scostarsi dal previsto prima che valga la pena dirlo
 MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi

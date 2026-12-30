@@ -62,13 +62,14 @@
       "role": "note",
       "voice": "79 sono Iva sulle accise: tassa sulla tassa.",
       "screen": [
-        "79 €: TASSA SULLA TASSA"
+        "79 €: IVA SULLE ACCISE",
+        "TASSA SULLA TASSA"
       ],
       "remain": 460
     }
   ],
   "payoff": {
-    "voice": "Restano 460: petrolio, raffineria, trasporto e benzinaio. Tutti insieme.",
+    "voice": "Restano 460: petrolio, raffineria, trasporto e benzinaio.",
     "screen": [
       "460 € DI BENZINA",
       "540 € DI TASSE"

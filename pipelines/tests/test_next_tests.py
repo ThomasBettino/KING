@@ -82,7 +82,7 @@ class NextTests(FedSandbox):
                 move = next_tests.move(play["week"], fmt)
                 self.assertTrue(move["hypothesis"] and move["variable"] and "{" not in move["change"], (name, fmt))
                 self.assertFalse([v for v in move.get("rule", {}).values() if isinstance(v, dict)], (name, fmt))
-        self.assertIn("4,7 secondi", next_tests.move(book["rewrite_payoff"]["week"], "CR")["change"])
+        self.assertIn("5,5 secondi", next_tests.move(book["rewrite_payoff"]["week"], "CR")["change"])
 
     # --- la vita di un format
 

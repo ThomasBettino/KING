@@ -95,11 +95,11 @@
       "week": {
         "variable": "durata totale",
         "hypothesis": "Con una battuta in meno nel corpo più persone arrivano alla fine.",
-        "change": "Video fra 18 e 20 secondi: via la battuta del corpo che si può togliere senza perdere il filo.",
+        "change": "Video fra 20 e 23 secondi: via la battuta del corpo che si può togliere senza perdere il filo.",
         "rule": {
           "video_seconds": [
-            18,
-            20
+            20,
+            23
           ]
         }
       }
@@ -122,9 +122,9 @@
         "rule": {
           "part": "payoff",
           "max_seconds": {
-            "QR": 4.2,
-            "SM": 4.2,
-            "CR": 4.7
+            "QR": 5.0,
+            "SM": 5.0,
+            "CR": 5.5
           }
         }
       }

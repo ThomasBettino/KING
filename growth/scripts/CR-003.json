@@ -54,7 +54,8 @@
       "role": "conflict",
       "voice": "Sei amici, 240 euro di conto: 40 a testa.",
       "screen": [
-        "240 € IN 6 = 40 € A TESTA"
+        "6 AMICI, CONTO DA 240 €",
+        "40 € A TESTA"
       ]
     },
     {

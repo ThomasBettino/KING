@@ -36,21 +36,20 @@ def swap(value, table: dict):
 # --- città ------------------------------------------------------------------------
 
 def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
-    """Stesso stipendio e stessa spesa di QR-004, cambiano la stanza e i mezzi: il payoff è la distanza da Milano."""
+    """Stesso stipendio e stessa spesa di QR-004, cambiano la stanza e i mezzi: il payoff è il confronto con Milano."""
     room, fare = round(data["room"]), round(data["pass"])
     costs = {b["label"]: -b["amount"] for b in base["body"] if b["role"] == "drop"}
     food, out = costs["SPESA ALIMENTARE"], costs["BAR E RISTORANTI"]
     start, milan = base["data"]["start"], base["data"]["end"]
     end = start - room - fare - food - out
-    gap, more = abs(end - milan), "più" if end >= milan else "meno"
     big, money = city.upper(), c.num_it(start)
 
     s = copy.deepcopy(base)
     s.update(id=sid, title=f"{money} € al mese a {city}, da solo", topic=f"{money} € AL MESE A {big}", clear={"about": city, "why": "stanza"}, born_from="commenti", variant_of=base["id"])
     s["hooks"] = {
         "A": hook("NUMERO_SHOCK", f"{money} euro a {city}. Guarda quanto resta.", f"{money} € A {big}", "QUANTO RESTA?"),
-        "B": hook("COMMENTO_IN_FACCIA", f"«E a {city}?» Stessi {money} euro, vediamo.", f"«E A {big}?»", f"STESSI {money} €"),
-        "C": hook("SFIDA_CHIUSA", f"{money} euro al mese: meglio Milano o {city}?", f"CON {money} €", f"MILANO O {big}?"),
+        "B": hook("COMMENTO_IN_FACCIA", f"«E a {city}?» Stessi {money} euro.", f"«E A {big}?»", f"STESSI {money} €"),
+        "C": hook("SFIDA_CHIUSA", f"Con {money} euro: meglio Milano o {city}?", f"CON {money} €", f"MILANO O {big}?"),
     }
     s["body"] = [
         beat("setup", f"Stipendio netto: {money}. Vivi da solo.", screen=["STIPENDIO NETTO, VIVI DA SOLO"]),
@@ -59,13 +58,13 @@ def city_script(sid: str, city: str, data: dict, base: dict) -> dict:
         beat("drop", f"Spesa al supermercato: {food}.", label="SPESA ALIMENTARE", amount=-food),
         beat("drop", f"Qualche cena fuori: {out}.", label="BAR E RISTORANTI", amount=-out),
     ]
-    s["payoff"] = beat("payoff", f"Restano {end} euro: {gap} {more} che a Milano. E mancano le bollette.", screen=[f"RESTANO {end} €", f"{gap} € {more.upper()} CHE A MILANO", "BOLLETTE ESCLUSE"])
+    s["payoff"] = beat("payoff", f"Restano {end} euro, bollette escluse. A Milano {milan}.", screen=[f"RESTANO {end} €", "BOLLETTE ESCLUSE", f"A MILANO {milan} €"])
     s["cta"] = beat("cta", "E dove vivi tu, quanto costa una stanza?", screen=["DA TE QUANTO COSTA UNA STANZA?"])
     s["data"] = {
         "start": start, "end": end, "unit": "€",
         "checks": [
             {"label": "resto", "expr": f"{start}-{room}-{fare}-{food}-{out}", "equals": end, "tol": 0.5},
-            {"label": "distanza da Milano", "expr": f"{max(end, milan)}-{min(end, milan)}", "equals": gap, "tol": 0.5},
+            {**next(k for k in base["data"]["checks"] if k["equals"] == milan), "label": "lo stesso conto a Milano"},
         ],
         "premises": [start, room, fare, food, out],
     }  # fmt: skip
@@ -105,11 +104,11 @@ def count_script(sid: str, base: dict, votes: dict, url: str, day: str) -> dict:
     lost, other = round(1000 * votes[loser] / total), round(1000 * votes["altro"] / total)
     left, end = 1000 - other, 1000 - other - lost
     first, second = names["a"], names["b"]
-    stages = [beat("stage", f"Via chi ha un'altra regola: restano {left}.", label="SENZA LE ALTRE REGOLE", remain=left)] if other else []
+    stages = [beat("stage", f"Via chi dice altro: restano {left}.", label="SENZA CHI DICE ALTRO", remain=left)] if other else []
     close = " Di poco." if votes[winner] - votes[loser] < 0.1 * total else ""
     return {
         "id": sid, "format": "SM", "niche": base["niche"], "title": f"Vi ho contati: {first} o {second}?", "status": "pronto", "language": "it",
-        "topic": f"{total} COMMENTI CONTATI", "clear": {"about": "commenti", "why": "regola" if other else "spengo"}, "born_from": "commenti", "variant_of": base["id"],
+        "topic": f"{total} COMMENTI CONTATI", "clear": {"about": "commenti", "why": "dice altro" if other else "spengo"}, "born_from": "commenti", "variant_of": base["id"],
         "hooks": {
             "A": hook("NUMERO_SHOCK", f"{total} commenti. Guarda chi vince.", f"{total} COMMENTI", "GUARDA CHI VINCE"),
             "B": hook("ACCUSA_DIRETTA", "Qualcuno di voi ha torto. Vi ho contati tutti.", "QUALCUNO DI VOI HA TORTO", "VI HO CONTATI"),
@@ -129,7 +128,7 @@ def count_script(sid: str, base: dict, votes: dict, url: str, day: str) -> dict:
             "start": 1000, "end": end, "direction": "down",
             "checks": [
                 {"label": f"su 1.000: {names[loser]}", "expr": f"{votes[loser]}/{total}*1000", "equals": lost, "tol": 0.51},
-                {"label": "senza le altre regole", "expr": f"1000-{votes['altro']}/{total}*1000", "equals": left, "tol": 0.51},
+                {"label": "senza chi dice altro", "expr": f"1000-{votes['altro']}/{total}*1000", "equals": left, "tol": 0.51},
                 {"label": f"su 1.000: {names[winner]}", "expr": f"{votes[winner]}/{total}*1000", "equals": end, "tol": 1.01},
             ],
             "premises": [1000, total, *c.numbers_in(base["poll"]["question"])],

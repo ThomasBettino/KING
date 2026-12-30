@@ -26,7 +26,7 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "Lei 2.600, lui 1.300. Affitto a metà?",
+      "voice": "Lei guadagna il doppio di lui. Affitto a metà?",
       "screen": [
         "LEI 2.600 €, LUI 1.300 €",
         "AFFITTO A METÀ?"
@@ -34,7 +34,7 @@
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Se dividete l'affitto a metà, uno dei due ci rimette.",
+      "voice": "Dividete l'affitto a metà? Uno dei due ci rimette.",
       "screen": [
         "AFFITTO A METÀ?",
         "UNO DEI DUE CI RIMETTE"
@@ -42,7 +42,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Affitto in coppia: a metà, o in base allo stipendio?",
+      "voice": "Affitto in coppia: a metà o in base allo stipendio?",
       "screen": [
         "METÀ E METÀ",
         "O IN BASE ALLO STIPENDIO?"
@@ -54,6 +54,7 @@
       "role": "conflict",
       "voice": "Affitto: 1.000 euro. Giulia dice: 500 a testa.",
       "screen": [
+        "AFFITTO: 1.000 €",
         "GIULIA: 500 € A TESTA"
       ]
     },
@@ -66,9 +67,9 @@
     },
     {
       "role": "side_b",
-      "voice": "Sì, ma a te restano 2.100 euro. A me 800.",
+      "voice": "A me restano 800 euro. A te 2.100.",
       "screen": [
-        "A TE RESTANO 2.100 €. A ME 800"
+        "A ME RESTANO 800 €. A TE 2.100"
       ]
     },
     {

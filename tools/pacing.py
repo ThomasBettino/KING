@@ -67,13 +67,12 @@ def meet(first: list, second: list, shortest: float) -> list:
 
 
 def speech(path) -> tuple:
-    """(sillabe al secondo, pausa più lunga fra due parole) se accanto al video ci sono i metadati della fabbrica."""
+    """(sillabe al secondo in media, nella battuta più veloce), pause comprese, se accanto al video ci sono i metadati della fabbrica."""
     meta = qa.load_metadata(Path(path).parent)
-    words = [w for b in (meta or {}).get("beats", []) for w in b.get("words", [])]
-    spoken = sum(w["end"] - w["start"] for w in words)
-    if not spoken:
+    said = [(sum(c.syllables(w["text"]) for w in b["words"]), b["words"][-1]["end"] - b["words"][0]["start"]) for b in (meta or {}).get("beats", []) if b.get("words")]
+    if not said:
         return None, None
-    return round(sum(c.syllables(w["text"]) for w in words) / spoken, 1), round(max((b["start"] - a["end"] for a, b in zip(words, words[1:])), default=0.0), 2)
+    return round(sum(n for n, _ in said) / sum(length for _, length in said), 1), round(max(n / length for n, length in said), 1)
 
 
 def analyse(path) -> dict:
@@ -85,12 +84,12 @@ def analyse(path) -> dict:
     shots = [round(b - a, 1) for a, b in zip(marks, marks[1:]) if b - a >= 0.3]
     dead = meet(quiet, still, 0.3)
     first = moves[: int(START_S / STEP)]
-    rate, pause = speech(path)
+    rate, fastest = speech(path)
     result = {
         "file": str(path), "duration_s": total, "silences": quiet, "longest_silence_s": round(max((b - a for a, b in quiet), default=0.0), 2),
         "still": [(a, b) for a, b in still if b - a >= 1.0], "longest_still_s": round(max((b - a for a, b in still), default=0.0), 2), "dead": dead, "dead_s": round(sum(b - a for a, b in dead), 2),
         "hard_cuts": len(marks) - 2, "longest_shot_s": max(shots, default=total), "start_quiet": bool(quiet and quiet[0][0] < 0.05 and quiet[0][1] > 0.3), "start_motion": round(float(first.mean()), 2) if len(first) else 0.0,
-        "syllables_per_s": rate, "longest_pause_s": pause,
+        "syllables_per_s": rate, "fastest_line": fastest,
     }  # fmt: skip
     result["problems"] = problems(result)
     result["score"] = max(0, 100 - sum(cost for cost, _ in result["problems"]))
@@ -112,8 +111,11 @@ def problems(r: dict) -> list:
         out.append((20, f"immagine ferma per {r['longest_still_s']:.1f} s: massimo {RHYTHM['max_freeze_s']:g}"))
     if r["dead_s"] > 0.03 * r["duration_s"]:
         out.append((15, f"{r['dead_s']:.1f} s morti (fermo e muto): " + ", ".join(f"{a:.1f}-{b:.1f}" for a, b in r["dead"][:5])))
-    if r["syllables_per_s"] and r["syllables_per_s"] < 0.75 * AUDIO["syllables_per_s"]:
-        out.append((10, f"parlato lento: {r['syllables_per_s']} sillabe al secondo, riferimento {AUDIO['syllables_per_s']:g}"))
+    low, high = AUDIO["syllables_per_s"]  # senza pause: qui ci sono, quindi il minimo scende
+    if r["syllables_per_s"] and r["syllables_per_s"] < 0.7 * low:
+        out.append((10, f"parlato lento: {c.num_it(r['syllables_per_s'], 1)} sillabe al secondo in media, almeno {c.num_it(0.7 * low, 1)}"))
+    if r["fastest_line"] and r["fastest_line"] > high + 0.2:
+        out.append((10, f"parlato troppo veloce: una battuta arriva a {c.num_it(r['fastest_line'], 1)} sillabe al secondo, massimo {c.num_it(high, 1)}"))
     return out
 
 
@@ -134,7 +136,7 @@ def trim(path, out, keep: float = AUDIO["keep_pause_s"]) -> float:
 
 
 def describe(r: dict) -> str:
-    rate = f", {r['syllables_per_s']} sillabe/s, pausa di voce più lunga {r['longest_pause_s']} s" if r["syllables_per_s"] else ""
+    rate = f", {r['syllables_per_s']} sillabe/s in media e {r['fastest_line']} nella battuta più veloce" if r["syllables_per_s"] else ""
     head = f"{Path(r['file']).parent.name}/{Path(r['file']).name}: ritmo {r['score']}/100, {r['duration_s']} s, silenzio più lungo {r['longest_silence_s']} s, fermo più lungo {r['longest_still_s']} s{rate}"
     return "\n".join([head, *(f"  - {p}" for p in r["problems"])])
 

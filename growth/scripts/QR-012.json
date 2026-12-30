@@ -14,7 +14,7 @@
   "hooks": {
     "A": {
       "pattern": "CONTO_IN_CORSO",
-      "voice": "Via il caffè, meno 18. Via l'olio, meno 7.",
+      "voice": "Meno 18 di caffè. Meno 7 di olio.",
       "screen": [
         "IL TUO CARRELLO",
         "NON CI STA TUTTO"

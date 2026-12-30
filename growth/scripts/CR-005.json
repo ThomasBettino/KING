@@ -42,7 +42,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "A 28 anni dai tuoi: l'affitto si paga, sì o no?",
+      "voice": "A 28 anni dai tuoi: l'affitto si paga o no?",
       "screen": [
         "28 ANNI, A CASA DEI TUOI",
         "SI PAGA, SÌ O NO?"
@@ -52,7 +52,7 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Il figlio prende 1.600 euro. A casa, zero.",
+      "voice": "Il figlio prende 1.600 euro. A casa zero.",
       "screen": [
         "GUADAGNA 1.600 € AL MESE",
         "A CASA METTE ZERO"

@@ -11,10 +11,11 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 - Scrivere la cifra già sul primo fotogramma, alta almeno 55 pixel: chi guarda senza audio capisce il tema prima della voce. *(controllato a ogni render)*
 - Dire subito perché la cifra cambia: «poi i prezzi salgono», e solo dopo «ne hai persi 311». Ogni apertura deve portare allo stesso punto di partenza, perché il corpo è lo stesso. *(controllato dal validatore, campo `clear`)*
 - Mettere una parola fra due cifre vicine: a orecchio «1.000 euro, 50» diventa «uno virgola cinquanta». *(riconoscitore vocale su 282 frasi)*
-- Dare aria alla cifra, a fine frase o dopo una virgola: «Altre 109» è diventato «19». E riascoltarla quando cambia la voce: «a te restano 2.100» con quella di adesso si confonde con «200», e basta aggiungere «euro».
-- Rileggere a orecchio le parole ripetute: in «paghi 40 o paghi il tuo?» la voce inciampava, «paghi 40 o solo il tuo?» esce pulita. *(riconoscitore su 98 frasi lette da Adriatico, Sara e Thomas: 92 alla lettera, tutte le cifre giuste)*
+- Dare aria alla cifra, a fine frase o dopo una virgola: «Altre 109» è diventato «19». Prima di dare la colpa alla voce, rallentare l'audio: il riconoscitore scrive «210» anche quando si sente bene «duemilacento».
+- Rileggere a orecchio le parole ripetute: in «paghi 40 o paghi il tuo?» la voce inciampava, «paghi 40 o solo il tuo?» esce pulita. *(riconoscitore vocale su tutte le frasi già lette)*
+- Parlare spediti, mai di corsa: ogni frase fra 6 e 6,8 sillabe al secondo, con un respiro fra l'una e l'altra. A 7,4 di media, con punte di 9,7 e le pause tagliate, il primo video con la voce nuova non si riusciva a seguire. Se una frase è lunga si accorcia il testo, non si accelera la voce. *(il montaggio non fa passare niente di più veloce)*
 - Chiudere con una domanda che si risponde in cinque secondi: una cifra, un oggetto, una regola di casa.
-- Calcolare le durate sulla voce vera, mai a occhio: con la vecchia stima i video duravano 3 secondi in più e 23 aperture su 87 superavano i 3,4 secondi. *(286 frasi sintetizzate; ora l'errore è di un decimo di secondo a frase)*
+- Calcolare le durate sulla voce vera, mai a occhio: con la prima stima i video duravano 3 secondi in più e un'apertura su quattro superava il limite. *(105 frasi lette dalle voci di adesso: l'errore medio è di due decimi di secondo a frase, perché recitano)*
 - Usare al massimo 5 hashtag: sopra gli 8 le views mediane dei video pubblici scendono.
 
 **Da non rifare**
@@ -31,11 +32,11 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 
 ## Ossature
 
-**CR, Chi ha ragione?** (18-38 s): hook 2,0-3,4 s, conflict 2,4-4,0 s, side_a 1,2-3,5 s, side_b 1,2-3,5 s, numbers 3,4-4,6 s (da 0 a 1), twist 2,4-4,2 s, payoff 4,2-5,8 s, cta 1,6-3,0 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
+**CR, Chi ha ragione?** (18-38 s): hook 2,4-4,0 s, conflict 2,8-4,7 s, side_a 1,4-4,0 s, side_b 1,4-4,0 s, numbers 4,0-5,5 s (da 0 a 1), twist 2,8-5,0 s, payoff 5,0-6,8 s, cta 1,9-3,5 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
 
-**SM, Su 1.000** (18-34 s): hook 1,8-3,4 s, setup 1,8-4,0 s, stage 1,6-3,5 s (da 2 a 5), note 1,4-3,6 s (da 0 a 2), payoff 3,4-5,6 s, cta 2,2-3,8 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
+**SM, Su 1.000** (18-34 s): hook 2,1-4,0 s, setup 2,1-4,7 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 2,5-4,5 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
 
-**QR, Quanto resta** (18-36 s): hook 2,0-3,4 s, setup 2,0-3,6 s, drop 1,2-3,9 s (da 2 a 6), note 1,6-3,4 s (da 0 a 1), payoff 3,0-5,6 s, cta 1,8-3,8 s. Una cifra che scende: si resta per vedere il saldo.
+**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 2,4-4,2 s, drop 1,4-4,0 s (da 2 a 6), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 2,1-4,5 s. Una cifra che scende: si resta per vedere il saldo.
 
 ## CR-008: Il primo appuntamento da 90 €
 

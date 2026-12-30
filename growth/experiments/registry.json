@@ -76,11 +76,11 @@
       "to": "2027-01-13",
       "readout": "2027-01-16",
       "variable": "durata di ogni calo",
-      "hypothesis": "Se ogni calo dura al massimo 2,0 secondi, più persone arrivano alla fine.",
-      "change": "Cali da 2,0 s al massimo, una sola frase per calo.",
+      "hypothesis": "Se ogni calo dura al massimo 2,5 secondi, più persone arrivano alla fine.",
+      "change": "Cali da 2,5 s al massimo, una sola frase per calo.",
       "rule": {
         "part": "drop",
-        "max_seconds": 2.0
+        "max_seconds": 2.5
       },
       "check": {
         "metric": "completion_rate",
@@ -145,12 +145,12 @@
       "to": "2027-01-31",
       "readout": "2027-02-03",
       "variable": "durata totale",
-      "hypothesis": "Sotto i 20 secondi aumenta la quota guardata senza perdere condivisioni.",
-      "change": "Script da 18-20 secondi, massimo 4 cali.",
+      "hypothesis": "Sotto i 23 secondi aumenta la quota guardata senza perdere condivisioni.",
+      "change": "Script da 20-23 secondi, massimo 4 cali.",
       "rule": {
         "video_seconds": [
-          18,
-          20
+          20,
+          23
         ],
         "part": "drop",
         "times": [
@@ -258,14 +258,14 @@
       "readout": "2027-02-03",
       "variable": "numero di passaggi",
       "hypothesis": "Quattro spegnimenti brevi trattengono più di due lunghi.",
-      "change": "Almeno 4 passaggi, massimo 2,5 secondi l'uno.",
+      "change": "Almeno 4 passaggi, massimo 3 secondi l'uno.",
       "rule": {
         "part": "stage",
         "times": [
           4,
           5
         ],
-        "max_seconds": 2.5
+        "max_seconds": 3.0
       },
       "check": {
         "metric": "completion_rate",
@@ -304,13 +304,13 @@
       "to": "2027-01-13",
       "readout": "2027-01-16",
       "variable": "posizione del colpo di scena",
-      "hypothesis": "Il colpo di scena entro il secondo 10 aumenta chi arriva alla fine.",
-      "change": "Colpo di scena al secondo 8-10, una battuta in meno prima.",
+      "hypothesis": "Il colpo di scena entro il secondo 12 aumenta chi arriva alla fine.",
+      "change": "Colpo di scena al secondo 10-12, una battuta in meno prima.",
       "rule": {
         "part": "twist",
         "starts": [
-          8,
-          10
+          10,
+          12
         ]
       },
       "check": {

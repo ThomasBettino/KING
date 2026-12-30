@@ -14,10 +14,10 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 uffici, 23 persone. Stesso compleanno: quanti?",
+      "voice": "Su 1.000 uffici, quanti con due compleanni uguali?",
       "screen": [
         "1.000 UFFICI",
-        "23 PERSONE L'UNO"
+        "QUANTI CON 2 COMPLEANNI UGUALI?"
       ]
     },
     "B": {
@@ -30,7 +30,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "23 persone: due con lo stesso compleanno, sì o no?",
+      "voice": "23 persone: due compleanni uguali, sì o no?",
       "screen": [
         "23 PERSONE",
         "DUE COMPLEANNI UGUALI?"

@@ -23,13 +23,14 @@ from pathlib import Path
 import numpy as np
 
 from pipelines import common as c
-from pipelines.video_factory.presets import AUDIO, VOICE
+from pipelines.video_factory.presets import AUDIO, RHYTHM, VOICE
 from pipelines.video_factory.qa import sha256
 
 RATE = 48000
 MAX_PAUSE, KEEP_PAUSE = AUDIO["max_pause_s"], AUDIO["keep_pause_s"]  # le pause interne più lunghe della prima si accorciano alla seconda
-TARGET_SPEED, MAX_TEMPO = AUDIO["syllables_per_s"], AUDIO["max_tempo"]  # sotto questa velocità la voce viene accelerata, fino al massimo
-REPLY_GAP = 0.12  # fra due battute di voci diverse
+SLOWEST, FASTEST = AUDIO["syllables_per_s"]  # sillabe al secondo, pause escluse: ogni frase fuori da qui si accelera o si rallenta
+MIN_TEMPO, MAX_TEMPO = AUDIO["tempo"]  # mai più di così: oltre si sente
+REPLY_GAP = RHYTHM["reply_gap_s"]  # fra due battute di voci diverse
 
 
 @dataclass
@@ -554,9 +555,9 @@ def synth(engine: Engine, text: str, role: str, before: str = "", after: str = "
         np.savez(path, samples=samples.astype(np.float32), events=json.dumps(events))
     words, timing = map_events(text, events), "motore"
     voiced = max(_voiced_mask(samples, RATE // 100).sum() / 100, 0.1)
-    speed = c.syllables(text) / voiced
-    if speed < TARGET_SPEED:
-        tempo = min(TARGET_SPEED / speed, MAX_TEMPO)
+    pace = c.syllables(text) / voiced
+    tempo = float(np.clip(np.clip(pace, SLOWEST, FASTEST) / pace, MIN_TEMPO, MAX_TEMPO))
+    if abs(tempo - 1) > 0.01:
         samples = stretch(samples, tempo)
         words = [Word(w.text, w.start / tempo, w.end / tempo) for w in words]
     if not words:

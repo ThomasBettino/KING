@@ -17,27 +17,28 @@
     "lufs": -14.0,
     "true_peak_db": -1.5,
     "bpm": 104,
-    "syllables_per_s": 7.0,
-    "max_tempo": 1.35,
-    "max_pause_s": 0.28,
-    "keep_pause_s": 0.16
+    "syllables_per_s": [6.0, 6.8],
+    "tempo": [0.75, 1.35],
+    "max_pause_s": 0.36,
+    "keep_pause_s": 0.28
   },
   "voice": {
-    "note": "La voce dei video. Finché non si può usare, il video si fa lo stesso con una di riserva, per vederlo, ma non esce. n è il narratore, f e m sono i due personaggi di «Chi ha ragione?». settings: quelle di chi ha creato la voce, tutte, con la velocità alzata al passo dei video. Se se ne scrive solo una, ElevenLabs riporta le altre ai valori di fabbrica. Per tornare alla voce gratuita: engine kokoro.",
+    "note": "La voce dei video. Finché non si può usare, il video si fa lo stesso con una di riserva, per vederlo, ma non esce. n è il narratore, f e m sono i due personaggi di «Chi ha ragione?». settings: quelle di chi ha creato la voce, tutte, con la velocità (speed) regolata perché le tre voci vadano allo stesso passo. Se se ne scrive solo una, ElevenLabs riporta le altre ai valori di fabbrica. Per tornare alla voce gratuita: engine kokoro.",
     "engine": "elevenlabs",
     "model": "eleven_multilingual_v2",
-    "n": {"name": "Adriatico", "id": "covxL85MSd0uUrktE45z", "settings": {"stability": 0.42, "similarity_boost": 1.0, "style": 0.62, "use_speaker_boost": false, "speed": 1.15}},
-    "f": {"name": "Sara", "id": "uV2Bhcm1HwmAqPqkbjfl", "settings": {"stability": 0.53, "similarity_boost": 0.56, "style": 0.13, "use_speaker_boost": true, "speed": 1.12}},
-    "m": {"name": "Thomas", "id": "CITWdMEsnRduEUkNWXQv", "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 1.07}}
+    "n": {"name": "Adriatico", "id": "covxL85MSd0uUrktE45z", "settings": {"stability": 0.42, "similarity_boost": 1.0, "style": 0.62, "use_speaker_boost": false, "speed": 1.05}},
+    "f": {"name": "Sara", "id": "uV2Bhcm1HwmAqPqkbjfl", "settings": {"stability": 0.53, "similarity_boost": 0.56, "style": 0.13, "use_speaker_boost": true, "speed": 1.0}},
+    "m": {"name": "Thomas", "id": "CITWdMEsnRduEUkNWXQv", "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": true, "speed": 0.88}}
   },
   "estimate": {
-    "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 29 dicembre 2026 su 286 frasi con la voce Kokoro: errore medio 0,09 s. Ricontrollato il 30 dicembre su 90 frasi con Adriatico: 0,20 s, perché recita e cambia passo; i valori rifatti su di lui sbagliavano di più sulle aperture, quindi restano questi. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
-    "syllable_s": 0.16,
-    "stop_s": 0.12,
-    "comma_s": 0.05
+    "note": "Quanto dura una frase prima di sintetizzarla. Misurato il 30 dicembre 2026 su 105 frasi lette da Adriatico, Sara e Thomas al passo di questo file: errore medio 0,20 s, perché recitano e ogni frase ha il suo ritmo. Si rifà con python3 -m tools.calibrate --scrivi quando cambia la voce o il ritmo.",
+    "syllable_s": 0.176,
+    "stop_s": 0.253,
+    "comma_s": 0.318
   },
   "rhythm": {
-    "gap_s": 0.09,
+    "gap_s": 0.18,
+    "reply_gap_s": 0.18,
     "hold_s": {"payoff": 0.45, "cta": 0.75},
     "min_beat_s": {"hook": 1.5, "drop": 1.25, "stage": 1.6},
     "long_beat_s": 3.6,

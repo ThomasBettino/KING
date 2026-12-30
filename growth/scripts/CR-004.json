@@ -26,10 +26,10 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "Stesso lavoro. Il tuo collega prende 300 euro in più.",
+      "voice": "Stesso lavoro. Al collega 300 euro in più.",
       "screen": [
         "STESSO LAVORO",
-        "LUI: +300 € AL MESE"
+        "AL COLLEGA: +300 € AL MESE"
       ]
     },
     "B": {
@@ -54,7 +54,8 @@
       "role": "conflict",
       "voice": "Sono 300 euro al mese: 3.900 in un anno.",
       "screen": [
-        "300 € × 13 = 3.900 € L'ANNO"
+        "300 € × 13 MENSILITÀ",
+        "3.900 € L'ANNO"
       ]
     },
     {

@@ -90,6 +90,23 @@ class Pacing(Sandbox):
         found = pacing.analyse(self.clip("testsrc2=s=540x960:r=30:d=5", "sine=f=300:d=5"))
         self.assertEqual((found["score"], found["problems"], found["dead"]), (100, [], []))
 
+    def test_parlato_troppo_veloce_o_troppo_lento(self):
+        """Conta la battuta più fitta, non la media: basta quella per non farsi capire."""
+        path = self.clip("testsrc2=s=540x960:r=30:d=5", "sine=f=300:d=5")
+        slow, fast = pacing.AUDIO["syllables_per_s"]
+        for paces, said in (((6.0, fast), None), ((5.0, 9.7), "una battuta arriva a 9,7 sillabe al secondo"), ((slow / 2, slow / 2), "parlato lento")):
+            text, clock, beats = "Poi si calma e in tre anni sono pochi euro.", 0.0, []
+            for pace in paces:
+                words = []
+                for word in text.split():
+                    words.append({"text": word, "start": clock, "end": clock + pacing.c.syllables(word) / pace})
+                    clock = words[-1]["end"]
+                beats.append({"words": words})
+            (self.root / "metadata.json").write_text(json.dumps({"beats": beats}), encoding="utf-8")
+            found = pacing.analyse(path)
+            self.assertEqual(len(found["problems"]), 1 if said else 0, found["problems"])
+            self.assertIn(said or "", " ".join(found["problems"]))
+
     def test_silenzio_e_immagine_ferma(self):
         """Muto da 2 a 5 e fermo da 3 in poi: morti sono i secondi da 3 a 5."""
         path = self.clip("testsrc2=s=540x960:r=30:d=3,tpad=stop_mode=clone:stop_duration=5", "sine=f=300:d=8,volume='if(between(t,2,5),0,1)':eval=frame")

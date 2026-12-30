@@ -23,7 +23,7 @@
     },
     "B": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "1.000 pensionati. Guarda quanti stanno sotto i 1.000 euro.",
+      "voice": "1.000 pensionati. Quanti stanno sotto i 1.000 euro?",
       "screen": [
         "1.000 PENSIONATI",
         "QUANTI SOTTO I 1.000 €?"

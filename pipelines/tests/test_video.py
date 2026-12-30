@@ -30,7 +30,7 @@ class Tone(voice.Engine):
     name = "prova"
     licence = "suono generato dal test"
     voices = {"n": "n", "f": "f", "m": "m"}
-    pace = voice.TARGET_SPEED * 1.03  # già al passo giusto: niente ffmpeg a ogni frase
+    pace = (voice.SLOWEST + voice.FASTEST) / 2  # già al passo giusto: niente ffmpeg a ogni frase
 
     def speak(self, text, role):
         parts, events, clock = [], [], 0.0
@@ -108,13 +108,22 @@ class Voice(ToneSandbox):
                 engine.download(lambda text: None)
         self.assertEqual(sorted(p.name for p in engine.folder.iterdir()), sorted(good), "nessun file parziale in giro")
 
+    def test_nessuna_frase_troppo_veloce_o_troppo_lenta(self):
+        """Il passo lo decide il preset, non l'umore della voce: le parole a schermo seguono."""
+        text = "Però l'ultima volta la tagliata l'avevi presa tu."
+        for pace, wanted in ((9.0, voice.FASTEST), (6.4, 6.4), (5.0, voice.SLOWEST), (3.0, 3.0 * voice.MAX_TEMPO)):
+            with mock.patch.object(Tone, "pace", pace), mock.patch.object(voice, "cache_dir", lambda pace=pace: c.P.root / f"voce_{pace}"):
+                speech = voice.synth(Tone(), text, "n")
+            self.assertAlmostEqual(c.syllables(text) / (speech.words[-1].end - speech.words[0].start), wanted, delta=0.15)
+            self.assertAlmostEqual(speech.seconds, speech.words[-1].end, delta=0.12)
+
     def test_durate_rimisurate_quando_cambia_la_voce(self):
         """Una voce che nemmeno accelerata tiene il passo: lo strumento lo dice e salva solo i tre coefficienti."""
-        with mock.patch.object(Tone, "pace", 4.0), contextlib.redirect_stdout(io.StringIO()) as out:
+        with mock.patch.object(Tone, "pace", 3.0), contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(calibrate.main(["--frasi", "12", "--scrivi"]), 0)
         self.assertRegex(out.getvalue(), "s in più del previsto")
         old, new = (json.loads((root / "growth" / "library" / "presets.json").read_text(encoding="utf-8")) for root in (c.REPO_ROOT, c.P.root))
-        self.assertAlmostEqual(new["estimate"]["syllable_s"], 1 / (4 * voice.MAX_TEMPO), delta=0.01)
+        self.assertAlmostEqual(new["estimate"]["syllable_s"], 1 / (3 * voice.MAX_TEMPO), delta=0.01)
         self.assertEqual({**old, "estimate": 0}, {**new, "estimate": 0})
 
     def eleven(self, *answers):
@@ -508,17 +517,17 @@ class Render(ShortScript):
 
     def test_la_prova_della_settimana_si_ricontrolla_sul_video(self):
         script = copy.deepcopy(c.load_scripts()["QR-010"])
-        script["body"][1]["voice"] = "Contributi Inps, che ti piaccia oppure no: 407."
+        script["body"][1]["voice"] = "Contributi Inps, che ti piaccia o no: 407."
         for sid, change, said in (("QR-010", script, "prova T-QR-2 NON applicata: drop: dura"), ("QR-006", None, "prova T-QR-2 applicata")):
             with mock.patch.object(factory, "encode", self.fake_encode):
                 meta = factory.build(change or c.load_scripts()[sid], "B", use_stock=False)
             self.assertIn(said, factory.describe(meta))
 
     def test_una_voce_lenta_fa_scattare_l_avviso_sull_apertura(self):
-        with mock.patch.object(Tone, "pace", 4.0), mock.patch.object(factory, "encode", self.fake_encode):
+        with mock.patch.object(Tone, "pace", 3.5), mock.patch.object(factory, "encode", self.fake_encode):
             slow = factory.build(c.load_scripts()["QR-006"], "B", use_stock=False)
         self.assertTrue(slow["publishable"], "è un avviso, non un blocco")
-        self.assertRegex(factory.describe(slow), r"Attenzione: apertura di \d,\d s, massimo 3,4")
+        self.assertRegex(factory.describe(slow), r"Attenzione: apertura di \d,\d s, massimo 4,0")
 
     @staticmethod
     def fake_encode(make, args, total, fps, audio, out):

@@ -47,7 +47,7 @@
     },
     {
       "role": "drop",
-      "voice": "Affitto. Di una stanza, non di una casa: 704.",
+      "voice": "Affitto: 704. Per una stanza.",
       "label": "STANZA SINGOLA",
       "amount": -704
     },
