@@ -5,7 +5,8 @@
   "title": "Affitto di coppia: metà e metà o in base allo stipendio?",
   "status": "pronto",
   "language": "it",
-  "topic": "AFFITTO: 1.000 €",
+  "topic": "AFFITTO IN COPPIA: A METÀ O IN BASE ALLO STIPENDIO?",
+  "stake": "AFFITTO: 1.000 € AL MESE",
   "clear": {
     "about": "affitto"
   },
@@ -26,9 +27,9 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "Lei guadagna il doppio di lui. Affitto a metà?",
+      "voice": "Lei guadagna il doppio di lui. L'affitto si divide a metà?",
       "screen": [
-        "LEI 2.600 €, LUI 1.300 €",
+        "LEI GUADAGNA IL DOPPIO",
         "AFFITTO A METÀ?"
       ]
     },
@@ -52,56 +53,63 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Affitto: 1.000 euro. Giulia dice: 500 a testa.",
+      "voice": "Giulia e Marco prendono casa insieme: 1.000 euro al mese di affitto.",
       "screen": [
-        "AFFITTO: 1.000 €",
-        "GIULIA: 500 € A TESTA"
+        "PRENDONO CASA INSIEME",
+        "AFFITTO: 1.000 € AL MESE"
       ]
     },
     {
       "role": "side_a",
-      "voice": "Stessa casa, stesse stanze, stessa quota.",
+      "voice": "Per me si fa a metà: 500 euro a testa.",
       "screen": [
-        "STESSA CASA, STESSA QUOTA"
+        "A METÀ: 500 € A TESTA"
       ]
     },
     {
       "role": "side_b",
-      "voice": "A me restano 800 euro. A te 2.100.",
+      "voice": "Ma a me restano 800 euro, a te 2.100.",
       "screen": [
-        "A ME RESTANO 800 €. A TE 2.100"
+        "A ME RESTANO 800 €, A TE 2.100"
       ]
     },
     {
       "role": "numbers",
-      "voice": "In proporzione sarebbe: 667 lei, 333 lui.",
+      "voice": "C'è un altro modo: chi guadagna il doppio, paga il doppio.",
       "screen": [
-        "IN PROPORZIONE:",
-        "667 € LEI, 333 € LUI"
-      ]
-    },
-    {
-      "role": "twist",
-      "voice": "Però la casa l'ha scelta lei. Lui ne aveva trovata una da 800.",
-      "screen": [
-        "LA CASA L'HA SCELTA LEI.",
-        "LUI NE VOLEVA UNA DA 800 €"
+        "UN ALTRO MODO:",
+        "CHI GUADAGNA IL DOPPIO PAGA IL DOPPIO"
       ]
     }
   ],
   "payoff": {
-    "voice": "Allora 400 a testa, e i 200 in più li mette lei. 600 e 400.",
+    "voice": "Giulia paga 667 euro, Marco 333: un quarto dello stipendio a testa.",
     "screen": [
-      "400 € A TESTA",
-      "I 200 IN PIÙ A CHI LI HA VOLUTI",
-      "600 € E 400 €"
+      "GIULIA 667 €, MARCO 333 €",
+      "UN QUARTO DELLO STIPENDIO A TESTA"
     ]
   },
-  "cta": {
-    "voice": "Chi ha ragione? E voi come dividete?",
+  "todo": {
+    "voice": "Per il vostro affitto: somma i due stipendi, dividi l'affitto per la somma, e moltiplica per il tuo stipendio.",
     "screen": [
-      "CHI HA RAGIONE?"
-    ]
+      "SOMMA I DUE STIPENDI: 2.600 + 1.300 = 3.900",
+      "DIVIDI L'AFFITTO PER LA SOMMA",
+      "MOLTIPLICA PER IL TUO STIPENDIO"
+    ],
+    "look": {
+      "title": "GIULIA, SULLA CALCOLATRICE",
+      "row": "1.000 : 3.900 × 2.600",
+      "value": "667 €",
+      "at": 3
+    }
+  },
+  "cta": {
+    "voice": "Tu che cosa faresti? Scrivilo nei commenti.",
+    "screen": [
+      "TU CHE COSA FARESTI?",
+      "SCRIVILO NEI COMMENTI"
+    ],
+    "example": "Metà. La casa è uguale per tutti e due"
   },
   "loop": "Le due carte si riaccendono mentre riparte la prima frase: la domanda resta aperta.",
   "data": {
@@ -131,22 +139,16 @@
         "tol": 0.5
       },
       {
-        "label": "metà della casa da 800",
-        "expr": "800/2",
-        "equals": 400,
+        "label": "somma degli stipendi",
+        "expr": "2600+1300",
+        "equals": 3900,
         "tol": 0.5
       },
       {
-        "label": "differenza fra le case",
-        "expr": "1000-800",
-        "equals": 200,
-        "tol": 0.5
-      },
-      {
-        "label": "quota finale Giulia",
-        "expr": "400+200",
-        "equals": 600,
-        "tol": 0.5
+        "label": "quota dello stipendio, in percentuale",
+        "expr": "1000/3900*100",
+        "equals": 25.6,
+        "tol": 0.05
       }
     ],
     "premises": [
@@ -159,9 +161,9 @@
   },
   "facts": [],
   "comment_trigger": {
-    "pattern": "REGOLA_DI_CASA",
-    "question": "Chi ha ragione? E voi come dividete?",
-    "pinned": "Terza regola: metà del necessario, e l'extra lo paga chi lo vuole. Dove non funziona?"
+    "pattern": "SCHIERAMENTO",
+    "question": "Tu che cosa faresti?",
+    "pinned": "E se la casa da 1.000 euro l'ha voluta Giulia, e Marco ne aveva trovata una da 800? Cambia qualcosa?"
   },
   "share_trigger": {
     "send_to": "la persona con cui stai per andare a vivere",
@@ -170,7 +172,7 @@
   "source_line": "Storia inventata, conti veri.",
   "platforms": {
     "tiktok": {
-      "caption": "Come dividere l'affitto in coppia se uno guadagna il doppio: metà e metà o in proporzione?",
+      "caption": "Come dividere l'affitto in coppia se uno guadagna il doppio: a metà o in base allo stipendio. Con il conto da fare.",
       "hashtags": [
         "#coppia",
         "#affitto",
@@ -179,7 +181,7 @@
       ]
     },
     "instagram": {
-      "caption": "Stessa casa, due stipendi diversi.\n\nMetà e metà, in proporzione, o la terza strada che di solito nessuno propone.\nStoria inventata, conti veri.",
+      "caption": "Stessa casa, due stipendi diversi.\n\nCome si fa il conto in base allo stipendio: affitto, diviso la somma dei due stipendi, per il tuo stipendio.\nCosì a tutti e due va via la stessa parte di quello che guadagnano.\n\nStoria inventata, conti veri.",
       "hashtags": [
         "#coppia",
         "#convivenza",
@@ -189,7 +191,7 @@
     },
     "youtube": {
       "title": "Affitto in coppia: metà e metà o in base allo stipendio?",
-      "description": "Lei guadagna il doppio di lui e l'affitto è di 1.000 euro. Tre modi di dividerlo, un solo litigio. Storia inventata, conti veri.",
+      "description": "Lei guadagna il doppio di lui e l'affitto è di 1.000 euro: a metà o in base allo stipendio? Il conto da fare: affitto, diviso la somma dei due stipendi, per il tuo stipendio. Storia inventata, conti veri.",
       "tags": [
         "affitto in coppia",
         "convivenza",

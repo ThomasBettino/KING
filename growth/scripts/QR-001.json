@@ -5,7 +5,7 @@
   "title": "10.000 € fermi sul conto dal 2021",
   "status": "pronto",
   "language": "it",
-  "topic": "10.000 € SUL CONTO",
+  "topic": "QUANTO VALGONO OGGI 10.000 € MESSI SUL CONTO NEL 2021?",
   "clear": {
     "about": "conto",
     "why": "prezzi"
@@ -14,98 +14,92 @@
   "hooks": {
     "A": {
       "pattern": "NUMERO_SHOCK",
-      "voice": "10.000 euro fermi sul conto. Guarda quanto resta.",
+      "voice": "10.000 euro fermi sul conto? Ogni anno valgono meno.",
       "screen": [
-        "10.000 €",
-        "FERMI SUL CONTO"
+        "10.000 € FERMI SUL CONTO?",
+        "OGNI ANNO VALGONO MENO"
       ]
     },
     "B": {
       "pattern": "ACCUSA_DIRETTA",
-      "voice": "Se hai soldi fermi sul conto, li stai perdendo.",
+      "voice": "Tieni i soldi fermi sul conto? Ne perdi ogni anno.",
       "screen": [
         "SOLDI FERMI SUL CONTO?",
-        "LI STAI PERDENDO"
+        "NE PERDI OGNI ANNO"
       ]
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "10.000 euro del 2021. Quanto valgono oggi?",
+      "voice": "Quanto valgono oggi 10.000 euro del 2021?",
       "screen": [
         "10.000 € DEL 2021",
-        "OGGI QUANTO VALGONO?"
+        "QUANTO VALGONO OGGI?"
       ]
     }
   },
   "body": [
     {
       "role": "setup",
-      "voice": "Li lasci sul conto nel 2021. Poi i prezzi salgono.",
+      "voice": "Sul conto il saldo resta uguale, ma i prezzi salgono. Ecco quanto perdi, e che cosa fare.",
       "screen": [
-        "GENNAIO 2021",
-        "POI I PREZZI SALGONO"
+        "IL SALDO RESTA UGUALE",
+        "MA I PREZZI SALGONO",
+        "ECCO QUANTO PERDI",
+        "E CHE COSA FARE"
       ]
     },
     {
       "role": "drop",
-      "voice": "Dopo un anno ne hai persi 311.",
-      "label": "2021",
-      "amount": -311
+      "voice": "In due anni perdi 1.294 euro.",
+      "label": "NEL 2021 E NEL 2022",
+      "amount": -1294
     },
     {
       "role": "drop",
-      "voice": "Il secondo anno, altri 983.",
-      "label": "2022",
-      "amount": -983
-    },
-    {
-      "role": "drop",
-      "voice": "Poi si calma: in tre anni, meno 237.",
-      "label": "DAL 2023 AL 2025",
-      "amount": -237
-    },
-    {
-      "role": "drop",
-      "voice": "E nel 2026? Meno 404.",
-      "label": "2026, 11 MESI",
-      "amount": -404
+      "voice": "Dal 2023 a oggi, altri 641.",
+      "label": "DAL 2023 A OGGI",
+      "amount": -641
     }
   ],
   "payoff": {
-    "voice": "Il saldo dice ancora 10.000. Ma è come averne 8.065.",
+    "voice": "In banca leggi ancora 10.000 euro. Ma oggi valgono 8.065.",
     "screen": [
-      "IL SALDO DICE 10.000 €",
-      "MA È COME AVERNE 8.065"
+      "IN BANCA LEGGI 10.000 €",
+      "MA OGGI VALGONO 8.065"
     ]
   },
-  "cta": {
-    "voice": "Qual è la cosa che oggi paghi il doppio?",
+  "todo": {
+    "voice": "Cerca online il foglio informativo del tuo conto: la riga «tasso creditore» è quanto ti dà la banca. Se è zero, chiedi di meglio.",
     "screen": [
-      "COSA PAGHI IL DOPPIO RISPETTO AL 2021?"
-    ]
+      "CERCA ONLINE IL FOGLIO INFORMATIVO DEL TUO CONTO",
+      "TROVA LA RIGA «TASSO CREDITORE»",
+      "SE È ZERO, CHIEDI DI MEGLIO ALLA BANCA"
+    ],
+    "look": {
+      "title": "FOGLIO INFORMATIVO DEL CONTO",
+      "row": "Tasso creditore annuo",
+      "value": "0,00%"
+    }
+  },
+  "cta": {
+    "voice": "Quanto ti dà la tua banca? Scrivilo nei commenti.",
+    "screen": [
+      "QUANTO TI DÀ LA TUA BANCA?",
+      "SCRIVILO NEI COMMENTI"
+    ],
+    "example": "Il mio: 0%. E pago pure il canone!"
   },
   "loop": "Il contatore risale di scatto da 8.065 a 10.000 e ricade sulla prima frase dell'hook.",
   "data": {
     "start": 10000,
     "end": 8065,
     "unit": "€",
+    "label": "VALGONO DAVVERO",
     "checks": [
-      {
-        "label": "dicembre 2021",
-        "expr": "10000*102.9/106.2",
-        "equals": 9689,
-        "tol": 0.5
-      },
       {
         "label": "dicembre 2022",
         "expr": "10000*102.9/118.2",
         "equals": 8706,
-        "tol": 0.5
-      },
-      {
-        "label": "dicembre 2025",
-        "expr": "10000*102.9/121.5",
-        "equals": 8469,
         "tol": 0.5
       },
       {
@@ -115,27 +109,15 @@
         "tol": 0.5
       },
       {
-        "label": "perdita 2021",
-        "expr": "10000-9689",
-        "equals": 311,
+        "label": "persi nel 2021 e nel 2022",
+        "expr": "10000-8706",
+        "equals": 1294,
         "tol": 0.5
       },
       {
-        "label": "perdita 2022",
-        "expr": "9689-8706",
-        "equals": 983,
-        "tol": 0.5
-      },
-      {
-        "label": "perdita dal 2023 al 2025",
-        "expr": "8706-8469",
-        "equals": 237,
-        "tol": 0.5
-      },
-      {
-        "label": "perdita 2026",
-        "expr": "8469-8065",
-        "equals": 404,
+        "label": "persi dal 2023 a novembre 2026",
+        "expr": "8706-8065",
+        "equals": 641,
         "tol": 0.5
       }
     ],
@@ -161,14 +143,6 @@
       "recheck": false
     },
     {
-      "claim": "Indice FOI: 121,5 a dicembre 2025",
-      "source": "Euroconference Lavoro su dati Istat",
-      "url": "https://www.ecnews.it/lavoro/rapporto-di-lavoro/gestione-del-rapporto/tfr-indice-rivalutazione-dicembre-2025/",
-      "as_of": "2025-12",
-      "confidence": "alta",
-      "recheck": false
-    },
-    {
       "claim": "Indice FOI: 105,1 a novembre 2026 (base 2025), raccordo con la base 2015 pari a 1,214",
       "source": "Rivaluta.it su dati Istat",
       "url": "https://www.rivaluta.it/inflazione-novembre-2026-dati-definitivi/",
@@ -176,12 +150,20 @@
       "confidence": "alta",
       "recheck": false,
       "note": "Il dato di dicembre 2026 esce il 15 gennaio 2027: aggiornare se il video viene ripubblicato."
+    },
+    {
+      "claim": "Nel foglio informativo di ogni conto la riga «tasso creditore annuo nominale» dice quanto paga la banca sulle somme depositate",
+      "source": "Banco BPM, foglio informativo del conto corrente",
+      "url": "https://www.bancobpm.it/DWN/trasparenza/Documenti/63635.pdf",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false
     }
   ],
   "comment_trigger": {
     "pattern": "STIMA_PERSONALE",
-    "question": "Qual è la cosa che oggi paghi il doppio rispetto al 2021?",
-    "pinned": "Io dico l'olio d'oliva. Tu?"
+    "question": "Quanto ti dà la tua banca?",
+    "pinned": "Se non trovi la riga, cercala con il nome intero: «tasso creditore annuo nominale». Quanto dice il tuo?"
   },
   "share_trigger": {
     "send_to": "chi dice «io non rischio, li tengo sul conto»",
@@ -190,7 +172,7 @@
   "source_line": "Fonte: Istat, indice FOI. Conto senza interessi, valori in euro di gennaio 2021",
   "platforms": {
     "tiktok": {
-      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi.",
+      "caption": "Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021, e dove guardare quanto ti dà la tua banca.",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -199,7 +181,7 @@
       ]
     },
     "instagram": {
-      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nQuale prezzo ti ha dato più fastidio in questi anni?",
+      "caption": "Si chiama inflazione: il saldo non si muove, quello che ci compri sì.\n\nCome controllare il tuo conto: cerca online il suo foglio informativo e guarda la riga «tasso creditore». È quello che la banca ti dà ogni anno.\n\nCalcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi.\nIl tuo quanto dà?",
       "hashtags": [
         "#inflazione",
         "#risparmio",
@@ -209,7 +191,7 @@
     },
     "youtube": {
       "title": "10.000 € fermi sul conto dal 2021: quanto valgono oggi?",
-      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026. Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
+      "description": "Il potere d'acquisto di 10.000 euro lasciati su un conto senza interessi da gennaio 2021 a novembre 2026, e come controllare il tuo: nel foglio informativo del conto, alla riga «tasso creditore». Fonte: Istat, indice FOI senza tabacchi. Contenuto informativo, non è un consiglio d'investimento.",
       "tags": [
         "inflazione",
         "conto corrente",
@@ -230,6 +212,14 @@
   "replies": {
     "source": "Istat, indice FOI senza tabacchi, da gennaio 2021 a novembre 2026. Il conto: 10.000 × 102,9 / (105,1 × 1,214). Quale anno non ti torna?",
     "when": [
+      {
+        "about": "quanto dà la banca",
+        "match": "\\bzero\\b|\\bniente\\b|\\bnulla\\b|(^|\\s)0([.,]\\d+)? ?%|\\b0[.,]0",
+        "say": [
+          "E di canone quanto paghi? A volte il conto costa più di quello che dà.",
+          "Quindi i prezzi salgono e lui resta fermo. L'avevi mai guardato prima?"
+        ]
+      },
       {
         "about": "la tua cifra",
         "match": "\\b(ho|avevo|tengo|tenevo|fermi|conto|risparmi)\\b.{0,30}?{N}",

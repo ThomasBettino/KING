@@ -17,12 +17,14 @@ if __package__ in (None, ""):
 
 from pipelines import common as c
 
-DURATION_RANGE = {"QR": (18, 36), "SM": (18, 34), "CR": (18, 38)}
+DURATION_RANGE = {"QR": (22, 40), "SM": (22, 40), "CR": (24, 42)}
 MAX_HOOK_S = 4.0  # poco più di dieci parole al passo della voce; a schermo le righe ci sono tutte entro 1,4 s
 SPARE_S = 0.15  # quanto la voce vera può scostarsi dal previsto prima che valga la pena dirlo
 MAX_SIDES = 12  # sillabe: di più, e «Metà e metà o in proporzione? Avete deciso.» non sta in un hook
 MAX_STILL_S = 4.0  # oltre, il beat deve avere almeno due testi che entrano in tempi diversi
-PAYOFF_RANGE = (0.55, 0.92)
+PAYOFF_RANGE = (0.40, 0.75)  # dopo la risposta c'è ancora il motivo per restare: che cosa fare e come
+TOPIC_MAX, STAKE_MAX, LABEL_MAX, STEP_MAX, EXAMPLE_MAX = 58, 28, 22, 50, 44  # caratteri: oltre, a schermo diventano piccoli
+MAX_FIGURES = {"beat": 2, "video": 8}  # cifre diverse da ricordare, anni esclusi: di più, e si perde il filo
 VAGUE = ("cosa", "cose", "euro", "puntini", "puntino", "quanto", "soldi")  # detti in ogni video: non dicono di che cosa parla questo
 
 SLOW_OPENERS = re.compile(
@@ -30,7 +32,8 @@ SLOW_OPENERS = re.compile(
 )
 ENGAGEMENT_BAIT = re.compile(
     r"\b(tagga\w*|metti (un )?(like|mi piace|cuore)|lascia (un )?(like|mi piace|cuore)|doppio tap|"
-    r"commenta (con|s[iì]\b|«|\"|qui)|scrivi (s[iì]\b|«|\"|nei commenti)|condividi\w*|manda(lo|la|telo)? a |"
+    r"commenta (con|s[iì]\b|«|\"|qui)|scriv(i|ete|imi|imelo|ilo) (un |una |solo |con )?(s[iì]\b|no\b|«|\"|[ab]\b|\d|cuore|emoji|parola)|"  # chiedere una parola precisa; «scrivilo nei commenti» dopo una domanda vera va bene
+    r"condividi\w*|manda(lo|la|telo)? a |"
     r"segui(mi|ci)\b|salva (il|questo) (video|post))",
     re.I,
 )
@@ -74,6 +77,11 @@ class Report:
 def _lines(part) -> list:
     screen = part.get("screen", [])
     return [screen] if isinstance(screen, str) else list(screen)
+
+
+def _look(part) -> list:
+    """Le scritte del foglio disegnato nella scheda «fai così»."""
+    return [part["look"][k] for k in ("title", "row", "value") if part.get("look", {}).get(k)]
 
 
 def _catalog(name: str) -> set:
@@ -146,7 +154,7 @@ def _check_pacing(script, rep):
         payoff = next(p for p in tl if p["role"] == "payoff")
         where = payoff["start"] / total
         if not PAYOFF_RANGE[0] <= where <= PAYOFF_RANGE[1]:
-            rep.error(f"payoff al {where:.0%} con hook {key}: deve stare fra 55% e 92%")
+            rep.error(f"payoff al {where:.0%} con hook {key}: deve stare fra {PAYOFF_RANGE[0]:.0%} e {PAYOFF_RANGE[1]:.0%}")
     for part in c.timeline(script, "A") + [dict(script["hooks"][h], role="hook") for h in "BC"]:
         length = c.beat_seconds(part["role"], part["voice"])
         if length > MAX_STILL_S and len(_lines(part)) < 2:
@@ -181,12 +189,47 @@ def _check_clear(script, rep):
             rep.error(f"la cifra cambia e nessuno dice perché: «{clear['why']}» va detto entro il primo calo")
 
 
+def _check_explained(script, rep):
+    """In ogni momento si sa di che cosa si parla, che cosa fare e come.
+
+    topic è la domanda del video, sempre a schermo. todo sono i passi da rifare a casa. Troppe cifre fanno perdere il filo."""
+    topic = script["topic"]
+    if not topic.endswith("?") or len(topic) > TOPIC_MAX:
+        rep.error(f"topic: serve la domanda del video, con il punto interrogativo e al massimo {TOPIC_MAX} caratteri: «{topic}»")
+    name, longest = ("stake", STAKE_MAX) if script["format"] == "CR" else ("data.label", LABEL_MAX)
+    text = script.get("stake", "") if name == "stake" else script["data"].get("label", "")
+    if script["format"] != "SM" and not 1 <= len(text) <= longest:
+        rep.error(f"{name}: serve, al massimo {longest} caratteri: " + ("che cosa c'è in ballo, resta fra le due persone" if name == "stake" else "che cosa conta il numero grande"))
+    todo = script["todo"]
+    if not todo.get("voice") or not 2 <= len(_lines(todo)) <= 3:
+        rep.error("todo: servono due o tre passi, che cosa fare e come")
+    for step in _lines(todo):
+        if len(step) > STEP_MAX:
+            rep.error(f"todo: passo di {len(step)} caratteri, massimo {STEP_MAX}: «{step}»")
+    if "look" in todo and not all(todo["look"].get(k) for k in ("title", "row", "value")):
+        rep.error("todo.look: servono title, row e value, il foglio da aprire e la riga da cercare")
+    if not 1 <= todo.get("look", {}).get("at", 2) <= len(_lines(todo)):
+        rep.error("todo.look.at: è il numero del passo a cui si evidenzia la riga")
+    said = {}
+    for part in [*script["hooks"].values(), *c.parts(script)]:
+        figures = {n for n in c.numbers_in(NOT_FIGURES.sub("", part["voice"])) if n > 12 and not 1900 <= n <= 2100}
+        if len(figures) > MAX_FIGURES["beat"]:
+            rep.error(f"{len(figures)} cifre in una frase, massimo {MAX_FIGURES['beat']}: «{part['voice'][:60]}»")
+        said.update(dict.fromkeys(figures))
+    if len(said) > MAX_FIGURES["video"]:
+        rep.error(f"{len(said)} cifre diverse dette a voce, massimo {MAX_FIGURES['video']}: chi ascolta perde il filo")
+
+
 def _check_ending(script, rep):
     if not script["payoff"].get("voice"):
         rep.error("manca il payoff")
-    question = " ".join([script["cta"]["voice"], *_lines(script["cta"])])
-    if "?" not in question:
+    cta = script["cta"]
+    if "?" not in cta["voice"]:
         rep.error("la CTA non fa una domanda")
+    if not _heard("commenti", cta["voice"]):
+        rep.error("la CTA non dice dove rispondere: «Scrivilo nei commenti.»")
+    if not 8 <= len(cta.get("example", "")) <= EXAMPLE_MAX:
+        rep.error(f"cta.example: serve un commento d'esempio, da 8 a {EXAMPLE_MAX} caratteri: si vede a schermo e fa capire che cosa scrivere")
     if not script.get("loop"):
         rep.warn("nessuna nota di loop: l'ultimo fotogramma deve riportare al primo")
     trigger = script.get("comment_trigger", {})
@@ -202,7 +245,7 @@ def _check_ending(script, rep):
 def structure_problems(script: dict) -> list:
     """Parti di troppo, mancanti o fuori tempo rispetto all'ossatura del format in growth/library/structures.json."""
     shape = c.read_json(c.P.growth / "library" / "structures.json")["formats"][script["format"]]["beats"]
-    parts = [("hook", h) for h in script["hooks"].values()] + [(b["role"], b) for b in script["body"]] + [("payoff", script["payoff"]), ("cta", script["cta"])]
+    parts = [("hook", h) for h in script["hooks"].values()] + [(b["role"], b) for b in c.parts(script)]
     out = [f"{role}: parte che il format non prevede" for role, _ in parts if role not in {b["role"] for b in shape}]
     started = all("remain" in h for h in script["hooks"].values())  # il primo passaggio è già nell'apertura
     for beat in shape:
@@ -313,8 +356,9 @@ def _check_numbers(script, known, rep):
     texts = []
     for hook in script["hooks"].values():
         texts += [hook["voice"], *_lines(hook)]
-    for part in [*script["body"], script["payoff"], script["cta"]]:
-        texts += [part["voice"], part.get("label", ""), *_lines(part)]
+    for part in c.parts(script):
+        texts += [part["voice"], part.get("label", ""), part.get("example", ""), *_look(part), *_lines(part)]
+    texts += [script["topic"], script.get("stake", "")]
     for fact in script["facts"]:
         known.update(c.numbers_in(fact["claim"]))
     trigger = script["comment_trigger"]
@@ -413,8 +457,8 @@ def _check_facts(script, rep):
 
 
 def _check_policy(script, rep):
-    speech = [h["voice"] for h in script["hooks"].values()] + [p["voice"] for p in [*script["body"], script["payoff"], script["cta"]]]
-    speech += [line for p in [*script["body"], script["payoff"], script["cta"], *script["hooks"].values()] for line in _lines(p)]
+    parts = [*script["hooks"].values(), *c.parts(script)]
+    speech = [p["voice"] for p in parts] + [line for p in parts for line in _lines(p)] + [script["topic"], script["cta"].get("example", "")]
     trigger = script["comment_trigger"]
     speech += [trigger["pinned"], trigger.get("pinned_instagram", "")]
     captions = [x.get("caption", "") + " " + x.get("description", "") + " " + x.get("title", "") for x in script["platforms"].values()]
@@ -479,7 +523,7 @@ def _check_platforms(script, rep):
         rep.error("stesso testo su due piattaforme: vanno adattati")
 
 
-REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
+REQUIRED = ("id", "format", "niche", "title", "topic", "clear", "hooks", "body", "payoff", "todo", "cta", "data", "facts", "comment_trigger", "share_trigger", "platforms", "source_line")
 
 
 def check_script(script: dict) -> Report:
@@ -500,6 +544,7 @@ def check_script(script: dict) -> Report:
     _check_pictures(script, rep)
     _check_pacing(script, rep)
     _check_clear(script, rep)
+    _check_explained(script, rep)
     _check_ending(script, rep)
     known = _check_math(script, rep)
     _check_facts(script, rep)

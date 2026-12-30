@@ -229,19 +229,23 @@ def beat_seconds(role: str, voice: str) -> float:
     return round(max(speech + RHYTHM["gap_s"] + RHYTHM["hold_s"].get(role, 0.0), RHYTHM["min_beat_s"].get(role, 1.0)), 2)
 
 
+AFTER_BODY = ("payoff", "todo", "cta")  # la risposta, che cosa fare e come, che cosa scrivere nei commenti
+
+
+def parts(script: dict) -> list:
+    """Tutto quello che si sente dopo l'apertura, in ordine: ogni parte con il suo role."""
+    return [dict(b) for b in script["body"]] + [dict(script[role], role=role) for role in AFTER_BODY if role in script]
+
+
 def timeline(script: dict, hook: str) -> list:
-    """Hook scelto + corpo + payoff + cta, con i secondi previsti di inizio e fine."""
-    parts = [dict(script["hooks"][hook], role="hook")]
-    parts += [dict(b) for b in script["body"]]
-    parts.append(dict(script["payoff"], role="payoff"))
-    parts.append(dict(script["cta"], role="cta"))
-    t = 0.0
-    for i, part in enumerate(parts):
+    """Hook scelto e tutte le altre parti, con i secondi previsti di inizio e fine."""
+    out, t = [dict(script["hooks"][hook], role="hook"), *parts(script)], 0.0
+    for i, part in enumerate(out):
         part["index"] = i
         part["start"] = round(t, 3)
         t += beat_seconds(part["role"], part["voice"])
         part["end"] = round(t, 3)
-    return parts
+    return out
 
 
 def duration(script: dict, hook: str = "A") -> float:

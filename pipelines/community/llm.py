@@ -7,6 +7,7 @@ from __future__ import annotations
 import json
 
 from pipelines import claude
+from pipelines import common as c
 
 SCHEMA = claude.closed(replies=claude.many(claude.closed(n=claude.WHOLE, text=claude.TEXT)))
 RULES = """Rispondi ai commenti sotto un video breve italiano che racconta soldi e statistiche. Parli a nome della pagina.
@@ -29,7 +30,7 @@ def enabled() -> bool:
 def facts_of(script: dict) -> str:
     """Tutto ciò che la risposta può usare: testo del video, conti, fonti."""
     lines = [f"Titolo: {script['title']}"]
-    lines += [f"- {b['voice']}" for b in [*script["body"], script["payoff"], script["cta"]]]
+    lines += [f"- {b['voice']}" for b in c.parts(script)]
     lines += [f"Conto: {k['label']} = {k['equals']}" for k in script["data"].get("checks", [])]
     lines += [f"Fonte: {f['claim']} ({f['source']})" for f in script["facts"]] + [script["source_line"]]
     return "\n".join(lines)

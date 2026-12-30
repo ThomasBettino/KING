@@ -9,7 +9,7 @@ from functools import lru_cache
 import numpy as np
 
 from pipelines.video_factory.presets import AUDIO
-from pipelines.video_factory.scenes import race
+from pipelines.video_factory.scenes import race, steps_at
 from pipelines.video_factory.voice import RATE, VoiceError, write_wav
 
 TARGET_LUFS, TRUE_PEAK, BPM = AUDIO["lufs"], AUDIO["true_peak_db"], AUDIO["bpm"]
@@ -80,6 +80,9 @@ def effect(name: str) -> np.ndarray:
     if name == "pop":
         t = _t(0.10)
         return _unit(np.sin(2 * np.pi * (520 * t + 900 * t**2)) * np.exp(-t * 32), 0.30)
+    if name == "tick":  # si accende un passo
+        t = _t(0.09)
+        return _unit(np.sin(2 * np.pi * 990 * t) * np.exp(-t * 45), 0.12)
     if name == "rewind":
         t = _t(0.42)
         freq = 180 + 1300 * (t / t[-1]) ** 2
@@ -106,8 +109,10 @@ def cues(beats: list, fmt: str, cuts=()) -> list:
             out += [(start - 0.55, "riser"), (start, "hit")]
         elif role == "payoff":
             out += [(start - 0.12, "whoosh"), (start, "boom")]
+        elif role == "todo":
+            out += [(start - 0.30, "whoosh"), *((at - 0.10, "tick") for at in steps_at(b)[1:])]  # nelle pause: qui conta ogni parola
         elif role == "cta":
-            out.append((start, "pop"))
+            out += [(start, "pop"), (start + 0.35, "blip_a")]  # la domanda, poi il commento d'esempio
         elif role in ("side_a", "side_b"):
             out.append((start - 0.02, "blip_a" if role == "side_a" else "blip_b"))
         else:

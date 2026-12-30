@@ -1,7 +1,10 @@
 """Grafica dei tre format, disegnata fotogramma per fotogramma con Pillow.
 
 Tutto ciò che si legge sta in SAFE, il rettangolo che nessuna delle tre app copre con i suoi comandi
-(growth/library/presets.json). Dall'alto: avanzamento, etichetta, STAGE per titoli e grafica, sottotitoli, fonte.
+(growth/library/presets.json). Dall'alto: avanzamento, la domanda del video, STAGE per titoli e grafica, sottotitoli, fonte.
+
+Chi guarda deve sapere in ogni momento di che cosa si parla, che cosa fare e come: la domanda resta in alto dalla seconda
+frase in poi, la parte «todo» è una scheda con i passi numerati, la domanda finale mostra un commento d'esempio.
 """
 from __future__ import annotations
 
@@ -26,7 +29,9 @@ SAFE = LEFT, TOP, RIGHT, BOTTOM = safe_area()
 CX = (LEFT + RIGHT) // 2
 WIDTH = RIGHT - LEFT
 PROGRESS_Y, HEADER_Y = TOP + 10, TOP + 54
-STAGE = (TOP + 88, BOTTOM - 168)
+HEAD = (TOP + 28, TOP + 144)  # la domanda del video, una o due righe
+STAGE = (TOP + 88, BOTTOM - 168)  # apertura e domanda finale: sopra c'è solo un'etichetta
+BODY = (HEAD[1] + 18, STAGE[1])  # tutto il resto, sotto la domanda del video
 CAPTION_Y, SOURCE_Y = BOTTOM - 98, BOTTOM - 18
 
 SURFACE, INK, INK2, OFF = color("surface"), color("ink"), color("muted"), color("off")
@@ -34,6 +39,7 @@ ACCENT = color("accent")  # ciò che resta acceso, parola in corso, avanzamento
 LOSS = color("loss")  # solo per ciò che si perde, sempre con il segno meno
 SIDE = {"a": color("side_a"), "b": color("side_b")}  # coppie verificate per i daltonici
 NOTE = SIDE["a"]  # banconota che resta; quella persa è LOSS
+BLACK, GREY, WAITING = (11, 11, 11), (112, 116, 126), (172, 175, 184)  # sui fondi chiari: testo, didascalie, passi non ancora detti
 GLOWS = (((26, 40, 74), (40, 26, 20)), ((52, 24, 62), (14, 38, 52)), ((12, 50, 56), (48, 26, 40)), ((56, 32, 18), (22, 30, 66)))
 
 FONT_DIR = Path(__file__).resolve().parents[1] / "assets" / "fonts"
@@ -117,12 +123,12 @@ def euro(value: float, unit: str) -> str:
     return f"{c.num_it(value)}%" if unit == "%" else f"{c.num_it(value)} €"
 
 
-def counter(draw, text: str, cx: int, cy: int, size: int, fill) -> None:
-    """Numero grande con celle fisse per le cifre: scorre senza tremare."""
+def counter(draw, text: str, x: float, cy: int, size: int, fill, side: str = "m") -> None:
+    """Numero grande con celle fisse per le cifre: scorre senza tremare. x è il centro, o il bordo destro con side="r"."""
     ft = font("big", size)
     cell = ft.getlength("0")
     widths = [cell if ch.isdigit() else ft.getlength(ch) for ch in text]
-    x = cx - sum(widths) / 2
+    x -= sum(widths) / (1 if side == "r" else 2)
     for ch, w in zip(text, widths):
         draw.text((x + w / 2, cy), ch, font=ft, fill=fill, anchor="mm")
         x += w
@@ -181,6 +187,53 @@ def reply_at(beat: dict) -> float | None:
     return next((b["start"] for a, b in zip(words, words[1:]) if a["text"].endswith("»") and b["text"].startswith("«")), None)
 
 
+def plain(text: str) -> set:
+    """Le parole che contano, ridotte all'inizio: «prezzi» e «prezzo» sono la stessa."""
+    text = text.lower().translate(str.maketrans("àèéìòóù", "aeeioou"))
+    return {w[:5] for w in re.findall(r"[a-z]{4,}|\d[\d.,]*", text)}
+
+
+def steps_at(beat: dict) -> list:
+    """Quando la voce arriva a ogni riga: all'inizio del pezzo di frase che la nomina, fra una pausa e l'altra.
+    Se non la nomina, le righe che restano si dividono il tempo che resta."""
+    words, steps = beat["words"], beat["screen"]
+    pieces, fresh = [], True
+    for word in words:
+        if fresh:
+            pieces.append([word["start"], ""])
+        pieces[-1][1] += " " + word["text"]
+        fresh = bool(re.search(r"[.,:;?!]»?$", word["text"]))
+    out, at = [], 0
+    for n, step in enumerate(steps):
+        shared = [len(plain(step) & plain(text)) for _, text in pieces[at:]]  # il pezzo che ha più parole in comune con il passo
+        if pieces and not n:
+            out.append(pieces[0][0])
+            at = 1 if len(pieces) >= len(steps) else 0
+        elif any(shared):
+            at += shared.index(max(shared)) + 1
+            out.append(max(pieces[at - 1][0], out[-1] + 0.3))
+        else:
+            last = out[-1] if out else beat["start"]
+            out.append(last + (beat["end"] - last) / (len(steps) - n + 1))
+    return out
+
+
+def page(beat: dict, t: float) -> tuple:
+    """Le righe da mostrare adesso e da quando: due alla volta, al passo della voce."""
+    lines = beat.get("screen", [])
+    if len(lines) < 3:
+        return lines, beat["start"]
+    starts = [beat["start"], *steps_at(beat)[2::2]]
+    n = max(i for i, at in enumerate(starts) if at <= max(t, beat["start"]))
+    return lines[2 * n : 2 * n + 2], starts[n]
+
+
+@lru_cache(maxsize=1)
+def avatar() -> Image.Image:
+    """Il volto di chi commenta nell'esempio."""
+    return sprite((240, 240), lambda d, k: Scene._paint_face(d, k, "f", 0, False, "flat"), 2).resize((72, 72), Image.LANCZOS)
+
+
 # --- renderer --------------------------------------------------------------------
 
 class Scene:
@@ -194,6 +247,7 @@ class Scene:
         self.format = script["format"]
         self.chunks = [ch for b in beats for ch in b.get("chunks", [])]
         getattr(self, f"_init_{self.format.lower()}")()
+        self._leftovers = getattr(self, f"_leftovers_{self.format.lower()}")
 
     # -- cornice comune --
 
@@ -215,17 +269,23 @@ class Scene:
     def pen(self, img: Image.Image) -> ImageDraw.ImageDraw:
         return ImageDraw.Draw(img)
 
-    def _header(self, draw, asking: bool = False) -> None:
-        """Il nome della serie. Durante la domanda finale diventa un fumetto: adesso parla chi guarda."""
-        name = "TOCCA A TE" if asking else c.FORMATS[self.format].upper()
-        ft = font("bold", 32)
-        w = ft.getlength(name) + 36
-        if asking:
-            draw.polygon([(LEFT + 26, HEADER_Y + 20), (LEFT + 66, HEADER_Y + 20), (LEFT + 28, HEADER_Y + 40)], fill=ACCENT)
-        draw.rounded_rectangle((LEFT, HEADER_Y - 25, LEFT + w, HEADER_Y + 25), 12, fill=ACCENT)
-        draw.text((LEFT + w / 2, HEADER_Y), name, font=ft, fill=(11, 11, 11), anchor="mm")
-        size, lines = fit(self.script["topic"], "bold", int(WIDTH - w - 24), 40, 24)
-        draw.text((LEFT + w + 24, HEADER_Y), lines[0], font=font("bold", size), fill=INK, anchor="lm")
+    def _header(self, draw, role: str = "hook", since: float = 1.0) -> None:
+        """Sull'apertura il nome della serie: il tema è già scritto in grande. Poi la domanda del video, che resta lì fino alla risposta
+        e al «fai così». Alla fine un fumetto: adesso parla chi guarda."""
+        if role in ("hook", "cta"):
+            name, ft = "TOCCA A TE" if role == "cta" else c.FORMATS[self.format].upper(), font("bold", 32)
+            w = ft.getlength(name) + 36
+            if role == "cta":
+                draw.polygon([(LEFT + 26, HEADER_Y + 20), (LEFT + 66, HEADER_Y + 20), (LEFT + 28, HEADER_Y + 40)], fill=ACCENT)
+            draw.rounded_rectangle((LEFT, HEADER_Y - 25, LEFT + w, HEADER_Y + 25), 12, fill=ACCENT)
+            draw.text((LEFT + w / 2, HEADER_Y), name, font=ft, fill=BLACK, anchor="mm")
+            return
+        y0, y1 = HEAD
+        size, rows = fit(self.script["topic"], "bold", WIDTH - 34, 52, 30, 2, y1 - y0)
+        x = LEFT - int(60 * (1 - ease(since / 0.25)))
+        draw.rounded_rectangle((x, y0 + 4, x + 10, y1 - 4), 5, fill=ACCENT)
+        for i, row in enumerate(rows):
+            draw.text((x + 32, (y0 + y1) / 2 + (i - (len(rows) - 1) / 2) * size * 1.14), row, font=font("bold", size), fill=INK, anchor="lm")
 
     def _progress(self, draw, t: float) -> None:
         x0, x1, y = LEFT, RIGHT, PROGRESS_Y
@@ -294,21 +354,113 @@ class Scene:
         return img.resize((W, H), Image.BILINEAR, box=(x, y, x + w, y + h))
 
     def frame(self, t: float) -> Image.Image:
-        img = self._base(t)
+        img, b, ending = self._base(t), self.beat(t), t >= self.total - LOOP_S
         draw = self.pen(img)
-        getattr(self, f"_draw_{self.format.lower()}")(img, draw, t)
+        if b["role"] == "todo":
+            if self.format == "CR":
+                for side, span in (("a", (0, H // 2)), ("b", (H // 2, H))):
+                    draw.rectangle((0, span[0], W, span[1]), fill=self._field(b, side, None))
+            self._todo(draw, b, t)
+        elif b["role"] == "cta" and not ending and self.format != "CR":  # nei dilemmi le due persone restano ai lati della domanda
+            self._ask(img, draw, b, t, (LEFT, STAGE[0], RIGHT, STAGE[1]))
+        else:
+            getattr(self, f"_draw_{self.format.lower()}")(img, draw, t)
+        self._leftovers(img, t)
         img = self._finish(img, t)
-        b = self.beat(t)
         if b["role"] in ("payoff", "twist"):  # lampo sul momento forte
             flash = 0.30 * (1 - (t - b["start"]) / 0.12)
             if flash > 0:
                 img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), flash)
         draw = self.pen(img)
-        self._header(draw, asking=b["role"] == "cta" and t < self.total - LOOP_S)
+        self._header(draw, "hook" if ending and b["role"] == "cta" else b["role"], t - self.beats[min(1, len(self.beats) - 1)]["start"])
         self._source(draw)
         self._captions(draw, t)
         self._progress(draw, t)
         return img
+
+    # -- le due schede uguali per tutti i format: che cosa fare, che cosa scrivere --
+
+    PAPER_H = 218  # il documento disegnato nella scheda «fai così»
+
+    def _todo(self, draw, b: dict, t: float) -> None:
+        """«Fai così»: due o tre passi numerati, in vista da subito: quello di cui parla la voce si accende.
+        look è il foglio da aprire, con la riga da cercare: si evidenzia al passo look["at"], di solito il secondo."""
+        rise = int(140 * (1 - ease((t - b["start"]) / 0.28)))
+        x0, x1, y0, y1 = LEFT - 20, RIGHT + 20, BODY[0] + 8 + rise, BODY[1] + rise
+        draw.rounded_rectangle((x0, y0, x1, y1), 36, fill=INK)
+        ft = font("big", 62)
+        w = ft.getlength("FAI COSÌ") + 52
+        draw.rounded_rectangle((x0 + 28, y0 + 26, x0 + 28 + w, y0 + 118), 18, fill=ACCENT)
+        draw.text((x0 + 28 + w / 2, y0 + 72), "FAI COSÌ", font=ft, fill=BLACK, anchor="mm")
+        look, times = b.get("look"), steps_at(b)
+        top, bottom = y0 + 136, y1 - 24 - (self.PAPER_H + 12 if look else 0)
+        slot, room = (bottom - top) / len(times), x1 - x0 - 28 - 84 - 32
+        size = min(fit(step, "bold", room, 62, 34, 3, int(slot * 0.92))[0] for step in b["screen"])
+        for i, (step, at) in enumerate(zip(b["screen"], times)):
+            on = t >= at
+            cx, cy, r = x0 + 28 + 36, top + slot * (i + 0.5), 36 * (pop((t - at) / 0.22) if on else 0.92)
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=ACCENT if on else WAITING)
+            draw.text((cx, cy), str(i + 1), font=font("big", max(int(46 * r / 36), 1)), fill=BLACK if on else INK, anchor="mm")
+            rows = balance(step, font("bold", size), room)
+            for j, row in enumerate(rows):
+                draw.text((x0 + 28 + 92, cy + (j - (len(rows) - 1) / 2) * size * 1.12), row, font=font("bold", size), fill=BLACK if on else WAITING, anchor="lm")
+        if look:
+            self._paper(draw, look, (x0 + 28, y1 - 24 - self.PAPER_H, x1 - 28, y1 - 24), t - times[min(look.get("at", 2), len(times)) - 1])
+
+    def _paper(self, draw, look: dict, box: tuple, since: float) -> None:
+        """Un foglio come quello vero, con la riga da cercare passata con l'evidenziatore."""
+        x0, y0, x1, y1 = box
+        draw.rounded_rectangle((x0, y0, x1, y1), 16, fill=(255, 255, 255), outline=(196, 199, 206), width=3)
+        draw.text((x0 + 26, y0 + 34), look["title"], font=font("bold", fit(look["title"], "bold", x1 - x0 - 52, 30, 20)[0]), fill=GREY, anchor="lm")
+        for y, share in ((y0 + 70, 0.72), (y1 - 26, 0.55)):
+            draw.rounded_rectangle((x0 + 26, y - 6, x0 + 26 + (x1 - x0 - 52) * share, y + 6), 6, fill=(222, 224, 229))
+        mid, half = (y0 + 88 + y1 - 44) / 2, (y1 - 44 - y0 - 88) / 2
+        mark = ease((since - 0.1) / 0.4)
+        if mark > 0:
+            draw.rounded_rectangle((x0 + 14, mid - half, x0 + 14 + (x1 - x0 - 28) * mark, mid + half), 12, fill=mix(ACCENT, INK, 0.45))
+        value = font("big", 56)
+        w = value.getlength(look["value"])
+        draw.text((x1 - 34, mid), look["value"], font=value, fill=BLACK if mark > 0.9 else WAITING, anchor="rm")
+        size, rows = fit(look["row"], "bold", int(x1 - x0 - w - 100), 46, 28, 2, int(half * 2))
+        for j, row in enumerate(rows):
+            draw.text((x0 + 34, mid + (j - (len(rows) - 1) / 2) * size * 1.1), row, font=font("bold", size), fill=BLACK if mark > 0 else GREY, anchor="lm")
+
+    def _ask(self, img, draw, b: dict, t: float, box: tuple) -> None:
+        """La domanda finale: che cosa scrivere, con un commento d'esempio che si scrive da solo e la freccia verso i comandi dell'app.
+        Se si chiede che cosa manca dal conto, il conto resta in vista."""
+        x0, y0, x1, y1 = box
+        bill = self.steps if self.format == "QR" and self.script["comment_trigger"]["pattern"] == "COSA_MANCA" else []
+        step, note = min(72, 320 // max(len(bill), 1)), max(min(280, int((y1 - y0) * 0.42)), 216)
+        middle = y1 - note - 20 - step * len(bill)
+        self._title(draw, b["screen"], t, b["start"], (x0, y0, x1, middle - 8), 150)
+        for i, s in enumerate(bill):
+            self._row(draw, s["label"], s["amount"], middle + step // 2 + i * step, step - 10, min(42, step // 2 + 6), ease((t - b["start"] - i * 0.05) / 0.2))
+        self._comment(img, draw, b.get("example", ""), t - b["start"] - 0.35, (x0, y1 - note, x1, y1))
+
+    def _comment(self, img, draw, text: str, since: float, box: tuple) -> None:
+        k = pop(since / 0.25)
+        if not text or k <= 0:
+            return
+        x0, y0, x1, y1 = box
+        grow = int((1 - k) * 30)
+        draw.rounded_rectangle((x0 + grow, y0 + grow, x1 - grow, y1 - grow), 34, fill=INK)
+        if k < 0.9:
+            return
+        face, pad = avatar(), 24 if y1 - y0 > 240 else 12
+        img.paste(face, (x0 + 26, y0 + pad), face)
+        draw.text((x0 + 26 + 84, y0 + pad + 38), "UN COMMENTO D'ESEMPIO", font=font("bold", 30), fill=GREY, anchor="lm")
+        size, rows = fit(text, "bold", x1 - x0 - 170, 58, 36, 2, y1 - y0 - pad - 90)
+        left, count = max(int((since - 0.2) * 36), 0), len(rows)
+        middle = (y0 + pad + 78 + y1 - 14) / 2
+        for i, row in enumerate(rows):
+            shown, left = row[:left], max(left - len(row), 0)
+            if shown:
+                draw.text((x0 + 34, middle + (i - (count - 1) / 2) * size * 1.16), shown, font=font("bold", size), fill=BLACK, anchor="lm")
+        push = 8 * math.sin(since * 6)  # la freccia indica dove stanno i comandi in tutte e tre le app
+        cx, cy = x1 - 66 + push, middle
+        draw.ellipse((cx - 44, cy - 44, cx + 44, cy + 44), fill=ACCENT)
+        draw.line((cx - 20, cy, cx + 14, cy), fill=BLACK, width=11)
+        draw.polygon([(cx + 6, cy - 22), (cx + 28, cy), (cx + 6, cy + 22)], fill=BLACK)
 
     # -- QUANTO RESTA: una griglia di banconote che cadono, il contatore che scende --
 
@@ -435,32 +587,35 @@ class Scene:
     def _draw_qr(self, img, draw, t):
         data, b = self.script["data"], self.beat(t)
         lines = b.get("screen", [])
-        if b["role"] == "cta" and t < self.total - LOOP_S:
-            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.grid_top - 24), 150)
-            self._receipt(draw, t)
-            self._falling(img, t)
-            return
         self._grid(img, t, b)
-        if self.race and b["index"] == 0:
-            counter(draw, euro(round(self._value(t)), data["unit"]), CX, STAGE[0] + 84, 178, INK)
-            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0] + 182, RIGHT, self.grid_top - 12), 96, instant=True)
-        elif b["role"] in ("hook", "payoff", "cta"):
-            self._title(draw, lines, t, b["start"] if b["role"] != "cta" else 0, (LEFT, STAGE[0], RIGHT, self.grid_top - 14), 230, instant=b["role"] == "hook")
+        if b["role"] in ("hook", "cta"):  # negli ultimi istanti si rivede il primo fotogramma: il video ricomincia senza stacco
+            lines, start = (lines, b["start"]) if b["role"] == "hook" else (self.beats[0]["screen"], t)
+            if self.race:
+                counter(draw, euro(round(self._value(t) if b["role"] == "hook" else data["start"]), data["unit"]), CX, STAGE[0] + 84, 178, INK)
+                self._title(draw, lines, t, start, (LEFT, STAGE[0] + 182, RIGHT, self.grid_top - 12), 96, instant=True)
+            else:
+                self._title(draw, lines, t, start, (LEFT, STAGE[0], RIGHT, self.grid_top - 14), 230, instant=True)
+        elif b["role"] == "payoff":
+            self._title(draw, lines, t, b["start"], (LEFT, BODY[0], RIGHT, self.grid_top - 14), 200)
         else:
             shake = 8 * math.sin(t * 70) * (1 - clamp((t - b["start"] - 0.12) / 0.5)) if b["role"] == "drop" else 0
-            size, _ = fit(euro(data["start"], data["unit"]), "big", WIDTH - 40, 216, 120)
-            counter(draw, euro(round(self._value(t)), data["unit"]), int(CX + shake), STAGE[0] + 112, size, INK)
-            line_y = self.grid_top - 64
+            middle, line_y = BODY[0] + 74, self.grid_top - 62
+            size, _ = fit(euro(data["start"], data["unit"]), "big", int(WIDTH * 0.62), 158, 90)
+            counter(draw, euro(round(self._value(t)), data["unit"]), RIGHT + shake, middle, size, INK, "r")
+            room = int(WIDTH - font("big", size).getlength(euro(data["start"], data["unit"])) - 40)
+            fs, rows = fit(data["label"], "bold", room, 56, 30, 2, 130)  # che cosa conta il numero qui accanto
+            for i, row in enumerate(rows):
+                draw.text((LEFT, middle + (i - (len(rows) - 1) / 2) * fs * 1.14), row, font=font("bold", fs), fill=INK, anchor="lm")
             if b["role"] == "drop":
                 self._row(draw, b.get("label", ""), b["amount"], line_y, 92, 50, ease((t - b["start"]) / 0.18))
             else:
-                size, rows = stack(lines, "bold", WIDTH, 60, 36, 104)
+                shown, since = page(b, t)
+                size, rows = stack(shown, "bold", WIDTH, 60, 36, 104)
                 for i, row in enumerate(rows):
                     y = line_y + (i - (len(rows) - 1) / 2) * size * 1.16
-                    draw.text((CX, y), row, font=font("bold", int(size * (1.2 - 0.2 * ease((t - b["start"]) / 0.14)))), fill=ACCENT if b["role"] == "note" else INK, anchor="mm")
+                    draw.text((CX, y), row, font=font("bold", int(size * (1.2 - 0.2 * ease((t - since) / 0.14)))), fill=ACCENT if b["role"] == "note" or since > b["start"] else INK, anchor="mm")
             if b["role"] == "drop" and lines:  # dato in più sotto la griglia
                 draw.text((CX, self.grid_end + self.NOTE_LINE // 2 + 4), lines[0], font=font("bold", 40), fill=INK, anchor="mm")
-        self._falling(img, t)
 
     def _row(self, draw, label, amount, cy, height, size, k=1.0):
         """Una voce dello scontrino: nome a sinistra, importo tolto a destra."""
@@ -474,17 +629,15 @@ class Scene:
         fs, rows = fit(label, "bold", int(WIDTH - w - 60), size, 26)
         draw.text((x + 26, cy), rows[0], font=font("bold", fs), fill=INK, anchor="lm")
 
-    def _receipt(self, draw, t: float) -> None:
-        """Domanda finale: tutto lo scontrino in vista, così si commenta la voce giusta."""
-        step = min(108, (self.GRID_H + 10) // len(self.steps))
-        for i, s in enumerate(self.steps):
-            self._row(draw, s["label"], s["amount"], self.grid_top + step // 2 + i * step, step - 14, min(46, step // 2), ease((t - self.beats[-1]["start"] - i * 0.05) / 0.2))
+    def _leftovers_qr(self, img, t: float) -> None:
+        """Ciò che è caduto resta in fondo allo schermo anche quando ci sono le schede."""
+        self._falling(img, t)
 
     # -- SU 1.000: mille puntini che si spengono --
 
     COLS, ROWS, PITCH = 40, 25, 20
     SMALL, DOT, BIG = 6.4, 7.5, 8.8  # raggi: spento, acceso, in evidenza
-    DOTS_TOP = STAGE[1] - ROWS * PITCH
+    DOTS_TOP = BODY[1] - ROWS * PITCH
     DOTS_ROW, FALL_S = 60, 0.7  # puntini per strato in fondo allo schermo, secondi di caduta
 
     def _init_sm(self):
@@ -531,6 +684,9 @@ class Scene:
         begin, span = self._change(b)
         return b["from"] + (b["to"] - b["from"]) * ease((t - begin) / span)
 
+    def _leftovers_sm(self, img, t: float) -> None:
+        self._pile(img, t, CX - self.COLS * self.PITCH / 2, self._lit(t))
+
     def _pile(self, img, t: float, x0: float, lit: float) -> None:
         gone = self.script["data"]["start"] - lit  # nel riavvolgimento finale lo strato si svuota
         for n, (at, dot) in enumerate(self.fall):
@@ -550,7 +706,7 @@ class Scene:
     def _draw_sm(self, img, draw, t):
         b, lit = self.beat(t), self._lit(t)
         before = self._lit(max(t - 0.14, 0))
-        final = b["role"] in ("payoff", "cta")
+        final = b["role"] == "payoff"
         x0 = CX - self.COLS * self.PITCH / 2
         for dot in range(1000):
             row, col = divmod(dot, self.COLS)
@@ -567,37 +723,51 @@ class Scene:
                 state, r = "off", self.SMALL
             sprite, mask = self.sprites[state, r]
             img.paste(sprite, (int(x0 + (col + 0.5) * self.PITCH - 11), int(self.DOTS_TOP + (row + 0.5) * self.PITCH - 11)), mask)
-        self._pile(img, t, x0, lit)
 
         lines = b.get("screen", [])
-        if b["role"] == "hook" or final:
+        if b["role"] in ("hook", "cta"):  # negli ultimi istanti si rivede il primo fotogramma
             struck = ease((t - STRIKE_AT) / 0.3) if b.get("pattern") == "SMENTITA" else 0.0
-            self._title(draw, lines, t, b["start"], (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=b["role"] == "hook", struck=struck)
+            lines, start = (lines, b["start"]) if b["role"] == "hook" else (self.beats[0]["screen"], t)
+            self._title(draw, lines, t, start, (LEFT, STAGE[0], RIGHT, self.DOTS_TOP - 14), 190, instant=True, struck=struck)
             return
-        counter(draw, c.num_it(round(lit)), CX, STAGE[0] + 102, 196, INK)
-        rows, color = ([b["label"]], INK) if b.get("label") else (lines, ACCENT)
-        fs, rows = stack(rows, "bold", WIDTH, 56, 34, 100)
-        y = self.DOTS_TOP - (74 if len(rows) == 1 else 62) - (len(rows) - 1) * fs * 0.6
+        if final:
+            self._title(draw, lines, t, b["start"], (LEFT, BODY[0], RIGHT, self.DOTS_TOP - 14), 170)
+            return
+        counter(draw, c.num_it(round(lit)), CX, BODY[0] + 66, 150, INK)
+        shown, since = ([b["label"]], b["start"]) if b.get("label") else page(b, t)
+        color = INK if b.get("label") else ACCENT
+        fs, rows = stack(shown, "bold", WIDTH, 52, 32, 96)
+        y = self.DOTS_TOP - (58 if len(rows) == 1 else 52) - (len(rows) - 1) * fs * 0.6
         for row in rows:
-            draw.text((CX, y), row, font=font("bold", int(fs * (1.2 - 0.2 * ease((t - b["start"]) / 0.14)))), fill=color, anchor="mm")
+            draw.text((CX, y), row, font=font("bold", int(fs * (1.2 - 0.2 * ease((t - since) / 0.14)))), fill=color, anchor="mm")
             y += fs * 1.2
 
     # -- CHI HA RAGIONE?: due persone, una fascia che si allarga nei momenti forti --
 
-    TALK = {"a": (STAGE[0], STAGE[0] + 276), "band": (STAGE[0] + 298, STAGE[1] - 298), "b": (STAGE[1] - 276, STAGE[1])}
-    WIDE = {"a": (STAGE[0], STAGE[0] + 132), "band": (STAGE[0] + 154, STAGE[1] - 154), "b": (STAGE[1] - 132, STAGE[1])}
-
     def _init_cr(self):
         self.faces = {}
 
-    def _wide(self, b: dict) -> bool:
-        return b["role"] in ("numbers", "twist", "payoff")
+    def _leftovers_cr(self, img, t: float) -> None:
+        """Qui non cade niente."""
+
+    @staticmethod
+    def _wide(b: dict) -> bool:
+        return b["role"] in ("numbers", "twist", "payoff", "todo", "cta")
+
+    def _places(self, b: dict) -> dict:
+        """Le due persone e la fascia in mezzo, che si allarga quando contano le cifre o la domanda."""
+        (top, bottom), gap = {"hook": STAGE, "cta": (STAGE[0] + 14, STAGE[1])}.get(b["role"], BODY), 22
+        tall = (132 if b["role"] == "cta" else 122) if self._wide(b) else (276 if b["role"] == "hook" else 252)
+        return {"a": (top, top + tall), "band": (top + tall + gap, bottom - tall - gap), "b": (bottom - tall, bottom)}
 
     def _draw_cr(self, img, draw, t):
-        b = self.beat(t)
+        b, k = self.beat(t), 1.0
         prev = self.beats[max(b["index"] - 1, 0)]
-        k = ease((t - b["start"]) / 0.24) if b["index"] else 1
-        old, new = self.WIDE if self._wide(prev) else self.TALK, self.WIDE if self._wide(b) else self.TALK
+        if b["index"]:
+            k = ease((t - b["start"]) / 0.24)
+        if b["role"] == "cta" and t >= self.total - LOOP_S:  # negli ultimi istanti si rivede il primo fotogramma
+            prev, b, k = b, self.beats[0], ease((t - self.total + LOOP_S) / 0.24)
+        old, new = self._places(prev), self._places(b)
         box = {name: tuple(int(p + (q - p) * k) for p, q in zip(old[name], new[name])) for name in new}
         speaking, answer = {"side_a": "a", "side_b": "b"}.get(b["role"]), reply_at(b)
         voice = speaking or (answer and ("a" if t < answer else "b"))
@@ -611,12 +781,15 @@ class Scene:
         fill, ink = {"twist": (ACCENT, (11, 11, 11)), "payoff": (INK, (11, 11, 11))}.get(b["role"], (SURFACE, INK))
         draw.rounded_rectangle((LEFT - 20, y0, RIGHT + 20, y1), 24, fill=fill)
         if speaking:
-            self._title(draw, [self.script["topic"]], t, b["start"] - 1, (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=True)
+            self._title(draw, [self.script["stake"]], t, b["start"] - 1, (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=True)
+        elif b["role"] == "cta":
+            self._ask(img, draw, b, t, (LEFT + 8, y0 + 18, RIGHT - 8, y1 - 26))
         elif self._wide(b):
             self._band_lines(draw, b["screen"], t, b["start"], (y0 + 30, y1 - 30), ink)
         else:
             wait = {"wait": answer - b["start"] - 0.10} if answer else {}
-            self._title(draw, b["screen"], t, b["start"], (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=b["role"] == "hook", **wait)
+            start = t if b is not self.beat(t) else b["start"]  # rivedendo l'apertura si parte dalla sola prima riga
+            self._title(draw, b["screen"], t, start, (LEFT, y0 + 10, RIGHT, y1 - 10), 128, instant=b["role"] == "hook", **wait)
 
     def _filmed(self, b: dict) -> bool:
         return self.broll is not None and b["role"] in BROLL_ROLES
@@ -727,5 +900,6 @@ def cover(script: dict, hook: str) -> Image.Image:
     img = scene._base(1.0)
     draw = ImageDraw.Draw(img)
     getattr(scene, f"_draw_{scene.format.lower()}")(img, draw, 1.5)
+    scene._leftovers(img, 1.5)
     scene._header(draw)
     return img

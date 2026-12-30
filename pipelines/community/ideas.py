@@ -38,7 +38,7 @@ def heat(voice: dict) -> int:
 
 def said_in(script: dict) -> set:
     """Le parole che il video dice già: due commenti che le ripetono non sono un tema nuovo."""
-    parts = [*script["hooks"].values(), *script["body"], script["payoff"], script["cta"]]
+    parts = [*script["hooks"].values(), *c.parts(script)]
     return stems(" ".join([script["title"], script["topic"], *(p["voice"] for p in parts)]))
 
 

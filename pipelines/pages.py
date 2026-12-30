@@ -14,7 +14,7 @@ from growth.market_intel import score_niches
 from pipelines import common as c
 
 ROLES = {
-    "setup": "premessa", "drop": "calo", "stage": "passaggio", "note": "nota", "conflict": "la lite", "side_a": "parla uno", "side_b": "parla l'altro", "numbers": "il conto", "twist": "colpo di scena", "payoff": "finale", "cta": "domanda",
+    "setup": "premessa", "drop": "calo", "stage": "passaggio", "note": "nota", "conflict": "la lite", "side_a": "parla uno", "side_b": "parla l'altro", "numbers": "il conto", "twist": "colpo di scena", "payoff": "finale", "todo": "fai così", "cta": "domanda",
 }  # fmt: skip
 
 

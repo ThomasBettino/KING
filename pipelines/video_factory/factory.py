@@ -32,7 +32,7 @@ MIN_BEAT = RHYTHM["min_beat_s"]
 COVER_AT = RHYTHM["cover_at_s"]  # tutte le righe dell'hook sono entrate
 VOICE_ROLE = {"side_a": "a", "side_b": "b"}
 QUOTE = re.compile(r"«[^»]+»")
-FORMAT_VERSION = 7  # cambia quando cambia la grafica: i video vecchi risultano da rifare
+FORMAT_VERSION = 8  # cambia quando cambia la grafica: i video vecchi risultano da rifare
 
 
 def missing_tool() -> str | None:
@@ -52,7 +52,8 @@ def folder(content_id: str, hook: str) -> Path:
 
 def script_hash(script: dict) -> str:
     """Impronta di ciò che finisce nel video: se cambia, il video va rifatto."""
-    seen = {k: script.get(k) for k in ("format", "topic", "hooks", "body", "payoff", "cta", "cast", "data", "source_line")}
+    seen = {k: script.get(k) for k in ("format", "topic", "stake", "hooks", "body", "payoff", "todo", "cta", "cast", "data", "source_line")}
+    seen["trigger"] = script["comment_trigger"]["pattern"]  # decide se la domanda finale mostra lo scontrino
     return hashlib.sha256(json.dumps([FORMAT_VERSION, DIGEST, seen], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
