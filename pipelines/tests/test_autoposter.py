@@ -3,11 +3,13 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import os
 import threading
 import urllib.request
 from unittest import mock
 
+from agents import distributor
 from pipelines import common as c
 from pipelines import build_calendar, launch, validate
 from pipelines.autoposter import credentials, oauth, post_queue, scheduler
@@ -154,12 +156,6 @@ class Failures(LiveSandbox):
         self.assertIn("slot perso", item["last_error"] or item["history"][-1]["note"])
         self.assertFalse(self.api.seen)
         self.assertEqual(len(self.turn("2027-01-02T15:06:00")["history"]), len(item["history"]), "si dice una volta sola, non a ogni giro")
-
-    def command(self, *args) -> tuple:
-        out = io.StringIO()
-        with contextlib.redirect_stdout(out):
-            code = scheduler.main(list(args))
-        return code, out.getvalue()
 
     def test_riprova_esce_anche_giorni_dopo(self):
         """Con il giro completo: l'allineamento al calendario non deve ridargli il vecchio orario, né toglierlo dalla coda."""
@@ -346,6 +342,38 @@ class Queue(Sandbox):
         for part in (scripts["SM-001"]["platforms"]["youtube"]["title"], scripts["QR-001"]["platforms"]["tiktok"]["caption"], "Adesivo sondaggio", "Primo commento, da fissare"):
             self.assertIn(part, text)
         self.assertIn("draft", scheduler.show_state(queue))
+
+    def test_elenco_per_buffer_e_post_programmati_altrove(self):
+        """Chi pubblica con Buffer: testi pronti da caricare, piano fermo al suo giorno, nessun doppione da qui."""
+        for hook in c.HOOKS:
+            self.ready_video("SM-001", hook)
+        rows = {r["platform"]: r for r in json.loads(scheduler.day_sheet("2027-01-01", True)) if "SM-001" in r["id"]}
+        copy = c.load_scripts()["SM-001"]["platforms"]
+        self.assertEqual({p: (r["status"], r["reasons"], r["cover_ms"], r["ai_generated"]) for p, r in rows.items()}, dict.fromkeys(c.PLATFORMS, ("ready", [], 1400, True)))
+        self.assertEqual((rows["youtube"]["title"], rows["youtube"]["text"]), (copy["youtube"]["title"], copy["youtube"]["description"]))
+        self.assertEqual((rows["tiktok"]["publish_at"], rows["tiktok"]["video"]), ("2027-01-01T12:45:00+01:00", "growth/media_ready/SM-001_A/video.mp4"))
+        self.assertTrue(rows["instagram"]["text"].endswith(copy["instagram"]["hashtags"][-1]) and rows["instagram"]["first_comment"])
+        self.assertFalse([r for r in json.loads(scheduler.day_sheet("2027-01-01", True)) if "storia" in r["id"]])
+
+        ids = [r["id"] for r in rows.values()]
+        code, text = self.command("programmato", *ids)
+        self.assertEqual((code, text.count("programmato su Buffer, esce il 1° gennaio")), (0, 3))
+        code, text = self.command("programmato", "2027-01-02_tiktok_CR-001_A")
+        self.assertEqual((code, "prima di caricarlo altrove, video da produrre" in text), (1, True), "senza video non si segna niente")
+        self.at("2027-01-01T21:00:00")
+        self.assertFalse(launch.overdue(), "il piano è cominciato: non si sposta più")
+        queue, connector = post_queue.load(), mock.Mock()
+        for ident in ids:
+            scheduler.work(queue["items"][ident], dict.fromkeys(c.PLATFORMS, connector), c.load_scripts(), queue, quiet)
+        self.assertFalse(connector.method_calls, "li pubblica Buffer, non questo giro")
+        todo = " ".join(distributor.steps(post_queue.load()))
+        self.assertIn("3 post già usciti da Buffer", todo)
+        self.assertNotIn("nelle bozze dell'app", todo)
+        self.assertNotIn("mancano", todo, "con Buffer non servono chiavi")
+        self.assertEqual(distributor.lateness(post_queue.load()), [])
+        self.command("pubblicato", ids[0], "https://www.tiktok.com/@x/video/7001")
+        self.assertEqual(self.queued(ids[0])["status"], "published")
+        self.assertEqual(self.command("programmato", ids[0])[0], 1, "quello che è uscito non si riprogramma")
 
     def test_foglio_e_approvazione_senza_nessun_giro_prima(self):
         self.assertFalse(c.P.queue.exists())

@@ -56,7 +56,7 @@
       "what": "I commenti sono l'esperimento.",
       "question": "Quando compi gli anni? Vediamo dopo quanti commenti ne escono due uguali.",
       "why_it_works": "Ogni commento cambia il risultato: si torna a controllare. La domanda dice che cosa scrivere, il conteggio lo facciamo noi.",
-      "risk": "Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione.",
+      "risk": "Promette un conteggio: si usa solo se i commenti si leggono con le API. Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione.",
       "test": "Il risultato si vede entro 50 commenti."
     },
     {

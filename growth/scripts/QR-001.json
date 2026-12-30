@@ -142,7 +142,7 @@
   "comment_trigger": {
     "pattern": "STIMA_PERSONALE",
     "question": "Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione?",
-    "pinned": "E c'è qualcosa che costa ancora come sei anni fa? Noi non l'abbiamo trovato."
+    "pinned": "E c'è qualcosa che costa ancora come sei anni fa? Se esiste, scrivetelo qui."
   },
   "share_trigger": {
     "send_to": "chi dice «io non rischio, li tengo sul conto»",

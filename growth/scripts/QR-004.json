@@ -139,7 +139,7 @@
   "comment_trigger": {
     "pattern": "SCHIERAMENTO",
     "question": "Con 1.500 euro al mese a Milano ci resteresti, o te ne andresti?",
-    "pinned": "Nella tua città quanto costa una stanza? La prossima puntata la facciamo lì."
+    "pinned": "Nella tua città quanto costa una stanza? La città della prossima puntata la scegliamo fra le vostre."
   },
   "share_trigger": {
     "send_to": "chi si è trasferito o sta per farlo",

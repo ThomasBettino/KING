@@ -2,8 +2,10 @@
 from __future__ import annotations
 
 import atexit
+import contextlib
 import functools
 import http.server
+import io
 import json
 import os
 import re
@@ -19,7 +21,7 @@ from urllib.parse import parse_qsl, urlsplit
 from growth.analytics import import_metrics
 from pipelines import common as c
 from pipelines import kill_switch, launch, mock_metrics, validate
-from pipelines.autoposter import credentials, post_queue, stories
+from pipelines.autoposter import credentials, post_queue, scheduler, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
 
@@ -106,6 +108,13 @@ class Sandbox(unittest.TestCase):
 
     def queued(self, ident: str) -> dict:
         return post_queue.load()["items"][ident]
+
+    def command(self, *args) -> tuple:
+        """Un comando di «python3 -m pipelines.autoposter»: codice d'uscita e testo stampato."""
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = scheduler.main(list(args))
+        return code, out.getvalue()
 
 
 class FedSandbox(Sandbox):

@@ -61,10 +61,11 @@ Due strade, e si può cominciare dalla prima e passare alla seconda.
 
 1. **Si aprono i tre profili e si collegano a Buffer.** Lo fa una persona, una volta sola: servono il suo telefono, la sua data di nascita e una password. Instagram deve essere un profilo professionale; YouTube si collega come proprietario, e un canale nuovo può metterci un giorno o due.
 2. **Si accende il connettore Buffer in Claude**, da [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Da quel momento Claude Code vede i profili, carica i video e programma gli orari.
-3. **Si prende la giornata pronta:** `python3 -m pipelines.autoposter foglio 2027-01-01` dà file, titolo, didascalia e primo commento di ogni post. Prima si guarda che `python3 -m pipelines.autoposter fatti` non abbia più niente in sospeso su quei video. Ognuno si dichiara fatto con l'IA, perché la voce è sintetica. Per caricare i file, fra i siti ammessi dell'ambiente serve `uploads.buffer.com`.
-4. **Uscito il post, si segna:** `python3 -m pipelines.autoposter pubblicato ID LINK`. Così il calendario non si sposta e il Critico sa che cosa giudicare.
+3. **Si prende la giornata pronta:** `python3 -m pipelines.autoposter foglio 2027-01-01 --json` dà file, ora, titolo, didascalia, primo commento e copertina di ogni video, da passare a Buffer così come sono; senza `--json` lo stesso foglio si legge e si copia a mano. Prima si guarda che `python3 -m pipelines.autoposter fatti` non abbia più niente in sospeso su quei video. Ognuno si dichiara fatto con l'IA, perché la voce è sintetica. Per caricare i file, fra i siti ammessi dell'ambiente serve `uploads.buffer.com`.
+4. **Caricati i post, si segnano:** `python3 -m pipelines.autoposter programmato ID ID …`. Il piano resta fermo al suo giorno, e da qui non parte un doppione.
+5. **Usciti, si segna il link:** `python3 -m pipelines.autoposter pubblicato ID LINK`. È da lì che il Critico conta le ore e giudica.
 
-Restano a mano le risposte ai commenti e gli adesivi delle storie: Buffer non li fa.
+Restano a mano le risposte ai commenti e gli adesivi delle storie: Buffer non li fa. Le storie si possono saltare finché il profilo è nuovo: non le vede quasi nessuno, e nel piano gratuito toglierebbero posto ai video.
 
 ### Con le proprie chiavi: anche commenti e metriche si leggono da soli
 

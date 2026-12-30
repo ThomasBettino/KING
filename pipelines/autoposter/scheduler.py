@@ -3,7 +3,7 @@
     python3 -m pipelines.autoposter tick                      un giro: post in orario e commenti (da cron ogni 5 minuti)
     python3 -m pipelines.autoposter loop                      resta acceso e gira da solo
     python3 -m pipelines.autoposter tick --giorno domani      prova generale di una giornata, non invia niente
-    python3 -m pipelines.autoposter stato | doctor | foglio | fatti | approva | pubblicato | riprova | accesso
+    python3 -m pipelines.autoposter stato | doctor | foglio | fatti | approva | programmato | pubblicato | riprova | accesso
 """
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from pipelines.autoposter import credentials, oauth, post_queue, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError, mask
 from pipelines.autoposter.connectors.instagram import caption
+from pipelines.autoposter.connectors.youtube import CATEGORY
 from pipelines.autoposter.post_queue import GRACE_HOURS
 from pipelines.community import worker
 from pipelines.video_factory import factory, qa
@@ -150,14 +151,18 @@ def recover(item: dict, connector, queue: dict) -> bool:
     return False
 
 
+def pinned(item: dict, script: dict) -> str:
+    """Il primo commento, da fissare in alto."""
+    trigger = script["comment_trigger"]
+    return trigger.get("pinned_instagram", trigger["pinned"]) if item["platform"] == "instagram" else trigger["pinned"]
+
+
 def after(item: dict, connector, script: dict, queue: dict) -> None:
     """Dopo l'uscita: primo commento dal copione e copertina. Se non riesce, il post resta valido."""
     for job in list(item.get("todo", [])):
         try:
             if job == "primo_commento":
-                trigger = script["comment_trigger"]
-                text = trigger.get("pinned_instagram", trigger["pinned"]) if item["platform"] == "instagram" else trigger["pinned"]
-                connector.first_comment(item, text)
+                connector.first_comment(item, pinned(item, script))
             elif not connector.set_cover(item, str(factory.folder(item["content_id"], item["hook"]) / "cover.jpg")):
                 raise ApiError("video ancora in elaborazione", retry=True)
             item["todo"].remove(job)
@@ -185,6 +190,8 @@ def work(item: dict, connectors: dict, scripts: dict, queue: dict, say) -> None:
             after(item, connector, scripts[item["content_id"]], queue)
         return
     if item["status"] == "scheduled":
+        if item.get("via"):
+            return  # lo pubblica un altro strumento: il link lo segna «pubblicato»
         if item["platform"] == "tiktok" and now - when > timedelta(hours=48):
             return  # bozza mai pubblicata: resta segnalata in «stato»
         if item["platform"] == "tiktok" or now >= when:
@@ -298,13 +305,12 @@ def sheet(day: str, queue: dict, scripts: dict) -> str:
             if story["type"] == "poll":
                 out.append(f"Adesivo sondaggio, se la pubblichi a mano: «{story['question']}» {story['a']} / {story['b']}")
         else:
-            copy = script["platforms"][item["platform"]]
+            copy = (files(item)[1] or script)["platforms"][item["platform"]]  # nei metadati c'è anche la fonte della clip
             if item["platform"] == "youtube":
                 out.append(f"Titolo:\n{copy['title']}\n\nDescrizione:\n{copy['description']}")
             else:
                 out.append(f"Didascalia:\n{caption(copy)}")
-            trigger = script["comment_trigger"]
-            out.append(f"Primo commento, da fissare:\n{trigger.get('pinned_instagram', trigger['pinned']) if item['platform'] == 'instagram' else trigger['pinned']}")
+            out.append(f"Primo commento, da fissare:\n{pinned(item, script)}")
             out.append(f"Dopo la pubblicazione: python3 -m pipelines.autoposter pubblicato {item['id']} LINK")
         out.append("")
     if unwritten:
@@ -314,7 +320,21 @@ def sheet(day: str, queue: dict, scripts: dict) -> str:
     return "\n".join(out)
 
 
-def day_sheet(day: str) -> str:
+def posts(day: str, queue: dict, scripts: dict) -> list:
+    """I video di un giorno con tutto quello che serve a programmarli altrove, per esempio su Buffer. Le storie no: gli adesivi si mettono a mano."""
+    out = []
+    for item in queue["items"].values():
+        script = scripts.get(item["content_id"])
+        if item["publish_at"][:10] != day or item["kind"] == "story" or not script:
+            continue
+        video, meta = files(item)
+        copy = (meta or script)["platforms"][item["platform"]]
+        text = {"title": copy["title"], "text": copy["description"], "tags": copy.get("tags", []), "category": CATEGORY.get(script["niche"], "22")} if item["platform"] == "youtube" else {"text": caption(copy)}
+        out.append({**{k: item[k] for k in ("id", "platform", "publish_at", "status", "reasons")}, "video": c.rel(video), **text, "first_comment": pinned(item, script), **{k: (meta or {}).get(k) for k in ("cover_ms", "ai_generated")}})
+    return out
+
+
+def day_sheet(day: str, as_json: bool = False) -> str:
     """Il foglio di un giorno qualsiasi, anche se nessun giro lo ha ancora messo in coda."""
     queue, scripts = post_queue.load(), c.load_scripts()
     with contextlib.suppress(post_queue.Locked), post_queue.Lock():  # mentre un altro giro lavora si legge la coda com'è
@@ -322,6 +342,8 @@ def day_sheet(day: str) -> str:
         post_queue.sync(queue, day)
         post_queue.refresh(queue, scripts)
         post_queue.save(queue)
+    if as_json:
+        return json.dumps(posts(day, queue, scripts), ensure_ascii=False, indent=1)
     return "\n\n".join(filter(None, [launch.notice(), sheet(day, queue, scripts)]))
 
 
@@ -369,6 +391,20 @@ def edit(ident: str, change) -> int:
         print(change(queue["items"][ident]))
         post_queue.save(queue)
     return 0
+
+
+def mark_scheduled(item: dict, where: str) -> str:
+    """Caricato altrove con il suo orario: il piano è cominciato, e da qui non parte un doppione."""
+    if item["status"] == "published":
+        raise ValueError(f"{item['id']} è già uscito")
+    missing = post_queue.reasons(item, c.load_scripts(), post_queue.load())
+    if missing:
+        raise ValueError(f"{item['id']}: prima di caricarlo altrove, {'; '.join(missing)}")
+    if item["status"] != "scheduled":
+        post_queue.move(item, "ready")
+        post_queue.move(item, "scheduled", f"programmato su {where}")
+    item.update(via=where, reasons=[], in_flight=None, last_error=None)
+    return f"{item['id']}: programmato su {where}, esce {clock(c.parse_dt(item['publish_at']))}. Quando è uscito: python3 -m pipelines.autoposter pubblicato {item['id']} LINK"
 
 
 def mark_published(item: dict, url: str, when=None) -> str:
@@ -424,10 +460,14 @@ def main(argv=None) -> int:
     doc.add_argument("--scrivi-esempio", action="store_true", help="rigenera .env.example")
     foglio = sub.add_parser("foglio", help="testi e file per pubblicare a mano")
     foglio.add_argument("giorno", nargs="?", type=c.day_arg)
+    foglio.add_argument("--json", action="store_true", help="i soli video, nella forma che serve a caricarli su Buffer")
     facts = sub.add_parser("fatti", help="fonti da ricontrollare prima della prima uscita")
     facts.add_argument("ids", nargs="*")
     facts.add_argument("--ok", action="store_true")
     sub.add_parser("approva", help="approva i post di un giorno").add_argument("giorno", type=c.day_arg)
+    away = sub.add_parser("programmato", help="segna i post già caricati altrove con il loro orario")
+    away.add_argument("ids", nargs="+")
+    away.add_argument("--dove", default="Buffer")
     pub = sub.add_parser("pubblicato", help="segna un post uscito a mano")
     pub.add_argument("id")
     pub.add_argument("url")
@@ -462,11 +502,13 @@ def main(argv=None) -> int:
             print(text)
             return 0 if ready else 1
         elif args.cmd == "foglio":
-            print(day_sheet(args.giorno or c.now().date().isoformat()))
+            print(day_sheet(args.giorno or c.now().date().isoformat(), args.json))
         elif args.cmd == "fatti":
             return cmd_facts(args)
         elif args.cmd == "approva":
             return approve(args.giorno)
+        elif args.cmd == "programmato":
+            return max(edit(ident, lambda item: mark_scheduled(item, args.dove)) for ident in args.ids)
         elif args.cmd == "pubblicato":
             return edit(args.id, lambda item: mark_published(item, args.url, args.quando))
         elif args.cmd == "riprova":

@@ -135,10 +135,9 @@
     }
   ],
   "comment_trigger": {
-    "pattern": "ESPERIMENTO_LIVE",
+    "pattern": "AUTO_COLLOCAZIONE",
     "question": "In ufficio o in classe, ti è mai capitato un compleanno uguale al tuo?",
-    "pinned": "Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.",
-    "pinned_instagram": "Giorno e mese, senza anno. Io dico che il doppione esce entro il ventesimo commento."
+    "pinned": "E in famiglia? C'è chi festeggia lo stesso giorno di un altro?"
   },
   "share_trigger": {
     "send_to": "la chat dell'ufficio o della classe",
@@ -147,7 +146,7 @@
   "source_line": "Calcolo: 365 giorni equiprobabili",
   "platforms": {
     "tiktok": {
-      "caption": "Paradosso del compleanno: in quante persone servono due date uguali? L'esperimento è nei commenti.",
+      "caption": "Paradosso del compleanno: quante persone servono perché due siano nate lo stesso giorno? Meno di quante pensi.",
       "hashtags": [
         "#matematica",
         "#compleanno",
@@ -177,7 +176,7 @@
     }
   },
   "risk_flags": [
-    "Il giorno del compleanno si propone solo nel commento fissato di TikTok e YouTube: su Instagram chiedere una data è una richiesta di commento specifico, penalizzata."
+    "Non si chiede a nessuno la data di nascita: nei commenti si parla di coincidenze, non di dati personali."
   ],
   "poll": {
     "question": "Nel tuo ufficio due compleanni uguali: può succedere?",

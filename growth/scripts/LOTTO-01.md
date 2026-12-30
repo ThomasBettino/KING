@@ -40,7 +40,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Commento d'esempio, a schermo.** «Il gelato. E le palline sono più piccole»
 - **Loop.** Il contatore risale di scatto da 8.065 a 10.000 e ricade sulla prima frase dell'hook.
-- **Commenti.** Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione? (`STIMA_PERSONALE`). Primo commento: E c'è qualcosa che costa ancora come sei anni fa? Noi non l'abbiamo trovato.
+- **Commenti.** Che cosa paghi il doppio rispetto a sei anni fa, per colpa dell'inflazione? (`STIMA_PERSONALE`). Primo commento: E c'è qualcosa che costa ancora come sei anni fa? Se esiste, scrivetelo qui.
 - **A chi si manda.** Chi dice «io non rischio, li tengo sul conto»: mostra il costo di non fare niente, senza consigliargli niente.
 - **TikTok.** Quanto valgono oggi 10.000 euro lasciati sul conto dal 2021. Calcolo con l'indice Istat dei prezzi. #inflazione #risparmio #soldi #contocorrente
 - **Instagram Reels.** Si chiama inflazione: il saldo non si muove, quello che ci compri sì. Calcolo: indice Istat FOI, da gennaio 2021 a novembre 2026, conto senza interessi. Che cosa paghi il doppio rispetto a sei anni fa? #inflazione #risparmio #finanzapersonale #soldi
@@ -131,14 +131,14 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Commento d'esempio, a schermo.** «Sì, con il capo. E offro sempre io»
 - **Loop.** Tutti gli uffici si spengono e la domanda riparte da zero.
-- **Commenti.** In ufficio o in classe, ti è mai capitato un compleanno uguale al tuo? (`ESPERIMENTO_LIVE`). Primo commento: Esperimento: giorno e mese del compleanno, senza anno. Appena esce un doppione lo segno qui.
+- **Commenti.** In ufficio o in classe, ti è mai capitato un compleanno uguale al tuo? (`AUTO_COLLOCAZIONE`). Primo commento: E in famiglia? C'è chi festeggia lo stesso giorno di un altro?
 - **A chi si manda.** La chat dell'ufficio o della classe: si può provare subito, in gruppo.
-- **TikTok.** Paradosso del compleanno: in quante persone servono due date uguali? L'esperimento è nei commenti. #matematica #compleanno #probabilita #curiosita
+- **TikTok.** Paradosso del compleanno: quante persone servono perché due siano nate lo stesso giorno? Meno di quante pensi. #matematica #compleanno #probabilita #curiosita
 - **Instagram Reels.** Mille uffici, 23 persone ciascuno. Si accendono quelli con due compleanni uguali. Calcolo: 365 giorni equiprobabili. La cosa strana è perché succede, non quanto. #matematica #compleanno #curiosita #probabilita
 - **YouTube Shorts.** 23 persone, due compleanni uguali: quanto è probabile? — Il paradosso del compleanno spiegato con 1.000 uffici da 23 persone. Calcolo con 365 giorni equiprobabili.
 - **Numeri e fonti.**
   - Probabilità calcolate con 365 giorni equiprobabili, senza il 29 febbraio ([Calcolo nel repository (common.compleanno)](../../pipelines/common.py), 2026-12)
-- **Attenzione.** Il giorno del compleanno si propone solo nel commento fissato di TikTok e YouTube: su Instagram chiedere una data è una richiesta di commento specifico, penalizzata.
+- **Attenzione.** Non si chiede a nessuno la data di nascita: nei commenti si parla di coincidenze, non di dati personali.
 
 ## CR-003. Conto alla romana: 18 € mangiati, 40 € pagati
 
@@ -375,7 +375,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 - **Commento d'esempio, a schermo.** «Resto. Ma il ristorante è la mia cucina»
 - **Loop.** Arriva il nuovo stipendio: il contatore risale a 1.500 e ricomincia il mese.
-- **Commenti.** Con 1.500 euro al mese a Milano ci resteresti, o te ne andresti? (`SCHIERAMENTO`). Primo commento: Nella tua città quanto costa una stanza? La prossima puntata la facciamo lì.
+- **Commenti.** Con 1.500 euro al mese a Milano ci resteresti, o te ne andresti? (`SCHIERAMENTO`). Primo commento: Nella tua città quanto costa una stanza? La città della prossima puntata la scegliamo fra le vostre.
 - **A chi si manda.** Chi si è trasferito o sta per farlo: gli dà ragione con i numeri davanti a chi dice «basta risparmiare».
 - **TikTok.** Vivere a Milano con 1.500 euro al mese: affitto, spesa, mezzi. Quanto resta davvero. #milano #affitto #costodellavita #stipendio
 - **Instagram Reels.** Una stanza, non una casa. Ed è solo la prima riga del conto. Dati: Immobiliare.it Insights (agosto 2026), Istat 2025, tariffa ATM. La spesa alimentare è la media italiana: a Milano è probabilmente più alta. #milano #affitto #costodellavita #fuorisede

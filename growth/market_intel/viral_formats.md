@@ -106,7 +106,7 @@ Il commento nasce dal contenuto. Le richieste esplicite, «tagga un amico» o «
 | `AUTO_COLLOCAZIONE` | Chi guarda trova sé stesso nel grafico. | Dopo quanti mesi di palestra si è spento il tuo puntino? | Troppo intimo su salute o reddito esatto. | La risposta deve essere una soglia, mai un dato preciso su di sé. |
 | `COSA_MANCA` | Errore controllato e dichiarato: nel conto manca una voce, e lo diciamo. | Nel conto della settimana bianca, quale spesa ho dimenticato? | Mai sbagliare un dato vero per finta: chi corregge avrebbe ragione e il canale perde fiducia. | La voce mancante è dichiarata nel video o nel commento fissato. |
 | `CONFESSIONE` | Ammettere una piccola debolezza comune. | Che cosa hai comprato in saldo e non hai mai usato? | Se fa sentire stupidi, si tace. | Lo racconteresti a cena? |
-| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Quando compi gli anni? Vediamo dopo quanti commenti ne escono due uguali. | Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
+| `ESPERIMENTO_LIVE` | I commenti sono l'esperimento. | Quando compi gli anni? Vediamo dopo quanti commenti ne escono due uguali. | Promette un conteggio: si usa solo se i commenti si leggono con le API. Su Instagram chiedere un testo preciso è engagement bait: lì si chiede una previsione. | Il risultato si vede entro 50 commenti. |
 | `PREVISIONE` | Si dice come finirà prima della parte 2. | Fra un mese quanto costerà un litro di benzina? | Se la parte 2 non esce, si perde fiducia. | La parte 2 è già in calendario. |
 <!-- /AUTO:inneschi -->
 

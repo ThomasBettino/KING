@@ -32,7 +32,7 @@ def lateness(queue: dict) -> list:
     """Minuti fra l'orario dello slot e l'uscita. Per TikTok vale la consegna alle bozze dell'app: il tocco finale è di una persona."""
     out = []
     for item in queue["items"].values():
-        drafted = next((h["at"] for h in item["history"] if h["to"] == "scheduled"), None) if item["platform"] == "tiktok" else None
+        drafted = next((h["at"] for h in item["history"] if h["to"] == "scheduled"), None) if item["platform"] == "tiktok" and not item.get("via") else None
         moment = drafted or (item["published_at"] if item["status"] == "published" else None)
         if moment:
             out.append((c.parse_dt(moment) - c.parse_dt(item["publish_at"])).total_seconds() / 60)
@@ -61,15 +61,19 @@ def steps(queue: dict) -> list:
     """Quello che blocca le uscite e può fare solo una persona, in ordine di urgenza."""
     late, scripts = launch.notice(), c.load_scripts()
     out = [late] if late else []
-    missing = {p: CONNECTORS[p]().missing() for p in credentials.active_platforms()}
+    away = [i for i in queue["items"].values() if i.get("via")]
+    missing = {} if away else {p: CONNECTORS[p]().missing() for p in credentials.active_platforms()}  # chi pubblica con Buffer non ha bisogno di chiavi
     out += [f"{c.PLATFORM_NAMES[p]}: mancano {', '.join(keys)}. I passi li dà «python3 -m pipelines.autoposter doctor»" for p, keys in missing.items() if keys]
-    if not any(missing.values()) and not scheduler.is_live():
+    if missing and not any(missing.values()) and not scheduler.is_live():
         out.append("Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env")
     drafts = {i["content_id"] for i in queue["items"].values() if i["status"] == "draft"}
     facts = [s for s in sorted(drafts) if s in scripts and validate.facts_pending(scripts[s])]
     if facts and not late:  # con la partenza spostata i prossimi a uscire sono altri
         out.append(f"Fonti da riaprire una volta prima dell'uscita: python3 -m pipelines.autoposter fatti {' '.join(facts)}")
-    waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" for i in queue["items"].values())
+    out_now = [i for i in away if i["status"] == "scheduled" and c.parse_dt(i["publish_at"]) <= c.now()]
+    if out_now:
+        out.append(f"{len(out_now)} post già usciti da {out_now[0]['via']}: si segna il link con «python3 -m pipelines.autoposter pubblicato ID LINK», così il Critico li conta")
+    waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" and not i.get("via") for i in queue["items"].values())
     if waiting:
         out.append(f"TikTok: {waiting} video nelle bozze dell'app, da pubblicare con due tocchi")
     lost = [i for i in queue["items"].values() if i["status"] == "failed" and c.now() - c.parse_dt(i["publish_at"]) <= timedelta(days=LOST_DAYS)]

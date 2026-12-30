@@ -2,7 +2,7 @@
 
 draft      manca qualcosa (script, video, conferma dei fatti): il perché è in "reasons"
 ready      tutto pronto, aspetta l'orario
-scheduled  consegnato alla piattaforma con orario (YouTube) o bozza nell'app (TikTok)
+scheduled  consegnato con il suo orario (YouTube, o Buffer se c'è "via"), oppure bozza nell'app (TikTok)
 published  online
 failed     tentativi finiti, rifiuto della piattaforma o slot perso
 """
