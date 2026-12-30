@@ -63,7 +63,10 @@ def steps(queue: dict) -> list:
     out = [late] if late else []
     away = [i for i in queue["items"].values() if i.get("via")]
     missing = {} if away else {p: CONNECTORS[p]().missing() for p in credentials.active_platforms()}  # chi pubblica con Buffer non ha bisogno di chiavi
-    out += [f"{c.PLATFORM_NAMES[p]}: mancano {', '.join(keys)}. I passi li dà «python3 -m pipelines.autoposter doctor»" for p, keys in missing.items() if keys]
+    if missing and all(missing.values()):
+        out.append("Nessun social è ancora collegato. La strada senza chiavi è Buffer: i passi sono in pipelines/README.md. Con le proprie app, invece: «python3 -m pipelines.autoposter doctor»")
+    else:
+        out += [f"{c.PLATFORM_NAMES[p]}: mancano {', '.join(keys)}. I passi li dà «python3 -m pipelines.autoposter doctor»" for p, keys in missing.items() if keys]
     if missing and not any(missing.values()) and not scheduler.is_live():
         out.append("Le chiavi ci sono: per pubblicare davvero metti DRY_RUN=false in .env")
     drafts = {i["content_id"] for i in queue["items"].values() if i["status"] == "draft"}

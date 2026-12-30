@@ -445,6 +445,9 @@ class Distributor(LiveSandbox):
         self.assertIn("DRY_RUN=false", distributor.steps(post_queue.load())[0])
         os.environ.pop("IG_USER_ID")
         self.assertTrue(distributor.steps(post_queue.load())[0].startswith("Instagram Reels: mancano IG_USER_ID"))
+        for key in ("TIKTOK_REFRESH_TOKEN", "YOUTUBE_REFRESH_TOKEN"):
+            os.environ.pop(key)
+        self.assertRegex(distributor.steps(post_queue.load())[0], "Nessun social è ancora collegato.*Buffer")
 
     def test_post_persi_da_poco(self):
         self.at("2027-01-12T09:00:00")

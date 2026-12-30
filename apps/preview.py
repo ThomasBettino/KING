@@ -3,7 +3,8 @@
     python3 -m apps.preview 2027-01-01 2027-01-05 [--guida LINK]     scrive apps/anteprima/: pagina, copie leggere dei video, copertine
 
 Una storia per riquadro, con il primo dei suoi post a uscire; orari, testi e primo commento sono quelli della coda. La cartella resta
-fuori da git: si apre con un doppio clic, oppure si pubblica come pagina privata.
+fuori da git: si apre con un doppio clic, oppure si pubblica come pagina privata. Dentro c'è anche voci.json, con le frasi già lette:
+se i video si perdono, «python3 -m pipelines.video_factory --riprendi-voci FILE» li fa rifare con la stessa voce approvata.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from PIL import Image
 
 from pipelines import common as c
 from pipelines.autoposter import scheduler
+from pipelines.video_factory import factory
 
 HERE = Path(__file__).parent
 FONT = c.REPO_ROOT / "pipelines" / "assets" / "fonts" / "Anton-Regular.ttf"
@@ -90,12 +92,13 @@ def build(first: str, last: str, guide: str = "") -> tuple:
     page = (HERE / "anteprima.template.html").read_text(encoding="utf-8")
     for key, value in {
         "__FONT__": base64.b64encode(FONT.read_bytes()).decode(), "__TITLE__": html.escape(title), "__LEAD__": html.escape(lead), "__DAYS__": "\n".join(days),
-        "__SEARCH__": html.escape(f"Anteprima privata di {len(shown)} video verticali per TikTok, Instagram e YouTube: {'; '.join(s['title'] for s in shown)}. Per ogni video ci sono orari, testi dei post e primo commento."),
+        "__SEARCH__": html.escape(f"Anteprima di {len(shown)} video verticali per TikTok, Instagram e YouTube, da guardare prima che escano. Fra gli altri: {'; '.join(s['title'] for s in shown[:5])}. Per ogni video ci sono orari, testi dei post e primo commento."),
         "__YES__": f'apri i tre social con <a href="{html.escape(guide)}">la guida</a>, poi' if guide.startswith("https://") else "apri i tre social, poi",
     }.items():  # fmt: skip
         page = page.replace(key, value)
     c.write_text(out / "index.html", page)
     shutil.copy(SIGN, out / SIGN.name)
+    factory.save_voices([Path(p["video"]).parent.name.rsplit("_", 1) for s in shown for p in s["posts"]], out / "voci.json")
     for old in [*out.glob("*.mp4"), *out.glob("*.jpg")]:  # i video usciti dal periodo non restano nella cartella
         if f'src="{old.stem}.mp4"' not in page:
             old.unlink()

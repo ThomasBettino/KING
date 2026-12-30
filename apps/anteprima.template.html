@@ -76,7 +76,16 @@ __DAYS__
   </ul>
 </footer>
 <script>
-document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true)
+document.addEventListener("play",e=>document.querySelectorAll("video").forEach(v=>v!==e.target&&v.pause()),true);
+// Certi telefoni leggono i video solo a pezzi: se non ci riescono, il file si scarica intero e riparte.
+document.addEventListener("error",async e=>{
+  const v=e.target;
+  if(v.tagName!=="VIDEO"||v.src.startsWith("blob:")||!location.protocol.startsWith("http"))return;
+  try{
+    const r=await fetch(v.src);
+    if(r.ok){v.src=URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:"video/mp4"}));await v.play()}
+  }catch{}
+},true);
 </script>
 </body>
 </html>

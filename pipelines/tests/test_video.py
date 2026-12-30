@@ -118,6 +118,24 @@ class Voice(ToneSandbox):
             self.assertAlmostEqual(c.syllables(text) / (speech.words[-1].end - speech.words[0].start), wanted, delta=0.15)
             self.assertAlmostEqual(speech.seconds, speech.words[-1].end, delta=0.12)
 
+    def test_le_voci_salvate_bastano_a_rifare_il_video(self):
+        """Su un altro computer, senza chiave: stesse parole, stessi tempi, e nessuna frase chiesta di nuovo."""
+        script, saved = c.load_scripts()["CR-001"], c.P.root / "voci.json"
+        before = self.beats(script, "A")
+        self.assertEqual(factory.save_voices([("CR-001", "A"), ("CR-001", "B")], saved), (len(before), 1), "l'apertura B non è mai stata letta")
+        with mock.patch.object(voice, "cache_dir", lambda: c.P.root / "altrove"), mock.patch.object(Tone, "speak", side_effect=voice.VoiceError("frase chiesta di nuovo")):
+            for again, said in ((False, len(before)), (True, 0)):
+                with contextlib.redirect_stdout(io.StringIO()) as out:
+                    self.assertEqual(factory.main(["--riprendi-voci", str(saved)]), 0)
+                self.assertEqual(out.getvalue(), f"Voci riprese: {said}\n", f"già riprese: {again}")
+            after = self.beats(script, "A")
+        for a, b in zip(before, after, strict=True):
+            self.assertEqual([w["text"] for w in a["words"]], [w["text"] for w in b["words"]])
+            self.assertAlmostEqual(a["end"], b["end"], delta=0.15)
+        c.write_json(saved, {"lines": {"../fuori": {"audio": "", "events": []}}})
+        with self.assertRaises(voice.VoiceError):
+            voice.unpack(saved)
+
     def test_durate_rimisurate_quando_cambia_la_voce(self):
         """Una voce che nemmeno accelerata tiene il passo: lo strumento lo dice e salva solo i tre coefficienti."""
         with mock.patch.object(Tone, "pace", 3.0), contextlib.redirect_stdout(io.StringIO()) as out:

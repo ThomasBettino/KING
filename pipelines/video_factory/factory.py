@@ -4,6 +4,7 @@
     python3 -m pipelines.video_factory QR-001 --hook tutti --voce edge
     python3 -m pipelines.video_factory --test          growth/media_ready/test_001.mp4
     python3 -m pipelines.video_factory --scarica-voce  voce gratuita Kokoro, una volta sola
+    python3 -m pipelines.video_factory --riprendi-voci FILE   le frasi già lette, salvate da apps.preview
 """
 from __future__ import annotations
 
@@ -104,6 +105,12 @@ def speak(script: dict, hook: str, wanted: str):
             errors.append(f"{engine.name}: " + ("" if isinstance(exc, voice.VoiceError) else f"{type(exc).__name__}: ") + str(exc)[:200])
             print(f"  voce {errors[-1]}")
     raise voice.VoiceError("; ".join(errors) or voice.advice())
+
+
+def save_voices(videos: list, path) -> tuple:
+    """Le frasi dei video [(id, apertura)] in un file, per rifarli uguali su un altro computer: (salvate, mai lette)."""
+    engine, scripts = voice.ENGINES[voice.VOICE["engine"]](), c.load_scripts()
+    return voice.pack([(engine, *line) for sid, hook in videos for beat in lines(scripts[sid], c.timeline(scripts[sid], hook)) for line in beat], path)
 
 
 def retime(beats: list, said: list) -> list:
@@ -308,8 +315,15 @@ def main(argv=None) -> int:
     ap.add_argument("--rifai", action="store_true", help="rigenera anche i video già pronti")
     ap.add_argument("--test", action="store_true", help="genera growth/media_ready/test_001.mp4")
     ap.add_argument("--scarica-voce", action="store_true", help="scarica una volta la voce gratuita Kokoro (350 MB)")
+    ap.add_argument("--riprendi-voci", metavar="FILE", help="rimette nella cache le frasi già lette: gli stessi video si rifanno senza chiedere di nuovo la voce")
     args = ap.parse_args(argv)
     c.load_env()
+    if args.riprendi_voci:
+        try:
+            print(f"Voci riprese: {voice.unpack(args.riprendi_voci)}")
+        except (voice.VoiceError, OSError, ValueError, KeyError) as exc:
+            print(f"voci non riprese: {exc}")
+            return 1
     if args.scarica_voce:
         kokoro = voice.Kokoro()
         try:
@@ -324,7 +338,7 @@ def main(argv=None) -> int:
         return 1
     if args.test:
         print(describe(make_test(args.voce)))
-    if args.test or args.scarica_voce:
+    if args.test or args.scarica_voce or (args.riprendi_voci and not args.ids):
         return 0
     if not args.ids:
         ap.error("indica almeno uno script, oppure --test")

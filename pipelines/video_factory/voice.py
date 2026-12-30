@@ -540,19 +540,63 @@ def advice() -> str | None:
     return ". ".join(x for x in (f"La voce scelta è {label()}: {reason}", start, steps.get(VOICE["engine"])) if x)
 
 
-def synth(engine: Engine, text: str, role: str, before: str = "", after: str = "") -> Speech:
-    """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole. before e after: le frasi vicine, della stessa voce."""
+def _reading(engine: Engine, text: str, role: str, before: str = "", after: str = "") -> tuple:
+    """(file della cache, frase da leggere, frasi vicine)."""
     read = c.spoken(text)
     near = [c.spoken(before), c.spoken(after)] if engine.around else []
     key = hashlib.sha256("|".join(["4", engine.name, engine.settings(role), role, read, *near]).encode()).hexdigest()[:20]
-    path = cache_dir() / f"{key}.npz"
+    return cache_dir() / f"{key}.npz", read, near
+
+
+def _recall(path: Path) -> tuple:
+    with np.load(path, allow_pickle=False) as data:
+        return data["samples"], json.loads(str(data["events"]))
+
+
+def _keep(path: Path, samples: np.ndarray, events: list) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(path, samples=samples.astype(np.float32), events=json.dumps(events))
+
+
+def pack(lines: list, path) -> tuple:
+    """Le frasi già lette in un file solo, leggero: con unpack si rifanno gli stessi video altrove, senza pagare di nuovo la voce.
+
+    lines: [(motore, frase, voce, frase prima, frase dopo)]. Restituisce (frasi salvate, frasi mai lette).
+    """
+    wanted, found = {_reading(*line)[0] for line in lines}, {}
+    for source in sorted(p for p in wanted if p.exists()):
+        samples, events = _recall(source)
+        cmd = ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "pipe:0", "-c:a", "libopus", "-b:a", "48k", "-f", "ogg", "pipe:1"]
+        run = subprocess.run(cmd, input=samples.astype("<f4").tobytes(), capture_output=True)
+        if run.returncode:
+            raise VoiceError(f"ffmpeg non salva la voce: {run.stderr.decode(errors='replace')[:200]}")
+        found[source.stem] = {"audio": base64.b64encode(run.stdout).decode(), "events": events}
+    if found:
+        c.write_text(path, json.dumps({"schema_version": "2026.1", "voice": label(), "lines": found}, ensure_ascii=False, separators=(",", ":")) + "\n")
+    return len(found), len(wanted) - len(found)
+
+
+def unpack(path) -> int:
+    """Rimette nella cache le frasi salvate da pack, tranne quelle che ci sono già. Restituisce quante ne ha aggiunte."""
+    fresh = 0
+    for key, line in c.read_json(path)["lines"].items():
+        if not re.fullmatch(r"[0-9a-f]{20}", key):  # diventa il nome di un file
+            raise VoiceError(f"{path}: «{key[:40]}» non è una frase salvata")
+        target = cache_dir() / f"{key}.npz"
+        if not target.exists():
+            _keep(target, ffmpeg_pcm(base64.b64decode(line["audio"])), line["events"])
+            fresh += 1
+    return fresh
+
+
+def synth(engine: Engine, text: str, role: str, before: str = "", after: str = "") -> Speech:
+    """Una frase: dalla cache o dal motore, poi velocità, silenzi e parole. before e after: le frasi vicine, della stessa voce."""
+    path, read, near = _reading(engine, text, role, before, after)
     if path.exists():
-        with np.load(path, allow_pickle=False) as data:
-            samples, events = data["samples"], json.loads(str(data["events"]))
+        samples, events = _recall(path)
     else:
         samples, events = engine.speak(read, role, *near)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        np.savez(path, samples=samples.astype(np.float32), events=json.dumps(events))
+        _keep(path, samples, events)
     words, timing = map_events(text, events), "motore"
     voiced = max(_voiced_mask(samples, RATE // 100).sum() / 100, 0.1)
     pace = c.syllables(text) / voiced

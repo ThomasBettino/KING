@@ -20,12 +20,12 @@ Nessun segnale da fuori: serve almeno YOUTUBE_API_KEY, gratuita.
 
 | Quando | Che cosa succede | Argomenti | Da ricontrollare |
 |---|---|---|---|
-| 01/01 | Entra in vigore la legge di bilancio 2027 | QR-011, QR-010, SM-018, CR-014 | A fine dicembre le fonti non concordano sul testo finale: aprire la Gazzetta Ufficiale. |
+| 01/01 | Entra in vigore la legge di bilancio 2027 | QR-011, QR-010, SM-018, CR-014 |  |
 | 01/01 | Buoni propositi e iscrizioni in palestra | SM-001 |  |
 | 04/01 | Prima pensione dell'anno, rivalutazione provvisoria del 3,2% | SM-023 |  |
 | 05/01 | Saldi invernali in quasi tutte le regioni | QR-003, QR-014 |  |
 | 07/01 | Finite le feste, si guarda il conto | QR-006 |  |
-| 15/01 | Istat pubblica l'inflazione di dicembre | QR-012, QR-019 | Il 5 gennaio esce la stima, a metà mese il dato definitivo: controllare il giorno sul calendario Istat. |
+| 15/01 | Istat pubblica l'inflazione di dicembre | QR-012, QR-019 | La stima di dicembre esce il 5 gennaio; il dato definitivo, di solito, il 15 o il 16: controllare il giorno sul calendario Istat. |
 | 18/01 | Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro | SM-019, CR-015, QR-023 |  |
 | 31/01 | Ultimo giorno per chiedere l'esenzione dal canone Rai | SM-006 |  |
 | 14/02 | San Valentino | CR-023, CR-008, SM-007 |  |

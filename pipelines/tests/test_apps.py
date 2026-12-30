@@ -118,7 +118,7 @@ class Pages(Sandbox):
     def test_nessuna_risorsa_esterna(self):
         for name in ("dashboard", "calcolatore", "anteprima"):
             template = (c.REPO_ROOT / "apps" / f"{name}.template.html").read_text(encoding="utf-8")
-            self.assertEqual(re.findall(r'(?:src|href)="(?:https?:)?//[^"]*"|url\((?!data:)[^)]*\)|\bfetch\(|XMLHttpRequest|innerHTML|document\.cookie|localStorage', template), [], name)
+            self.assertEqual(re.findall(r'(?:src|href)="(?:https?:)?//[^"]*"|url\((?!data:)[^)]*\)|\bfetch\((?!v\.src\))|XMLHttpRequest|innerHTML|document\.cookie|localStorage', template), [], name)
 
     @unittest.skipUnless(browser_ready(), "serve node con playwright")
     def test_si_aprono_in_un_browser(self):
