@@ -256,6 +256,33 @@
       "status": "NON_TESTATO"
     },
     {
+      "script": "CR-008",
+      "hook": "A",
+      "pattern": "CONFLITTO_DIRETTO",
+      "voice": "«Facciamo a metà?» «Ma mi hai invitata tu!»",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-008",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "La inviti a cena e poi le fai pagare metà?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-008",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Primo appuntamento: paga chi invita, o a metà?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
       "script": "CR-014",
       "hook": "A",
       "pattern": "CONFLITTO_DIRETTO",
@@ -467,6 +494,33 @@
       "hook": "C",
       "pattern": "ACCUSA_DIRETTA",
       "voice": "La tredicesima non l'hai spesa in regali.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-007",
+      "hook": "A",
+      "pattern": "CONTO_IN_CORSO",
+      "voice": "Nasce un figlio: meno 2.500 euro. E poi?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-007",
+      "hook": "B",
+      "pattern": "NUMERO_SHOCK",
+      "voice": "8.000 euro da parte. Poi nasce un figlio.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "QR-007",
+      "hook": "C",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Aspetti un figlio? Questo conto non te lo fa nessuno.",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"
@@ -763,7 +817,7 @@
       "script": "SM-008",
       "hook": "C",
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Laurea in tre anni: una matricola su tre o su due?",
+      "voice": "Laurea in tre anni: uno su tre o uno su due?",
       "posts": 0,
       "strength": null,
       "status": "NON_TESTATO"

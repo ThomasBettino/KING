@@ -1,0 +1,241 @@
+{
+  "id": "CR-008",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Il primo appuntamento da 90 €",
+  "status": "pronto",
+  "language": "it",
+  "topic": "PRIMO APPUNTAMENTO: CHI PAGA LA CENA?",
+  "stake": "CONTO: 90 €",
+  "clear": {
+    "about": "cena"
+  },
+  "stock_query": "couple restaurant dinner bill",
+  "cast": {
+    "a": {
+      "name": "MATTEO",
+      "voice": "m",
+      "tag": "HA INVITATO LUI",
+      "wants": "SI FA A METÀ"
+    },
+    "b": {
+      "name": "CHIARA",
+      "voice": "f",
+      "tag": "È STATA INVITATA",
+      "wants": "PAGA CHI INVITA"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "CONFLITTO_DIRETTO",
+      "voice": "«Facciamo a metà?» «Ma mi hai invitata tu!»",
+      "screen": [
+        "«FACCIAMO A METÀ?»",
+        "«MI HAI INVITATA TU!»"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "La inviti a cena e poi le fai pagare metà?",
+      "screen": [
+        "LA INVITI A CENA",
+        "E LE FAI PAGARE METÀ?"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Primo appuntamento: paga chi invita, o a metà?",
+      "screen": [
+        "PRIMO APPUNTAMENTO",
+        "PAGA CHI INVITA O A METÀ?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "voice": "Matteo invita Chiara a cena e sceglie il ristorante. Arriva il conto: 90 euro.",
+      "screen": [
+        "PRIMO APPUNTAMENTO: SCEGLIE LUI",
+        "ARRIVA IL CONTO: 90 €"
+      ]
+    },
+    {
+      "role": "side_a",
+      "voice": "Siamo in due, facciamo a metà.",
+      "screen": [
+        "SIAMO IN DUE: A METÀ"
+      ]
+    },
+    {
+      "role": "side_b",
+      "voice": "Mi hai invitata tu, e il posto l'hai scelto tu.",
+      "screen": [
+        "HAI INVITATO TU, HAI SCELTO TU"
+      ]
+    },
+    {
+      "role": "twist",
+      "voice": "Però i piatti più cari li ha ordinati lei.",
+      "screen": [
+        "PERÒ I PIATTI PIÙ CARI",
+        "LI HA ORDINATI LEI"
+      ]
+    }
+  ],
+  "payoff": {
+    "voice": "A metà sono 45 euro a testa. Se ognuno paga il suo, lei ne paga 55.",
+    "screen": [
+      "A METÀ: 45 € A TESTA",
+      "OGNUNO IL SUO: LEI NE PAGA 55"
+    ]
+  },
+  "cta": {
+    "voice": "Chi ha ragione, Matteo o Chiara? Scrivi nei commenti con chi stai, e perché.",
+    "screen": [
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
+    ]
+  },
+  "loop": "Il cameriere torna con il POS e guarda prima lui, poi lei.",
+  "data": {
+    "checks": [
+      {
+        "label": "90 euro divisi in due",
+        "expr": "90/2",
+        "equals": 45,
+        "tol": 0.5
+      },
+      {
+        "label": "la parte di Chiara, se Matteo ha ordinato per 35 euro",
+        "expr": "90-35",
+        "equals": 55,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      90,
+      35
+    ]
+  },
+  "facts": [],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Chi ha ragione, Matteo o Chiara?",
+    "pinned": "E se l'avesse invitato lei, il conto a chi toccava?",
+    "pinned_instagram": "Il vostro primo appuntamento chi l'ha pagato?"
+  },
+  "share_trigger": {
+    "send_to": "l'amica che racconta tutti i suoi primi appuntamenti",
+    "why": "su chi paga ha un'idea precisa"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Lui la invita, lui sceglie il ristorante, poi propone di fare a metà. Al primo appuntamento chi paga la cena?",
+      "hashtags": [
+        "#primoappuntamento",
+        "#cena",
+        "#coppia",
+        "#soldi"
+      ]
+    },
+    "instagram": {
+      "caption": "Primo appuntamento, arriva il conto: 90 euro.\n\nLui l'ha invitata e propone di fare a metà. Però c'è un particolare, su quello che ha ordinato lei.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#primoappuntamento",
+        "#coppia",
+        "#cena",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "Primo appuntamento, conto da 90 €: chi paga?",
+      "description": "Matteo invita Chiara a cena, sceglie il ristorante e poi propone di fare a metà. Paga chi invita, o si divide? Storia inventata, conti veri.",
+      "tags": [
+        "primo appuntamento",
+        "chi paga la cena",
+        "conto a metà",
+        "coppia e soldi",
+        "ristorante"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "Al primo appuntamento chi paga la cena?",
+    "a": "CHI INVITA",
+    "b": "SI FA A METÀ"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: 90 euro in due, 45 a testa, oppure ognuno paga quello che ha ordinato. A te com'è andata?",
+    "sides": {
+      "a": "a metà",
+      "b": "paga chi invita"
+    },
+    "when": [
+      {
+        "about": "ognuno il suo",
+        "match": "ognun\\w+ (paga |si paga )?(il|per) (suo|se)|ciascuno (paga )?(il|per) (suo|se)|quello che (ha|hai|uno) (mangia|ordina|pres)\\w*|cont[oi] separat[oi]",
+        "say": [
+          "Così a Chiara tocca più della metà. Le converrebbe accettare la proposta di Matteo?"
+        ]
+      },
+      {
+        "about": "il secondo appuntamento",
+        "match": "second[oa] (appuntamento|uscita|volta)|non (ci )?(si )?(esc|rived|risent|richiam)\\w*|\\bbloccat\\w*|sparir\\w*|mai piu",
+        "say": [
+          "Quindi il conto decide anche se vi rivedete?"
+        ]
+      },
+      {
+        "about": "meglio spendere poco",
+        "match": "\\bpizz\\w*|panin\\w*|kebab|\\bgelato\\b|aperitiv\\w*|un caffe\\b",
+        "say": [
+          "Quindi la prima volta meglio qualcosa da pochi euro, così nessuno ci pensa?"
+        ]
+      },
+      {
+        "about": "dirlo prima",
+        "match": "(dir\\w*|dice\\w*|chiarir\\w*|accord\\w*|parlar\\w*) (\\w+ )?prima|prima di (sedersi|ordinare|uscire)|mettersi d'accordo",
+        "say": [
+          "E tu lo diresti prima di sederti, o ti sembrerebbe brutto?"
+        ]
+      },
+      {
+        "about": "ha ordinato i piatti più cari",
+        "match": "piu car[oi]|approfitt\\w*|ha ordinato (tanto|di piu|troppo)|ordina\\w* (l'aragosta|il pesce|quello che costa)|scrocc\\w*|a sbafo|(lei|chiara) (deve|doveva|poteva|dovrebbe) pagare|anche lei (deve|doveva|paga|lavora)",
+        "say": [
+          "E se quei piatti glieli avesse consigliati lui, cambierebbe qualcosa?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "a metà",
+        "match": "\\ba meta\\b|\\bmeta e meta\\b|alla romana|si divide|divid\\w+|\\bparita\\b|\\bpari\\b|stesso stipendio|lavorano tutti e due|cinquanta e cinquanta",
+        "say": [
+          "Anche se il ristorante l'ha scelto lui, senza chiederle niente?",
+          "E se il conto fosse stato il doppio, sempre a metà?",
+          "E se lei guadagnasse la metà di lui?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "paga chi invita",
+        "match": "chi invita|\\binvit\\w+|pag\\w+ (tutto )?(lui|l'uomo|matteo)|(lui|uomo|matteo) (deve|doveva|dovrebbe|poteva|avrebbe dovuto) pagare|(lui|uomo|matteo) (deve|dovrebbe) offrire|tocca a (lui|matteo)|offr\\w+ (tutto )?(lui|l'uomo|matteo)|galant\\w*|pidocchi\\w*|spilorci\\w*|taccagn\\w*|cavalier\\w*|gentiluomo|\\bsignore\\b|\\btirchi\\w*|\\bbraccino\\b|figuraccia",
+        "say": [
+          "E se l'avesse invitato lei, pagherebbe tutto lei?",
+          "Anche se i piatti più cari li ha ordinati lei?",
+          "E al secondo appuntamento, sempre lui?"
+        ],
+        "side": "b"
+      }
+    ],
+    "open": [
+      "Il tuo primo appuntamento chi l'ha pagato?",
+      "Tu al posto di Chiara avresti detto qualcosa, o avresti pagato?",
+      "Chi guadagna di più dovrebbe offrire, o non c'entra niente?"
+    ]
+  }
+}

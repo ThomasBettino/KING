@@ -32,7 +32,7 @@
     },
     "C": {
       "pattern": "SFIDA_CHIUSA",
-      "voice": "Laurea in tre anni: una matricola su tre o su due?",
+      "voice": "Laurea in tre anni: uno su tre o uno su due?",
       "screen": [
         "LAUREA IN 3 ANNI",
         "1 SU 3 O 1 SU 2?"

@@ -8,10 +8,12 @@ import re
 import shutil
 import subprocess
 import unittest
+from unittest import mock
 
 from apps import calculator, dashboard, preview
 from growth.analytics import business
 from pipelines import common as c
+from pipelines import launch
 from pipelines.tests.helpers import Sandbox
 from pipelines.video_factory import qa
 
@@ -114,6 +116,11 @@ class Pages(Sandbox):
         self.assertEqual(re.findall(r"__[A-Z]+__|<script src", page), [])
         self.assertEqual(preview.build("2027-01-01", "2027-01-01", "javascript:alert(1)")[0], out)
         self.assertNotIn("javascript:", (out / "index.html").read_text(encoding="utf-8"))
+        with mock.patch.object(launch, "started", return_value=True), mock.patch.object(c, "on_air", return_value=("tiktok", "instagram")):
+            preview.build("2027-01-01", "2027-01-01", "https://guida.example")
+        page = html.unescape((out / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("1 storia, 2 post. Su TikTok e Instagram ogni storia comincia in modo diverso", page)
+        self.assertIn("<strong>Sì:</strong> scrivimi «vai» nella chat.", page, "i social sono già aperti: niente guida")
 
     def test_nessuna_risorsa_esterna(self):
         for name in ("dashboard", "calcolatore", "anteprima"):

@@ -1,0 +1,290 @@
+{
+  "id": "QR-007",
+  "format": "QR",
+  "niche": "soldi_lavoro",
+  "title": "Il primo anno di un figlio: 8.000 € da parte, quanti ne restano",
+  "status": "pronto",
+  "language": "it",
+  "topic": "8.000 € E UN FIGLIO: QUANTO RESTA DOPO UN ANNO?",
+  "clear": {
+    "about": "figlio",
+    "why": "spese"
+  },
+  "stock_query": "baby stroller crib home parents",
+  "hooks": {
+    "A": {
+      "pattern": "CONTO_IN_CORSO",
+      "voice": "Nasce un figlio: meno 2.500 euro. E poi?",
+      "screen": [
+        "NASCE UN FIGLIO",
+        "E IL CONTO SCENDE"
+      ]
+    },
+    "B": {
+      "pattern": "NUMERO_SHOCK",
+      "voice": "8.000 euro da parte. Poi nasce un figlio.",
+      "screen": [
+        "8.000 € DA PARTE",
+        "POI NASCE UN FIGLIO"
+      ]
+    },
+    "C": {
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Aspetti un figlio? Questo conto non te lo fa nessuno.",
+      "screen": [
+        "ASPETTI UN FIGLIO?",
+        "NESSUNO TI FA QUESTO CONTO"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "setup",
+      "voice": "Hai 8.000 euro da parte e nasce un figlio. Ecco le spese del primo anno, al minimo.",
+      "screen": [
+        "8.000 € E NASCE UN FIGLIO",
+        "SPESE MINIME DEL PRIMO ANNO"
+      ]
+    },
+    {
+      "role": "drop",
+      "voice": "Passeggino e accessori: 2.500.",
+      "label": "PASSEGGINO E ACCESSORI",
+      "amount": -2500
+    },
+    {
+      "role": "drop",
+      "voice": "Latte e pappe: altri 1.800.",
+      "label": "LATTE E PAPPE",
+      "amount": -1800
+    },
+    {
+      "role": "drop",
+      "voice": "I vestiti: 1.200.",
+      "label": "VESTITI",
+      "amount": -1200
+    },
+    {
+      "role": "drop",
+      "voice": "Le visite mediche: 1.000.",
+      "label": "VISITE MEDICHE",
+      "amount": -1000
+    },
+    {
+      "role": "drop",
+      "voice": "Pannolini e farmaci: altri 1.000.",
+      "label": "PANNOLINI E FARMACI",
+      "amount": -1000
+    }
+  ],
+  "payoff": {
+    "voice": "Dopo un anno ne restano 500. L'assegno unico ne ridà almeno 1.000.",
+    "screen": [
+      "DOPO UN ANNO: 500 €",
+      "ASSEGNO UNICO: ALMENO +1.000 €"
+    ]
+  },
+  "cta": {
+    "voice": "Un figlio senza soldi da parte: lo fai lo stesso, o aspetti? Scrivilo nei commenti.",
+    "screen": [
+      "UN FIGLIO SENZA SOLDI DA PARTE",
+      "LO FAI LO STESSO O ASPETTI?"
+    ],
+    "example": "Lo rifarei subito. I soldi si trovano"
+  },
+  "loop": "Arriva il secondo figlio: il contatore risale e ricomincia a scendere.",
+  "data": {
+    "start": 8000,
+    "end": 500,
+    "unit": "€",
+    "label": "NE RESTANO",
+    "checks": [
+      {
+        "label": "passeggino, lettino e accessori: quello che manca al totale, arrotondato",
+        "expr": "7431.58-1788.6-1184.8-984.5-552-454.6",
+        "equals": 2500,
+        "tol": 40
+      },
+      {
+        "label": "latte e pappe, arrotondato",
+        "expr": "1788.6",
+        "equals": 1800,
+        "tol": 20
+      },
+      {
+        "label": "vestiti, arrotondato",
+        "expr": "1184.8",
+        "equals": 1200,
+        "tol": 20
+      },
+      {
+        "label": "visite mediche, arrotondato",
+        "expr": "984.5",
+        "equals": 1000,
+        "tol": 20
+      },
+      {
+        "label": "pannolini e farmaci, arrotondato",
+        "expr": "552+454.6",
+        "equals": 1000,
+        "tol": 20
+      },
+      {
+        "label": "quello che resta",
+        "expr": "8000-2500-1800-1200-1000-1000",
+        "equals": 500,
+        "tol": 0.5
+      },
+      {
+        "label": "assegno unico minimo nel primo anno, arrotondato per difetto",
+        "expr": "58.3*1.5*12",
+        "equals": 1000,
+        "tol": 50
+      },
+      {
+        "label": "spesa massima del primo anno, arrotondata",
+        "expr": "17585.78",
+        "equals": 17600,
+        "tol": 20
+      }
+    ],
+    "premises": [
+      8000
+    ]
+  },
+  "facts": [
+    {
+      "claim": "Mantenere un figlio nel primo anno di vita costa da 7.431,58 a 17.585,78 euro. Spese minime: latte e pappe 1.788,60, vestiti 1.184,80, visite mediche 984,50, pannolini 552, farmaci 454,60",
+      "source": "Federconsumatori, Caro bimbo, aprile 2024",
+      "url": "https://federconsumatori.it/caro-bimbo-mantenere-un-bambino-nel-1-anno-di-vita-diventa-sempre-piu-difficile-e-costoso/",
+      "as_of": "2024",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Il 31 dicembre 2026 le cifre sono state lette nei risultati di ricerca, non sulla pagina. Non ho trovato edizioni più nuove. «Passeggino e accessori» è la differenza fra il totale e le altre voci; il tris passeggino, navicella e ovetto è fuori dal totale. Il nido non risulta né dentro né fuori: nel video non se ne parla."
+    },
+    {
+      "claim": "Assegno unico 2026: da 58,30 a 203,80 euro al mese per un figlio minorenne, aumentati del 50% fino al primo compleanno",
+      "source": "INPS, circolare 7 del 30 gennaio 2026",
+      "url": "https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15152/Allegati/16548_Circolare-numero-7-del-30-01-2026.pdf",
+      "as_of": "2026",
+      "confidence": "media",
+      "recheck": true,
+      "note": "Importi 2026: la circolare per il 2027 arriva di solito a fine gennaio e li alza di poco. «Almeno 1.000» resta vero."
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Un figlio senza soldi da parte: lo fai lo stesso, o aspetti?",
+    "pinned": "Sono le spese minime: chi compra tutto nuovo e di marca arriva a 17.600 euro. Qual è la spesa che nessuno ti aveva detto?"
+  },
+  "share_trigger": {
+    "send_to": "chi aspetta un figlio",
+    "why": "è la lista delle spese che nessuno gli ha fatto"
+  },
+  "source_line": "Fonte: Federconsumatori 2024, spese minime arrotondate",
+  "platforms": {
+    "tiktok": {
+      "caption": "8.000 euro da parte e nasce un figlio: passeggino, latte, vestiti, visite. Dopo un anno quanto resta?",
+      "hashtags": [
+        "#neogenitori",
+        "#figli",
+        "#soldi",
+        "#famiglia"
+      ]
+    },
+    "instagram": {
+      "caption": "Il primo anno di un figlio, una spesa alla volta.\n\nSono le cifre minime: chi compra tutto nuovo e di marca spende molto di più.\nFonte: Federconsumatori, 2024.",
+      "hashtags": [
+        "#neogenitori",
+        "#primofiglio",
+        "#famiglia",
+        "#soldi"
+      ]
+    },
+    "youtube": {
+      "title": "8.000 € e un figlio: quanto resta dopo un anno?",
+      "description": "Passeggino, latte, vestiti, visite, pannolini: le spese minime del primo anno di un figlio e quanto torna con l'assegno unico. Dati Federconsumatori 2024 e INPS 2026.",
+      "tags": [
+        "costo di un figlio",
+        "primo anno",
+        "neogenitori",
+        "assegno unico",
+        "quanto resta"
+      ]
+    }
+  },
+  "risk_flags": [
+    "Non dire a nessuno se fare un figlio o no. Chi racconta di non poterne avere, o di averne perso uno, lo legge una persona: nessuna risposta pronta."
+  ],
+  "poll": {
+    "question": "Un figlio senza soldi da parte: che cosa fai?",
+    "a": "LO FACCIO LO STESSO",
+    "b": "ASPETTO"
+  },
+  "replies": {
+    "source": "Federconsumatori 2024, spese minime del primo anno, arrotondate. L'assegno unico è quello INPS del 2026. A te quale voce ha sorpreso?",
+    "when": [
+      {
+        "about": "usato e prestato",
+        "match": "\\busat\\w*|seconda mano|vinted|subito\\.it|mercatino|(ce |me |te )?(li |lo |la )?(ha|hanno|han) (prestat|passat|regalat)\\w*|prestat\\w*|regalat\\w*|passat\\w* (da|dai|dalla)",
+        "say": [
+          "Passeggino e vestiti passati da altri sono quasi metà di questo conto. A te chi li ha dati?"
+        ]
+      },
+      {
+        "about": "nido",
+        "match": "\\bnid[oi]\\b|baby ?sitter|\\btata\\b|asilo",
+        "say": [
+          "Il nido in questo conto non c'è. Nella tua città quanto costa al mese?"
+        ]
+      },
+      {
+        "about": "allattamento",
+        "match": "allatt\\w*|\\bal seno\\b|\\btett\\w*|latte (materno|mio|di mamma)",
+        "say": [
+          "Allora la voce del latte si accorcia. E sui pannolini come hai fatto?"
+        ]
+      },
+      {
+        "about": "pannolini lavabili",
+        "match": "lavabil\\w*",
+        "say": [
+          "Con i lavabili alla fine quanto hai risparmiato, contando le lavatrici?"
+        ]
+      },
+      {
+        "about": "bonus",
+        "match": "\\bbonus\\b|assegno unico|\\binps\\b|\\bisee\\b|aiut\\w* (dello|dallo) stato",
+        "say": [
+          "L'assegno unico nel primo anno vale almeno 1.000 euro, e con un ISEE basso di più. A te quanto copre?"
+        ]
+      },
+      {
+        "about": "i nonni",
+        "match": "\\bnonn[ieao]\\b|suocer\\w*",
+        "say": [
+          "I nonni che voce ti hanno tolto dal conto: il nido, i vestiti o il passeggino?"
+        ]
+      },
+      {
+        "about": "una volta",
+        "match": "una volta|ai miei tempi|ai nostri tempi|i nostri (nonni|genitori)|anni (sessanta|settanta|ottanta)",
+        "say": [
+          "Che cosa si comprava in meno, secondo te?"
+        ]
+      },
+      {
+        "about": "lo stipendio non basta",
+        "match": "stipend\\w*|non (ci )?arriv\\w* a fine mese|precari\\w*|contratto|\\blavoro\\b",
+        "say": [
+          "E con quale stipendio ti sentiresti tranquillo?"
+        ]
+      }
+    ],
+    "open": [
+      "La spesa del primo anno che nessuno ti aveva detto?",
+      "Che cosa hai comprato e non hai mai usato?",
+      "Passeggino nuovo, o passato da un'amica?"
+    ]
+  }
+}

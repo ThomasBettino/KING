@@ -47,6 +47,18 @@ class Classifier(unittest.TestCase):
             self.assertEqual(verdict.evident_spam, bool(row.get("hide")), row["text"])
             self.assertEqual(bool(verdict.human), bool(row.get("human")), row["text"])
 
+    def test_i_dolori_li_legge_una_persona(self):
+        """Sotto un video sui figli o sui nonni una frase pronta fa male: niente risposte automatiche."""
+        for text in ("Non possiamo averne, purtroppo", "Ho perso il mio bambino a marzo", "È morta mia madre a novembre", "Mio marito è mancato l'anno scorso", "I figli non arrivano, altro che passeggino", "Dopo due aborti ho smesso di contare", "Siamo in PMA da tre anni"):
+            self.assertEqual(classify(text).human, "lutto, o figli che non arrivano", text)
+        for text in ("Ho perso il treno e 40 euro", "Mio figlio non arriva a fine mese", "Non riesco a far quadrare i conti", "Mia madre è rimasta a casa", "Non possiamo avere lo sconto?"):
+            self.assertEqual(classify(text).human, "", text)
+
+    def test_chi_chiede_da_dove_viene_il_dato(self):
+        for text in ("Dove l'hai preso?", "Dove sono presi questi dati?", "Dove li avete trovati", "Qual è la fonte?"):
+            self.assertEqual(classify(text).label, "richiesta_info", text)
+        self.assertNotEqual(classify("Dove sono andati a finire i soldi?").label, "richiesta_info")
+
     def test_copia_incolla_ripetuto(self):
         text = "Bel video, date un'occhiata anche al nostro sito per capire meglio"
         self.assertLess(classify(text).score, classify(text, copies=5).score)

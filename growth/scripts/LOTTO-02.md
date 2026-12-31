@@ -1,6 +1,6 @@
-# Lotto 02, 13 script
+# Lotto 02, 14 script
 
-Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 1, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
+Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 3, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
@@ -16,6 +16,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 | [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 29,6 s |
 | [CR-007](#cr-007-500--prestati-a-un-amico) | 500 € prestati a un amico | Chi ha ragione? | 29,0 s |
 | [QR-010](#qr-010-2000--fatturati-quanti-sono-tuoi) | 2.000 € fatturati: quanti sono tuoi | Quanto resta | 30,4 s |
+| [QR-007](#qr-007-il-primo-anno-di-un-figlio-8000--da-parte-quanti-ne-restano) | Il primo anno di un figlio: 8.000 € da parte, quanti ne restano | Quanto resta | 35,0 s |
 | [SM-014](#sm-014-1000-giorni-tuoi-quanti-li-passi-online) | 1.000 giorni tuoi: quanti li passi online | Su 1.000 | 29,7 s |
 
 ## QR-006. 1.000 € di tredicesima: dove sono finiti
@@ -304,7 +305,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 |---|---|---|---|
 | A | «La triennale dura tre anni.» Sulla carta. | «LA TRIENNALE DURA 3 ANNI» / SULLA CARTA | `SMENTITA` |
 | B | 1.000 matricole. Quante si laureano in tempo? | 1.000 MATRICOLE / QUANTE IN TEMPO? | `NUMERO_SHOCK` |
-| C | Laurea in tre anni: una matricola su tre o su due? | LAUREA IN 3 ANNI / 1 SU 3 O 1 SU 2? | `SFIDA_CHIUSA` |
+| C | Laurea in tre anni: uno su tre o uno su due? | LAUREA IN 3 ANNI / 1 SU 3 O 1 SU 2? | `SFIDA_CHIUSA` |
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
@@ -386,6 +387,39 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
   - Gestione separata INPS 2026: contributi al 26,07% per i professionisti senza un'altra cassa ([INPS, aliquote contributive 2026](https://www.inps.it/it/it/inps-comunica/notizie/dettaglio-news-page.news.2026.02.gestione-separata-le-aliquote-contributive-per-il-2026.html), 2026) **da ricontrollare**
   - Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti ([Fiscomania, coefficienti di redditività](https://fiscomania.com/coefficiente-di-redditivita/), 2026)
 - **Attenzione.** Non consigliare né sconsigliare di aprire la partita IVA.
+
+## QR-007. Il primo anno di un figlio: 8.000 € da parte, quanti ne restano
+
+«Quanto resta», 35,0 secondi. Esce mercoledì 13 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B. Test T-QR-3.
+
+| Hook | Voce | A schermo | Schema |
+|---|---|---|---|
+| A | Nasce un figlio: meno 2.500 euro. E poi? | NASCE UN FIGLIO / E IL CONTO SCENDE | `CONTO_IN_CORSO` |
+| B | 8.000 euro da parte. Poi nasce un figlio. | 8.000 € DA PARTE / POI NASCE UN FIGLIO | `NUMERO_SHOCK` |
+| C | Aspetti un figlio? Questo conto non te lo fa nessuno. | ASPETTI UN FIGLIO? / NESSUNO TI FA QUESTO CONTO | `ACCUSA_DIRETTA` |
+
+| Secondi | Parte | Voce | A schermo |
+|---|---|---|---|
+| 3,9-9,9 | premessa | Hai 8.000 euro da parte e nasce un figlio. Ecco le spese del primo anno, al minimo. | 8.000 € E NASCE UN FIGLIO / SPESE MINIME DEL PRIMO ANNO |
+| 9,9-13,3 | calo | Passeggino e accessori: 2.500. |  |
+| 13,3-16,1 | calo | Latte e pappe: altri 1.800. |  |
+| 16,1-18,1 | calo | I vestiti: 1.200. |  |
+| 18,1-20,2 | calo | Le visite mediche: 1.000. |  |
+| 20,2-22,8 | calo | Pannolini e farmaci: altri 1.000. |  |
+| 22,8-28,6 | finale | Dopo un anno ne restano 500. L'assegno unico ne ridà almeno 1.000. | DOPO UN ANNO: 500 € / ASSEGNO UNICO: ALMENO +1.000 € |
+| 28,6-35,0 | domanda | Un figlio senza soldi da parte: lo fai lo stesso, o aspetti? Scrivilo nei commenti. | UN FIGLIO SENZA SOLDI DA PARTE / LO FAI LO STESSO O ASPETTI? |
+
+- **Commento d'esempio, a schermo.** «Lo rifarei subito. I soldi si trovano»
+- **Loop.** Arriva il secondo figlio: il contatore risale e ricomincia a scendere.
+- **Commenti.** Un figlio senza soldi da parte: lo fai lo stesso, o aspetti? (`SCHIERAMENTO`). Primo commento: Sono le spese minime: chi compra tutto nuovo e di marca arriva a 17.600 euro. Qual è la spesa che nessuno ti aveva detto?
+- **A chi si manda.** Chi aspetta un figlio: è la lista delle spese che nessuno gli ha fatto.
+- **TikTok.** 8.000 euro da parte e nasce un figlio: passeggino, latte, vestiti, visite. Dopo un anno quanto resta? #neogenitori #figli #soldi #famiglia
+- **Instagram Reels.** Il primo anno di un figlio, una spesa alla volta. Sono le cifre minime: chi compra tutto nuovo e di marca spende molto di più. Fonte: Federconsumatori, 2024. #neogenitori #primofiglio #famiglia #soldi
+- **YouTube Shorts.** 8.000 € e un figlio: quanto resta dopo un anno? — Passeggino, latte, vestiti, visite, pannolini: le spese minime del primo anno di un figlio e quanto torna con l'assegno unico. Dati Federconsumatori 2024 e INPS 2026.
+- **Numeri e fonti.**
+  - Mantenere un figlio nel primo anno di vita costa da 7.431,58 a 17.585,78 euro. Spese minime: latte e pappe 1.788,60, vestiti 1.184,80, visite mediche 984,50, pannolini 552, farmaci 454,60 ([Federconsumatori, Caro bimbo, aprile 2024](https://federconsumatori.it/caro-bimbo-mantenere-un-bambino-nel-1-anno-di-vita-diventa-sempre-piu-difficile-e-costoso/), 2024) **da ricontrollare**
+  - Assegno unico 2026: da 58,30 a 203,80 euro al mese per un figlio minorenne, aumentati del 50% fino al primo compleanno ([INPS, circolare 7 del 30 gennaio 2026](https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/01/Circolare_15152/Allegati/16548_Circolare-numero-7-del-30-01-2026.pdf), 2026) **da ricontrollare**
+- **Attenzione.** Non dire a nessuno se fare un figlio o no. Chi racconta di non poterne avere, o di averne perso uno, lo legge una persona: nessuna risposta pronta.
 
 ## SM-014. 1.000 giorni tuoi: quanti li passi online
 

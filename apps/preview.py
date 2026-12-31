@@ -20,6 +20,7 @@ from pathlib import Path
 from PIL import Image
 
 from pipelines import common as c
+from pipelines import launch
 from pipelines.autoposter import scheduler
 from pipelines.video_factory import factory
 
@@ -88,12 +89,17 @@ def build(first: str, last: str, guide: str = "") -> tuple:
             days.append(f'<section class="giorno"><h2><span><b>{c.WEEKDAYS[day.weekday()].capitalize()}</b> {c.date_it(day)}</span></h2><div class="storie">\n' + "\n".join(blocks) + "\n</div></section>")
     title = f"I video {c.date_it(start, prep='del')}" if first == last else f"I video {c.date_it(start, prep='dal').removesuffix(' ' + c.MONTHS[start.month - 1]) if first[:7] == last[:7] else c.date_it(start, prep='dal')} {c.date_it(c.parse_day(last), prep='al')}"
     count = f"{len(shown)} {'storia' if len(shown) == 1 else 'storie'}, {posts} post"
-    lead = f"{count}. Ogni storia esce con inizi diversi sui tre social: qui ne vedi uno. Guardali con l'audio."
+    air = [c.PLATFORM_NAMES[p].split()[0] for p in c.on_air()]
+    where = " e ".join(filter(None, [", ".join(air[:-1]), air[-1]]))
+    lead = f"{count}. " + (f"Su {where} ogni storia comincia in modo diverso: qui ne vedi uno. " if len(air) > 1 else "") + "Guardali con l'audio."
+    yes = "scrivimi «vai» nella chat."
+    if not launch.started():
+        yes = (f'apri i social con <a href="{html.escape(guide)}">la guida</a>, poi ' if guide.startswith("https://") else "apri i social, poi ") + yes
     page = (HERE / "anteprima.template.html").read_text(encoding="utf-8")
     for key, value in {
         "__FONT__": base64.b64encode(FONT.read_bytes()).decode(), "__TITLE__": html.escape(title), "__LEAD__": html.escape(lead), "__DAYS__": "\n".join(days),
-        "__SEARCH__": html.escape(f"Anteprima di {len(shown)} video verticali per TikTok, Instagram e YouTube, da guardare prima che escano. Fra gli altri: {'; '.join(s['title'] for s in shown[:5])}. Per ogni video ci sono orari, testi dei post e primo commento."),
-        "__YES__": f'apri i tre social con <a href="{html.escape(guide)}">la guida</a>, poi' if guide.startswith("https://") else "apri i tre social, poi",
+        "__SEARCH__": html.escape(f"Anteprima di {len(shown)} video verticali per {where}, da guardare prima che escano. Fra gli altri: {'; '.join(s['title'] for s in shown[:5])}. Per ogni video ci sono orari, testi dei post e primo commento."),
+        "__YES__": yes,
     }.items():  # fmt: skip
         page = page.replace(key, value)
     c.write_text(out / "index.html", page)

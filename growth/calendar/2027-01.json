@@ -1030,8 +1030,8 @@
           "content_id": "QR-007",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Il primo anno di un figlio",
-          "status": "TO_WRITE",
+          "title": "Il primo anno di un figlio: 8.000 € da parte, quanti ne restano",
+          "status": "SCRIPTED",
           "test_id": "T-QR-3",
           "order": 9,
           "posts": {
@@ -1061,9 +1061,9 @@
           "type": "poll",
           "time": "18:00",
           "content_id": "QR-007",
-          "question": "Un figlio oggi?",
-          "a": "SÌ",
-          "b": "NON ORA"
+          "question": "Un figlio senza soldi da parte: che cosa fai?",
+          "a": "LO FACCIO LO STESSO",
+          "b": "ASPETTO"
         },
         {
           "type": "question",
@@ -1088,7 +1088,7 @@
           "format": "CR",
           "niche": "dilemmi_soldi",
           "title": "Il primo appuntamento da 90 €",
-          "status": "TO_WRITE",
+          "status": "SCRIPTED",
           "test_id": "T-CR-3",
           "order": 9,
           "posts": {

@@ -32,7 +32,7 @@ SPAM_SIGNALS = [
     ("link", 1, r"https?://|www\.|\b[\w-]+\.(com|net|xyz|shop|online|site|club|info|biz)\b"),
 ]
 INFO_RE = (
-    r"\b(font[ei]|link|info|source|tutorial)\b|dove (trovo|si (trova|legge|scarica)|hai (preso|trovato|letto)|avete (preso|trovato)|posso (trovare|leggere|vedere))|da dove (arriv|vien|hai|avete|prend|salt|esc)"
+    r"\b(font[ei]|link|info|source|tutorial)\b|dove (trovo|si (trova|legge|scarica)|hai (preso|trovato|letto)|avete (preso|trovato)|posso (trovare|leggere|vedere)|(l'|li |le |lo |la )(hai|avete) (pres|trovat|lett)\w|(e|sono) (stat\w )?(pres|trovat)\w)|da dove (arriv|vien|hai|avete|prend|salt|esc)"
     r"|(che|quale|qual e l[oa']?) ?(studio|sito|legge|articolo|ricerca|indice|calcolator\w|app|programma|software)|(in base a|basat\w su) (cosa|quali|che)"
     r"|come (hai|avete|si|lo|fai a) .{0,12}(calcol|fatto il conto|ottien|arriv)|(passi|mandi|mandate|giri|condividi) .{0,20}(file|excel|foglio|tabella)|file da scaricare|si puo scaricare"
     r"|non ho capito|(puoi|potete|mi|ci) spieg|calcolatore|chi lo dice|(di|da) che anno|titolo\?|articolo (esatto|d(el|i) (codice|legge))|\b(sito|tabella|font|approfondire|studio|ricerca|campione|sondaggio)\b.{0,25}\?|posso approfondire|non (mi )?e chiar\w"
@@ -56,6 +56,7 @@ AGAINST_RE = (
 FAN_RE = r"quanto (sei|siete|e) (brav|bell|fort)"  # «ma quanto siete bravi» non è una domanda né una critica
 HUMAN = [
     ("sofferenza personale", r"suicid|farla finita|togliermi la vita|voglio (morire|sparire)|via d'uscita|non ce la faccio|non dormo|autolesion|ansia|panico|depress|disperat|disperazion|mi viene da piangere|sono rovinat\w|(pien\w|sommers\w) (di|dai) debiti|ho perso (il lavoro|tutto|casa)|licenziat\w|sfratt|usura|strozzin"),
+    ("lutto, o figli che non arrivano", r"\b(pers[oa]|mort[oa]|mancat[oa]) (il |la |un |una )?(mi[oa] |nostr[oa] )?(bambin\w|bimb\w|figli[oa]|gravidanza|marito|moglie|padre|madre|mamma|papa|fratello|sorella|compagn[oa])\b|\b(mi[oa]|nostr[oa]) \w+ (e|ci e) (mort|mancat)[oa]|steril\w*|infertil\w*|\babort\w+|fecondazione|\bpma\b|\bfivet\b|non (poss\w+|riusc\w+|riesc\w+|abbiamo potuto|ho potuto|siamo riuscit\w) (ad? )?(averne|(avere|fare) (un )?(figli\w?|bambin\w)|restare incinta)|(figli|bambini) (che )?non arrivano|(figlio|bambino) che non arriva\b"),
     ("minaccia o questione legale", r"\b(vi|ti) (denunci|querel|segnal|ammazz|spacc|trov)\w+|guardia di finanza|so dove (abit|viv)|diffamazion|mio avvocato|vie legali"),
     ("insulto a un gruppo di persone", r"\b(negr\w+|froci\w*|zingar\w+|ricchion\w*|mongoloid\w*|terron\w*)\b"),
 ]
