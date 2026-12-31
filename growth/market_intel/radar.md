@@ -1,4 +1,4 @@
-# Radar del 30/12/2026
+# Radar del 31/12/2026
 
 Lo riscrive lo Scout. Qui ci sono solo le nostre conclusioni: titoli, nomi e numeri degli altri restano fuori dal repository.
 
@@ -30,3 +30,4 @@ Nessun segnale da fuori: serve almeno YOUTUBE_API_KEY, gratuita.
 | 31/01 | Ultimo giorno per chiedere l'esenzione dal canone Rai | SM-006 |  |
 | 14/02 | San Valentino | CR-023, CR-008, SM-007 |  |
 | 16/02 | Festival di Sanremo, dal 16 al 20 febbraio | SM-024 |  |
+| 28/02 | Ultimo giorno per rinnovare l'ISEE e non perdere l'assegno unico pieno da marzo | QR-024, QR-007 |  |

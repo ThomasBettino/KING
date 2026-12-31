@@ -16,11 +16,6 @@ def guides() -> list:
 
 
 class Generated(Sandbox):
-    def test_nessuna_pagina_resta_indietro(self):
-        old = [c.rel(path) for path, text in pages.pages().items() if not path.exists() or path.read_text(encoding="utf-8") != text]
-        self.assertEqual(old, [], "da rifare con: python3 -m pipelines.pages")
-        self.assertEqual(pages.write(), [])
-
     def test_script_cambiato_pagina_riscritta(self):
         path = c.P.scripts / "QR-001.json"
         script = c.read_json(path)

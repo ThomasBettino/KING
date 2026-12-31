@@ -93,10 +93,10 @@ def speak(script: dict, hook: str, wanted: str):
         return beats, human, {"engine": "voce registrata", "synthetic": False, "draft": False, "licence": "Voce propria", "voices": {}}
     if wanted == "umana":
         raise voice.VoiceError(f"manca la registrazione: growth/scripts/vo/{script['id']}_hook{hook}.wav e {script['id']}_corpo.wav")
-    errors = []
+    errors, old = [], {p.get("voice") for p in script.get("cast", {}).values() if p.get("age") == "anziano"}
     for engine in voice.candidates(wanted):
         try:
-            said = [voice.join([voice.synth(engine, *line) for line in beat]) for beat in lines(script, beats)]
+            said = [voice.join([voice.aged(voice.synth(engine, *line)) if line[1] in old else voice.synth(engine, *line) for line in beat]) for beat in lines(script, beats)]
             info = {"engine": engine.name, "synthetic": True, "draft": voice.reserve(engine), "licence": engine.licence, "voices": engine.voices}
             if errors:
                 info["skipped"] = errors

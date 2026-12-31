@@ -33,9 +33,9 @@ def progress() -> dict:
     days = (c.parse_day(last) - c.parse_day(first)).days + 1
     gone = min(max((c.now().date() - c.parse_day(first)).days, 0), days) / days  # conta i giorni finiti
     rows, money, goal = import_metrics.load("REAL"), business.totals(first=first, last=last), limits["business"]
-    posts, inside = published(rows, first, last), [r for r in rows if first <= r["published_at"][:10] <= last]
+    posts, inside = published(rows, first, last), [r for r in rows if first <= r["post_id"][:10] <= last]  # il giorno del piano: un'anteprima della sera prima conta
     values = [
-        ("video diversi pubblicati", len({x.split("_")[2].rstrip("T") for x in posts}) if posts else None, limits["output"]["unique_videos"], "", True), ("post pubblicati", len(posts) or None, limits["output"]["posts"], "", True),
+        ("video diversi pubblicati", len({x.split("_")[2].rstrip("T") for x in posts}) if posts else None, limits["output"]["unique_videos"], "", True), ("post pubblicati", len(posts) or None, limits["output"]["unique_videos"] * len(c.on_air()), "", True),
         ("views", sum(r["views"] for r in inside) if inside else None, goal["views_total"], "", True), ("views del post migliore", max((r["views"] for r in inside), default=None), goal["best_video_views"], "", False),
         ("clic sul calcolatore", money and money["clicks"], goal["link_clicks"], "", True), ("contatti", money and money["leads"], goal["leads"], "", True), ("incassi", money and money["revenue_eur"], goal["revenue_eur"], " €", True),
     ]  # fmt: skip
@@ -76,10 +76,10 @@ def tables() -> dict:
     streak = c.read_json(c.P.rules)["kill_switch"]["consecutive_failures_to_deprecate"]
     fail, win, guard = c.num_it(verdict["fail_below"], 2), c.num_it(verdict["win_from"], 2), verdict["absolute_guard"]["platforms_under_limit"]
     outcomes = [
-        ["KILL", f"indice sotto {fail}, oppure quota guardata sotto il limite su {guard} piattaforme", f"{streak} di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore"],
+        ["KILL", f"indice sotto {fail}, oppure quota guardata sotto il limite su {guard} piattaforme (una, se le altre non danno numeri)", f"{streak} di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore"],
         ["ITERATE", f"indice fra {fail} e {win}", f"si cambia una variabile sola e si riprova; {life['zombie_tests_without_win']} test senza un WIN chiudono il format, se un altro ha già vinto"],
         ["WIN", f"indice da {win} in su", f"{life['scale_wins']} in {life['scale_window']} test portano il format in `SCALE`: prende il terzo video al giorno, finché non perde una prova"],
-        ["INSUFFICIENT", f"meno di {sample['min_posts_test']} post, di {c.num_it(sample['min_reach_test'])} persone raggiunte o di {sample['min_platforms_test']} piattaforme", "non conta e non azzera la serie"],
+        ["INSUFFICIENT", f"meno di {sample['min_posts_test']} post, di {c.num_it(sample['min_reach_test'])} persone raggiunte o di {sample['min_platforms_test']} piattaforme (una, se le altre non danno numeri)", "non conta e non azzera la serie"],
     ]
     return {
         "periodo": f"{big(c.date_it(start, prep='dal'))} {c.date_it(end, True, 'al')}.",

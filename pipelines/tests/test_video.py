@@ -216,6 +216,28 @@ class Voice(ToneSandbox):
         self.eleven(refused(401, "missing_permissions"))
         self.assertIn("[NO] Voce: Adriatico di ElevenLabs. chiave presente ma alla chiave manca un permesso", credentials.doctor(online=True)[0])
 
+    def test_un_personaggio_anziano(self):
+        """Stessa voce più bassa e allo stesso passo, faccia diversa. Chi racconta e l'altro personaggio restano com'erano."""
+        script = copy.deepcopy(c.load_scripts()["CR-001"])
+        side, other = sorted(script["cast"], key=lambda x: script["cast"][x]["voice"] != "m")
+
+        def tone(speech) -> float:
+            return float(np.abs(np.fft.rfft(speech.samples)).argmax()) * voice.RATE / len(speech.samples)
+
+        beats, young, _ = factory.speak(script, "B", "auto")
+        script["cast"][side]["age"] = "anziano"
+        _, old, _ = factory.speak(script, "B", "auto")
+        roles = [b["role"] for b in beats]
+        his, hers = roles.index(f"side_{side}"), roles.index(f"side_{other}")
+        self.assertAlmostEqual(tone(young[his]), 120, delta=6)
+        self.assertAlmostEqual(tone(old[his]) / tone(young[his]), voice.AGED_PITCH, delta=0.03)
+        self.assertAlmostEqual(old[his].seconds, young[his].seconds, delta=0.06)
+        self.assertEqual(old[his].words, young[his].words)
+        self.assertTrue(np.array_equal(old[hers].samples, young[hers].samples) and np.array_equal(old[1].samples, young[1].samples))
+        for sex in ("f", "m"):
+            faces = [np.asarray(scenes.sprite((240, 240), lambda d, k, sex=sex, aged=aged: scenes.Scene._paint_face(d, k, sex, 0, False, "flat", aged))) for aged in (False, True)]
+            self.assertGreater(np.abs(faces[0].astype(int) - faces[1]).mean(), 5, sex)
+
     def test_mancano_le_voci_dei_personaggi(self):
         self.eleven()
         self.assertIsNone(voice.advice())
@@ -290,6 +312,18 @@ class Captions(ToneSandbox):
             self.assertEqual(self.chunks(text), wanted)
         self.assertEqual(captions.chunk_words([], 1.0), [])
 
+    def test_le_parole_non_si_attaccano(self):
+        """La parola in corso cresce, ma se è lunga non arriva a toccare le vicine: mai «C'ÈSOPRATTUTTO»."""
+        for sid in ("SM-018", "QR-014", "CR-001"):
+            script = c.load_scripts()[sid]
+            beats = safezone.rehearse(script, "A")
+            scene = safezone.Measured(script, "A", beats)
+            for chunk in (ch for b in beats for ch in b["chunks"] if len(ch["words"]) > 1):
+                for word in chunk["words"]:
+                    row = [box for box, _ in scene.boxes((word["start"] + word["until"]) / 2) if box[1] < scenes.CAPTION_Y < box[3]]
+                    self.assertEqual(len(row), len(chunk["words"]), chunk["text"])
+                    self.assertGreater(min(b[0] - a[2] for a, b in zip(row, row[1:])), 11, chunk["text"])
+
     def test_poche_particelle_appese_in_tutti_gli_script(self):
         ends = [chunk["words"][-1]["text"].lower() for script in c.load_scripts().values() for beat in self.beats(script) for chunk in beat["chunks"]]
         hanging = [word for word in ends if word in captions.LEANING]
@@ -359,6 +393,23 @@ class SafeZone(ToneSandbox):
                 if script["format"] != "CR" and len(part.get("screen", [])) == 2:
                     seen = [text for _, text in safezone.Measured(script, "A", beats).boxes(beat["end"] - 0.05)]
                     self.assertEqual([text for text in seen if text in part["screen"]], part["screen"], sid)
+
+    def test_le_scritte_vanno_a_capo_dove_si_legge(self):
+        face = scenes.font("big", 80)
+        for rows in (("VUOLE", "LO SCONTO"), ("IL MUTUO", "O L'AFFITTO?"), ("3 FESTE L'ANNO,", "5 ANNI: 750 € IN MENO"), ("PER LA LEGGE,", "DI NORMA, È DI SARA"), ("LUI L'HA CHIESTO.", "TU NO")):
+            text, room = " ".join(rows), max(face.getlength(row) for row in rows) + 4
+            self.assertGreater(face.getlength(text), room)
+            self.assertEqual(scenes.balance(text, face, int(room)), list(rows))
+        self.assertEqual(scenes.balance("DALLA MADRE", face, 200), ["DALLA", "MADRE"], "se non c'è un punto migliore resta com'è")
+
+    def test_i_titoli_entrano_dentro_lo_schermo(self):
+        """Entrano più grandi e si assestano: nemmeno al primo istante una lettera esce dal bordo."""
+        for sid, script in c.load_scripts().items():
+            if script["format"] != "CR":
+                beats = safezone.rehearse(script, "B")
+                scene = safezone.Measured(script, "B", beats)
+                for t in np.arange(0.42, 0.6, 1 / scenes.FPS):
+                    self.assertTrue(all(box[0] >= 10 for box, _ in scene.boxes(t)), sid)
 
     def test_i_sondaggi_delle_storie_si_leggono(self):
         """Domande intere su tre righe: accenti, virgole e riquadri delle risposte non si toccano."""

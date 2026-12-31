@@ -34,15 +34,34 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 
 ## Ossature
 
+**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 3,0-6,6 s, drop 1,4-4,0 s (da 2 a 5), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 3,0-7,2 s. Una cifra che scende: si resta per vedere il saldo.
+
 **CR, Chi ha ragione?** (18-38 s): hook 2,4-4,0 s, conflict 2,8-6,0 s, side_a 1,4-4,0 s, side_b 1,4-4,0 s, numbers 3,0-6,6 s (da 0 a 1), twist 2,8-5,0 s, payoff 4,0-7,2 s, cta 3,0-6,4 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
 
 **SM, Su 1.000** (18-36 s): hook 2,1-4,0 s, setup 2,1-6,6 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 3,0-7,2 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
 
-**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 3,0-6,6 s, drop 1,4-4,0 s (da 2 a 5), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 3,0-7,2 s. Una cifra che scende: si resta per vedere il saldo.
+## QR-007: Il primo anno di un figlio
+
+Esce mercoledì 13 gennaio, slot 2.
+**Angolo:** Si parte da 10.000 €: pannolini, nido, visite, passeggino. A sorpresa risale con l'assegno unico, poi riscende.
+
+**Dati da trovare:** Costo del primo anno (Federconsumatori, ultimo rapporto) e importi INPS dell'assegno unico 2027
+
+**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
+
+**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
+
+**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
+
+**Spunto per l'hook:** «10.000 euro. Il bambino ha tre mesi.»
+
+**Domanda finale:** «Qual è la spesa che nessuno ti aveva detto?» **Da mandare a:** chi aspetta un figlio
+
+**Prova della settimana, T-QR-3:** Prima il calo maggiore, poi gli altri in ordine.
 
 ## CR-008: Il primo appuntamento da 90 €
 
-Esce venerdì 15 gennaio, slot 1.
+Esce giovedì 14 gennaio, slot 1.
 **Angolo:** Ha scelto lui il ristorante, lei non beve. Colpo di scena: lei aveva proposto una pizza.
 
 **Dati da trovare:** Nessuno: storia inventata
@@ -61,7 +80,7 @@ Esce venerdì 15 gennaio, slot 1.
 
 ## SM-017: 1.000 under 35: chi ha comprato casa
 
-Esce venerdì 15 gennaio, slot 2.
+Esce giovedì 14 gennaio, slot 2.
 **Angolo:** Restano accesi i proprietari, poi quelli senza aiuto dei genitori.
 
 **Dati da trovare:** Banca d'Italia o Istat: proprietà per età del capofamiglia
@@ -78,30 +97,9 @@ Esce venerdì 15 gennaio, slot 2.
 
 **Prova della settimana, T-SM-3:** Solo argomenti in cui chi guarda può contarsi.
 
-## QR-019: Il TFR dopo 10 anni
-
-Esce sabato 16 gennaio, slot 1.
-**Perché adesso:** Istat pubblica l'inflazione di dicembre. Il numero ufficiale del 2026 aggiorna affitti e TFR.
-
-**Angolo:** Cresce ogni anno, poi il contatore scende con la tassazione. Cosa arriva davvero.
-
-**Dati da trovare:** Regola di rivalutazione 1,5% + 75% FOI e tassazione separata
-
-**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
-
-**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
-
-**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
-
-**Spunto per l'hook:** «10 anni nella stessa azienda. Ti spetta questo.»
-
-**Domanda finale:** «L'hai lasciato in azienda o no?» **Da mandare a:** chi sta per dare le dimissioni
-
-**Prova della settimana, T-QR-3:** Prima il calo maggiore, poi gli altri in ordine.
-
 ## CR-009: L'eredità e la sorella
 
-Esce sabato 16 gennaio, slot 2.
+Esce venerdì 15 gennaio, slot 2.
 **Angolo:** Tre fratelli, parti uguali. Una ha smesso di lavorare per accudire la madre. Colpo di scena: aveva già avuto la casa al mare.
 
 **Dati da trovare:** Quote di legge per i figli (Codice civile, art. 566)
@@ -120,7 +118,7 @@ Esce sabato 16 gennaio, slot 2.
 
 ## SM-011: 1.000 famiglie: chi ha 10.000 € da parte
 
-Esce domenica 17 gennaio, slot 1.
+Esce sabato 16 gennaio, slot 1.
 **Angolo:** Restano accese quelle che potrebbero pagare un imprevisto senza prestiti.
 
 **Dati da trovare:** Banca d'Italia, Indagine sui bilanci delle famiglie
@@ -137,9 +135,70 @@ Esce domenica 17 gennaio, slot 1.
 
 **Prova della settimana, T-SM-3:** Solo argomenti in cui chi guarda può contarsi.
 
-## QR-023: Il pendolare da 1.400 €
+## QR-019: Il TFR dopo 10 anni
+
+Esce sabato 16 gennaio, slot 2.
+**Perché adesso:** Istat pubblica l'inflazione di dicembre. Il numero ufficiale del 2026 aggiorna affitti e TFR.
+
+**Angolo:** Cresce ogni anno, poi il contatore scende con la tassazione. Cosa arriva davvero.
+
+**Dati da trovare:** Regola di rivalutazione 1,5% + 75% FOI e tassazione separata
+
+**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
+
+**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
+
+**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
+
+**Spunto per l'hook:** «10 anni nella stessa azienda. Ti spetta questo.»
+
+**Domanda finale:** «L'hai lasciato in azienda o no?» **Da mandare a:** chi sta per dare le dimissioni
+
+**Prova della settimana, T-QR-3:** Prima il calo maggiore, poi gli altri in ordine.
+
+## CR-010: La fidanzata del coinquilino
+
+Esce domenica 17 gennaio, slot 1.
+**Angolo:** Dorme lì cinque notti su sette. Affitto 900 € in due. Colpo di scena: la spesa la fa lei.
+
+**Dati da trovare:** Nessuno: conti su bollette e notti
+
+**Hook A, CONFLITTO_DIRETTO:** «[battuta di A].» «[battuta di B].» Ognuno con la sua voce, senza narratore. Primo fotogramma: due carte accese, la prima battuta in grande. La seconda entra quando l'altro risponde.
+
+**Hook B, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
+
+**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
+
+**Spunto per l'hook:** «Dorme qui cinque notti su sette. Gratis.»
+
+**Domanda finale:** «Da quante notti si paga?» **Da mandare a:** il coinquilino, senza parole
+
+**Prova della settimana, T-CR-3:** Prima battuta alla posizione meno difendibile.
+
+## SM-019: 1.000 dipendenti: chi cambia lavoro
 
 Esce domenica 17 gennaio, slot 2.
+**Perché adesso:** Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro. È una trovata pubblicitaria, ma i giornali ne scrivono ogni terzo lunedì di gennaio.
+
+**Angolo:** In un anno se ne spostano pochi. Chi resta dice perché.
+
+**Dati da trovare:** Banca d'Italia e Ministero del Lavoro, dimissioni e nuove assunzioni
+
+**Hook A, SMENTITA:** «[frase fatta].» [Smentita secca]. Primo fotogramma: la frase fatta tra virgolette sulla prima riga, barrata in rosso entro 1 secondo. Sotto, la smentita.
+
+**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
+
+**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
+
+**Spunto per l'hook:** «1.000 persone con un lavoro. Un anno dopo.»
+
+**Domanda finale:** «Resti per scelta o per paura?» **Da mandare a:** chi si lamenta da tre anni
+
+**Prova della settimana, T-SM-3:** Solo argomenti in cui chi guarda può contarsi.
+
+## QR-023: Il pendolare da 1.400 €
+
+Esce lunedì 18 gennaio, slot 1.
 **Perché adesso:** Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro. È una trovata pubblicitaria, ma i giornali ne scrivono ogni terzo lunedì di gennaio.
 
 **Angolo:** Treno, parcheggio, pranzo e ore: il payoff è la paga oraria vera.
@@ -160,7 +219,7 @@ Esce domenica 17 gennaio, slot 2.
 
 ## CR-015: Il capo scrive alle 22
 
-Esce lunedì 18 gennaio, slot 1.
+Esce lunedì 18 gennaio, slot 2.
 **Perché adesso:** Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro. È una trovata pubblicitaria, ma i giornali ne scrivono ogni terzo lunedì di gennaio.
 
 **Angolo:** Rispondi o no? Colpo di scena: era per dirti di restare a casa domani.
@@ -179,68 +238,9 @@ Esce lunedì 18 gennaio, slot 1.
 
 **Prova della settimana, T-CR-3:** Prima battuta alla posizione meno difendibile.
 
-## SM-019: 1.000 dipendenti: chi cambia lavoro
-
-Esce lunedì 18 gennaio, slot 2.
-**Perché adesso:** Blue Monday, il lunedì in cui si vorrebbe cambiare lavoro. È una trovata pubblicitaria, ma i giornali ne scrivono ogni terzo lunedì di gennaio.
-
-**Angolo:** In un anno se ne spostano pochi. Chi resta dice perché.
-
-**Dati da trovare:** Banca d'Italia e Ministero del Lavoro, dimissioni e nuove assunzioni
-
-**Hook A, SMENTITA:** «[frase fatta].» [Smentita secca]. Primo fotogramma: la frase fatta tra virgolette sulla prima riga, barrata in rosso entro 1 secondo. Sotto, la smentita.
-
-**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
-
-**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
-
-**Spunto per l'hook:** «1.000 persone con un lavoro. Un anno dopo.»
-
-**Domanda finale:** «Resti per scelta o per paura?» **Da mandare a:** chi si lamenta da tre anni
-
-**Prova della settimana, T-SM-3:** Solo argomenti in cui chi guarda può contarsi.
-
-## QR-007: Il primo anno di un figlio
-
-Esce martedì 19 gennaio, slot 1.
-**Angolo:** Si parte da 10.000 €: pannolini, nido, visite, passeggino. A sorpresa risale con l'assegno unico, poi riscende.
-
-**Dati da trovare:** Costo del primo anno (Federconsumatori, ultimo rapporto) e importi INPS dell'assegno unico 2027
-
-**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
-
-**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
-
-**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
-
-**Spunto per l'hook:** «10.000 euro. Il bambino ha tre mesi.»
-
-**Domanda finale:** «Qual è la spesa che nessuno ti aveva detto?» **Da mandare a:** chi aspetta un figlio
-
-**Prova della settimana, T-QR-3:** Prima il calo maggiore, poi gli altri in ordine.
-
-## CR-010: La fidanzata del coinquilino
-
-Esce martedì 19 gennaio, slot 2.
-**Angolo:** Dorme lì cinque notti su sette. Affitto 900 € in due. Colpo di scena: la spesa la fa lei.
-
-**Dati da trovare:** Nessuno: conti su bollette e notti
-
-**Hook A, CONFLITTO_DIRETTO:** «[battuta di A].» «[battuta di B].» Ognuno con la sua voce, senza narratore. Primo fotogramma: due carte accese, la prima battuta in grande. La seconda entra quando l'altro risponde.
-
-**Hook B, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
-
-**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
-
-**Spunto per l'hook:** «Dorme qui cinque notti su sette. Gratis.»
-
-**Domanda finale:** «Da quante notti si paga?» **Da mandare a:** il coinquilino, senza parole
-
-**Prova della settimana, T-CR-3:** Prima battuta alla posizione meno difendibile.
-
 ## SM-012: Il test che sbaglia una volta su 100
 
-Esce mercoledì 20 gennaio, slot 1.
+Esce martedì 19 gennaio, slot 1.
 **Angolo:** Malattia rara, test preciso al 99%: fra i positivi quasi tutti sono sani. Si calcola, non serve fonte.
 
 **Dati da trovare:** Nessuno: calcolo di Bayes con prevalenza 1 su 1.000, dichiarata
@@ -259,7 +259,7 @@ Esce mercoledì 20 gennaio, slot 1.
 
 ## QR-008: Un pacchetto al giorno per 10 anni
 
-Esce mercoledì 20 gennaio, slot 2.
+Esce martedì 19 gennaio, slot 2.
 **Angolo:** Il contatore scende di un anno alla volta partendo da un'auto nuova.
 
 **Dati da trovare:** Prezzo medio di un pacchetto 2017-2026 (Agenzia Dogane e Monopoli)
@@ -278,7 +278,7 @@ Esce mercoledì 20 gennaio, slot 2.
 
 ## CR-011: La colletta per il capo
 
-Esce giovedì 21 gennaio, slot 1.
+Esce mercoledì 20 gennaio, slot 1.
 **Angolo:** 20 € a testa, uno non li mette. Colpo di scena: è quello con lo stipendio più alto.
 
 **Dati da trovare:** Nessuno: storia inventata
@@ -297,7 +297,7 @@ Esce giovedì 21 gennaio, slot 1.
 
 ## SM-013: Il gioco delle tre porte
 
-Esce giovedì 21 gennaio, slot 2.
+Esce mercoledì 20 gennaio, slot 2.
 **Angolo:** 1.000 partite cambiando porta e 1.000 restando: 667 contro 333.
 
 **Dati da trovare:** Nessuno: calcolo e simulazione

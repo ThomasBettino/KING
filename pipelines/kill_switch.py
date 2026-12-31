@@ -15,6 +15,7 @@ import argparse
 import math
 import random
 import sys
+from collections import Counter
 from datetime import timedelta
 from pathlib import Path
 
@@ -46,9 +47,16 @@ def pooled(rows: list, median: dict, thresholds: dict) -> dict:
 
 
 def belongs(row: dict, test: dict) -> bool:
-    """Il post fa parte della prova: stesso format, giorni giusti, e la nicchia che si sta provando. I video nati dai commenti valgono sempre."""
+    """Il post fa parte della prova: stesso format, giorni giusti, e la nicchia che si sta provando. I video nati dai commenti valgono sempre.
+    Il giorno è quello del piano, scritto nell'id: un video uscito la sera prima come anteprima resta nella sua prova."""
     same = row.get("guest") or row.get("niche", test["niche"]) == test["niche"]
-    return bool(same) and row["content_id"][:2] == test["format"] and test["from"] <= row["published_at"][:10] <= test["to"] and not row["eligibility_flags"]
+    return bool(same) and row["content_id"][:2] == test["format"] and test["from"] <= row["post_id"][:10] <= test["to"] and not row["eligibility_flags"]
+
+
+def giving(rows: list, thresholds: dict) -> int:
+    """Quante piattaforme danno numeri. Un profilo personale di Instagram non ne dà: non può bloccare il giudizio delle altre."""
+    seen = Counter(r["platform"] for r in rows if r["retention"] is not None and r["shares"] is not None)
+    return max(1, sum(n >= thresholds["sample"]["min_posts_for_median"] for n in seen.values()))
 
 
 def verdict(test: dict, rows: list, thresholds: dict) -> dict:
@@ -67,10 +75,13 @@ def verdict(test: dict, rows: list, thresholds: dict) -> dict:
             platforms[platform] = pooled(found, median[platform], thresholds)
             if platforms[platform]["retention"] < thresholds["platforms"][platform]["retention"]["limit"]:
                 low.append(platform)
-    if len(platforms) < sample["min_platforms_test"]:
-        return {"status": "INSUFFICIENT", "index": None, "platforms": platforms, "reason": f"servono {sample['min_posts_test']} post e {c.num_it(sample['min_reach_test'])} persone raggiunte su almeno {sample['min_platforms_test']} piattaforme"}
+    live = giving(rows, thresholds)
+    need = min(sample["min_platforms_test"], live)
+    if len(platforms) < need:
+        where = "su almeno una piattaforma" if need == 1 else f"su almeno {need} piattaforme"
+        return {"status": "INSUFFICIENT", "index": None, "platforms": platforms, "reason": f"servono {sample['min_posts_test']} post e {c.num_it(sample['min_reach_test'])} persone raggiunte {where}"}
     index, limits = round(c.median(p["index"] for p in platforms.values()), 2), thresholds["verdict"]
-    if len(low) >= limits["absolute_guard"]["platforms_under_limit"]:
+    if len(low) >= min(limits["absolute_guard"]["platforms_under_limit"], live):
         return {"status": "KILL", "index": index, "platforms": platforms, "reason": f"retention sotto il limite assoluto su {', '.join(c.PLATFORM_NAMES[p] for p in low)}"}
     status = "KILL" if index < limits["fail_below"] else "WIN" if index >= limits["win_from"] else "ITERATE"
     return {"status": status, "index": index, "platforms": platforms, "reason": f"indice {c.num_it(index, 2)}: KILL sotto {c.num_it(limits['fail_below'], 2)}, WIN da {c.num_it(limits['win_from'], 2)}"}
@@ -263,7 +274,7 @@ def table(tests: list) -> str:
 
 def post_mortem(test: dict, found: dict, setup: dict) -> str:
     """Perché un test è fallito: cause contate sui suoi post, prossima mossa."""
-    posts = [p for p in found["posts"] if p["row"]["content_id"][:2] == test["format"] and test["from"] <= p["row"]["published_at"][:10] <= test["to"]]
+    posts = [p for p in found["posts"] if p["row"]["content_id"][:2] == test["format"] and test["from"] <= p["row"]["post_id"][:10] <= test["to"]]
     causes = {}
     for p in posts:
         if p["stage"]:

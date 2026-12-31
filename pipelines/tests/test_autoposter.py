@@ -10,8 +10,9 @@ import urllib.request
 from unittest import mock
 
 from agents import distributor
+from growth.analytics import okr
 from pipelines import common as c
-from pipelines import build_calendar, launch, validate
+from pipelines import build_calendar, launch, pages, validate
 from pipelines.autoposter import credentials, oauth, post_queue, scheduler
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.autoposter.connectors.base import ApiError
@@ -371,9 +372,29 @@ class Queue(Sandbox):
         self.assertNotIn("nelle bozze dell'app", todo)
         self.assertNotIn("mancano", todo, "con Buffer non servono chiavi")
         self.assertEqual(distributor.lateness(post_queue.load()), [])
-        self.command("pubblicato", ids[0], "https://www.tiktok.com/@x/video/7001")
-        self.assertEqual(self.queued(ids[0])["status"], "published")
+        self.assertEqual(self.command("pubblicato", ids[0])[0], 0)
+        out = self.queued(ids[0])
+        self.assertEqual((out["status"], out["url"], out["remote_id"]), ("published", None, None), "il link non serve: porta al profilo, e la coda è pubblica")
         self.assertEqual(self.command("programmato", ids[0])[0], 1, "quello che è uscito non si riprogramma")
+
+    def test_piattaforma_in_pausa(self):
+        """Resta nel calendario, con il motivo scritto nel piano; fuori dalla coda, dalle pagine e dal conto dei post da fare."""
+        path, videos = c.P.calendar / "plan.json", c.load_thresholds()["output"]["unique_videos"]
+        goal = lambda: next(x["target"] for x in okr.progress()["counts"] if x["name"] == "post pubblicati")
+        self.assertEqual(goal(), videos * 3)
+        c.write_json(path, {**c.read_json(path), "paused": {"youtube": "Canale non ancora collegato."}})
+        live = {"tiktok", "instagram"}
+        self.assertEqual((set(c.on_air()), set(credentials.active_platforms())), (live, live))
+        scheduler.tick(render=False, say=quiet)
+        self.assertEqual({i["platform"] for i in post_queue.load()["items"].values()}, live)
+        self.assertIn("in pausa in growth/calendar/plan.json", credentials.doctor()[0])
+        self.assertEqual(goal(), videos * 2)
+        pages.write()
+        out = [line for line in (c.P.scripts / "LOTTO-01.md").read_text(encoding="utf-8").splitlines() if "con l'hook" in line and "Esce" in line]
+        self.assertTrue(out and not any("YouTube" in line for line in out))
+        self.assertIn("youtube", c.calendar_days()[0]["slots"][0]["posts"], "si riprende da qui")
+        with mock.patch.dict(os.environ, {"AUTOPOST_PLATFORMS": "youtube"}):
+            self.assertEqual(credentials.active_platforms(), ["youtube"], "chi la chiede per nome la riaccende")
 
     def test_foglio_e_approvazione_senza_nessun_giro_prima(self):
         self.assertFalse(c.P.queue.exists())

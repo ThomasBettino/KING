@@ -119,12 +119,12 @@
     },
     {
       "claim": "Abbonamento mensile ATM urbano: 39 €",
-      "source": "MilanoFree",
-      "url": "https://www.milanofree.it/milano/trasporti/abbonamenti-atm-milano.html",
-      "as_of": "2026",
-      "confidence": "media",
-      "recheck": true,
-      "note": "Controllare la tariffa di gennaio 2027 sul sito ATM."
+      "source": "ATM Milano, abbonamenti urbani",
+      "url": "http://www.atm-mi.it/IT/VIAGGIACONNOI/ABBONAMENTI/Pagine/Abbonamentiurbani.aspx",
+      "as_of": "2026-12",
+      "confidence": "alta",
+      "recheck": false,
+      "note": "Letto il 30 dicembre 2026: 39,00 € al mese. L'adeguamento di settembre 2026 non ha toccato Milano e Monza Brianza (Regione Lombardia), e nessun aumento è annunciato per gennaio."
     },
     {
       "claim": "Persona sola 18-34 anni: 344 € al mese di spesa alimentare e 175 € di ristorazione e alloggio",

@@ -3,8 +3,10 @@
     python3 -m tools.exports "Table data.csv"            riconosce la piattaforma, abbina i post, mostra cosa importerebbe
     python3 -m tools.exports export.csv --importa         aggiunge i numeri a growth/analytics/data/ (fuori da git)
     python3 -m tools.exports export.csv --piattaforma tiktok
+    python3 -m tools.exports buffer.json --importa        i post di Buffer: segna quelli usciti e ne prende i numeri
 
 I nomi delle colonne cambiano con la lingua dell'account: sono in growth/analytics/export_columns.json.
+Il file di Buffer è l'elenco che dà il suo connettore in Claude (list_posts con i numeri), salvato in growth/analytics/data/.
 """
 from __future__ import annotations
 
@@ -20,12 +22,14 @@ from pathlib import Path
 
 from growth.analytics import import_metrics
 from pipelines import common as c
-from pipelines.autoposter import post_queue
+from pipelines.autoposter import post_queue, scheduler
 from pipelines.video_factory import factory, qa
 
 DATES = ("%m/%d/%Y %H:%M", "%d/%m/%Y %H:%M", "%b %d, %Y", "%d %b %Y", "%b %d %Y", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d", "%Y/%m/%d %H:%M", "%d/%m/%Y")
 SHORT_MONTHS = dict(zip("gen feb mar apr mag giu lug ago set ott nov dic".split(), "jan feb mar apr may jun jul aug sep oct nov dec".split()))
 COUNTS = ("views", "reach", "likes", "comments", "shares", "saves", "follows", "impressions")
+BUFFER = {"views": "views", "reach": "reach", "reactions": "likes", "comments": "comments", "shares": "shares", "saves": "saves", "averageTimeWatched": "avg_watch_s"}
+NEAR = timedelta(minutes=20)  # fra l'ora scritta qui e quella vera
 
 
 class ExportError(ValueError):
@@ -130,7 +134,7 @@ def match(row: dict, platform: str, items: list) -> dict | None:
             return item
     when = moment(row.get("published_at"))
     if when and (when.hour or when.minute):
-        near = [i for i in items if i.get("published_at") and abs(c.parse_dt(i["published_at"]) - when) <= timedelta(minutes=20)]
+        near = [i for i in items if i.get("published_at") and abs(c.parse_dt(i["published_at"]) - when) <= NEAR]
         if len(near) == 1:
             return near[0]
     title = plain(row.get("title") or "")
@@ -187,6 +191,63 @@ def parse(path, platform: str | None = None) -> dict:
     return {"platform": name, "columns": columns, "rows": rows, "unmatched": unmatched}
 
 
+# --- Buffer ------------------------------------------------------------------------
+
+def buffer_posts(path) -> list:
+    """I post usciti, se il file è un elenco di Buffer. Lista vuota: è un export di una piattaforma."""
+    if Path(path).suffix.lower() != ".json":
+        return []
+    data = json.loads(decode(Path(path).read_bytes()))
+    rows = data.get("posts", []) if isinstance(data, dict) else data
+    return [r for r in rows if isinstance(r, dict) and r.get("channelService") in c.PLATFORMS and r.get("sentAt")]
+
+
+def buffer_item(post: dict, items: list) -> dict | None:
+    """Il post della coda: stessa piattaforma, stessa ora. Di chi non è ancora segnato come uscito vale l'ora del piano."""
+    sent = c.parse_dt(post["sentAt"])
+    near = [i for i in items if i["platform"] == post["channelService"] and i["kind"] == "feed" and abs(c.parse_dt(i["published_at"] or i["publish_at"]) - sent) <= NEAR]
+    return near[0] if len(near) == 1 else None
+
+
+def buffer_row(post: dict, item: dict) -> dict | None:
+    """I numeri di un post, pronti per import_metrics. None finché Buffer non li ha letti almeno una volta dopo l'uscita."""
+    seen = {m["type"]: m["value"] for m in post.get("metrics") or []}
+    if not seen.get("views") or c.parse_dt(post["metricsUpdatedAt"]) <= c.parse_dt(item["published_at"]):
+        return None
+    row = convert({}, item)
+    return {**row, "captured_at": post["metricsUpdatedAt"], **{field: seen[name] for name, field in BUFFER.items() if seen.get(name) is not None}}
+
+
+def from_buffer(posts: list, write: bool, say=print) -> int:
+    """Segna i post usciti e porta i numeri fra le metriche. Su un profilo personale di Instagram «inviato» vuol dire che è partita la
+    notifica: se poi il video è online lo sa solo chi l'ha pubblicato, quindi si segna a mano."""
+    with post_queue.Lock():
+        queue, rows, news, by_hand, strangers = post_queue.load(), [], 0, [], 0
+        for post in posts:
+            item = buffer_item(post, [i for i in queue["items"].values() if i["status"] in ("scheduled", "published")])
+            if not item:
+                strangers += 1
+            elif item["status"] == "scheduled" and post.get("schedulingType") == "notification":
+                by_hand.append(item["id"])
+            else:
+                if item["status"] == "scheduled":
+                    scheduler.mark_published(item, when=c.parse_dt(post["sentAt"]))
+                    news += 1
+                row = buffer_row(post, item)
+                rows += [import_metrics.normalise(row)] if row else []
+        if write:
+            post_queue.save(queue)
+    say(f"Buffer: {news} post segnati come usciti, numeri di {len(rows)} post, {strangers} che la coda non conosce")
+    if by_hand:
+        say(f"  da segnare dopo averli visti online: python3 -m pipelines.autoposter pubblicato {' | '.join(by_hand)}")
+    if write and rows:
+        new, updated = import_metrics.add_real(rows)
+        say(f"  {new} post nuovi, {updated} aggiornati in {c.rel(c.P.metrics_real)}")
+    elif not write:
+        say("  per scrivere aggiungi --importa")
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python3 -m tools.exports", description="Export nativi delle piattaforme -> metriche del progetto.")
     ap.add_argument("file")
@@ -194,6 +255,9 @@ def main(argv=None) -> int:
     ap.add_argument("--importa", action="store_true", help="aggiunge i numeri alle metriche vere")
     args = ap.parse_args(argv)
     try:
+        posts = buffer_posts(args.file)
+        if posts:
+            return from_buffer(posts, args.importa)
         found = parse(args.file, args.piattaforma)
         rows = [import_metrics.normalise(row, n) for n, row in enumerate(found["rows"], 2)]
     except (ExportError, import_metrics.MetricsError, OSError, ValueError) as exc:

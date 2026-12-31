@@ -51,25 +51,25 @@
         },
         {
           "slot": 2,
-          "content_id": "QR-001",
+          "content_id": "QR-005",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "10.000 € fermi sul conto dal 2021",
+          "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni",
           "status": "SCRIPTED",
           "test_id": "T-QR-1",
-          "order": 0,
+          "order": 1,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "C"
+              "hook": "A"
             }
           }
         }
@@ -84,10 +84,10 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "QR-001",
-          "question": "10.000 € fermi sul conto: li lasci lì, o li usi?",
-          "a": "LI LASCIO LÌ",
-          "b": "LI USO"
+          "content_id": "QR-005",
+          "question": "Per chi comincia adesso: meglio l'affitto, o il mutuo?",
+          "a": "AFFITTO",
+          "b": "MUTUO"
         },
         {
           "type": "question",
@@ -109,30 +109,6 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "CR-001",
-          "format": "CR",
-          "niche": "dilemmi_soldi",
-          "title": "Affitto di coppia: metà e metà o in base allo stipendio?",
-          "status": "SCRIPTED",
-          "test_id": "T-CR-1",
-          "order": 0,
-          "posts": {
-            "tiktok": {
-              "time": "12:45",
-              "hook": "A"
-            },
-            "instagram": {
-              "time": "13:15",
-              "hook": "B"
-            },
-            "youtube": {
-              "time": "13:00",
-              "hook": "C"
-            }
-          }
-        },
-        {
-          "slot": 2,
           "content_id": "SM-004",
           "format": "SM",
           "niche": "statistica_sociale",
@@ -142,16 +118,40 @@
           "order": 1,
           "posts": {
             "tiktok": {
-              "time": "19:15",
+              "time": "12:45",
               "hook": "B"
             },
             "instagram": {
-              "time": "20:00",
+              "time": "13:15",
               "hook": "C"
             },
             "youtube": {
-              "time": "17:30",
+              "time": "13:00",
               "hook": "A"
+            }
+          }
+        },
+        {
+          "slot": 2,
+          "content_id": "QR-002",
+          "format": "QR",
+          "niche": "soldi_lavoro",
+          "title": "1.000 € che l'azienda spende per te",
+          "status": "SCRIPTED",
+          "test_id": "T-QR-1",
+          "order": 2,
+          "posts": {
+            "tiktok": {
+              "time": "19:15",
+              "hook": "C"
+            },
+            "instagram": {
+              "time": "20:00",
+              "hook": "A"
+            },
+            "youtube": {
+              "time": "17:30",
+              "hook": "B"
             }
           }
         }
@@ -160,21 +160,21 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "CR-001",
-          "hook": "B"
+          "content_id": "SM-004",
+          "hook": "C"
         },
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "SM-004",
-          "question": "Nel tuo ufficio due compleanni uguali: può succedere?",
-          "a": "SÌ, SUCCEDE",
-          "b": "IMPOSSIBILE"
+          "content_id": "QR-002",
+          "question": "Tasse e pensione tolte dallo stipendio: giuste, o troppe?",
+          "a": "GIUSTE",
+          "b": "TROPPE"
         },
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "CR-001",
+          "content_id": "SM-004",
           "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
           "examples": [
             "IL DENTISTA",
@@ -190,49 +190,49 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "QR-005",
-          "format": "QR",
-          "niche": "soldi_lavoro",
-          "title": "Mutuo da 200.000 €: quanto devi ancora dopo 10 anni",
+          "content_id": "SM-002",
+          "format": "SM",
+          "niche": "statistica_sociale",
+          "title": "1.000 contribuenti: quanti dichiarano più di te",
           "status": "SCRIPTED",
-          "test_id": "T-QR-1",
-          "order": 1,
+          "test_id": "T-SM-1",
+          "order": 2,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "A"
+              "hook": "B"
             }
           }
         },
         {
           "slot": 2,
-          "content_id": "CR-003",
+          "content_id": "CR-004",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "Conto alla romana: 18 € mangiati, 40 € pagati",
+          "title": "Il collega prende 300 € in più",
           "status": "SCRIPTED",
           "test_id": "T-CR-1",
-          "order": 1,
+          "order": 3,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "B"
+              "hook": "A"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "C"
+              "hook": "B"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "A"
+              "hook": "C"
             }
           }
         }
@@ -241,21 +241,21 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "QR-005",
-          "hook": "C"
+          "content_id": "SM-002",
+          "hook": "A"
         },
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "CR-003",
-          "question": "A cena con gli amici, il conto come si divide?",
-          "a": "IN PARTI UGUALI",
-          "b": "OGNUNO IL SUO"
+          "content_id": "CR-004",
+          "question": "Un collega fa il tuo lavoro e prende di più: che fai?",
+          "a": "PARLO COL CAPO",
+          "b": "STO ZITTO"
         },
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "QR-005",
+          "content_id": "SM-002",
           "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
           "examples": [
             "IL GATTO, 2 ANNI",
@@ -271,49 +271,49 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "QR-002",
-          "format": "QR",
-          "niche": "soldi_lavoro",
-          "title": "1.000 € che l'azienda spende per te",
+          "content_id": "SM-003",
+          "format": "SM",
+          "niche": "statistica_sociale",
+          "title": "1.000 imprese nate nel 2017: quante sono vive",
           "status": "SCRIPTED",
-          "test_id": "T-QR-1",
-          "order": 2,
+          "test_id": "T-SM-1",
+          "order": 3,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "B"
+              "hook": "C"
             }
           }
         },
         {
           "slot": 2,
-          "content_id": "SM-002",
-          "format": "SM",
-          "niche": "statistica_sociale",
-          "title": "1.000 contribuenti: quanti dichiarano più di te",
+          "content_id": "QR-004",
+          "format": "QR",
+          "niche": "soldi_lavoro",
+          "title": "1.500 € al mese a Milano: quanto resta",
           "status": "SCRIPTED",
-          "test_id": "T-SM-1",
-          "order": 2,
+          "test_id": "T-QR-1",
+          "order": 4,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "C"
+              "hook": "B"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "A"
+              "hook": "C"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "B"
+              "hook": "A"
             }
           }
         }
@@ -322,21 +322,21 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "QR-002",
-          "hook": "A"
+          "content_id": "SM-003",
+          "hook": "B"
         },
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "SM-002",
-          "question": "Gli italiani guadagnano poco, o dichiarano poco?",
-          "a": "GUADAGNANO POCO",
-          "b": "DICHIARANO POCO"
+          "content_id": "QR-004",
+          "question": "Con 1.500 € al mese a Milano: resti, o te ne vai?",
+          "a": "RESTO",
+          "b": "ME NE VADO"
         },
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "QR-002",
+          "content_id": "SM-003",
           "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
           "examples": [
             "BOLOGNA",
@@ -435,111 +435,6 @@
       "slots": [
         {
           "slot": 1,
-          "content_id": "SM-003",
-          "format": "SM",
-          "niche": "statistica_sociale",
-          "title": "1.000 imprese nate nel 2017: quante sono vive",
-          "status": "SCRIPTED",
-          "test_id": "T-SM-1",
-          "order": 3,
-          "posts": {
-            "tiktok": {
-              "time": "12:45",
-              "hook": "A"
-            },
-            "instagram": {
-              "time": "13:15",
-              "hook": "B"
-            },
-            "youtube": {
-              "time": "13:00",
-              "hook": "C"
-            }
-          }
-        },
-        {
-          "slot": 2,
-          "content_id": "QR-004",
-          "format": "QR",
-          "niche": "soldi_lavoro",
-          "title": "1.500 € al mese a Milano: quanto resta",
-          "status": "SCRIPTED",
-          "test_id": "T-QR-1",
-          "order": 4,
-          "posts": {
-            "tiktok": {
-              "time": "19:15",
-              "hook": "B"
-            },
-            "instagram": {
-              "time": "20:00",
-              "hook": "C"
-            },
-            "youtube": {
-              "time": "17:30",
-              "hook": "A"
-            }
-          }
-        }
-      ],
-      "stories": [
-        {
-          "type": "teaser",
-          "time": "13:45",
-          "content_id": "SM-003",
-          "hook": "B"
-        },
-        {
-          "type": "poll",
-          "time": "18:00",
-          "content_id": "QR-004",
-          "question": "Con 1.500 € al mese a Milano: resti, o te ne vai?",
-          "a": "RESTO",
-          "b": "ME NE VADO"
-        },
-        {
-          "type": "question",
-          "time": "21:15",
-          "content_id": "SM-003",
-          "question": "SU 1.000 PERSONE, QUANTE…?",
-          "examples": [
-            "…LEGGONO I TERMINI",
-            "…PAGANO IL CANONE",
-            "…FINISCONO UN CORSO"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-01-07",
-      "weekday": "giovedì",
-      "slots": [
-        {
-          "slot": 1,
-          "content_id": "CR-004",
-          "format": "CR",
-          "niche": "dilemmi_soldi",
-          "title": "Il collega prende 300 € in più",
-          "status": "SCRIPTED",
-          "test_id": "T-CR-1",
-          "order": 3,
-          "posts": {
-            "tiktok": {
-              "time": "12:45",
-              "hook": "A"
-            },
-            "instagram": {
-              "time": "13:15",
-              "hook": "B"
-            },
-            "youtube": {
-              "time": "13:00",
-              "hook": "C"
-            }
-          }
-        },
-        {
-          "slot": 2,
           "content_id": "SM-005",
           "format": "SM",
           "niche": "statistica_sociale",
@@ -549,6 +444,30 @@
           "order": 4,
           "posts": {
             "tiktok": {
+              "time": "12:45",
+              "hook": "B"
+            },
+            "instagram": {
+              "time": "13:15",
+              "hook": "C"
+            },
+            "youtube": {
+              "time": "13:00",
+              "hook": "A"
+            }
+          }
+        },
+        {
+          "slot": 2,
+          "content_id": "CR-018",
+          "format": "CR",
+          "niche": "dilemmi_soldi",
+          "title": "Il nonno: 100 € a un nipote, 50 all'altra",
+          "status": "SCRIPTED",
+          "test_id": "T-CR-1",
+          "order": 4,
+          "posts": {
+            "tiktok": {
               "time": "19:15",
               "hook": "B"
             },
@@ -567,33 +486,34 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "CR-004",
-          "hook": "B"
+          "content_id": "SM-005",
+          "hook": "C"
         },
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "SM-005",
-          "question": "Meno tasse sulla benzina, ma meno servizi: ci stai?",
-          "a": "SÌ, TAGLIA",
-          "b": "NO, LASCIA COSÌ"
+          "content_id": "CR-018",
+          "question": "I nonni devono dare la stessa cifra a tutti i nipoti?",
+          "a": "SÌ, SEMPRE",
+          "b": "DI PIÙ A CHI STUDIA"
         },
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "CR-004",
-          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
+          "content_id": "SM-005",
+          "question": "SU 1.000 PERSONE, QUANTE…?",
           "examples": [
-            "IL PARRUCCHIERE",
-            "LE LENTI",
-            "UN CAFFÈ IN AEROPORTO"
+            "…LEGGONO I TERMINI",
+            "…PAGANO IL CANONE",
+            "…FINISCONO UN CORSO"
           ]
         }
-      ]
+      ],
+      "why": "Befana: il giorno in cui i nonni pensano ai nipoti."
     },
     {
-      "date": "2027-01-08",
-      "weekday": "venerdì",
+      "date": "2027-01-07",
+      "weekday": "giovedì",
       "slots": [
         {
           "slot": 1,
@@ -663,18 +583,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-023",
-          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
           "examples": [
-            "BASTA NON FARE LA BELLA VITA",
-            "L'AFFITTO SONO SOLDI BUTTATI",
-            "AI MIEI TEMPI"
+            "IL PARRUCCHIERE",
+            "LE LENTI",
+            "UN CAFFÈ IN AEROPORTO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-09",
-      "weekday": "sabato",
+      "date": "2027-01-08",
+      "weekday": "venerdì",
       "slots": [
         {
           "slot": 1,
@@ -684,19 +604,19 @@
           "title": "L'idraulico: 500 € con la fattura, 400 senza",
           "status": "SCRIPTED",
           "test_id": "T-CR-2",
-          "order": 4,
+          "order": 5,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "A"
+              "hook": "B"
             }
           }
         },
@@ -730,7 +650,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-014",
-          "hook": "C"
+          "hook": "A"
         },
         {
           "type": "poll",
@@ -744,18 +664,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-014",
-          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
+          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
           "examples": [
-            "IL DENTISTA",
-            "IL CAMBIO GOMME",
-            "IL MATRIMONIO DEGLI ALTRI"
+            "BASTA NON FARE LA BELLA VITA",
+            "L'AFFITTO SONO SOLDI BUTTATI",
+            "AI MIEI TEMPI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-10",
-      "weekday": "domenica",
+      "date": "2027-01-09",
+      "weekday": "sabato",
       "slots": [
         {
           "slot": 1,
@@ -789,19 +709,19 @@
           "title": "Il figlio di 28 anni in casa: deve pagare?",
           "status": "SCRIPTED",
           "test_id": "T-CR-2",
-          "order": 5,
+          "order": 6,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "B"
+              "hook": "C"
             }
           }
         }
@@ -825,18 +745,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "QR-014",
-          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
           "examples": [
-            "IL GATTO, 2 ANNI",
-            "IL TRENO OGNI GIORNO",
-            "LA PIZZA DEL VENERDÌ"
+            "IL DENTISTA",
+            "IL CAMBIO GOMME",
+            "IL MATRIMONIO DEGLI ALTRI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-11",
-      "weekday": "lunedì",
+      "date": "2027-01-10",
+      "weekday": "domenica",
       "slots": [
         {
           "slot": 1,
@@ -906,18 +826,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-007",
-          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
+          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
           "examples": [
-            "BOLOGNA",
-            "NAPOLI",
-            "UN PAESE DI MONTAGNA"
+            "IL GATTO, 2 ANNI",
+            "IL TRENO OGNI GIORNO",
+            "LA PIZZA DEL VENERDÌ"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-12",
-      "weekday": "martedì",
+      "date": "2027-01-11",
+      "weekday": "lunedì",
       "slots": [
         {
           "slot": 1,
@@ -927,19 +847,19 @@
           "title": "La busta agli sposi: 100 € bastano?",
           "status": "SCRIPTED",
           "test_id": "T-CR-2",
-          "order": 6,
+          "order": 7,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "C"
+              "hook": "A"
             }
           }
         },
@@ -973,7 +893,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-006",
-          "hook": "B"
+          "hook": "C"
         },
         {
           "type": "poll",
@@ -987,18 +907,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-006",
-          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
+          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
           "examples": [
-            "IL CONTO DELLA CENA",
-            "IL REGALO DI GRUPPO",
-            "L'AUTO PRESTATA"
+            "BOLOGNA",
+            "NAPOLI",
+            "UN PAESE DI MONTAGNA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-13",
-      "weekday": "mercoledì",
+      "date": "2027-01-12",
+      "weekday": "martedì",
       "slots": [
         {
           "slot": 1,
@@ -1032,19 +952,19 @@
           "title": "500 € prestati a un amico",
           "status": "SCRIPTED",
           "test_id": "T-CR-2",
-          "order": 7,
+          "order": 8,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "A"
+              "hook": "B"
             }
           }
         }
@@ -1068,18 +988,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "QR-010",
-          "question": "SU 1.000 PERSONE, QUANTE…?",
+          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
           "examples": [
-            "…LEGGONO I TERMINI",
-            "…PAGANO IL CANONE",
-            "…FINISCONO UN CORSO"
+            "IL CONTO DELLA CENA",
+            "IL REGALO DI GRUPPO",
+            "L'AUTO PRESTATA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-14",
-      "weekday": "giovedì",
+      "date": "2027-01-13",
+      "weekday": "mercoledì",
       "slots": [
         {
           "slot": 1,
@@ -1107,11 +1027,11 @@
         },
         {
           "slot": 2,
-          "content_id": "QR-012",
+          "content_id": "QR-007",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "130 € di carrello: che cosa lasci giù",
-          "status": "SCRIPTED",
+          "title": "Il primo anno di un figlio",
+          "status": "TO_WRITE",
           "test_id": "T-QR-3",
           "order": 9,
           "posts": {
@@ -1140,27 +1060,27 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "QR-012",
-          "question": "I prezzi salgono: al supermercato che cosa fai?",
-          "a": "COMPRO MENO",
-          "b": "COMPRO ALTRO"
+          "content_id": "QR-007",
+          "question": "Un figlio oggi?",
+          "a": "SÌ",
+          "b": "NON ORA"
         },
         {
           "type": "question",
           "time": "21:15",
           "content_id": "SM-014",
-          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
+          "question": "SU 1.000 PERSONE, QUANTE…?",
           "examples": [
-            "IL PARRUCCHIERE",
-            "LE LENTI",
-            "UN CAFFÈ IN AEROPORTO"
+            "…LEGGONO I TERMINI",
+            "…PAGANO IL CANONE",
+            "…FINISCONO UN CORSO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-15",
-      "weekday": "venerdì",
+      "date": "2027-01-14",
+      "weekday": "giovedì",
       "slots": [
         {
           "slot": 1,
@@ -1170,19 +1090,19 @@
           "title": "Il primo appuntamento da 90 €",
           "status": "TO_WRITE",
           "test_id": "T-CR-3",
-          "order": 8,
+          "order": 9,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "B"
+              "hook": "C"
             }
           }
         },
@@ -1216,7 +1136,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-008",
-          "hook": "A"
+          "hook": "B"
         },
         {
           "type": "poll",
@@ -1230,26 +1150,26 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-008",
-          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
           "examples": [
-            "BASTA NON FARE LA BELLA VITA",
-            "L'AFFITTO SONO SOLDI BUTTATI",
-            "AI MIEI TEMPI"
+            "IL PARRUCCHIERE",
+            "LE LENTI",
+            "UN CAFFÈ IN AEROPORTO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-16",
-      "weekday": "sabato",
+      "date": "2027-01-15",
+      "weekday": "venerdì",
       "slots": [
         {
           "slot": 1,
-          "content_id": "QR-019",
+          "content_id": "QR-012",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Il TFR dopo 10 anni",
-          "status": "TO_WRITE",
+          "title": "130 € di carrello: che cosa lasci giù",
+          "status": "SCRIPTED",
           "test_id": "T-QR-3",
           "order": 10,
           "posts": {
@@ -1275,19 +1195,19 @@
           "title": "L'eredità e la sorella",
           "status": "TO_WRITE",
           "test_id": "T-CR-3",
-          "order": 9,
+          "order": 10,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "C"
+              "hook": "A"
             }
           }
         }
@@ -1296,7 +1216,7 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "QR-019",
+          "content_id": "QR-012",
           "hook": "C"
         },
         {
@@ -1310,19 +1230,19 @@
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "QR-019",
-          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
+          "content_id": "QR-012",
+          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
           "examples": [
-            "IL DENTISTA",
-            "IL CAMBIO GOMME",
-            "IL MATRIMONIO DEGLI ALTRI"
+            "BASTA NON FARE LA BELLA VITA",
+            "L'AFFITTO SONO SOLDI BUTTATI",
+            "AI MIEI TEMPI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-17",
-      "weekday": "domenica",
+      "date": "2027-01-16",
+      "weekday": "sabato",
       "slots": [
         {
           "slot": 1,
@@ -1350,10 +1270,10 @@
         },
         {
           "slot": 2,
-          "content_id": "QR-023",
+          "content_id": "QR-019",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Il pendolare da 1.400 €",
+          "title": "Il TFR dopo 10 anni",
           "status": "TO_WRITE",
           "test_id": "T-QR-3",
           "order": 11,
@@ -1383,49 +1303,49 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "QR-023",
-          "question": "Pendolare o vicino?",
-          "a": "PENDOLARE",
-          "b": "VICINO E CARO"
+          "content_id": "QR-019",
+          "question": "Il TFR?",
+          "a": "IN AZIENDA",
+          "b": "NEL FONDO"
         },
         {
           "type": "question",
           "time": "21:15",
           "content_id": "SM-011",
-          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
           "examples": [
-            "IL GATTO, 2 ANNI",
-            "IL TRENO OGNI GIORNO",
-            "LA PIZZA DEL VENERDÌ"
+            "IL DENTISTA",
+            "IL CAMBIO GOMME",
+            "IL MATRIMONIO DEGLI ALTRI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-18",
-      "weekday": "lunedì",
+      "date": "2027-01-17",
+      "weekday": "domenica",
       "slots": [
         {
           "slot": 1,
-          "content_id": "CR-015",
+          "content_id": "CR-010",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "Il capo scrive alle 22",
+          "title": "La fidanzata del coinquilino",
           "status": "TO_WRITE",
           "test_id": "T-CR-3",
-          "order": 10,
+          "order": 11,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "A"
+              "hook": "B"
             }
           }
         },
@@ -1469,8 +1389,8 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "CR-015",
-          "hook": "C"
+          "content_id": "CR-010",
+          "hook": "A"
         },
         {
           "type": "poll",
@@ -1483,26 +1403,26 @@
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "CR-015",
-          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
+          "content_id": "CR-010",
+          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
           "examples": [
-            "BOLOGNA",
-            "NAPOLI",
-            "UN PAESE DI MONTAGNA"
+            "IL GATTO, 2 ANNI",
+            "IL TRENO OGNI GIORNO",
+            "LA PIZZA DEL VENERDÌ"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-19",
-      "weekday": "martedì",
+      "date": "2027-01-18",
+      "weekday": "lunedì",
       "slots": [
         {
           "slot": 1,
-          "content_id": "QR-007",
+          "content_id": "QR-023",
           "format": "QR",
           "niche": "soldi_lavoro",
-          "title": "Il primo anno di un figlio",
+          "title": "Il pendolare da 1.400 €",
           "status": "TO_WRITE",
           "test_id": "T-QR-3",
           "order": 12,
@@ -1523,25 +1443,25 @@
         },
         {
           "slot": 2,
-          "content_id": "CR-010",
+          "content_id": "CR-015",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "La fidanzata del coinquilino",
+          "title": "Il capo scrive alle 22",
           "status": "TO_WRITE",
           "test_id": "T-CR-3",
-          "order": 11,
+          "order": 12,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "B"
+              "hook": "C"
             }
           }
         },
@@ -1561,33 +1481,33 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "QR-007",
+          "content_id": "QR-023",
           "hook": "B"
         },
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "CR-010",
-          "question": "Ospite fisso?",
-          "a": "PAGA",
-          "b": "È OSPITE"
+          "content_id": "CR-015",
+          "question": "Il capo alle 22?",
+          "a": "RISPONDO",
+          "b": "DOMANI"
         },
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "QR-007",
-          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
+          "content_id": "QR-023",
+          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
           "examples": [
-            "IL CONTO DELLA CENA",
-            "IL REGALO DI GRUPPO",
-            "L'AUTO PRESTATA"
+            "BOLOGNA",
+            "NAPOLI",
+            "UN PAESE DI MONTAGNA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-20",
-      "weekday": "mercoledì",
+      "date": "2027-01-19",
+      "weekday": "martedì",
       "slots": [
         {
           "slot": 1,
@@ -1668,18 +1588,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-012",
-          "question": "SU 1.000 PERSONE, QUANTE…?",
+          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
           "examples": [
-            "…LEGGONO I TERMINI",
-            "…PAGANO IL CANONE",
-            "…FINISCONO UN CORSO"
+            "IL CONTO DELLA CENA",
+            "IL REGALO DI GRUPPO",
+            "L'AUTO PRESTATA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-21",
-      "weekday": "giovedì",
+      "date": "2027-01-20",
+      "weekday": "mercoledì",
       "slots": [
         {
           "slot": 1,
@@ -1689,19 +1609,19 @@
           "title": "La colletta per il capo",
           "status": "TO_WRITE",
           "test_id": "T-CR-4",
-          "order": 12,
+          "order": 13,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "C"
+              "hook": "A"
             }
           }
         },
@@ -1746,7 +1666,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-011",
-          "hook": "B"
+          "hook": "C"
         },
         {
           "type": "poll",
@@ -1760,18 +1680,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-011",
-          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
+          "question": "SU 1.000 PERSONE, QUANTE…?",
           "examples": [
-            "IL PARRUCCHIERE",
-            "LE LENTI",
-            "UN CAFFÈ IN AEROPORTO"
+            "…LEGGONO I TERMINI",
+            "…PAGANO IL CANONE",
+            "…FINISCONO UN CORSO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-22",
-      "weekday": "venerdì",
+      "date": "2027-01-21",
+      "weekday": "giovedì",
       "slots": [
         {
           "slot": 1,
@@ -1805,19 +1725,19 @@
           "title": "«Quanto prendi adesso?»",
           "status": "TO_WRITE",
           "test_id": "T-CR-4",
-          "order": 13,
+          "order": 14,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "A"
+              "hook": "B"
             }
           }
         },
@@ -1852,18 +1772,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "QR-009",
-          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
           "examples": [
-            "BASTA NON FARE LA BELLA VITA",
-            "L'AFFITTO SONO SOLDI BUTTATI",
-            "AI MIEI TEMPI"
+            "IL PARRUCCHIERE",
+            "LE LENTI",
+            "UN CAFFÈ IN AEROPORTO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-23",
-      "weekday": "sabato",
+      "date": "2027-01-22",
+      "weekday": "venerdì",
       "slots": [
         {
           "slot": 1,
@@ -1944,18 +1864,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-022",
-          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
+          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
           "examples": [
-            "IL DENTISTA",
-            "IL CAMBIO GOMME",
-            "IL MATRIMONIO DEGLI ALTRI"
+            "BASTA NON FARE LA BELLA VITA",
+            "L'AFFITTO SONO SOLDI BUTTATI",
+            "AI MIEI TEMPI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-24",
-      "weekday": "domenica",
+      "date": "2027-01-23",
+      "weekday": "sabato",
       "slots": [
         {
           "slot": 1,
@@ -1965,19 +1885,19 @@
           "title": "La mancia al rider",
           "status": "TO_WRITE",
           "test_id": "T-CR-4",
-          "order": 14,
+          "order": 15,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "B"
+              "hook": "C"
             }
           }
         },
@@ -2022,7 +1942,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-013",
-          "hook": "A"
+          "hook": "B"
         },
         {
           "type": "poll",
@@ -2036,18 +1956,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-013",
-          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
           "examples": [
-            "IL GATTO, 2 ANNI",
-            "IL TRENO OGNI GIORNO",
-            "LA PIZZA DEL VENERDÌ"
+            "IL DENTISTA",
+            "IL CAMBIO GOMME",
+            "IL MATRIMONIO DEGLI ALTRI"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-25",
-      "weekday": "lunedì",
+      "date": "2027-01-24",
+      "weekday": "domenica",
       "slots": [
         {
           "slot": 1,
@@ -2081,19 +2001,19 @@
           "title": "L'auto al neopatentato",
           "status": "TO_WRITE",
           "test_id": "T-CR-4",
-          "order": 15,
+          "order": 16,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "C"
+              "hook": "A"
             }
           }
         },
@@ -2128,18 +2048,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "QR-015",
-          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
+          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
           "examples": [
-            "BOLOGNA",
-            "NAPOLI",
-            "UN PAESE DI MONTAGNA"
+            "IL GATTO, 2 ANNI",
+            "IL TRENO OGNI GIORNO",
+            "LA PIZZA DEL VENERDÌ"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-26",
-      "weekday": "martedì",
+      "date": "2027-01-25",
+      "weekday": "lunedì",
       "slots": [
         {
           "slot": 1,
@@ -2220,18 +2140,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-016",
-          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
+          "question": "QUALE CITTÀ FACCIAMO DOPO MILANO?",
           "examples": [
-            "IL CONTO DELLA CENA",
-            "IL REGALO DI GRUPPO",
-            "L'AUTO PRESTATA"
+            "BOLOGNA",
+            "NAPOLI",
+            "UN PAESE DI MONTAGNA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-27",
-      "weekday": "mercoledì",
+      "date": "2027-01-26",
+      "weekday": "martedì",
       "slots": [
         {
           "slot": 1,
@@ -2241,19 +2161,19 @@
           "title": "Il passaggio di tutti i giorni",
           "status": "TO_WRITE",
           "test_id": "T-CR-5",
-          "order": 16,
+          "order": 17,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "B"
+              "hook": "C"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "C"
+              "hook": "A"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "A"
+              "hook": "B"
             }
           }
         },
@@ -2298,7 +2218,7 @@
           "type": "teaser",
           "time": "13:45",
           "content_id": "CR-017",
-          "hook": "C"
+          "hook": "A"
         },
         {
           "type": "poll",
@@ -2312,18 +2232,18 @@
           "type": "question",
           "time": "21:15",
           "content_id": "CR-017",
-          "question": "SU 1.000 PERSONE, QUANTE…?",
+          "question": "CHI HA RAGIONE? RACCONTA IL LITIGIO",
           "examples": [
-            "…LEGGONO I TERMINI",
-            "…PAGANO IL CANONE",
-            "…FINISCONO UN CORSO"
+            "IL CONTO DELLA CENA",
+            "IL REGALO DI GRUPPO",
+            "L'AUTO PRESTATA"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-28",
-      "weekday": "giovedì",
+      "date": "2027-01-27",
+      "weekday": "mercoledì",
       "slots": [
         {
           "slot": 1,
@@ -2351,25 +2271,25 @@
         },
         {
           "slot": 2,
-          "content_id": "CR-018",
+          "content_id": "CR-019",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "Il nonno: 100 € a uno, 50 all'altro",
+          "title": "La casa venduta a un amico",
           "status": "TO_WRITE",
           "test_id": "T-CR-5",
-          "order": 17,
+          "order": 18,
           "posts": {
             "tiktok": {
               "time": "19:15",
-              "hook": "C"
+              "hook": "A"
             },
             "instagram": {
               "time": "20:00",
-              "hook": "A"
+              "hook": "B"
             },
             "youtube": {
               "time": "17:30",
-              "hook": "B"
+              "hook": "C"
             }
           }
         },
@@ -2395,27 +2315,27 @@
         {
           "type": "poll",
           "time": "18:00",
-          "content_id": "CR-018",
-          "question": "I nipoti?",
-          "a": "TUTTI UGUALI",
-          "b": "CHI HA BISOGNO"
+          "content_id": "CR-019",
+          "question": "Affari con gli amici?",
+          "a": "MAI PIÙ",
+          "b": "SÌ"
         },
         {
           "type": "question",
           "time": "21:15",
           "content_id": "QR-017",
-          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
+          "question": "SU 1.000 PERSONE, QUANTE…?",
           "examples": [
-            "IL PARRUCCHIERE",
-            "LE LENTI",
-            "UN CAFFÈ IN AEROPORTO"
+            "…LEGGONO I TERMINI",
+            "…PAGANO IL CANONE",
+            "…FINISCONO UN CORSO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-29",
-      "weekday": "venerdì",
+      "date": "2027-01-28",
+      "weekday": "giovedì",
       "slots": [
         {
           "slot": 1,
@@ -2496,40 +2416,40 @@
           "type": "question",
           "time": "21:15",
           "content_id": "SM-020",
-          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+          "question": "CHE COSA COSTA IL DOPPIO E NESSUNO LO DICE?",
           "examples": [
-            "BASTA NON FARE LA BELLA VITA",
-            "L'AFFITTO SONO SOLDI BUTTATI",
-            "AI MIEI TEMPI"
+            "IL PARRUCCHIERE",
+            "LE LENTI",
+            "UN CAFFÈ IN AEROPORTO"
           ]
         }
       ]
     },
     {
-      "date": "2027-01-30",
-      "weekday": "sabato",
+      "date": "2027-01-29",
+      "weekday": "venerdì",
       "slots": [
         {
           "slot": 1,
-          "content_id": "CR-019",
+          "content_id": "CR-020",
           "format": "CR",
           "niche": "dilemmi_soldi",
-          "title": "La casa venduta a un amico",
+          "title": "La caparra persa",
           "status": "TO_WRITE",
           "test_id": "T-CR-5",
-          "order": 18,
+          "order": 19,
           "posts": {
             "tiktok": {
               "time": "12:45",
-              "hook": "A"
+              "hook": "B"
             },
             "instagram": {
               "time": "13:15",
-              "hook": "B"
+              "hook": "C"
             },
             "youtube": {
               "time": "13:00",
-              "hook": "C"
+              "hook": "A"
             }
           }
         },
@@ -2573,8 +2493,8 @@
         {
           "type": "teaser",
           "time": "13:45",
-          "content_id": "CR-019",
-          "hook": "B"
+          "content_id": "CR-020",
+          "hook": "C"
         },
         {
           "type": "poll",
@@ -2587,104 +2507,12 @@
         {
           "type": "question",
           "time": "21:15",
-          "content_id": "CR-019",
-          "question": "CHE CONTO TI SPAVENTA DI PIÙ?",
-          "examples": [
-            "IL DENTISTA",
-            "IL CAMBIO GOMME",
-            "IL MATRIMONIO DEGLI ALTRI"
-          ]
-        }
-      ]
-    },
-    {
-      "date": "2027-01-31",
-      "weekday": "domenica",
-      "slots": [
-        {
-          "slot": 1,
-          "content_id": "QR-020",
-          "format": "QR",
-          "niche": "soldi_lavoro",
-          "title": "Il buono pasto da 8 €",
-          "status": "TO_WRITE",
-          "test_id": "T-QR-5",
-          "order": 20,
-          "posts": {
-            "tiktok": {
-              "time": "12:45",
-              "hook": "C"
-            },
-            "instagram": {
-              "time": "13:15",
-              "hook": "A"
-            },
-            "youtube": {
-              "time": "13:00",
-              "hook": "B"
-            }
-          }
-        },
-        {
-          "slot": 2,
           "content_id": "CR-020",
-          "format": "CR",
-          "niche": "dilemmi_soldi",
-          "title": "La caparra persa",
-          "status": "TO_WRITE",
-          "test_id": "T-CR-5",
-          "order": 19,
-          "posts": {
-            "tiktok": {
-              "time": "19:15",
-              "hook": "B"
-            },
-            "instagram": {
-              "time": "20:00",
-              "hook": "C"
-            },
-            "youtube": {
-              "time": "17:30",
-              "hook": "A"
-            }
-          }
-        },
-        {
-          "slot": 3,
-          "status": "CONDITIONAL",
-          "condition": "si attiva da solo quando un format passa a SCALE",
-          "times": {
-            "tiktok": "21:30",
-            "instagram": "21:45",
-            "youtube": "20:30"
-          },
-          "posts": {}
-        }
-      ],
-      "stories": [
-        {
-          "type": "teaser",
-          "time": "13:45",
-          "content_id": "QR-020",
-          "hook": "A"
-        },
-        {
-          "type": "poll",
-          "time": "18:00",
-          "content_id": "CR-020",
-          "question": "La caparra?",
-          "a": "LA TIENE",
-          "b": "LA RENDE"
-        },
-        {
-          "type": "question",
-          "time": "21:15",
-          "content_id": "QR-020",
-          "question": "DIMMI UNA SPESA, FACCIO IL CONTO",
+          "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
           "examples": [
-            "IL GATTO, 2 ANNI",
-            "IL TRENO OGNI GIORNO",
-            "LA PIZZA DEL VENERDÌ"
+            "BASTA NON FARE LA BELLA VITA",
+            "L'AFFITTO SONO SOLDI BUTTATI",
+            "AI MIEI TEMPI"
           ]
         }
       ]

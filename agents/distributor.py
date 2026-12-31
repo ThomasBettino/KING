@@ -29,14 +29,15 @@ def twins(queue: dict) -> list:
 
 
 def lateness(queue: dict) -> list:
-    """Minuti fra l'orario dello slot e l'uscita. Per TikTok vale la consegna alle bozze dell'app: il tocco finale è di una persona."""
+    """Minuti fra l'orario dello slot e l'uscita. Per TikTok vale la consegna alle bozze dell'app: il tocco finale è di una persona.
+    Chi è uscito prima non conta: ad anticipare un post può essere solo una persona."""
     out = []
     for item in queue["items"].values():
         drafted = next((h["at"] for h in item["history"] if h["to"] == "scheduled"), None) if item["platform"] == "tiktok" and not item.get("via") else None
         moment = drafted or (item["published_at"] if item["status"] == "published" else None)
         if moment:
             out.append((c.parse_dt(moment) - c.parse_dt(item["publish_at"])).total_seconds() / 60)
-    return out
+    return [minutes for minutes in out if minutes >= -PUNCTUAL_MIN]
 
 
 def best_times(rows: list, plan: dict) -> list:
@@ -75,7 +76,7 @@ def steps(queue: dict) -> list:
         out.append(f"Fonti da riaprire una volta prima dell'uscita: python3 -m pipelines.autoposter fatti {' '.join(facts)}")
     out_now = [i for i in away if i["status"] == "scheduled" and c.parse_dt(i["publish_at"]) <= c.now()]
     if out_now:
-        out.append(f"{len(out_now)} post già usciti da {out_now[0]['via']}: si segna il link con «python3 -m pipelines.autoposter pubblicato ID LINK», così il Critico li conta")
+        out.append(f"{len(out_now)} post già usciti da {out_now[0]['via']}: si segnano con «python3 -m pipelines.autoposter pubblicato ID», così il Critico li conta")
     waiting = sum(i["platform"] == "tiktok" and i["status"] == "scheduled" and not i.get("via") for i in queue["items"].values())
     if waiting:
         out.append(f"TikTok: {waiting} video nelle bozze dell'app, da pubblicare con due tocchi")

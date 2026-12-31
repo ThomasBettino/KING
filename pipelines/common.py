@@ -196,14 +196,23 @@ def day_one() -> str:
     return next((day["date"] for path in calendar_files() for day in read_json(path)["days"]), None) or load_thresholds()["window"]["start"]
 
 
+def on_air() -> tuple:
+    """Le piattaforme su cui si esce adesso. Quelle in pausa stanno in calendar/plan.json, con il motivo: il calendario le tiene, la coda no."""
+    plan = P.calendar / "plan.json"
+    paused = read_json(plan).get("paused", {}) if plan.exists() else {}
+    return tuple(p for p in PLATFORMS if p not in paused)
+
+
 def iter_posts(calendar: dict):
-    """Ogni post previsto dal calendario: (giorno, slot, piattaforma, post)."""
+    """Ogni post previsto dal calendario sulle piattaforme attive: (giorno, slot, piattaforma, post)."""
+    live = on_air()
     for day in calendar["days"]:
         for slot in day["slots"]:
             if slot["status"] in ("CONDITIONAL", "TO_PLAN"):
                 continue
             for platform, post in slot["posts"].items():
-                yield day, slot, platform, post
+                if platform in live:
+                    yield day, slot, platform, post
 
 
 def tests_by_content() -> dict:

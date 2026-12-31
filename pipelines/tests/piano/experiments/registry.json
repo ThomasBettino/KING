@@ -1,0 +1,392 @@
+{
+  "schema_version": "2026.1",
+  "note": "Registro dei test. Lo aggiornano pipelines/diagnose.py e pipelines/kill_switch.py, solo con dati REAL. index = weighted_retention_and_shares_per_reach diviso la mediana dell'account a 14 giorni.",
+  "formats": {
+    "QR": {
+      "name": "Quanto resta",
+      "niche": "soldi_lavoro",
+      "status": "ACTIVE",
+      "fail_streak": 0,
+      "tests_done": 0,
+      "wins": 0
+    },
+    "SM": {
+      "name": "Su 1.000",
+      "niche": "statistica_sociale",
+      "status": "ACTIVE",
+      "fail_streak": 0,
+      "tests_done": 0,
+      "wins": 0
+    },
+    "CR": {
+      "name": "Chi ha ragione?",
+      "niche": "dilemmi_soldi",
+      "status": "ACTIVE",
+      "fail_streak": 0,
+      "tests_done": 0,
+      "wins": 0
+    }
+  },
+  "niches": {
+    "soldi_lavoro": {
+      "name": "Soldi e lavoro in Italia",
+      "status": "ACTIVE",
+      "fail_streak": 0
+    },
+    "statistica_sociale": {
+      "name": "Statistica sociale",
+      "status": "ACTIVE",
+      "fail_streak": 0
+    },
+    "dilemmi_soldi": {
+      "name": "Dilemmi di soldi",
+      "status": "ACTIVE",
+      "fail_streak": 0
+    }
+  },
+  "reserve_niches": [
+    "ai_tool",
+    "quiz_illusioni"
+  ],
+  "tests": [
+    {
+      "id": "T-QR-1",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "from": "2027-01-01",
+      "to": "2027-01-07",
+      "readout": "2027-01-10",
+      "variable": "famiglia di hook",
+      "hypothesis": "Un contatore che scende trattiene più della media dell'account, qualunque sia l'hook.",
+      "change": "Nessuna: è la base di confronto. Varianti A, B e C a rotazione.",
+      "check": {
+        "metric": "index",
+        "versus": "account",
+        "direction": "su",
+        "ratio": 1.0
+      },
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-QR-2",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "from": "2027-01-08",
+      "to": "2027-01-13",
+      "readout": "2027-01-16",
+      "variable": "durata di ogni calo",
+      "hypothesis": "Se ogni calo dura al massimo 2,5 secondi, più persone arrivano alla fine.",
+      "change": "Cali da 2,5 s al massimo, una sola frase per calo.",
+      "rule": {
+        "part": "drop",
+        "max_seconds": 2.5
+      },
+      "check": {
+        "metric": "completion_rate",
+        "versus": "T-QR-1",
+        "direction": "su",
+        "ratio": 1.15
+      },
+      "action": "trim_length_and_add_pattern_interrupt",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-QR-3",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "from": "2027-01-14",
+      "to": "2027-01-19",
+      "readout": "2027-01-22",
+      "variable": "posizione del calo più grande",
+      "hypothesis": "Se il calo più grande arriva per primo, il conto fa male subito e si guarda di più.",
+      "change": "Prima il calo maggiore, poi gli altri in ordine.",
+      "rule": {
+        "largest_first": true
+      },
+      "check": {
+        "metric": "retention",
+        "versus": "T-QR-1",
+        "direction": "su",
+        "ratio": 1.1
+      },
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-QR-4",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "from": "2027-01-20",
+      "to": "2027-01-25",
+      "readout": "2027-01-28",
+      "variable": "domanda finale",
+      "hypothesis": "Chiedere la voce che manca dal conto porta più commenti di qualunque altra domanda.",
+      "change": "La domanda finale chiede che cosa manca dal conto, detta per intero («Che cosa manca da questi 1.500 euro al mese a Milano?»), in tutto il lotto.",
+      "rule": {
+        "comment_trigger": "COSA_MANCA"
+      },
+      "check": {
+        "metric": "comments_per_reach",
+        "versus": "T-QR-1",
+        "direction": "su",
+        "ratio": 1.3
+      },
+      "action": "add_conflict_trigger",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-QR-5",
+      "format": "QR",
+      "niche": "soldi_lavoro",
+      "from": "2027-01-26",
+      "to": "2027-01-31",
+      "readout": "2027-02-03",
+      "variable": "durata totale",
+      "hypothesis": "Sotto i 25 secondi aumenta la quota guardata senza perdere condivisioni.",
+      "change": "Script da 21-25 secondi, massimo 3 cali: il caso si spiega lo stesso, con meno parole.",
+      "rule": {
+        "video_seconds": [
+          21,
+          25
+        ],
+        "part": "drop",
+        "times": [
+          2,
+          3
+        ]
+      },
+      "check": {
+        "metric": "retention",
+        "versus": "T-QR-1",
+        "direction": "su",
+        "ratio": 1.15
+      },
+      "action": "trim_length_and_add_pattern_interrupt",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-SM-1",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "from": "2027-01-01",
+      "to": "2027-01-07",
+      "readout": "2027-01-10",
+      "variable": "famiglia di hook",
+      "hypothesis": "Mille puntini che si spengono trattengono più della media dell'account.",
+      "change": "Nessuna: è la base di confronto. Varianti A, B e C a rotazione.",
+      "check": {
+        "metric": "index",
+        "versus": "account",
+        "direction": "su",
+        "ratio": 1.0
+      },
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-SM-2",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "from": "2027-01-08",
+      "to": "2027-01-13",
+      "readout": "2027-01-16",
+      "variable": "partenza",
+      "hypothesis": "Se i puntini si spengono già al primo fotogramma, meno persone scorrono via.",
+      "change": "I puntini cambiano già nell'apertura: che cos'è un puntino si dice subito dopo.",
+      "rule": {
+        "moving_hook": true
+      },
+      "check": {
+        "metric": "skip_rate_3s",
+        "versus": "T-SM-1",
+        "direction": "giù",
+        "ratio": 0.85
+      },
+      "action": "test_hook_variants_ab",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-SM-3",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "from": "2027-01-14",
+      "to": "2027-01-19",
+      "readout": "2027-01-22",
+      "variable": "vicinanza del dato",
+      "hypothesis": "Un dato su chi guarda (età, stipendio, città) si condivide più di un dato generale.",
+      "change": "Solo argomenti in cui chi guarda può contarsi.",
+      "check": {
+        "metric": "shares_per_reach",
+        "versus": "T-SM-1",
+        "direction": "su",
+        "ratio": 1.25
+      },
+      "action": "add_utility_or_tag_trigger",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-SM-4",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "from": "2027-01-20",
+      "to": "2027-01-25",
+      "readout": "2027-01-28",
+      "variable": "chiusura",
+      "hypothesis": "Se il finale parla a chi guarda, chi arriva in fondo riguarda e la quota guardata sale.",
+      "change": "Il payoff si rivolge a chi guarda («se ci vai ancora, sei uno di questi 40»), senza dargli niente da fare.",
+      "check": {
+        "metric": "retention",
+        "versus": "T-SM-1",
+        "direction": "su",
+        "ratio": 1.1
+      },
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-SM-5",
+      "format": "SM",
+      "niche": "statistica_sociale",
+      "from": "2027-01-26",
+      "to": "2027-01-31",
+      "readout": "2027-02-03",
+      "variable": "numero di passaggi",
+      "hypothesis": "Quattro spegnimenti brevi trattengono più di due lunghi.",
+      "change": "Almeno 4 passaggi, massimo 3 secondi l'uno.",
+      "rule": {
+        "part": "stage",
+        "times": [
+          4,
+          5
+        ],
+        "max_seconds": 3.0
+      },
+      "check": {
+        "metric": "completion_rate",
+        "versus": "T-SM-1",
+        "direction": "su",
+        "ratio": 1.15
+      },
+      "action": "trim_length_and_add_pattern_interrupt",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-CR-1",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "from": "2027-01-01",
+      "to": "2027-01-07",
+      "readout": "2027-01-10",
+      "variable": "famiglia di hook",
+      "hypothesis": "Un litigio sui soldi porta più condivisioni della media dell'account.",
+      "change": "Nessuna: è la base di confronto. Varianti A, B e C a rotazione.",
+      "check": {
+        "metric": "index",
+        "versus": "account",
+        "direction": "su",
+        "ratio": 1.0
+      },
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-CR-2",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "from": "2027-01-08",
+      "to": "2027-01-13",
+      "readout": "2027-01-16",
+      "variable": "posizione del colpo di scena",
+      "hypothesis": "Il colpo di scena entro il secondo 15 aumenta chi arriva alla fine.",
+      "change": "Colpo di scena fra il secondo 12 e il 15, senza conti prima: nella base arriva in media al 18.",
+      "rule": {
+        "part": "twist",
+        "starts": [
+          12,
+          15
+        ]
+      },
+      "check": {
+        "metric": "completion_rate",
+        "versus": "T-CR-1",
+        "direction": "su",
+        "ratio": 1.15
+      },
+      "action": "trim_length_and_add_pattern_interrupt",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-CR-3",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "from": "2027-01-14",
+      "to": "2027-01-19",
+      "readout": "2027-01-22",
+      "variable": "chi parla per primo",
+      "hypothesis": "Se parla per prima la parte più antipatica, si commenta di più.",
+      "change": "Prima battuta alla posizione meno difendibile.",
+      "check": {
+        "metric": "comments_per_reach",
+        "versus": "T-CR-1",
+        "direction": "su",
+        "ratio": 1.25
+      },
+      "action": "add_conflict_trigger",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-CR-4",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "from": "2027-01-20",
+      "to": "2027-01-25",
+      "readout": "2027-01-28",
+      "variable": "forma del payoff",
+      "hypothesis": "Un payoff che finisce con una battuta si inoltra più di un numero o di una legge.",
+      "change": "Il payoff finisce con una battuta di uno dei due, fra «».",
+      "rule": {
+        "quoted_payoff": true
+      },
+      "check": {
+        "metric": "shares_per_reach",
+        "versus": "T-CR-1",
+        "direction": "su",
+        "ratio": 1.25
+      },
+      "action": "add_utility_or_tag_trigger",
+      "status": "PLANNED",
+      "result": null
+    },
+    {
+      "id": "T-CR-5",
+      "format": "CR",
+      "niche": "dilemmi_soldi",
+      "from": "2027-01-26",
+      "to": "2027-01-31",
+      "readout": "2027-02-03",
+      "variable": "verdetto",
+      "hypothesis": "Un verdetto netto fa arrabbiare metà di chi guarda: si commenta di più.",
+      "change": "Il payoff dà ragione a uno dei due (la legge, il contratto, il conto), poi la domanda resta «Chi ha ragione?». Nella base il payoff non sceglie.",
+      "check": {
+        "metric": "comments_per_reach",
+        "versus": "T-CR-1",
+        "direction": "su",
+        "ratio": 1.25
+      },
+      "action": "add_conflict_trigger",
+      "status": "PLANNED",
+      "result": null
+    }
+  ],
+  "proposed": [],
+  "log": []
+}

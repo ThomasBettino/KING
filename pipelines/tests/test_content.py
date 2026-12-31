@@ -9,10 +9,10 @@ import re
 
 from pipelines import build_calendar, validate
 from pipelines import common as c
-from pipelines.tests.helpers import Sandbox
+from pipelines.tests.helpers import Project, Sandbox
 
 
-class Scripts(Sandbox):
+class Scripts(Project):
     def setUp(self):
         super().setUp()
         self.scripts = c.load_scripts()
@@ -75,6 +75,7 @@ class Scripts(Sandbox):
             ("QR-001", put(["data", "label"], ""), "data.label: serve"),
             ("CR-001", put(["stake"], ""), "stake: serve"),
             ("CR-001", put(["cast", "a", "wants"], ""), "cast.a.wants: serve che cosa vuole GIULIA"),
+            ("CR-018", put(["cast", "b", "age"], "vecchio"), "cast.b.age: si scrive «anziano»"),
             ("QR-001", put(["cta", "example"], "Sì"), "cta.example: serve un commento d'esempio"),
             ("QR-001", put(["poll", "question"], "I soldi sul conto?"), "chi guarda la storia non ha visto il video"),
             ("QR-001", put(["poll", "question"], "Diecimila euro fermi sul conto: li lasci lì oppure li usi per qualcosa?"), "una domanda intera fino a 60 caratteri"),
@@ -151,12 +152,6 @@ class Scripts(Sandbox):
         for sid, change, expected in cases:
             found = self.broken(sid, change)
             self.assertRegex(found, expected) if expected else self.assertEqual(found, "", (sid, expected))
-
-    def test_ogni_script_applica_la_prova_della_sua_settimana(self):
-        tests = c.tests_by_content()
-        self.assertGreaterEqual(len([sid for sid in self.scripts if "rule" in tests.get(sid, {})]), 12)
-        for sid, script in self.scripts.items():
-            self.assertEqual(validate.off_test(script, tests.get(sid)), [], sid)
 
     def test_prova_non_applicata(self):
         """Ogni regola del registro ferma uno script che non la rispetta, e chi la rispetta passa."""

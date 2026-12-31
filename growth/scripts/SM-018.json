@@ -43,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un'ora di lavoro. 240 vanno nei contributi dell'azienda.",
+      "voice": "Mille puntini, mille ore di lavoro. 240 vanno nei contributi dell'azienda.",
       "screen": [
         "1 PUNTINO = 1 ORA DI LAVORO",
         "CONTRIBUTI DELL'AZIENDA: 240"

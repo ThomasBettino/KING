@@ -40,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un euro che lasci alla pompa. Se va in tasse, si spegne.",
+      "voice": "Mille puntini, mille euro di benzina. Quelli che vanno in tasse si spengono.",
       "screen": [
         "1 PUNTINO = 1 € DI BENZINA",
         "SE VA IN TASSE, SI SPEGNE"
@@ -49,31 +49,31 @@
     },
     {
       "role": "stage",
-      "voice": "Le accise, la tassa sui carburanti: 360.",
+      "voice": "Le accise, la tassa sul pieno: 362.",
       "label": "SENZA LE ACCISE",
-      "remain": 640
+      "remain": 638
     },
     {
       "role": "stage",
       "voice": "Poi l'Iva: altri 180.",
       "label": "SENZA L'IVA",
-      "remain": 460
+      "remain": 458
     },
     {
       "role": "note",
-      "voice": "79 sono Iva sulle accise: tassa sulla tassa.",
+      "voice": "80 sono Iva sulle accise: tassa sulla tassa.",
       "screen": [
-        "79 €: IVA SULLE ACCISE",
+        "80 €: IVA SULLE ACCISE",
         "TASSA SULLA TASSA"
       ],
-      "remain": 460
+      "remain": 458
     }
   ],
   "payoff": {
-    "voice": "Più di metà sono tasse. La benzina vera vale 460 euro.",
+    "voice": "Più di metà sono tasse. La benzina vera vale 458 euro.",
     "screen": [
-      "540 € SONO TASSE",
-      "460 € DI BENZINA VERA"
+      "542 € SONO TASSE",
+      "458 € DI BENZINA VERA"
     ]
   },
   "cta": {
@@ -87,43 +87,43 @@
   "loop": "Nuovo pieno: i 1.000 euro si riaccendono.",
   "data": {
     "start": 1000,
-    "end": 460,
+    "end": 458,
     "direction": "down",
     "checks": [
       {
         "label": "accise su 1.000 €",
-        "expr": "672.90/1867.71*1000",
-        "equals": 360,
+        "expr": "672.90/1860.46*1000",
+        "equals": 362,
         "tol": 0.5
       },
       {
         "label": "Iva su 1.000 €",
-        "expr": "336.80/1867.71*1000",
+        "expr": "335.49/1860.46*1000",
         "equals": 180,
         "tol": 0.5
       },
       {
         "label": "senza accise",
-        "expr": "1000-360",
-        "equals": 640,
+        "expr": "1000-362",
+        "equals": 638,
         "tol": 0.5
       },
       {
         "label": "prodotto",
-        "expr": "1000-360-180",
-        "equals": 460,
+        "expr": "1000-362-180",
+        "equals": 458,
         "tol": 0.5
       },
       {
         "label": "tasse",
-        "expr": "360+180",
-        "equals": 540,
+        "expr": "362+180",
+        "equals": 542,
         "tol": 0.5
       },
       {
         "label": "Iva sulle accise",
-        "expr": "672.90*0.22/1867.71*1000",
-        "equals": 79,
+        "expr": "672.90*0.22/1860.46*1000",
+        "equals": 80,
         "tol": 0.5
       }
     ],
@@ -133,13 +133,13 @@
   },
   "facts": [
     {
-      "claim": "Benzina, settimana 13-19 dicembre 2026: 1.867,71 € per 1.000 litri, di cui 672,90 accisa e 336,80 Iva",
+      "claim": "Benzina, settimana 20-26 dicembre 2026: 1.860,46 € per 1.000 litri, di cui 672,90 accisa e 335,49 Iva",
       "source": "Ministero dell'ambiente e della sicurezza energetica",
       "url": "https://sisen.mase.gov.it/dgsaie/prezzi-settimanali-carburanti",
-      "as_of": "2026-12-19",
+      "as_of": "2026-12-26",
       "confidence": "alta",
       "recheck": true,
-      "note": "Accisa riletta il 30 dicembre 2026 (672,90 € dal 24 novembre). Prezzo settimanale: riaprire la tabella il giorno prima e controllare che accisa e quote non siano cambiate dal 1° gennaio."
+      "note": "Riletto il 31 dicembre 2026: è la tabella pubblicata il 28 dicembre, e la legge di bilancio 2027 non tocca le accise. Prezzo settimanale: se il video si rifà, prendere la settimana più recente."
     }
   ],
   "comment_trigger": {
@@ -151,7 +151,7 @@
     "send_to": "chi si lamenta a ogni pieno",
     "why": "gli dà la cifra esatta da citare alla prossima lite"
   },
-  "source_line": "Fonte: MASE, prezzi 13-19 dicembre 2026",
+  "source_line": "Fonte: MASE, prezzi 20-26 dicembre 2026",
   "platforms": {
     "tiktok": {
       "caption": "Prezzo della benzina: su 1.000 euro di pieni, quanti sono accise e Iva. Dati del Ministero.",
@@ -163,7 +163,7 @@
       ]
     },
     "instagram": {
-      "caption": "Ogni puntino è un euro lasciato alla pompa.\n\nDati: MASE, prezzi medi della settimana 13-19 dicembre 2026.\nLa domanda scomoda non è quanto pesano. È chi le sostituisce.",
+      "caption": "Ogni puntino è un euro lasciato alla pompa.\n\nDati: MASE, prezzi medi della settimana 20-26 dicembre 2026.\nLa domanda scomoda non è quanto pesano. È chi le sostituisce.",
       "hashtags": [
         "#benzina",
         "#accise",
@@ -173,7 +173,7 @@
     },
     "youtube": {
       "title": "1.000 € di benzina: quanti sono tasse?",
-      "description": "Accise, Iva e prezzo industriale della benzina, un puntino per euro. Fonte: MASE, prezzi settimanali dei carburanti, 13-19 dicembre 2026.",
+      "description": "Accise, Iva e prezzo industriale della benzina, un puntino per euro. Fonte: MASE, prezzi settimanali dei carburanti, 20-26 dicembre 2026.",
       "tags": [
         "prezzo benzina",
         "accise",
@@ -192,7 +192,7 @@
     "b": "NO, LASCIA COSÌ"
   },
   "replies": {
-    "source": "MASE, prezzi medi della settimana 13-19 dicembre 2026: 1.867,71 € ogni 1.000 litri, di cui 672,90 di accisa e 336,80 di Iva. Tu dove fai il pieno?",
+    "source": "MASE, prezzi medi della settimana 20-26 dicembre 2026: 1.860,46 € ogni 1.000 litri, di cui 672,90 di accisa e 335,49 di Iva. Tu dove fai il pieno?",
     "when": [
       {
         "about": "prezzo al litro",
@@ -208,21 +208,21 @@
         "about": "benzinaio",
         "match": "benzinai|gestor|petrolier|compagni[ae]",
         "say": [
-          "Nei 460 che restano ci stanno tutti: petrolio, raffineria, trasporto e benzinaio. Secondo te chi prende meno?"
+          "Nei 458 che restano ci stanno tutti: petrolio, raffineria, trasporto e benzinaio. Secondo te chi prende meno?"
         ]
       },
       {
         "about": "governo",
         "match": "govern|politic|ministr|promes|elezion|meloni|salvini|schlein|conte\\b",
         "say": [
-          "Lasciamo fuori i nomi: quei 360 euro di accise su 1.000, tu dove li prenderesti?"
+          "Lasciamo fuori i nomi: quei 362 euro di accise su 1.000, tu dove li prenderesti?"
         ]
       },
       {
         "about": "le accise storiche",
         "match": "etiopia|vajont|terremot|guerra|belice",
         "say": [
-          "Quelle vecchie storie fanno sempre discutere. Però se le togli, 360 euro su 1.000 vanno trovati altrove: dove?"
+          "Quelle vecchie storie fanno sempre discutere. Però se le togli, 362 euro su 1.000 vanno trovati altrove: dove?"
         ]
       },
       {
@@ -242,7 +242,7 @@
     ],
     "open": [
       "Quanto spendi di benzina al mese?",
-      "Via le accise: quei 360 euro da dove li prendi?",
+      "Via le accise: quei 362 euro da dove li prendi?",
       "Il prezzo più alto che hai visto questa settimana?"
     ]
   }

@@ -191,7 +191,7 @@ def work(item: dict, connectors: dict, scripts: dict, queue: dict, say) -> None:
         return
     if item["status"] == "scheduled":
         if item.get("via"):
-            return  # lo pubblica un altro strumento: il link lo segna «pubblicato»
+            return  # lo pubblica un altro strumento: si segna con «pubblicato»
         if item["platform"] == "tiktok" and now - when > timedelta(hours=48):
             return  # bozza mai pubblicata: resta segnalata in «stato»
         if item["platform"] == "tiktok" or now >= when:
@@ -311,7 +311,7 @@ def sheet(day: str, queue: dict, scripts: dict) -> str:
             else:
                 out.append(f"Didascalia:\n{caption(copy)}")
             out.append(f"Primo commento, da fissare:\n{pinned(item, script)}")
-            out.append(f"Dopo la pubblicazione: python3 -m pipelines.autoposter pubblicato {item['id']} LINK")
+            out.append(f"Dopo la pubblicazione: python3 -m pipelines.autoposter pubblicato {item['id']}")
         out.append("")
     if unwritten:
         out.append(f"Ancora da scrivere: {', '.join(dict.fromkeys(unwritten))}. Che cosa serve è in growth/scripts/BRIEF.md\n")
@@ -404,14 +404,15 @@ def mark_scheduled(item: dict, where: str) -> str:
         post_queue.move(item, "ready")
         post_queue.move(item, "scheduled", f"programmato su {where}")
     item.update(via=where, reasons=[], in_flight=None, last_error=None)
-    return f"{item['id']}: programmato su {where}, esce {clock(c.parse_dt(item['publish_at']))}. Quando è uscito: python3 -m pipelines.autoposter pubblicato {item['id']} LINK"
+    return f"{item['id']}: programmato su {where}, esce {clock(c.parse_dt(item['publish_at']))}. Quando è uscito: python3 -m pipelines.autoposter pubblicato {item['id']}"
 
 
-def mark_published(item: dict, url: str, when=None) -> str:
-    """Uscito a mano. L'ora conta: le metriche si leggono due giorni dopo e il verdetto guarda le prime 72 ore."""
+def mark_published(item: dict, url: str | None = None, when=None) -> str:
+    """Uscito a mano o da un altro strumento. L'ora conta: le metriche si leggono due giorni dopo e il verdetto guarda le prime 72 ore.
+    Il link serve solo a leggere i numeri con le chiavi: porta al profilo, e la coda è seguita da git."""
     when = when or min(c.now(), c.parse_dt(item["publish_at"]))
     item.update(url=url, published_at=when.isoformat(), in_flight=None, last_error=None, reasons=[])
-    item["remote_id"] = CONNECTORS[item["platform"]]().find(url)
+    item["remote_id"] = CONNECTORS[item["platform"]]().find(url) if url else None
     post_queue.move(item, "published", "a mano")
     return f"{item['id']}: segnato come uscito {clock(when)}. Se l'ora è un'altra, ripeti il comando con --quando AAAA-MM-GGTHH:MM"
 
@@ -470,7 +471,7 @@ def main(argv=None) -> int:
     away.add_argument("--dove", default="Buffer")
     pub = sub.add_parser("pubblicato", help="segna un post uscito a mano")
     pub.add_argument("id")
-    pub.add_argument("url")
+    pub.add_argument("url", nargs="?", help="il link, solo se poi si leggono i numeri con le chiavi: il file della coda è seguito da git")
     pub.add_argument("--quando", type=moment_arg, help="ora vera di uscita, AAAA-MM-GGTHH:MM (se manca vale quella dello slot)")
     sub.add_parser("riprova", help="rimette in fila un post fallito: se il suo orario è passato esce al prossimo giro").add_argument("id")
     sub.add_parser("accesso", help="consenso ufficiale e salvataggio del token").add_argument("piattaforma", choices=sorted(oauth.LOGIN))

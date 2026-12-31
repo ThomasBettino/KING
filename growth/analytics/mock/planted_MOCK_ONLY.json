@@ -1,6 +1,30 @@
 {
   "note": "Difetti piantati nei dati finti: la diagnosi non legge questo file, lo usano solo i test.",
   "posts": {
+    "2026-12-31_tiktok_QR-001_A": {
+      "cause": null,
+      "second": null
+    },
+    "2026-12-31_instagram_QR-001_B": {
+      "cause": null,
+      "second": null
+    },
+    "2026-12-31_tiktok_CR-003_B": {
+      "cause": null,
+      "second": null
+    },
+    "2026-12-31_instagram_CR-003_C": {
+      "cause": null,
+      "second": null
+    },
+    "2026-12-31_tiktok_CR-001_A": {
+      "cause": null,
+      "second": null
+    },
+    "2026-12-31_instagram_CR-001_B": {
+      "cause": null,
+      "second": null
+    },
     "2027-01-01_tiktok_SM-001_A": {
       "cause": null,
       "second": null
@@ -9,32 +33,12 @@
       "cause": null,
       "second": null
     },
-    "2027-01-01_youtube_SM-001_C": {
-      "cause": null,
+    "2027-01-01_tiktok_QR-005_B": {
+      "cause": "condivisione",
       "second": null
     },
-    "2027-01-01_tiktok_QR-001_A": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-01_instagram_QR-001_B": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-01_youtube_QR-001_C": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-02_tiktok_CR-001_A": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-02_instagram_CR-001_B": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-02_youtube_CR-001_C": {
-      "cause": null,
+    "2027-01-01_instagram_QR-005_C": {
+      "cause": "condivisione",
       "second": null
     },
     "2027-01-02_tiktok_SM-004_B": {
@@ -45,57 +49,45 @@
       "cause": null,
       "second": null
     },
-    "2027-01-02_youtube_SM-004_A": {
+    "2027-01-02_tiktok_QR-002_C": {
+      "cause": "hook",
+      "second": null
+    },
+    "2027-01-02_instagram_QR-002_A": {
+      "cause": "hook",
+      "second": null
+    },
+    "2027-01-03_tiktok_SM-002_C": {
+      "cause": "ritmo",
+      "second": 12.1
+    },
+    "2027-01-03_instagram_SM-002_A": {
+      "cause": "ritmo",
+      "second": 12.5
+    },
+    "2027-01-03_tiktok_CR-004_A": {
+      "cause": null,
+      "second": null
+    },
+    "2027-01-03_instagram_CR-004_B": {
       "cause": "distribuzione",
       "second": null
     },
-    "2027-01-03_tiktok_QR-005_B": {
-      "cause": "condivisione",
+    "2027-01-04_tiktok_SM-003_A": {
+      "cause": "conflitto",
       "second": null
     },
-    "2027-01-03_instagram_QR-005_C": {
-      "cause": "condivisione",
+    "2027-01-04_instagram_SM-003_B": {
+      "cause": "conflitto",
       "second": null
     },
-    "2027-01-03_youtube_QR-005_A": {
+    "2027-01-04_tiktok_QR-004_B": {
       "cause": null,
       "second": null
     },
-    "2027-01-03_tiktok_CR-003_B": {
+    "2027-01-04_instagram_QR-004_C": {
       "cause": null,
       "second": null
-    },
-    "2027-01-03_instagram_CR-003_C": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-03_youtube_CR-003_A": {
-      "cause": "piattaforma",
-      "second": null
-    },
-    "2027-01-04_tiktok_QR-002_C": {
-      "cause": "hook",
-      "second": null
-    },
-    "2027-01-04_instagram_QR-002_A": {
-      "cause": "hook",
-      "second": null
-    },
-    "2027-01-04_youtube_QR-002_B": {
-      "cause": "hook",
-      "second": null
-    },
-    "2027-01-04_tiktok_SM-002_C": {
-      "cause": "ritmo",
-      "second": 9.8
-    },
-    "2027-01-04_instagram_SM-002_A": {
-      "cause": "ritmo",
-      "second": 9.7
-    },
-    "2027-01-04_youtube_SM-002_B": {
-      "cause": "ritmo",
-      "second": 9.5
     },
     "2027-01-05_tiktok_QR-003_A": {
       "cause": null,
@@ -105,67 +97,27 @@
       "cause": "idoneita",
       "second": null
     },
-    "2027-01-05_youtube_QR-003_C": {
-      "cause": null,
-      "second": null
-    },
     "2027-01-05_tiktok_CR-002T_C": {
       "cause": null,
       "second": null
     },
     "2027-01-05_instagram_CR-002_A": {
       "cause": "payoff",
-      "second": 16.4
+      "second": 19.8
     },
-    "2027-01-05_youtube_CR-002_B": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-06_tiktok_SM-003_A": {
-      "cause": "conflitto",
-      "second": null
-    },
-    "2027-01-06_instagram_SM-003_B": {
-      "cause": "conflitto",
-      "second": null
-    },
-    "2027-01-06_youtube_SM-003_C": {
-      "cause": "conflitto",
-      "second": null
-    },
-    "2027-01-06_tiktok_QR-004_B": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-06_instagram_QR-004_C": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-06_youtube_QR-004_A": {
-      "cause": "payoff",
-      "second": 15.8
-    },
-    "2027-01-07_tiktok_CR-004_A": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-07_instagram_CR-004_B": {
-      "cause": "distribuzione",
-      "second": null
-    },
-    "2027-01-07_youtube_CR-004_C": {
-      "cause": null,
-      "second": null
-    },
-    "2027-01-07_tiktok_SM-005_B": {
+    "2027-01-06_tiktok_SM-005_B": {
       "cause": "ritmo",
-      "second": 7.0
+      "second": 11.1
     },
-    "2027-01-07_instagram_SM-005_C": {
+    "2027-01-06_instagram_SM-005_C": {
       "cause": null,
       "second": null
     },
-    "2027-01-07_youtube_SM-005_A": {
+    "2027-01-06_tiktok_CR-018_B": {
+      "cause": null,
+      "second": null
+    },
+    "2027-01-06_instagram_CR-018_C": {
       "cause": null,
       "second": null
     }

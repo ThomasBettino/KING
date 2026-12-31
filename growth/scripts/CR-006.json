@@ -55,10 +55,10 @@
   "body": [
     {
       "role": "conflict",
-      "voice": "Al matrimonio ogni invitato costa 238 euro. Nella busta lui ne mette 100.",
+      "voice": "Un invitato al matrimonio costa 238 euro. Nella busta ne mette 100.",
       "screen": [
-        "OGNI INVITATO COSTA 238 €",
-        "LUI NELLA BUSTA NE METTE 100"
+        "UN INVITATO COSTA 238 €",
+        "NELLA BUSTA NE METTE 100"
       ]
     },
     {
@@ -85,10 +85,10 @@
     }
   ],
   "payoff": {
-    "voice": "Se ogni busta copre il posto, tre matrimoni in coppia fanno 1.428 euro.",
+    "voice": "Se la busta copre il posto, una coppia con tre matrimoni l'anno spende 1.428 euro.",
     "screen": [
-      "SE LA BUSTA COPRE IL POSTO:",
-      "3 MATRIMONI IN COPPIA, 1.428 €"
+      "3 MATRIMONI L'ANNO, IN COPPIA",
+      "SE COPRI IL POSTO: 1.428 €"
     ]
   },
   "cta": {

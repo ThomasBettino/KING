@@ -12,12 +12,14 @@ import math
 import random
 import re
 from functools import lru_cache
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pipelines import common as c
+from pipelines.video_factory.captions import split_cost
 from pipelines.video_factory.presets import RHYTHM, VIDEO, H, W, color, safe_area
 
 FPS = VIDEO["fps"]
@@ -38,6 +40,7 @@ SURFACE, INK, INK2, OFF = color("surface"), color("ink"), color("muted"), color(
 ACCENT = color("accent")  # ciò che resta acceso, parola in corso, avanzamento
 LOSS = color("loss")  # solo per ciò che si perde, sempre con il segno meno
 SIDE = {"a": color("side_a"), "b": color("side_b")}  # coppie verificate per i daltonici
+WORDS = re.compile(r"[-−+]?[\d.,]+ €\S*|\S+")  # un importo è una parola sola: mai «15» su una riga e «€» su quella dopo
 NOTE = SIDE["a"]  # banconota che resta; quella persa è LOSS
 BLACK, GREY = (11, 11, 11), (112, 116, 126)  # sui fondi chiari: testo, didascalie
 GLOWS = (((26, 40, 74), (40, 26, 20)), ((52, 24, 62), (14, 38, 52)), ((12, 50, 56), (48, 26, 40)), ((56, 32, 18), (22, 30, 66)))
@@ -72,9 +75,9 @@ def mix(a, b, k: float):
 
 
 def wrap(text: str, ft, max_w: int) -> list:
-    """A capo per parole. Un importo resta intero: mai «15» su una riga e «€» su quella dopo."""
+    """A capo per parole."""
     lines, line = [], ""
-    for word in re.findall(r"[-−+]?[\d.,]+ €\S*|\S+", text):
+    for word in WORDS.findall(text):
         trial = f"{line} {word}".strip()
         if line and ft.getlength(trial) > max_w:
             lines.append(line)
@@ -85,7 +88,7 @@ def wrap(text: str, ft, max_w: int) -> list:
 
 
 def balance(text: str, ft, max_w: int) -> list:
-    """Come wrap, ma con righe di lunghezza simile: niente parole isolate."""
+    """Come wrap, ma con righe di lunghezza simile e spezzate dove si legge: niente parole isolate, niente «VUOLE LO» e sotto «SCONTO»."""
     lines = wrap(text, ft, max_w)
     if len(lines) < 2:
         return lines
@@ -97,7 +100,15 @@ def balance(text: str, ft, max_w: int) -> list:
             high = mid
         else:
             low = mid
-    return wrap(text, ft, high)
+    lines, words, options = wrap(text, ft, high), WORDS.findall(text), []
+    if not any(split_cost(WORDS.findall(a)[-1], WORDS.findall(b)[0]) for a, b in zip(lines, lines[1:])):
+        return lines
+    for cuts in combinations(range(1, len(words)), len(lines) - 1):
+        rows = [" ".join(words[a:b]) for a, b in zip((0, *cuts), (*cuts, len(words)))]
+        width = max(ft.getlength(x) for x in rows)
+        if width <= max_w:
+            options.append((width / max_w + 0.3 * sum(split_cost(words[n - 1], words[n]) for n in cuts), rows))
+    return min(options)[1] if options else lines
 
 
 @lru_cache(maxsize=512)
@@ -311,7 +322,7 @@ class Scene:
         x = CX - (sum(widths) + space * (len(widths) - 1)) / 2
         for word, w in zip(chunk["words"], widths):
             active = word["start"] <= t < word["until"]
-            grow = 1 + 0.07 * pop((t - word["start"]) / 0.12) if active else 1
+            grow = 1 + min(0.07, 0.5 * space / w) * pop((t - word["start"]) / 0.12) if active else 1  # lunga o corta, resta staccata dalle vicine
             face = font("bold", int(size * grow))
             draw.text((x + w / 2, CAPTION_Y), word["text"], font=face, fill=ACCENT if active else INK, anchor="mm", stroke_width=8, stroke_fill=(0, 0, 0))
             x += w + space
@@ -327,7 +338,8 @@ class Scene:
             if k <= 0:
                 continue
             size, rows = fit(line, "big", x1 - x0, big, 44, 2, int(slot * 0.98))
-            size = int(size * (1.25 - 0.25 * ease(k)))
+            room = (x0 + x1 - 40) / max(font("big", size).getlength(row) for row in rows)  # entra grande, ma dentro lo schermo
+            size = int(size * (1 + clamp(room - 1, 0, 0.25) * (1 - ease(k))))
             color = ACCENT if i == len(lines) - 1 and len(lines) > 1 else INK
             step = size * 1.1
             y = y0 + slot * (i + 0.5) - step * (len(rows) - 1) / 2
@@ -814,24 +826,30 @@ class Scene:
         tilt = round(3 * math.sin(t * 7)) if talking else 0
         key = (side, mouth, blink, mood, size, tilt)
         if key not in self.faces:
-            face = sprite((240, 240), lambda d, k: self._paint_face(d, k, self.script["cast"][side].get("voice", "f"), mouth, blink, mood), 2)
+            person = self.script["cast"][side]
+            face = sprite((240, 240), lambda d, k: self._paint_face(d, k, person.get("voice", "f"), mouth, blink, mood, person.get("age") == "anziano"), 2)
             self.faces[key] = face.rotate(tilt, Image.BICUBIC).resize((size, size), Image.LANCZOS)
         face = self.faces[key]
         img.paste(face, (int(cx - size / 2), int(cy - size / 2)), face)
 
     @staticmethod
-    def _paint_face(d, k, voice, mouth, blink, mood):
-        skin, hair, dark = (255, 214, 120), (43, 33, 30), (30, 24, 22)
+    def _paint_face(d, k, voice, mouth, blink, mood, old=False):
+        """old: capelli bianchi e occhiali; per un uomo anche testa calva e baffi."""
+        skin, hair, dark = (255, 214, 120), (232, 232, 236) if old else (43, 33, 30), (30, 24, 22)
         e = lambda x0, y0, x1, y1, fill: d.ellipse((x0 * k, y0 * k, x1 * k, y1 * k), fill=fill)
+        bald = old and voice != "f"
         if voice == "f":
             e(14, 8, 226, 214, hair)
             d.rounded_rectangle((14 * k, 100 * k, 226 * k, 236 * k), 30 * k, fill=hair)
+        elif bald:  # restano due ciuffi sopra le orecchie
+            e(12, 78, 76, 156, hair)
+            e(164, 78, 228, 156, hair)
         else:
             e(24, 6, 216, 150, hair)
-        e(32, 34, 208, 222, skin)
+        e(32, 22 if bald else 34, 208, 222, skin)
         if voice == "f":
             d.pieslice((32 * k, 26 * k, 208 * k, 130 * k), 180, 335, fill=hair)
-        else:
+        elif not bald:
             d.pieslice((30 * k, 22 * k, 210 * k, 118 * k), 180, 360, fill=hair)
         for x, sign in ((84, 1), (156, -1)):  # occhi e sopracciglia
             if blink:
@@ -841,17 +859,24 @@ class Scene:
                 e(x - 8, 114, x + 10, 136, dark)
             drop = {"angry": 9, "wow": -6, "flat": 0}[mood]
             lift = 8 if mood == "wow" else 0
-            d.line(((x - 22 * sign) * k, (92 - lift - drop) * k, (x + 20 * sign) * k, (92 - lift + drop) * k), fill=dark, width=9 * k)
+            d.line(((x - 22 * sign) * k, (92 - lift - drop) * k, (x + 20 * sign) * k, (92 - lift + drop) * k), fill=hair if old else dark, width=9 * k)
+            if old:  # gli occhiali
+                d.ellipse(((x - 29) * k, 94 * k, (x + 29) * k, 152 * k), outline=dark, width=5 * k)
+        if old:
+            d.line((113 * k, 121 * k, 127 * k, 121 * k), fill=dark, width=5 * k)
         if mouth:
-            h = 8 + mouth * 8
-            e(92, 176 - h, 148, 176 + h, (120, 28, 34))
-            e(104, 176 + h // 3, 136, 176 + h - 2, (226, 92, 92))
+            y, h = (186, 6 + mouth * 6) if bald else (176, 8 + mouth * 8)  # sotto i baffi
+            e(92, y - h, 148, y + h, (120, 28, 34))
+            e(104, y + h // 3, 136, y + h - 2, (226, 92, 92))
         elif mood == "wow":
-            e(108, 164, 132, 192, (120, 28, 34))
+            e(108, 164, 132, 200 if bald else 192, (120, 28, 34))
         elif mood == "angry":
             d.arc((92 * k, 170 * k, 148 * k, 206 * k), 200, 340, fill=dark, width=7 * k)
         else:
             d.line((96 * k, 178 * k, 144 * k, 174 * k), fill=dark, width=7 * k)
+        if bald:
+            e(76, 150, 124, 176, hair)
+            e(116, 150, 164, 176, hair)
 
 
 def cover(script: dict, hook: str) -> Image.Image:

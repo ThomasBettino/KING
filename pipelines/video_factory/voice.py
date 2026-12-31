@@ -17,7 +17,7 @@ import time
 import urllib.error
 import urllib.request
 import wave
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 import numpy as np
@@ -31,6 +31,7 @@ MAX_PAUSE, KEEP_PAUSE = AUDIO["max_pause_s"], AUDIO["keep_pause_s"]  # le pause 
 SLOWEST, FASTEST = AUDIO["syllables_per_s"]  # sillabe al secondo, pause escluse: ogni frase fuori da qui si accelera o si rallenta
 MIN_TEMPO, MAX_TEMPO = AUDIO["tempo"]  # mai più di così: oltre si sente
 REPLY_GAP = RHYTHM["reply_gap_s"]  # fra due battute di voci diverse
+AGED_PITCH = 0.9  # quanto si abbassa il tono di un personaggio anziano
 
 
 @dataclass
@@ -610,6 +611,11 @@ def synth(engine: Engine, text: str, role: str, before: str = "", after: str = "
     if not speech.words:
         speech.words, speech.timing = estimate_words(text, speech.samples), "stimati"
     return speech
+
+
+def aged(speech: Speech) -> Speech:
+    """La stessa frase con il tono più basso e lo stesso passo: la voce di un personaggio anziano."""
+    return replace(speech, samples=stretch(speech.samples, pitch=AGED_PITCH))
 
 
 def join(parts: list) -> Speech:

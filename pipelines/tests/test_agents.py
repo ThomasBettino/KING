@@ -473,6 +473,7 @@ class Distributor(LiveSandbox):
         slot = "2027-01-02T12:00:00+01:00"
         self.item("published", "tiktok", when=slot[:19], published_at="2027-01-03T09:00:00+01:00", history=[{"at": "2027-01-02T12:03:00+01:00", "from": "ready", "to": "scheduled", "note": ""}])
         self.item("published", "youtube", when=slot[:19], published_at="2027-01-02T12:01:00+01:00")
+        self.item("published", "instagram", when=slot[:19], published_at="2027-01-01T22:40:00+01:00")  # anticipato a mano la sera prima
         self.assertEqual(sorted(distributor.lateness(post_queue.load())), [1.0, 3.0])
 
 

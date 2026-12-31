@@ -19,31 +19,55 @@ from unittest import mock
 from urllib.parse import parse_qsl, urlsplit
 
 from growth.analytics import import_metrics
+from pipelines import build_calendar, kill_switch, launch, mock_metrics, pages, validate
 from pipelines import common as c
-from pipelines import kill_switch, launch, mock_metrics, validate
 from pipelines.autoposter import credentials, post_queue, scheduler, stories
 from pipelines.autoposter.connectors import CONNECTORS
 from pipelines.video_factory import factory, qa
 
 KEYS = [key.name for group in credentials.GROUPS for key in group.keys]
 DROP = object()  # risposta speciale: il server chiude la connessione senza rispondere
+FIRST = date(2027, 1, 1)
+PLAN = Path(__file__).with_name("piano")  # calendario, prove e regole dei mesi com'erano prima della partenza
 
 
 @functools.lru_cache(maxsize=1)
-def model() -> Path:
-    """Il progetto da copiare in ogni test: quello vero, con il giorno 1 riportato al 1° gennaio se nel frattempo è stato spostato."""
-    root, before = Path(tempfile.mkdtemp(prefix="growth-modello-")), c.P.root
+def project() -> Path:
+    """Una copia di growth/ com'è adesso, senza video e senza numeri dell'account."""
+    root = Path(tempfile.mkdtemp(prefix="growth-modello-"))
     atexit.register(shutil.rmtree, root, ignore_errors=True)
     skip = shutil.ignore_patterns("media_ready", "data", "reports", "vo", "__pycache__", "*.py")
     shutil.copytree(c.REPO_ROOT / "growth", root / "growth", ignore=skip)
     (root / "pipelines").mkdir()
     for name in ("diagnostic_rules.json", "diagnostic_rules_extra.json"):
         shutil.copy(c.REPO_ROOT / "pipelines" / name, root / "pipelines")
+    return root
+
+
+@functools.lru_cache(maxsize=1)
+def model() -> Path:
+    """Lo stesso progetto con un piano che non cambia mai: comincia il 1° gennaio e ha i suoi 28 video. Quello vero si muove a ogni
+    video aggiunto, e lo controlla test_piano."""
+    root, before = Path(tempfile.mkdtemp(prefix="growth-fermo-")), c.P.root
+    atexit.register(shutil.rmtree, root, ignore_errors=True)
+    shutil.copytree(project(), root, dirs_exist_ok=True)
+    for path in [*(root / "growth" / "calendar").glob("*.json"), *(root / "growth" / "scripts").glob("LOTTO-*.md")]:
+        path.unlink()
+    shutil.copytree(PLAN, root / "growth", dirs_exist_ok=True)
     c.set_root(root)
     try:
-        if c.day_one() != "2027-01-01":
-            launch.move(date(2027, 1, 1))
-            shutil.rmtree(root / "pipelines" / "state")
+        with mock.patch.dict(os.environ, {"GROWTH_NOW": f"{FIRST}T00:00:00"}):
+            launch.move_window(FIRST)
+            slots = [s for d in c.calendar_days() for s in d["slots"] if s["status"] == "SCRIPTED"]
+            planned = {s["content_id"] for s in slots} | {p["content_id"] for s in slots for p in s["posts"].values() if "content_id" in p}
+            for sid in set(c.load_scripts()) - planned:
+                (c.P.scripts / f"{sid}.json").unlink()
+            for path in c.calendar_files():
+                calendar = c.read_json(path)
+                build_calendar.align(calendar, c.load_scripts())
+                c.write_json(path, calendar)
+            mock_metrics.write()
+            pages.write()
     finally:
         c.set_root(before)
     return root
@@ -53,12 +77,13 @@ class Sandbox(unittest.TestCase):
     """Ogni test lavora su una copia di growth/, a un'ora fissa e senza chiavi vere."""
 
     now = "2027-01-02T12:00:00"
+    source = staticmethod(model)
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory(prefix="growth-test-")
         self.addCleanup(folder.cleanup)
         self.root = Path(folder.name)
-        shutil.copytree(model(), self.root, dirs_exist_ok=True)
+        shutil.copytree(self.source(), self.root, dirs_exist_ok=True)
         clean = {k: v for k, v in os.environ.items() if k not in KEYS}
         env = mock.patch.dict(os.environ, {**clean, "GROWTH_NOW": self.now, "KOKORO_DIR": str(self.root / "voce"), "no_proxy": "127.0.0.1", "NO_PROXY": "127.0.0.1"}, clear=True)
         env.start()
@@ -115,6 +140,16 @@ class Sandbox(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             code = scheduler.main(list(args))
         return code, out.getvalue()
+
+
+class Project(Sandbox):
+    """Come Sandbox, ma con il calendario e gli script di adesso: controlla i contenuti, non il codice."""
+
+    source = staticmethod(project)
+
+    @property
+    def now(self) -> str:
+        return f"{c.day_one()}T00:00:00"  # il primo mattino del piano: così si guardano tutti i giorni
 
 
 class FedSandbox(Sandbox):

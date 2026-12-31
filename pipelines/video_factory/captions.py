@@ -16,11 +16,14 @@ LEANING = frozenset("""
 AUXILIARY = frozenset("ho hai ha abbiamo hanno è l'ho l'hai l'ha l'hanno gliel'ha c'è".split())
 # Numeri e possessivi: si appoggiano solo a un nome («300 EURO», «TUO FIGLIO»), non in «LA TUA È GIÀ FINITA».
 COUNTING = re.compile(r"\d|^(uno|una|due|tre|quattro|cinque|sei|sette|otto|nove|dieci|cento|mille|mi[oae]|miei|tu[oae]|tuoi|su[oae]|suoi)$")
-COMPOUNDS = frozenset([("partita", "iva"), ("busta", "paga"), ("tasso", "zero"), ("tasso", "fisso"), ("codice", "civile"), ("black", "friday")])
+COMPOUNDS = frozenset([("partita", "iva"), ("busta", "paga"), ("tasso", "zero"), ("tasso", "fisso"), ("codice", "civile"), ("settimana", "bianca"), ("black", "friday")])
 
 
-def _split_cost(last: str, after: str) -> float:
-    """Quanto disturba cambiare blocco fra due parole."""
+def split_cost(last: str, after: str) -> float:
+    """Quanto disturba cambiare blocco, o andare a capo, fra due parole."""
+    if PAUSE.search(last) or last.endswith("€"):
+        return 0.0
+    last, after = clean(last).lower(), clean(after).lower()
     counting = COUNTING.search(last) and (after == "su" or after not in LEANING | AUXILIARY)  # «UNO SU TRE» resta intero
     minus = last == "meno" and re.search(r"\d", after)
     pronouns = last in ("me", "te") and re.match(r"(l[oaie]|ne)$|l'", after)
@@ -35,7 +38,7 @@ def _cost(group: list, following) -> float:
     size = sum(len(text) + 1 for text in texts) - 1
     if len(group) > 1 and size > MAX_CHARS:
         return float("inf")
-    after = _split_cost(texts[-1].lower(), clean(following.text).lower()) if following is not None else 0.0
+    after = split_cost(group[-1].text, following.text) if following is not None else 0.0
     return 1 + 0.25 * (size / MAX_CHARS) ** 2 + (0.5 if len(group) == 1 else 0) + after
 
 

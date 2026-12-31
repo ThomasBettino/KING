@@ -66,6 +66,12 @@ def out_of_season(old: dict, new: dict) -> list:
     return out
 
 
+def move_window(day: date) -> None:
+    """Il mese dell'obiettivo comincia quel giorno, e con lui si sposta il giorno da cui si può salire a tre video."""
+    first, text = c.parse_day(c.load_thresholds()["window"]["start"]), c.P.thresholds.read_text(encoding="utf-8")
+    c.write_text(c.P.thresholds, re.sub(r'("(?:start|end|scale_from)": ")(\d{4}-\d\d-\d\d)', lambda m: f"{m[1]}{day + (c.parse_day(m[2]) - first)}", text))
+
+
 def move(day: date) -> list:
     """Fa cominciare il piano quel giorno. Ritorna gli script da rileggere, perché il loro tema non è più di stagione."""
 
@@ -77,8 +83,7 @@ def move(day: date) -> list:
         if started():
             raise ValueError("Qualcosa è già uscito: il giorno 1 non si sposta più")
         before, days = written(), c.calendar_days()
-        first, text = c.load_thresholds()["window"]["start"], c.P.thresholds.read_text(encoding="utf-8")
-        c.write_text(c.P.thresholds, re.sub(r'("(?:start|end|scale_from)": ")(\d{4}-\d\d-\d\d)', lambda m: m[1] + shifted(m[2], first), text))
+        move_window(day)
         plan, registry = build_calendar.load_plan(), build_calendar.load_registry()
         if plan["fixed"]:
             plan["fixed"] = {shifted(key, min(plan["fixed"])): contents for key, contents in plan["fixed"].items()}

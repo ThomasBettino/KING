@@ -283,6 +283,33 @@
       "status": "NON_TESTATO"
     },
     {
+      "script": "CR-018",
+      "hook": "A",
+      "pattern": "CONFLITTO_DIRETTO",
+      "voice": "«A lui 100 euro e a me 50?» «Tu lavori, lui no.»",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-018",
+      "hook": "B",
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Il nonno ha un nipote preferito. E non sei tu.",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
+      "script": "CR-018",
+      "hook": "C",
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Ai nipoti la stessa cifra, o di più a chi studia?",
+      "posts": 0,
+      "strength": null,
+      "status": "NON_TESTATO"
+    },
+    {
       "script": "QR-001",
       "hook": "A",
       "pattern": "NUMERO_SHOCK",

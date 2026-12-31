@@ -48,7 +48,7 @@ def exit_line(sid: str, when: dict) -> str:
     day, slot = when.get(sid) or when.get(sid.rstrip("T")) or ("", {})
     if not day:
         return "Senza un giorno in calendario."
-    posts = [f"{c.PLATFORM_NAMES[p].split()[0]} {x['time']} con l'hook {x['hook']}" for p, x in slot["posts"].items() if x.get("content_id", slot["content_id"]) == sid]
+    posts = [f"{c.PLATFORM_NAMES[p].split()[0]} {x['time']} con l'hook {x['hook']}" for p, x in slot["posts"].items() if p in c.on_air() and x.get("content_id", slot["content_id"]) == sid]
     date = c.parse_day(day)
     return f"Esce {c.WEEKDAYS[date.weekday()]} {c.date_it(date)}: {', '.join(posts)}. Test {slot['test_id']}."
 

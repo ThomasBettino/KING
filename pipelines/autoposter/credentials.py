@@ -135,7 +135,7 @@ def env_example() -> str:
 
 def active_platforms() -> list:
     wanted = os.environ.get("AUTOPOST_PLATFORMS", "").replace(" ", "").split(",")
-    return [p for p in c.PLATFORMS if p in wanted] if any(wanted) else list(c.PLATFORMS)
+    return [p for p in c.PLATFORMS if p in wanted] if any(wanted) else list(c.on_air())
 
 
 def doctor(online: bool = False) -> tuple:
@@ -155,7 +155,7 @@ def doctor(online: bool = False) -> tuple:
                 state = f"chiavi presenti ma non valide: {mask(exc)}"
                 missing = ["?"]
         if group.id not in active_platforms():
-            state += " (spenta in AUTOPOST_PLATFORMS)"
+            state += " (spenta in AUTOPOST_PLATFORMS)" if group.id in c.on_air() else " (in pausa in growth/calendar/plan.json)"
         elif missing:
             ready = False
         lines.append(f"[{'ok' if not missing else 'NO'}] {group.title}: {state}")

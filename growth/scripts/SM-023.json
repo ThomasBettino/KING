@@ -43,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un pensionato. Spengo chi supera i 1.500 euro: 550.",
+      "voice": "Ecco mille pensionati. Spengo chi supera i 1.500 euro: 550.",
       "screen": [
         "1 PUNTINO = 1 PENSIONATO",
         "SPENGO CHI SUPERA I 1.500 €: 550"

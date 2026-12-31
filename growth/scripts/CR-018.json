@@ -1,0 +1,252 @@
+{
+  "id": "CR-018",
+  "format": "CR",
+  "niche": "dilemmi_soldi",
+  "title": "Il nonno: 100 € a un nipote, 50 all'altra",
+  "status": "pronto",
+  "language": "it",
+  "topic": "100 € A UN NIPOTE E 50 ALL'ALTRA: IL NONNO FA BENE?",
+  "stake": "BEFANA: 100 € O 50 €",
+  "clear": {
+    "about": "nonno"
+  },
+  "stock_query": "grandfather grandchildren family gift",
+  "cast": {
+    "a": {
+      "name": "ALICE",
+      "voice": "f",
+      "tag": "LAVORA: 50 €",
+      "wants": "LA STESSA CIFRA A TUTTI"
+    },
+    "b": {
+      "name": "IL NONNO",
+      "voice": "m",
+      "age": "anziano",
+      "tag": "DÀ LA MANCIA",
+      "wants": "DI PIÙ A CHI STUDIA"
+    }
+  },
+  "scenario": true,
+  "hooks": {
+    "A": {
+      "pattern": "CONFLITTO_DIRETTO",
+      "voice": "«A lui 100 euro e a me 50?» «Tu lavori, lui no.»",
+      "screen": [
+        "«A LUI 100 € E A ME 50?»",
+        "«TU LAVORI, LUI NO»"
+      ]
+    },
+    "B": {
+      "pattern": "ACCUSA_DIRETTA",
+      "voice": "Il nonno ha un nipote preferito. E non sei tu.",
+      "screen": [
+        "IL NONNO HA UN PREFERITO",
+        "E NON SEI TU"
+      ]
+    },
+    "C": {
+      "pattern": "SFIDA_CHIUSA",
+      "voice": "Ai nipoti la stessa cifra, o di più a chi studia?",
+      "screen": [
+        "AI NIPOTI LA STESSA CIFRA",
+        "O DI PIÙ A CHI STUDIA?"
+      ]
+    }
+  },
+  "body": [
+    {
+      "role": "conflict",
+      "voice": "Per la Befana il nonno dà 100 euro al nipote che studia, 50 ad Alice che lavora.",
+      "screen": [
+        "100 € AL NIPOTE CHE STUDIA",
+        "50 € AD ALICE, CHE LAVORA"
+      ]
+    },
+    {
+      "role": "side_a",
+      "voice": "Nonno, siamo tutti e due tuoi nipoti!",
+      "screen": [
+        "SIAMO TUTTI E DUE TUOI NIPOTI!"
+      ]
+    },
+    {
+      "role": "side_b",
+      "voice": "Tu lo stipendio ce l'hai. Lui studia ancora.",
+      "screen": [
+        "TU HAI LO STIPENDIO. LUI STUDIA"
+      ]
+    },
+    {
+      "role": "twist",
+      "voice": "Però ogni settimana la spesa al nonno la fa Alice.",
+      "screen": [
+        "PERÒ OGNI SETTIMANA",
+        "LA SPESA AL NONNO LA FA ALICE"
+      ]
+    }
+  ],
+  "payoff": {
+    "voice": "Tre feste l'anno, per cinque anni: 750 euro in meno. Ma i soldi sono del nonno.",
+    "screen": [
+      "3 FESTE L'ANNO, 5 ANNI: 750 € IN MENO",
+      "MA I SOLDI SONO DEL NONNO"
+    ]
+  },
+  "cta": {
+    "voice": "Chi ha ragione, Alice o il nonno? Scrivi nei commenti con chi stai, e perché.",
+    "screen": [
+      "CHI HA RAGIONE?",
+      "SCRIVILO NEI COMMENTI"
+    ]
+  },
+  "loop": "Il nonno tira fuori un'altra busta, con un altro nome sopra.",
+  "data": {
+    "checks": [
+      {
+        "label": "50 euro in meno, tre feste l'anno, cinque anni",
+        "expr": "(100-50)*3*5",
+        "equals": 750,
+        "tol": 0.5
+      }
+    ],
+    "premises": [
+      100,
+      50
+    ]
+  },
+  "facts": [
+    {
+      "claim": "I regali che si fanno di solito per le feste non sono donazioni: non serve un atto e non entrano nei conti dell'eredità",
+      "source": "Codice civile, art. 770, secondo comma, e art. 742",
+      "url": "https://brocardi.it/codice-civile/libro-secondo/titolo-v/capo-i/art770.html",
+      "as_of": "2026",
+      "confidence": "alta",
+      "recheck": false
+    }
+  ],
+  "comment_trigger": {
+    "pattern": "SCHIERAMENTO",
+    "question": "Chi ha ragione, Alice o il nonno?",
+    "pinned": "E se la spesa al nonno la facesse il fratello, sarebbe giusto dare di più a lui?",
+    "pinned_instagram": "A casa vostra i nonni davano a tutti la stessa cifra, o c'era il preferito?"
+  },
+  "share_trigger": {
+    "send_to": "il fratello che prendeva sempre di più",
+    "why": "lo sa benissimo anche lui"
+  },
+  "source_line": "Storia inventata, conti veri.",
+  "platforms": {
+    "tiktok": {
+      "caption": "Il nonno dà 100 euro al nipote che studia e 50 a quella che lavora: è giusto o deve dare a tutti la stessa cifra?",
+      "hashtags": [
+        "#nonni",
+        "#nipoti",
+        "#befana",
+        "#famiglia"
+      ]
+    },
+    "instagram": {
+      "caption": "Due nipoti, due buste diverse.\n\nUno studia, l'altra lavora. Però c'è una cosa che Alice fa ogni settimana, e nella busta non si vede.\nStoria inventata, conti veri.",
+      "hashtags": [
+        "#nonni",
+        "#befana",
+        "#famiglia",
+        "#nipoti"
+      ]
+    },
+    "youtube": {
+      "title": "100 € a un nipote e 50 all'altra: il nonno fa bene?",
+      "description": "Per la Befana il nonno dà di più al nipote che studia e meno a quella che lavora. Regali uguali per tutti, o secondo il bisogno? Storia inventata, conti veri.",
+      "tags": [
+        "nonni e nipoti",
+        "regali ai nipoti",
+        "befana",
+        "famiglia",
+        "preferenze in famiglia"
+      ]
+    }
+  },
+  "risk_flags": [],
+  "poll": {
+    "question": "I nonni devono dare la stessa cifra a tutti i nipoti?",
+    "a": "SÌ, SEMPRE",
+    "b": "DI PIÙ A CHI STUDIA"
+  },
+  "replies": {
+    "source": "Storia inventata, conti veri: 50 euro in meno, tre feste l'anno, per cinque anni. A casa vostra come funzionava?",
+    "sides": {
+      "a": "stessa cifra",
+      "b": "più a chi studia"
+    },
+    "when": [
+      {
+        "about": "chi non ce l'ha più",
+        "match": "magari (ce l')?avess\\w+|avess\\w+ ancora|mi manca|non c'e piu|non ce l'ho piu|non ho piu|in cielo|lassu",
+        "say": [
+          "Lui per la Befana che cosa ti dava?"
+        ]
+      },
+      {
+        "about": "aiutare non ha prezzo",
+        "match": "per interesse|non (si |lo )?(fa|aiuta) per (i )?soldi|\\bgratis\\b|per affetto|per amore",
+        "say": [
+          "Giusto, chi aiuta non lo fa per i soldi. Ma allora perché dovrebbe prendere di meno?"
+        ]
+      },
+      {
+        "about": "la legge",
+        "match": "\\blegge\\b|eredit|donazion|notaio|testament",
+        "say": [
+          "Per legge un regalo per le feste non è una donazione: il nonno decide da solo. Ma a te sembra giusto?"
+        ]
+      },
+      {
+        "about": "il preferito",
+        "match": "preferit|\\bcocc[oa]\\b|prediletto|figli e figliastri|di serie b",
+        "say": [
+          "E in famiglia lo sapevano tutti, o te ne sei accorto solo tu?"
+        ]
+      },
+      {
+        "about": "meglio non dirlo",
+        "match": "di nascosto|in segreto|non (glie)?lo (deve|doveva) dire|senza dir\\w*|\\bzitt[oa]\\b",
+        "say": [
+          "E se Alice lo scopre dopo, non è peggio?"
+        ]
+      },
+      {
+        "about": "decide il nonno",
+        "match": "soldi (sono )?suoi|sono (i )?suoi|decide (lui|il nonno)|quello che vuole|ringrazi\\w*|pretend|in tasca|contare i soldi|anche troppi|che lavora|stipendio|studi\\w*|bisogno|guadagn",
+        "say": [
+          "E se la spesa al nonno la facessi tu ogni settimana, ci resteresti male o no?",
+          "E quando anche il fratello lavorerà, si torna alla stessa cifra?",
+          "E se la differenza fosse dieci volte tanto?"
+        ],
+        "side": "b"
+      },
+      {
+        "about": "la stessa cifra",
+        "match": "\\bugual\\w*|stess[ao] (cifra|busta|importo|regalo)|tutti e due|\\bparit|differenz|ingiust|non e giusto|sbaglia il nonno|nonno sbaglia",
+        "say": [
+          "Anche se uno guadagna bene e l'altro non arriva a fine mese?",
+          "E se il nonno le avesse spiegato prima il perché, cambierebbe qualcosa?",
+          "E se il fratello dividesse con lei, sarebbe tutto a posto?"
+        ],
+        "side": "a"
+      },
+      {
+        "about": "chi lo aiuta",
+        "match": "chi (lo |gli |lo va a )?(aiuta|sta vicino|trova\\w*)|fa (tutto|la spesa)|si fa vedere|va a trovarlo",
+        "say": [
+          "Quindi conta chi c'è, non chi ha bisogno. E se il fratello vive lontano?"
+        ],
+        "side": "a"
+      }
+    ],
+    "open": [
+      "Da piccoli, la mancia era uguale per tutti?",
+      "Tu al nonno lo diresti, o staresti in silenzio?",
+      "Quanto ti dava il nonno per la Befana?"
+    ]
+  }
+}

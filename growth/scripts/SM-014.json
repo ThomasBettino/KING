@@ -40,7 +40,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è un giorno dei tuoi. Adesso spengo quelli in cui dormi e lavori.",
+      "voice": "Mille puntini, mille giorni tuoi. Adesso spengo quelli in cui dormi e lavori.",
       "screen": [
         "1 PUNTINO = 1 GIORNO TUO",
         "SPENGO SONNO E LAVORO"

@@ -207,6 +207,8 @@ def _check_explained(script, rep):
     for side, person in script.get("cast", {}).items():
         if not 1 <= len(person.get("wants", "")) <= WANTS_MAX:
             rep.error(f"cast.{side}.wants: serve che cosa vuole {person['name']}, al massimo {WANTS_MAX} caratteri: nel finale chi guarda sceglie fra le due posizioni")
+        if person.get("age", "anziano") != "anziano":
+            rep.error(f"cast.{side}.age: si scrive «anziano» oppure si toglie, «{person['age']}» non cambia né faccia né voce")
     said = {}
     for part in [*script["hooks"].values(), *c.parts(script)]:
         for text in [part["voice"], *_lines(part)]:

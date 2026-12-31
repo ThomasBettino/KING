@@ -1,7 +1,7 @@
 {
   "schema_version": "2026.1",
   "note": "Unica fonte delle soglie: la leggono goals.md, la diagnosi e il kill switch. Tassi come frazioni 0-1. Le regole relative (mediana 14 giorni) stanno in pipelines/diagnostic_rules.json; qui ci sono i limiti assoluti e i parametri che quel file non fissa.",
-  "window": { "start": "2027-01-01", "end": "2027-01-30" },
+  "window": { "start": "2026-12-31", "end": "2027-01-29" },
   "platforms": {
     "tiktok": {
       "skip_rate_3s": { "target": 0.35, "limit": 0.55 },
@@ -75,9 +75,8 @@
   "output": {
     "videos_per_day": 2,
     "videos_per_day_scale": 3,
-    "scale_from": "2027-01-18",
-    "unique_videos": 60,
-    "posts": 180
+    "scale_from": "2027-01-17",
+    "unique_videos": 60
   },
   "business": {
     "views_total": 250000,

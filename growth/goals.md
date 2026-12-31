@@ -1,7 +1,7 @@
 # Obiettivo a 30 giorni
 
 <!-- AUTO:periodo -->
-Dal 1° gennaio al 30 gennaio 2027.
+Dal 31 dicembre al 29 gennaio 2027.
 <!-- /AUTO:periodo -->
 
 **Sapere con numeri nostri quale dei tre format merita il raddoppio, e raccogliere i primi 80 contatti di proprietà.**
@@ -13,10 +13,10 @@ Le tre tabelle le scrive `growth/analytics/okr.py --scrivi` a partire da `growth
 ## I risultati chiave
 
 <!-- AUTO:obiettivi -->
-| Risultato chiave | Entro il 30 gennaio | A metà strada |
+| Risultato chiave | Entro il 29 gennaio | A metà strada |
 |---|---|---|
 | Video diversi pubblicati | 60 | 30 |
-| Post pubblicati | 180 | 90 |
+| Post pubblicati | 120 | 60 |
 | Views | 250.000 | 125.000 |
 | Views del post migliore | 50.000 |  |
 | Clic sul calcolatore | 250 | 125 |
@@ -24,7 +24,7 @@ Le tre tabelle le scrive `growth/analytics/okr.py --scrivi` a partire da `growth
 | Incassi | 100 € | 50 € |
 <!-- /AUTO:obiettivi -->
 
-Ogni giorno escono 2 video diversi su 3 piattaforme, quindi 6 post, più 3 storie. Dal diciottesimo giorno c'è un terzo video, ma solo se un format è in `SCALE`.
+Ogni giorno escono 2 video diversi su TikTok e Instagram, quindi 4 post: YouTube è in pausa finché il canale non è collegato, poi diventano 6. Dal diciottesimo giorno c'è un terzo video, ma solo se un format è in `SCALE`.
 
 Come sta in piedi il conto dei soldi, che è un'ipotesi: un clic ogni 1.000 views, un contatto ogni tre clic, tre o quattro affiliazioni da 26-36 € dai link dentro il calcolatore. Dalle piattaforme sono previsti zero euro: TikTok non paga le views in Italia, YouTube chiede 1.000 iscritti e 10 milioni di views in 90 giorni, che dal 1° febbraio diventano 20.
 
@@ -51,15 +51,15 @@ Sopra o sotto l'allarme il difetto è certo e la diagnosi lo segnala da sola, an
 
 ## Quando si chiude e quando si raddoppia
 
-L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, ognuna divisa per la mediana dell'account negli ultimi 14 giorni. Uno è la media nostra. Un test è un format per una settimana, circa 4 video e 12 post; si legge 72 ore dopo l'ultimo.
+L'indice è 0,6 × quota guardata + 0,4 × condivisioni per persona raggiunta, ognuna divisa per la mediana dell'account negli ultimi 14 giorni. Uno è la media nostra. Un test è un format per una settimana, circa 4 video, 8 post su due piattaforme o 12 su tre; si legge 72 ore dopo l'ultimo.
 
 <!-- AUTO:esiti -->
 | Esito di un test | Quando | Che cosa succede |
 |---|---|---|
-| KILL | indice sotto 0,85, oppure quota guardata sotto il limite su 2 piattaforme | 3 di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore |
+| KILL | indice sotto 0,85, oppure quota guardata sotto il limite su 2 piattaforme (una, se le altre non danno numeri) | 3 di fila chiudono format e nicchia (`DEPRECATED`): gli slot vanno al format con il segnale migliore |
 | ITERATE | indice fra 0,85 e 1,15 | si cambia una variabile sola e si riprova; 5 test senza un WIN chiudono il format, se un altro ha già vinto |
 | WIN | indice da 1,15 in su | 2 in 3 test portano il format in `SCALE`: prende il terzo video al giorno, finché non perde una prova |
-| INSUFFICIENT | meno di 3 post, di 1.000 persone raggiunte o di 2 piattaforme | non conta e non azzera la serie |
+| INSUFFICIENT | meno di 3 post, di 1.000 persone raggiunte o di 2 piattaforme (una, se le altre non danno numeri) | non conta e non azzera la serie |
 <!-- /AUTO:esiti -->
 
 **Quanto sbaglia.** Simulato 3.000 volte con le views sparse come nei dati pubblici:

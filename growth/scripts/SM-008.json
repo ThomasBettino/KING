@@ -43,7 +43,7 @@
   "body": [
     {
       "role": "setup",
-      "voice": "Ogni puntino è una matricola. In sei anni, 264 hanno lasciato.",
+      "voice": "Mille puntini, mille matricole. In sei anni, 264 hanno lasciato.",
       "screen": [
         "1 PUNTINO = 1 MATRICOLA",
         "IN 6 ANNI HANNO LASCIATO IN 264"

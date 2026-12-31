@@ -1,27 +1,26 @@
-# Lotto 02, 14 script
+# Lotto 02, 13 script
 
 Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le correzioni si fanno là. I secondi sono quelli con l'hook A; nel video li fissa la voce, frase per frase. Fatti da riaprire prima di pubblicare: 1, si confermano con `python3 -m pipelines.autoposter fatti ID --ok`.
 
 | Script | Titolo | Format | Durata |
 |---|---|---|---|
 | [QR-006](#qr-006-1000--di-tredicesima-dove-sono-finiti) | 1.000 € di tredicesima: dove sono finiti | Quanto resta | 29,9 s |
-| [SM-023](#sm-023-1000-pensionati-quanti-sotto-i-1000-euro) | 1.000 pensionati: quanti sotto i 1.000 euro | Su 1.000 | 28,9 s |
+| [SM-023](#sm-023-1000-pensionati-quanti-sotto-i-1000-euro) | 1.000 pensionati: quanti sotto i 1.000 euro | Su 1.000 | 28,4 s |
 | [CR-014](#cr-014-lidraulico-500--con-la-fattura-400-senza) | L'idraulico: 500 € con la fattura, 400 senza | Chi ha ragione? | 30,9 s |
-| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 30,6 s |
+| [SM-018](#sm-018-1000-ore-di-lavoro-quante-sono-tue) | 1.000 ore di lavoro: quante sono tue | Su 1.000 | 30,9 s |
 | [CR-005](#cr-005-il-figlio-di-28-anni-in-casa-deve-pagare) | Il figlio di 28 anni in casa: deve pagare? | Chi ha ragione? | 29,7 s |
 | [QR-014](#qr-014-il-divano-a-tasso-zero-quanto-lo-paghi) | Il divano a tasso zero: quanto lo paghi | Quanto resta | 27,4 s |
 | [QR-011](#qr-011-10-ore-di-straordinario-quanto-resta) | 10 ore di straordinario: quanto resta | Quanto resta | 29,5 s |
-| [SM-007](#sm-007-1000-matrimoni-quanti-reggono-dieci-anni) | 1.000 matrimoni: quanti reggono dieci anni | Su 1.000 | 26,8 s |
-| [CR-006](#cr-006-la-busta-agli-sposi-100--bastano) | La busta agli sposi: 100 € bastano? | Chi ha ragione? | 31,1 s |
-| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 29,4 s |
+| [SM-007](#sm-007-1000-matrimoni-quanti-reggono-dieci-anni) | 1.000 matrimoni: quanti reggono dieci anni | Su 1.000 | 26,6 s |
+| [CR-006](#cr-006-la-busta-agli-sposi-100--bastano) | La busta agli sposi: 100 € bastano? | Chi ha ragione? | 31,4 s |
+| [SM-008](#sm-008-1000-matricole-quante-si-laureano-in-tre-anni) | 1.000 matricole: quante si laureano in tre anni | Su 1.000 | 29,6 s |
 | [CR-007](#cr-007-500--prestati-a-un-amico) | 500 € prestati a un amico | Chi ha ragione? | 29,0 s |
 | [QR-010](#qr-010-2000--fatturati-quanti-sono-tuoi) | 2.000 € fatturati: quanti sono tuoi | Quanto resta | 30,4 s |
-| [QR-012](#qr-012-130--di-carrello-che-cosa-lasci-giù) | 130 € di carrello: che cosa lasci giù | Quanto resta | 28,4 s |
-| [SM-014](#sm-014-1000-giorni-tuoi-quanti-li-passi-online) | 1.000 giorni tuoi: quanti li passi online | Su 1.000 | 29,6 s |
+| [SM-014](#sm-014-1000-giorni-tuoi-quanti-li-passi-online) | 1.000 giorni tuoi: quanti li passi online | Su 1.000 | 29,7 s |
 
 ## QR-006. 1.000 € di tredicesima: dove sono finiti
 
-«Quanto resta», 29,9 secondi. Esce venerdì 8 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-QR-2.
+«Quanto resta», 29,9 secondi. Esce giovedì 7 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -52,7 +51,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-023. 1.000 pensionati: quanti sotto i 1.000 euro
 
-«Su 1.000», 28,9 secondi. Esce venerdì 8 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-SM-2.
+«Su 1.000», 28,4 secondi. Esce giovedì 7 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -62,11 +61,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,8-10,3 | premessa | Ogni puntino è un pensionato. Spengo chi supera i 1.500 euro: 550. | 1 PUNTINO = 1 PENSIONATO / SPENGO CHI SUPERA I 1.500 €: 550 |
-| 10,3-13,3 | passaggio | Altri 175 superano i 1.000. |  |
-| 13,3-17,4 | nota | Un assegno su due è sotto i 1.000, ma tanti ne prendono due. | 1 ASSEGNO SU 2: SOTTO I 1.000 € / MA TANTI NE PRENDONO DUE |
-| 17,4-22,9 | finale | Restano 275: poco più di uno su quattro, non la metà. | POCO PIÙ DI 1 SU 4 / NON 1 SU 2 |
-| 22,9-28,9 | domanda | Tu alla pensione ci credi, o ti metti i soldi da parte? Scrivilo nei commenti. | ALLA PENSIONE CI CREDI / O TI METTI I SOLDI DA PARTE? |
+| 3,8-9,8 | premessa | Ecco mille pensionati. Spengo chi supera i 1.500 euro: 550. | 1 PUNTINO = 1 PENSIONATO / SPENGO CHI SUPERA I 1.500 €: 550 |
+| 9,8-12,8 | passaggio | Altri 175 superano i 1.000. |  |
+| 12,8-16,8 | nota | Un assegno su due è sotto i 1.000, ma tanti ne prendono due. | 1 ASSEGNO SU 2: SOTTO I 1.000 € / MA TANTI NE PRENDONO DUE |
+| 16,8-22,3 | finale | Restano 275: poco più di uno su quattro, non la metà. | POCO PIÙ DI 1 SU 4 / NON 1 SU 2 |
+| 22,3-28,4 | domanda | Tu alla pensione ci credi, o ti metti i soldi da parte? Scrivilo nei commenti. | ALLA PENSIONE CI CREDI / O TI METTI I SOLDI DA PARTE? |
 
 - **Commento d'esempio, a schermo.** «Metto da parte. Non si sa mai»
 - **Loop.** I puntini si riaccendono tutti: altri mille pensionati, stessa domanda.
@@ -83,7 +82,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-014. L'idraulico: 500 € con la fattura, 400 senza
 
-«Chi ha ragione?», 30,9 secondi. Esce sabato 9 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-CR-2.
+«Chi ha ragione?», 30,9 secondi. Esce venerdì 8 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A. Test T-CR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -114,7 +113,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-018. 1.000 ore di lavoro: quante sono tue
 
-«Su 1.000», 30,6 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-SM-2.
+«Su 1.000», 30,9 secondi. Esce venerdì 8 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -124,12 +123,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,4-9,1 | premessa | Ogni puntino è un'ora di lavoro. 240 vanno nei contributi dell'azienda. | 1 PUNTINO = 1 ORA DI LAVORO / CONTRIBUTI DELL'AZIENDA: 240 |
-| 9,1-11,8 | passaggio | I contributi tuoi: altre 72. |  |
-| 11,8-14,4 | nota | Qui dentro c'è soprattutto la tua pensione. | SOPRATTUTTO PENSIONE: LA TUA |
-| 14,4-18,0 | passaggio | L'Irpef, la tassa sul reddito: 146. |  |
-| 18,0-24,4 | finale | Te ne restano 542. È come lavorare per te solo dal 17 giugno. | PER TE: 542 ORE SU 1.000 / COME DIRE: DAL 17 GIUGNO |
-| 24,4-30,6 | domanda | Meglio meno tasse sullo stipendio, o una pensione più alta? Scrivilo nei commenti. | MENO TASSE SULLO STIPENDIO / O UNA PENSIONE PIÙ ALTA? |
+| 3,4-9,5 | premessa | Mille puntini, mille ore di lavoro. 240 vanno nei contributi dell'azienda. | 1 PUNTINO = 1 ORA DI LAVORO / CONTRIBUTI DELL'AZIENDA: 240 |
+| 9,5-12,1 | passaggio | I contributi tuoi: altre 72. |  |
+| 12,1-14,7 | nota | Qui dentro c'è soprattutto la tua pensione. | SOPRATTUTTO PENSIONE: LA TUA |
+| 14,7-18,3 | passaggio | L'Irpef, la tassa sul reddito: 146. |  |
+| 18,3-24,7 | finale | Te ne restano 542. È come lavorare per te solo dal 17 giugno. | PER TE: 542 ORE SU 1.000 / COME DIRE: DAL 17 GIUGNO |
+| 24,7-30,9 | domanda | Meglio meno tasse sullo stipendio, o una pensione più alta? Scrivilo nei commenti. | MENO TASSE SULLO STIPENDIO / O UNA PENSIONE PIÙ ALTA? |
 
 - **Commento d'esempio, a schermo.** «Meno tasse. Alla pensione ci penso io»
 - **Loop.** Riparte l'anno: primo gennaio, mille ore da rifare.
@@ -144,7 +143,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-005. Il figlio di 28 anni in casa: deve pagare?
 
-«Chi ha ragione?», 29,7 secondi. Esce domenica 10 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-CR-2.
+«Chi ha ragione?», 29,7 secondi. Esce sabato 9 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B. Test T-CR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -173,7 +172,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-014. Il divano a tasso zero: quanto lo paghi
 
-«Quanto resta», 27,4 secondi. Esce domenica 10 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-QR-2.
+«Quanto resta», 27,4 secondi. Esce sabato 9 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -203,7 +202,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-011. 10 ore di straordinario: quanto resta
 
-«Quanto resta», 29,5 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-QR-2.
+«Quanto resta», 29,5 secondi. Esce domenica 10 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -237,7 +236,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-007. 1.000 matrimoni: quanti reggono dieci anni
 
-«Su 1.000», 26,8 secondi. Esce lunedì 11 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C, YouTube 13:00 con l'hook A. Test T-SM-2.
+«Su 1.000», 26,6 secondi. Esce domenica 10 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -247,11 +246,11 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,9-9,1 | premessa | Ogni puntino è una coppia: se si separa, si spegne. In sette anni sono 93. | 1 PUNTINO = 1 COPPIA DEL 2005 / SE SI SEPARA, SI SPEGNE / IN 7 ANNI: 93 |
-| 9,1-12,1 | nota | La crisi del settimo anno. Adesso crollano. | CRISI DEL SETTIMO ANNO? |
-| 12,1-15,9 | passaggio | Invece no. Tre anni dopo, solo altre 17. |  |
-| 15,9-21,1 | finale | Dopo dieci anni ne restano 890: quasi nove su dieci. | DOPO 10 ANNI: 890 SU 1.000 / QUASI 9 SU 10 |
-| 21,1-26,8 | domanda | Per te è meglio il matrimonio, o basta convivere? Scrivilo nei commenti. | MEGLIO IL MATRIMONIO / O BASTA CONVIVERE? |
+| 2,9-8,9 | premessa | Mille puntini, mille coppie: chi si separa si spegne. In sette anni sono 93. | 1 PUNTINO = 1 COPPIA DEL 2005 / SE SI SEPARA, SI SPEGNE / IN 7 ANNI: 93 |
+| 8,9-12,0 | nota | La crisi del settimo anno. Adesso crollano. | CRISI DEL SETTIMO ANNO? |
+| 12,0-15,7 | passaggio | Invece no. Tre anni dopo, solo altre 17. |  |
+| 15,7-20,9 | finale | Dopo dieci anni ne restano 890: quasi nove su dieci. | DOPO 10 ANNI: 890 SU 1.000 / QUASI 9 SU 10 |
+| 20,9-26,6 | domanda | Per te è meglio il matrimonio, o basta convivere? Scrivilo nei commenti. | MEGLIO IL MATRIMONIO / O BASTA CONVIVERE? |
 
 - **Commento d'esempio, a schermo.** «Convivere. La festa la facciamo uguale»
 - **Loop.** Mille coppie nuove davanti all'altare: tutti i puntini accesi, stessa domanda.
@@ -270,7 +269,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-006. La busta agli sposi: 100 € bastano?
 
-«Chi ha ragione?», 31,1 secondi. Esce martedì 12 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-CR-2.
+«Chi ha ragione?», 31,4 secondi. Esce lunedì 11 gennaio: TikTok 12:45 con l'hook B, Instagram 13:15 con l'hook C. Test T-CR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -280,12 +279,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,9-8,8 | la lite | Al matrimonio ogni invitato costa 238 euro. Nella busta lui ne mette 100. | OGNI INVITATO COSTA 238 € / LUI NELLA BUSTA NE METTE 100 |
-| 8,8-11,1 | parla uno | Ci rimettiamo 138 euro. | CI RIMETTIAMO 138 € |
-| 11,1-13,7 | parla l'altro | Il viaggio e l'albergo li ho pagati io. | VIAGGIO E ALBERGO LI HO PAGATI IO |
-| 13,7-18,3 | colpo di scena | Però al matrimonio di lui, lei aveva messo 250 euro. | PERÒ AL MATRIMONIO DI LUI / LEI AVEVA MESSO 250 € |
-| 18,3-24,7 | finale | Se ogni busta copre il posto, tre matrimoni in coppia fanno 1.428 euro. | SE LA BUSTA COPRE IL POSTO: / 3 MATRIMONI IN COPPIA, 1.428 € |
-| 24,7-31,1 | domanda | Chi ha ragione, la sposa o l'invitato? Scrivi nei commenti con chi stai, e perché. | CHI HA RAGIONE? / SCRIVILO NEI COMMENTI |
+| 2,9-8,4 | la lite | Un invitato al matrimonio costa 238 euro. Nella busta ne mette 100. | UN INVITATO COSTA 238 € / NELLA BUSTA NE METTE 100 |
+| 8,4-10,7 | parla uno | Ci rimettiamo 138 euro. | CI RIMETTIAMO 138 € |
+| 10,7-13,4 | parla l'altro | Il viaggio e l'albergo li ho pagati io. | VIAGGIO E ALBERGO LI HO PAGATI IO |
+| 13,4-17,9 | colpo di scena | Però al matrimonio di lui, lei aveva messo 250 euro. | PERÒ AL MATRIMONIO DI LUI / LEI AVEVA MESSO 250 € |
+| 17,9-25,0 | finale | Se la busta copre il posto, una coppia con tre matrimoni l'anno spende 1.428 euro. | 3 MATRIMONI L'ANNO, IN COPPIA / SE COPRI IL POSTO: 1.428 € |
+| 25,0-31,4 | domanda | Chi ha ragione, la sposa o l'invitato? Scrivi nei commenti con chi stai, e perché. | CHI HA RAGIONE? / SCRIVILO NEI COMMENTI |
 
 - **Le due posizioni.** La sposa: «la busta copre il posto». L'invitato: «è un regalo, non un conto».
 - **Loop.** Arriva un altro invito nella buca delle lettere: stessa busta, stessa domanda.
@@ -299,7 +298,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## SM-008. 1.000 matricole: quante si laureano in tre anni
 
-«Su 1.000», 29,4 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A, YouTube 17:30 con l'hook B. Test T-SM-2.
+«Su 1.000», 29,6 secondi. Esce lunedì 11 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A. Test T-SM-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -309,12 +308,12 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 2,7-8,6 | premessa | Ogni puntino è una matricola. In sei anni, 264 hanno lasciato. | 1 PUNTINO = 1 MATRICOLA / IN 6 ANNI HANNO LASCIATO IN 264 |
-| 8,6-11,2 | passaggio | Altre 109 sono ancora iscritte. |  |
-| 11,2-14,3 | nota | Le altre ce l'hanno fatta. Ma in quanto tempo? | LAUREA PRESA. IN QUANTO TEMPO? |
-| 14,3-17,2 | passaggio | In tre anni precisi: 362. |  |
-| 17,2-22,5 | finale | In tempo ce la fa poco più di una su tre. Andare fuori corso è normale. | IN TEMPO: POCO PIÙ DI 1 SU 3 / FUORI CORSO È NORMALE |
-| 22,5-29,4 | domanda | Laurearsi fuori corso: è colpa di chi studia, o dell'università? Scrivilo nei commenti. | FUORI CORSO: COLPA DI CHI STUDIA / O DELL'UNIVERSITÀ? |
+| 2,7-8,7 | premessa | Mille puntini, mille matricole. In sei anni, 264 hanno lasciato. | 1 PUNTINO = 1 MATRICOLA / IN 6 ANNI HANNO LASCIATO IN 264 |
+| 8,7-11,4 | passaggio | Altre 109 sono ancora iscritte. |  |
+| 11,4-14,4 | nota | Le altre ce l'hanno fatta. Ma in quanto tempo? | LAUREA PRESA. IN QUANTO TEMPO? |
+| 14,4-17,4 | passaggio | In tre anni precisi: 362. |  |
+| 17,4-22,7 | finale | In tempo ce la fa poco più di una su tre. Andare fuori corso è normale. | IN TEMPO: POCO PIÙ DI 1 SU 3 / FUORI CORSO È NORMALE |
+| 22,7-29,6 | domanda | Laurearsi fuori corso: è colpa di chi studia, o dell'università? Scrivilo nei commenti. | FUORI CORSO: COLPA DI CHI STUDIA / O DELL'UNIVERSITÀ? |
 
 - **Commento d'esempio, a schermo.** «Dell'università: esami tutti a giugno»
 - **Loop.** Primo giorno, aula piena: i mille puntini si riaccendono.
@@ -330,7 +329,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## CR-007. 500 € prestati a un amico
 
-«Chi ha ragione?», 29,0 secondi. Esce mercoledì 13 gennaio: TikTok 19:15 con l'hook B, Instagram 20:00 con l'hook C, YouTube 17:30 con l'hook A. Test T-CR-2.
+«Chi ha ragione?», 29,0 secondi. Esce martedì 12 gennaio: TikTok 19:15 con l'hook C, Instagram 20:00 con l'hook A. Test T-CR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -359,7 +358,7 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 ## QR-010. 2.000 € fatturati: quanti sono tuoi
 
-«Quanto resta», 30,4 secondi. Esce mercoledì 13 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A, YouTube 13:00 con l'hook B. Test T-QR-2.
+«Quanto resta», 30,4 secondi. Esce martedì 12 gennaio: TikTok 12:45 con l'hook C, Instagram 13:15 con l'hook A. Test T-QR-2.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -388,39 +387,9 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
   - Regime forfettario: imposta del 15%, 5% nei primi cinque anni, sul 78% dei compensi dei professionisti ([Fiscomania, coefficienti di redditività](https://fiscomania.com/coefficiente-di-redditivita/), 2026)
 - **Attenzione.** Non consigliare né sconsigliare di aprire la partita IVA.
 
-## QR-012. 130 € di carrello: che cosa lasci giù
-
-«Quanto resta», 28,4 secondi. Esce giovedì 14 gennaio: TikTok 19:15 con l'hook A, Instagram 20:00 con l'hook B, YouTube 17:30 con l'hook C. Test T-QR-3.
-
-| Hook | Voce | A schermo | Schema |
-|---|---|---|---|
-| A | Alla cassa lasci giù 18 euro di caffè. | IL TUO CARRELLO / NON CI STA TUTTO | `CONTO_IN_CORSO` |
-| B | 130 euro di spesa. Prima costava molto meno. | 130 € DI SPESA / PRIMA COSTAVA MOLTO MENO | `NUMERO_SHOCK` |
-| C | La tua spesa è la stessa. Lo scontrino no. | STESSA SPESA / ALTRO SCONTRINO | `ACCUSA_DIRETTA` |
-
-| Secondi | Parte | Voce | A schermo |
-|---|---|---|---|
-| 2,8-9,4 | premessa | Nel 2021 questa spesa costava 100 euro. Adesso costa 130, e tu ne hai 100. | NEL 2021: 100 €. ADESSO: 130 € / E TU NE HAI 100 |
-| 9,4-12,9 | calo | Un chilo di caffè: 18 euro. Prima 12. |  |
-| 12,9-15,8 | calo | Un litro d'olio: 7. Prima 5. |  |
-| 15,8-17,9 | calo | E altri 5 euro li scegli tu. |  |
-| 17,9-22,9 | finale | Adesso sono 100 euro. Nel 2021 bastavano per tutto. | ADESSO SONO 100 € / NEL 2021 BASTAVANO PER TUTTO |
-| 22,9-28,4 | domanda | Che cosa hai tolto dalla spesa, per colpa dei prezzi? Scrivilo nei commenti. | COSA HAI TOLTO DALLA SPESA / PER COLPA DEI PREZZI? |
-
-- **Commento d'esempio, a schermo.** «Le cialde: di nuovo moka per tutti»
-- **Loop.** Nuovo carrello, stessa cassa: il conto risale a 130.
-- **Commenti.** Che cosa hai tolto dalla spesa, per colpa dei prezzi? (`CONFESSIONE`). Primo commento: Sono 29,50 euro in più a settimana, 1.534 in un anno. Voi che cosa avete cambiato: il supermercato, la marca o il carrello?
-- **A chi si manda.** Chi fa la spesa per tutta la casa: mette in cifre quello che vede ogni settimana sullo scontrino.
-- **TikTok.** Carrello della spesa: quello che pagavi nel 2021 e quello che paghi oggi, prodotto per prodotto. #spesa #supermercato #inflazione #prezzi
-- **Instagram Reels.** Stesso carrello, cinque anni dopo. Trentuno prodotti per una coppia con un figlio, prezzi medi di luglio 2021 e luglio 2026 (Il Sole 24 Ore). Per spendere come allora, qualcosa resta sullo scaffale. #spesa #supermercato #costodellavita #prezzi
-- **YouTube Shorts.** Stessa spesa del 2021: quanto costa oggi? — Trentuno prodotti, lo stesso carrello, cinque anni di prezzi: che cosa bisogna togliere per spendere come nel 2021. Dati: Il Sole 24 Ore, agosto 2026.
-- **Numeri e fonti.**
-  - Spesa settimanale di 31 prodotti per una coppia con un figlio: da 100 € a luglio 2021 a 129,50 € a luglio 2026 (+29,5%) ([Il Sole 24 Ore, agosto 2026 (via Soldionline)](https://www.soldionline.it/notizie/macroeconomia/carrello-della-spesa-295-in-5-anni-i-prodotti-che-pesano-di-piu), 2026-07)
-  - Prezzi medi, luglio 2021 e luglio 2026: caffè da 11,64 a 17,55 € al chilo, olio extravergine da 4,73 a 6,97 € al litro ([Il Sole 24 Ore, agosto 2026 (via Money.it)](https://www.money.it/zucchine-caffe-fragole-i-20-prodotti-che-sono-aumentati-di-piu-in-5-anni), 2026-07)
-
 ## SM-014. 1.000 giorni tuoi: quanti li passi online
 
-«Su 1.000», 29,6 secondi. Esce giovedì 14 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B, YouTube 13:00 con l'hook C. Test T-SM-3.
+«Su 1.000», 29,7 secondi. Esce mercoledì 13 gennaio: TikTok 12:45 con l'hook A, Instagram 13:15 con l'hook B. Test T-SM-3.
 
 | Hook | Voce | A schermo | Schema |
 |---|---|---|---|
@@ -430,13 +399,13 @@ Lo scrive `python3 -m pipelines.pages` dai file JSON di questa cartella: le corr
 
 | Secondi | Parte | Voce | A schermo |
 |---|---|---|---|
-| 3,7-8,8 | premessa | Ogni puntino è un giorno dei tuoi. Adesso spengo quelli in cui dormi e lavori. | 1 PUNTINO = 1 GIORNO TUO / SPENGO SONNO E LAVORO |
-| 8,8-11,0 | passaggio | Via il sonno: 333. |  |
-| 11,0-13,8 | passaggio | Via il lavoro: altri 238. |  |
-| 13,8-16,4 | nota | Quelli accesi sono il tuo tempo libero. | QUESTO È IL TUO TEMPO LIBERO |
-| 16,4-19,6 | passaggio | Adesso spengo quelli online: 115. |  |
-| 19,6-24,1 | finale | Di ogni quattro giorni liberi, più di uno lo passi online. | OGNI 4 GIORNI LIBERI / PIÙ DI 1 È ONLINE |
-| 24,1-29,6 | domanda | Il telefono ti rilassa, o ti ruba il tempo? Scrivilo nei commenti. | IL TELEFONO TI RILASSA / O TI RUBA IL TEMPO? |
+| 3,7-8,9 | premessa | Mille puntini, mille giorni tuoi. Adesso spengo quelli in cui dormi e lavori. | 1 PUNTINO = 1 GIORNO TUO / SPENGO SONNO E LAVORO |
+| 8,9-11,2 | passaggio | Via il sonno: 333. |  |
+| 11,2-13,9 | passaggio | Via il lavoro: altri 238. |  |
+| 13,9-16,6 | nota | Quelli accesi sono il tuo tempo libero. | QUESTO È IL TUO TEMPO LIBERO |
+| 16,6-19,7 | passaggio | Adesso spengo quelli online: 115. |  |
+| 19,7-24,2 | finale | Di ogni quattro giorni liberi, più di uno lo passi online. | OGNI 4 GIORNI LIBERI / PIÙ DI 1 È ONLINE |
+| 24,2-29,7 | domanda | Il telefono ti rilassa, o ti ruba il tempo? Scrivilo nei commenti. | IL TELEFONO TI RILASSA / O TI RUBA IL TEMPO? |
 
 - **Commento d'esempio, a schermo.** «Mi ruba il tempo. Infatti sono qui»
 - **Loop.** I mille giorni si riaccendono: da oggi, altri mille.

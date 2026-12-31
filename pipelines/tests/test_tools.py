@@ -1,7 +1,9 @@
 """Strumenti: export nativi, ritmo, copertine, follower e proiezione."""
 from __future__ import annotations
 
+import contextlib
 import csv
+import io
 import json
 import subprocess
 from datetime import timedelta
@@ -66,6 +68,39 @@ class Exports(Sandbox):
             self.assertFalse(c.P.metrics_real.exists(), "senza --importa non scrive niente")
             self.assertEqual(exports.main([str(path), "--importa"]), 0)
         self.assertEqual(import_metrics.load("REAL")[0]["views"], 900)
+
+    def test_elenco_di_buffer(self):
+        """TikTok esce da solo e porta i numeri. Di Instagram su un profilo personale Buffer sa solo che è partita la notifica."""
+        for platform, hook, when in (("tiktok", "B", "2027-01-02T12:45:00"), ("instagram", "B", "2027-01-02T13:15:00"), ("tiktok", "C", "2027-01-03T12:45:00")):
+            self.item("scheduled", platform, hook=hook, when=when, via="Buffer")
+        first, reminder, fresh = "2027-01-02_tiktok_QR-001_B", "2027-01-02_instagram_QR-001_B", "2027-01-03_tiktok_QR-001_C"
+
+        def post(platform: str, sent, read=None, kind="automatic", **numbers) -> dict:
+            metrics = [{"type": name, "value": value} for name, value in numbers.items()] or None
+            return {"channelService": platform, "sentAt": sent, "schedulingType": kind, "metrics": metrics, "metricsUpdatedAt": read}
+
+        path = self.file("buffer.json", json.dumps({"posts": [
+            post("tiktok", "2027-01-02T11:46:10Z", "2027-01-04T06:00:00Z", views=900, reach=820, reactions=40, comments=7, shares=12, averageTimeWatched=14.2, engagementRate=6.5),
+            post("instagram", "2027-01-02T12:15:20Z", kind="notification"),
+            post("tiktok", "2027-01-03T11:45:30Z", "2027-01-03T10:00:00Z", views=0, reach=0, reactions=0),
+            post("tiktok", "2027-01-04T18:00:00Z", "2027-01-05T06:00:00Z", views=50),
+            post("tiktok", None),
+        ]}))  # fmt: skip
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(exports.main([str(path)]), 0)
+            self.assertEqual((self.queued(first)["status"], c.P.metrics_real.exists()), ("scheduled", False), "senza --importa non scrive niente")
+            self.assertEqual(exports.main([str(path), "--importa"]), 0)
+            self.assertEqual(exports.main([str(path), "--importa"]), 0)
+        said = out.getvalue().splitlines()
+        self.assertIn("Buffer: 2 post segnati come usciti, numeri di 1 post, 1 che la coda non conosce", said)
+        self.assertIn("Buffer: 0 post segnati come usciti, numeri di 1 post, 1 che la coda non conosce", said, "la seconda volta non cambia niente")
+        self.assertTrue(any(line.endswith(f"pubblicato {reminder}") for line in said), "se è online lo sa solo chi l'ha pubblicato")
+        self.assertEqual([self.queued(x)["status"] for x in (first, reminder, fresh)], ["published", "scheduled", "published"])
+        self.assertEqual((self.queued(first)["published_at"], self.queued(first)["url"]), ("2027-01-02T12:46:10+01:00", None))
+        rows = import_metrics.load("REAL")
+        self.assertEqual([r["post_id"] for r in rows], [first], "zero visualizzazioni lette prima dell'uscita non sono un risultato")
+        self.assertEqual([rows[0][k] for k in ("views", "reach", "likes", "comments", "shares", "avg_watch_s", "captured_at")], [900, 820, 40, 7, 12, 14.2, "2027-01-04T07:00:00+01:00"])
 
     def test_file_sconosciuto(self):
         with self.assertRaisesRegex(exports.ExportError, "export_columns.json"):

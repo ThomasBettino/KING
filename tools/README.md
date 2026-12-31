@@ -10,7 +10,7 @@ Tutto gira in locale, senza chiavi. La fabbrica dei video e gli agenti li usano 
 | **Ritmo.** Silenzi, momenti fermi, tagli, partenza. Con `--taglia` salva una copia senza i silenzi lunghi | `python3 -m tools.pacing clip.mp4 --taglia pulito.mp4` |
 | **Durate.** Rimisura quanto dura una frase quando cambia la voce, così il validatore giudica gli script con i tempi giusti | `python3 -m tools.calibrate --scrivi` |
 | **Zone sicure.** Trova i testi che finiscono sotto i comandi di TikTok, Reels e Shorts | `python3 -m tools.safezone` oppure `--video file.mp4` |
-| **Export.** Legge i file di YouTube Studio, Meta Business Suite e TikTok Studio, abbina i post e li porta fra le metriche | `python3 -m tools.exports export.csv --importa` |
+| **Export.** Legge i file di YouTube Studio, Meta Business Suite e TikTok Studio, abbina i post e li porta fra le metriche | `python3 -m tools.exports export.csv --importa`; con l'elenco dei post preso da Buffer segna anche quelli usciti |
 | **Proiezione.** Quanto dista il milione e quali leve contano | `python3 -m tools.projection` |
 
 Quanto fidarsi:

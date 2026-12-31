@@ -59,12 +59,12 @@ Due strade, e si può cominciare dalla prima e passare alla seconda.
 
 [Buffer](https://buffer.com) pubblica al posto nostro con i permessi ufficiali di TikTok, Instagram e YouTube. Il piano gratuito tiene 3 profili e 10 post in fila per profilo: con due video al giorno sono cinque giorni, quindi si riempie due volte a settimana.
 
-1. **Si aprono i tre profili e si collegano a Buffer.** Lo fa una persona, una volta sola: servono il suo telefono, la sua data di nascita e una password. Instagram deve essere un profilo professionale; YouTube si collega come proprietario, e un canale nuovo può metterci un giorno o due.
+1. **Si aprono i tre profili e si collegano a Buffer.** Lo fa una persona, una volta sola: servono il suo telefono, la sua data di nascita e una password. Instagram esce da solo se il profilo è professionale; collegato come «Personale», all'ora giusta arriva un avviso sul telefono e si finisce lì. YouTube si collega come proprietario, e un canale nuovo può metterci un giorno o due: una piattaforma che non è pronta si mette in pausa in `growth/calendar/plan.json`, con il motivo, e coda, pagine e obiettivi la saltano.
 2. **Si accende il connettore Buffer in Claude**, da [claude.ai/customize/connectors](https://claude.ai/customize/connectors). Da quel momento Claude Code vede i profili, carica i video e programma gli orari.
 3. **Si guardano i video prima di mandarli:** `python3 -m apps.preview 2027-01-01 2027-01-05` li mette in una pagina con orari, testi e primo commento. La pagina si apre anche dal telefono, e si va avanti solo quando chi decide dice «vai». Accanto c'è `voci.json`, con le frasi già lette: se i video si perdono, `python3 -m pipelines.video_factory --riprendi-voci FILE` e si rifanno uguali, senza spendere altri crediti.
 4. **Si prende la giornata pronta:** `python3 -m pipelines.autoposter foglio 2027-01-01 --json` dà file, ora, titolo, didascalia, primo commento e copertina di ogni video, da passare a Buffer così come sono; senza `--json` lo stesso foglio si legge e si copia a mano. Prima si guarda che `python3 -m pipelines.autoposter fatti` non abbia più niente in sospeso su quei video. Ognuno si dichiara fatto con l'IA, perché la voce è sintetica. Per caricare i file, fra i siti ammessi dell'ambiente serve `uploads.buffer.com`.
 5. **Caricati i post, si segnano:** `python3 -m pipelines.autoposter programmato ID ID …`. Il piano resta fermo al suo giorno, e da qui non parte un doppione.
-6. **Usciti, si segna il link:** `python3 -m pipelines.autoposter pubblicato ID LINK`. È da lì che il Critico conta le ore e giudica.
+6. **Usciti, si segnano:** l'elenco dei post di Buffer, con i numeri, si salva in `growth/analytics/data/` (git non lo segue) e si passa a `python3 -m tools.exports FILE.json --importa`: segna quelli usciti da soli e porta le metriche. Quelli finiti dal telefono si segnano uno per uno con `python3 -m pipelines.autoposter pubblicato ID`. È da lì che il Critico conta le ore e giudica; una piattaforma che non dà numeri non blocca il giudizio delle altre.
 
 Restano a mano le risposte ai commenti e gli adesivi delle storie: Buffer non li fa. Le storie si possono saltare finché il profilo è nuovo: non le vede quasi nessuno, e nel piano gratuito toglierebbero posto ai video.
 
@@ -81,7 +81,7 @@ Restano a mano le risposte ai commenti e gli adesivi delle storie: Buffer non li
 
 Chi vuole vedere tutto prima mette `REQUIRE_APPROVAL=true`: ogni giorno aspetta `python3 -m pipelines.autoposter approva domani`.
 
-Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID LINK` lo segna nella coda con l'ora dello slot, oppure con quella vera se aggiungi `--quando 2027-01-01T13:20`.
+Finché una piattaforma non ha le chiavi, `python3 -m pipelines.autoposter foglio` stampa file, didascalia e primo commento da incollare; dopo, `pubblicato ID` lo segna nella coda con l'ora dello slot, oppure con quella vera se aggiungi `--quando 2027-01-01T13:20`.
 
 ### La coda
 
