@@ -34,49 +34,11 @@ Lo riscrive l'Architetto a ogni ciclo. Ogni script va in `growth/scripts/ID.json
 
 ## Ossature
 
-**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 3,0-6,6 s, drop 1,4-4,0 s (da 2 a 5), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 3,0-7,2 s. Una cifra che scende: si resta per vedere il saldo.
+**SM, Su 1.000** (18-36 s): hook 2,1-4,0 s, setup 2,1-6,6 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 3,0-7,2 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
 
 **CR, Chi ha ragione?** (18-38 s): hook 2,4-4,0 s, conflict 2,8-6,0 s, side_a 1,4-4,0 s, side_b 1,4-4,0 s, numbers 3,0-6,6 s (da 0 a 1), twist 2,8-5,0 s, payoff 4,0-7,2 s, cta 3,0-6,4 s. Due persone, una cifra, un torto. Si resta per il fatto nuovo che ribalta la lite.
 
-**SM, Su 1.000** (18-36 s): hook 2,1-4,0 s, setup 2,1-6,6 s, stage 1,9-4,0 s (da 2 a 5), note 1,7-4,2 s (da 0 a 2), payoff 4,0-6,6 s, cta 3,0-7,2 s. Mille puntini che si spengono: chi guarda ne sceglie uno e resta per sapere se si salva.
-
-## QR-007: Il primo anno di un figlio
-
-Esce mercoledì 13 gennaio, slot 2.
-**Angolo:** Si parte da 10.000 €: pannolini, nido, visite, passeggino. A sorpresa risale con l'assegno unico, poi riscende.
-
-**Dati da trovare:** Costo del primo anno (Federconsumatori, ultimo rapporto) e importi INPS dell'assegno unico 2027
-
-**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
-
-**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
-
-**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
-
-**Spunto per l'hook:** «10.000 euro. Il bambino ha tre mesi.»
-
-**Domanda finale:** «Qual è la spesa che nessuno ti aveva detto?» **Da mandare a:** chi aspetta un figlio
-
-**Prova della settimana, T-QR-3:** Prima il calo maggiore, poi gli altri in ordine.
-
-## CR-008: Il primo appuntamento da 90 €
-
-Esce giovedì 14 gennaio, slot 1.
-**Angolo:** Ha scelto lui il ristorante, lei non beve. Colpo di scena: lei aveva proposto una pizza.
-
-**Dati da trovare:** Nessuno: storia inventata
-
-**Hook A, CONFLITTO_DIRETTO:** «[battuta di A].» «[battuta di B].» Ognuno con la sua voce, senza narratore. Primo fotogramma: due carte accese, la prima battuta in grande. La seconda entra quando l'altro risponde.
-
-**Hook B, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
-
-**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
-
-**Spunto per l'hook:** «90 euro di conto. Primo appuntamento.»
-
-**Domanda finale:** «Chi paga il primo?» **Da mandare a:** chi esce sabato
-
-**Prova della settimana, T-CR-3:** Prima battuta alla posizione meno difendibile.
+**QR, Quanto resta** (18-36 s): hook 2,2-4,0 s, setup 3,0-6,6 s, drop 1,4-4,0 s (da 2 a 5), note 1,9-4,0 s (da 0 a 1), payoff 3,5-6,6 s, cta 3,0-7,2 s. Una cifra che scende: si resta per vedere il saldo.
 
 ## SM-017: 1.000 under 35: chi ha comprato casa
 
@@ -313,3 +275,41 @@ Esce mercoledì 20 gennaio, slot 2.
 **Domanda finale:** «Tu cambieresti?» **Da mandare a:** chi dice «è 50 e 50»
 
 **Prova della settimana, T-SM-4:** Il payoff si rivolge a chi guarda («se ci vai ancora, sei uno di questi 40»), senza dargli niente da fare.
+
+## QR-009: L'auto ferma in garage
+
+Esce giovedì 21 gennaio, slot 1.
+**Angolo:** Costa anche spenta: assicurazione, bollo, svalutazione, revisione. Il contatore scende mentre non la usi.
+
+**Dati da trovare:** RC auto media (IVASS), bollo, svalutazione annua (Quattroruote)
+
+**Hook A, CONTO_IN_CORSO:** Meno [calo]. Meno [calo]. [Dove siamo, in quattro parole]. Primo fotogramma: il contatore scende già sul primo fotogramma, a ogni cifra detta. Poi si riavvolge e il conto riparte da capo.
+
+**Hook B, NUMERO_SHOCK:** [cifra concreta] + [oggetto quotidiano]. Guarda quanto resta / quanti restano. Primo fotogramma: la cifra occupa almeno un terzo della larghezza.
+
+**Hook C, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
+
+**Spunto per l'hook:** «Non la usi da un mese. Ti è già costata questo.»
+
+**Domanda finale:** «Quanti giorni a settimana la usi davvero?» **Da mandare a:** chi va in ufficio in bici ma tiene l'auto
+
+**Prova della settimana, T-QR-4:** La domanda finale chiede che cosa manca dal conto, detta per intero («Che cosa manca da questi 1.500 euro al mese a Milano?»), in tutto il lotto.
+
+## CR-012: «Quanto prendi adesso?»
+
+Esce giovedì 21 gennaio, slot 2.
+**Angolo:** Al colloquio chiedono lo stipendio attuale. Lui gonfia di 300 €. Colpo di scena: la domanda non si può più fare.
+
+**Dati da trovare:** D.Lgs. 96/2026, divieto di chiedere la retribuzione attuale: aprire il testo
+
+**Hook A, CONFLITTO_DIRETTO:** «[battuta di A].» «[battuta di B].» Ognuno con la sua voce, senza narratore. Primo fotogramma: due carte accese, la prima battuta in grande. La seconda entra quando l'altro risponde.
+
+**Hook B, ACCUSA_DIRETTA:** Se [comportamento comune], [conseguenza sgradevole]. Primo fotogramma: la parola che accusa sta sulla seconda riga, la più grande.
+
+**Hook C, SFIDA_CHIUSA:** [situazione]: [opzione 1] o [opzione 2]? Primo fotogramma: le due opzioni sono già scritte, una per riga.
+
+**Spunto per l'hook:** «Al colloquio ti chiedono quanto prendi. Menti?»
+
+**Domanda finale:** «Tu cosa rispondi?» **Da mandare a:** chi ha un colloquio questa settimana
+
+**Prova della settimana, T-CR-4:** Il payoff finisce con una battuta di uno dei due, fra «».

@@ -8,7 +8,7 @@
       "content_id": "QR-001",
       "hook": "A",
       "publish_at": "2026-12-31T12:45:00+01:00",
-      "status": "scheduled",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -16,7 +16,7 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2026-12-31T12:46:12.783000+01:00",
       "history": [
         {
           "at": "2026-12-31T07:58:11+01:00",
@@ -28,6 +28,12 @@
           "from": "ready",
           "to": "scheduled",
           "note": "programmato su Buffer"
+        },
+        {
+          "at": "2026-12-31T20:47:29+01:00",
+          "from": "scheduled",
+          "to": "published",
+          "note": "a mano"
         }
       ],
       "via": "Buffer"
@@ -124,7 +130,7 @@
       "content_id": "CR-003",
       "hook": "B",
       "publish_at": "2026-12-31T18:00:00+01:00",
-      "status": "scheduled",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -132,7 +138,7 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2026-12-31T18:07:29.181000+01:00",
       "history": [
         {
           "at": "2026-12-31T07:58:49+01:00",
@@ -144,6 +150,12 @@
           "from": "ready",
           "to": "scheduled",
           "note": "programmato su Buffer"
+        },
+        {
+          "at": "2026-12-31T20:47:29+01:00",
+          "from": "scheduled",
+          "to": "published",
+          "note": "a mano"
         }
       ],
       "via": "Buffer"
@@ -267,7 +279,7 @@
       "content_id": "SM-001",
       "hook": "A",
       "publish_at": "2027-01-01T12:45:00+01:00",
-      "status": "scheduled",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -275,7 +287,7 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2027-01-01T12:46:56.002000+01:00",
       "history": [
         {
           "at": "2026-12-31T07:58:49+01:00",
@@ -287,6 +299,12 @@
           "from": "ready",
           "to": "scheduled",
           "note": "programmato su Buffer"
+        },
+        {
+          "at": "2027-01-01T20:46:46+01:00",
+          "from": "scheduled",
+          "to": "published",
+          "note": "a mano"
         }
       ],
       "via": "Buffer"
@@ -383,7 +401,7 @@
       "content_id": "QR-005",
       "hook": "B",
       "publish_at": "2027-01-01T19:15:00+01:00",
-      "status": "scheduled",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -391,7 +409,7 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2027-01-01T19:50:13.501000+01:00",
       "history": [
         {
           "at": "2026-12-31T07:58:49+01:00",
@@ -403,6 +421,12 @@
           "from": "ready",
           "to": "scheduled",
           "note": "programmato su Buffer"
+        },
+        {
+          "at": "2027-01-01T20:46:46+01:00",
+          "from": "scheduled",
+          "to": "published",
+          "note": "a mano"
         }
       ],
       "via": "Buffer"
@@ -898,7 +922,7 @@
       "content_id": "SM-003",
       "hook": "A",
       "publish_at": "2027-01-04T12:45:00+01:00",
-      "status": "ready",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -906,12 +930,18 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2026-12-31T13:34:40.403000+01:00",
       "history": [
         {
           "at": "2026-12-31T08:14:32+01:00",
           "from": "draft",
           "to": "ready"
+        },
+        {
+          "at": "2026-12-31T20:47:29+01:00",
+          "from": "ready",
+          "to": "published",
+          "note": "a mano"
         }
       ]
     },
@@ -1000,7 +1030,7 @@
       "content_id": "QR-004",
       "hook": "B",
       "publish_at": "2027-01-04T19:15:00+01:00",
-      "status": "ready",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -1008,12 +1038,18 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2027-01-01T16:59:44.471000+01:00",
       "history": [
         {
           "at": "2026-12-31T08:14:32+01:00",
           "from": "draft",
           "to": "ready"
+        },
+        {
+          "at": "2027-01-01T20:46:46+01:00",
+          "from": "ready",
+          "to": "published",
+          "note": "a mano"
         }
       ]
     },
@@ -1640,6 +1676,187 @@
           "IL PARRUCCHIERE",
           "LE LENTI",
           "UN CAFFÈ IN AEROPORTO"
+        ]
+      }
+    },
+    "2027-01-08_tiktok_CR-014_C": {
+      "id": "2027-01-08_tiktok_CR-014_C",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "CR-014",
+      "hook": "C",
+      "publish_at": "2027-01-08T12:45:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2027-01-01T20:47:04+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-08_instagram_CR-014_A": {
+      "id": "2027-01-08_instagram_CR-014_A",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "CR-014",
+      "hook": "A",
+      "publish_at": "2027-01-08T13:15:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2027-01-01T20:47:04+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-08_storia_teaser": {
+      "id": "2027-01-08_storia_teaser",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-014",
+      "hook": "A",
+      "publish_at": "2027-01-08T13:45:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "teaser",
+        "time": "13:45",
+        "content_id": "CR-014",
+        "hook": "A"
+      }
+    },
+    "2027-01-08_storia_poll": {
+      "id": "2027-01-08_storia_poll",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "SM-018",
+      "hook": "A",
+      "publish_at": "2027-01-08T18:00:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "poll",
+        "time": "18:00",
+        "content_id": "SM-018",
+        "question": "Meno tasse sullo stipendio, o una pensione più alta?",
+        "a": "MENO TASSE",
+        "b": "PIÙ PENSIONE"
+      }
+    },
+    "2027-01-08_tiktok_SM-018_A": {
+      "id": "2027-01-08_tiktok_SM-018_A",
+      "kind": "feed",
+      "platform": "tiktok",
+      "content_id": "SM-018",
+      "hook": "A",
+      "publish_at": "2027-01-08T19:15:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2027-01-01T20:47:05+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-08_instagram_SM-018_B": {
+      "id": "2027-01-08_instagram_SM-018_B",
+      "kind": "feed",
+      "platform": "instagram",
+      "content_id": "SM-018",
+      "hook": "B",
+      "publish_at": "2027-01-08T20:00:00+01:00",
+      "status": "ready",
+      "reasons": [],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [
+        {
+          "at": "2027-01-01T20:47:05+01:00",
+          "from": "draft",
+          "to": "ready"
+        }
+      ]
+    },
+    "2027-01-08_storia_question": {
+      "id": "2027-01-08_storia_question",
+      "kind": "story",
+      "platform": "instagram",
+      "content_id": "CR-014",
+      "hook": "A",
+      "publish_at": "2027-01-08T21:15:00+01:00",
+      "status": "draft",
+      "reasons": [
+        "storia da produrre"
+      ],
+      "attempts": 0,
+      "next_try": null,
+      "last_error": null,
+      "in_flight": null,
+      "remote_id": null,
+      "url": null,
+      "published_at": null,
+      "history": [],
+      "story": {
+        "type": "question",
+        "time": "21:15",
+        "content_id": "CR-014",
+        "question": "QUALE FRASE SUI SOLDI NON SOPPORTI?",
+        "examples": [
+          "BASTA NON FARE LA BELLA VITA",
+          "L'AFFITTO SONO SOLDI BUTTATI",
+          "AI MIEI TEMPI"
         ]
       }
     }

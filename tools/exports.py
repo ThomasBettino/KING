@@ -30,6 +30,7 @@ SHORT_MONTHS = dict(zip("gen feb mar apr mag giu lug ago set ott nov dic".split(
 COUNTS = ("views", "reach", "likes", "comments", "shares", "saves", "follows", "impressions")
 BUFFER = {"views": "views", "reach": "reach", "reactions": "likes", "comments": "comments", "shares": "shares", "saves": "saves", "averageTimeWatched": "avg_watch_s"}
 NEAR = timedelta(minutes=20)  # fra l'ora scritta qui e quella vera
+SETTLED = timedelta(hours=48)  # i numeri di TikTok arrivano a Buffer anche due giorni dopo: prima, uno zero non vuol dire niente
 
 
 class ExportError(ValueError):
@@ -202,11 +203,20 @@ def buffer_posts(path) -> list:
     return [r for r in rows if isinstance(r, dict) and r.get("channelService") in c.PLATFORMS and r.get("sentAt")]
 
 
-def buffer_item(post: dict, items: list) -> dict | None:
-    """Il post della coda: stessa piattaforma, stessa ora. Di chi non è ancora segnato come uscito vale l'ora del piano."""
+def only_reminded(post: dict) -> bool:
+    """Buffer ha mandato soltanto il promemoria. L'elenco non lo scrive: si vede perché di quel post Buffer non ha il link da aprire."""
+    return post.get("schedulingType") == "notification" or "viewPost" not in post.get("allowedActions", ["viewPost"])
+
+
+def buffer_item(post: dict, items: list, texts: dict) -> dict | None:
+    """Il post della coda: stessa piattaforma e stesso testo, anche se è uscito giorni prima del previsto. Se il testo è cambiato, stessa ora:
+    di chi non è ancora segnato come uscito vale quella del piano."""
     sent = c.parse_dt(post["sentAt"])
-    near = [i for i in items if i["platform"] == post["channelService"] and i["kind"] == "feed" and abs(c.parse_dt(i["published_at"] or i["publish_at"]) - sent) <= NEAR]
-    return near[0] if len(near) == 1 else None
+    mine = [i for i in items if i["platform"] == post["channelService"] and i["kind"] == "feed"]
+    near = [i for i in mine if i["status"] in ("scheduled", "published") and abs(c.parse_dt(i["published_at"] or i["publish_at"]) - sent) <= NEAR]
+    same = [i for i in mine if texts.get(i["id"]) == plain(post.get("text") or "")]
+    found = [i for i in same if i in near] or same or near
+    return found[0] if len(found) == 1 else None
 
 
 def buffer_row(post: dict, item: dict) -> dict | None:
@@ -218,26 +228,39 @@ def buffer_row(post: dict, item: dict) -> dict | None:
     return {**row, "captured_at": post["metricsUpdatedAt"], **{field: seen[name] for name, field in BUFFER.items() if seen.get(name) is not None}}
 
 
+def still_zero(post: dict, item: dict) -> bool:
+    """Numeri letti due giorni dopo l'uscita, e ancora nessuna visualizzazione: non è il video, è il profilo che non viene mostrato."""
+    seen = {m["type"]: m["value"] for m in post.get("metrics") or []}
+    return seen.get("views") == 0 and c.parse_dt(post["metricsUpdatedAt"]) - c.parse_dt(item["published_at"]) >= SETTLED
+
+
 def from_buffer(posts: list, write: bool, say=print) -> int:
     """Segna i post usciti e porta i numeri fra le metriche. Su un profilo personale di Instagram «inviato» vuol dire che è partita la
     notifica: se poi il video è online lo sa solo chi l'ha pubblicato, quindi si segna a mano."""
     with post_queue.Lock():
-        queue, rows, news, by_hand, strangers = post_queue.load(), [], 0, [], 0
+        queue, scripts, rows, news, by_hand, zeros, strangers = post_queue.load(), c.load_scripts(), [], [], [], [], 0
+        copies = {i["id"]: (scripts.get(i["content_id"]) or {}).get("platforms", {}).get(i["platform"], {}) for i in queue["items"].values()}
+        texts = {ident: plain(scheduler.caption(copy)) for ident, copy in copies.items() if "caption" in copy}
         for post in posts:
-            item = buffer_item(post, [i for i in queue["items"].values() if i["status"] in ("scheduled", "published")])
+            item = buffer_item(post, list(queue["items"].values()), texts)
             if not item:
                 strangers += 1
-            elif item["status"] == "scheduled" and post.get("schedulingType") == "notification":
+            elif item["status"] != "published" and only_reminded(post):
                 by_hand.append(item["id"])
             else:
-                if item["status"] == "scheduled":
+                if item["status"] != "published":
                     scheduler.mark_published(item, when=c.parse_dt(post["sentAt"]))
-                    news += 1
+                    news.append(item["id"])
                 row = buffer_row(post, item)
                 rows += [import_metrics.normalise(row)] if row else []
+                zeros += [item["id"]] if still_zero(post, item) else []
         if write:
             post_queue.save(queue)
-    say(f"Buffer: {news} post segnati come usciti, numeri di {len(rows)} post, {strangers} che la coda non conosce")
+    say(f"Buffer: {len(news)} post segnati come usciti, numeri di {len(rows)} post, {strangers} che la coda non conosce")
+    if news:
+        say(f"  usciti: {' | '.join(news)}")
+    if zeros:
+        say(f"  ancora zero visualizzazioni dopo due giorni: {' | '.join(zeros)}. Da guardare nell'app: TikTok Studio, strumenti, controllo dell'account")
     if by_hand:
         say(f"  da segnare dopo averli visti online: python3 -m pipelines.autoposter pubblicato {' | '.join(by_hand)}")
     if write and rows:

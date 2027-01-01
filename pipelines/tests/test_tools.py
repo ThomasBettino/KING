@@ -69,6 +69,35 @@ class Exports(Sandbox):
             self.assertEqual(exports.main([str(path), "--importa"]), 0)
         self.assertEqual(import_metrics.load("REAL")[0]["views"], 900)
 
+    def test_elenco_di_buffer_senza_il_tipo_di_uscita(self):
+        """list_posts non dice quali post sono promemoria: di quelli Buffer non ha il link. E dall'app un video si può mandare giorni prima."""
+        self.item("scheduled", "instagram", hook="B", when="2027-01-02T13:15:00", via="Buffer")
+        self.item("ready", "tiktok", sid="SM-003", when="2027-01-08T12:45:00")
+        reminder, early = "2027-01-02_instagram_QR-001_B", "2027-01-08_tiktok_SM-003_A"
+        copy = c.load_scripts()["SM-003"]["platforms"]["tiktok"]
+        path = self.file("buffer.json", json.dumps([
+            {"channelService": "instagram", "sentAt": "2027-01-02T12:15:20Z", "allowedActions": ["duplicatePost"], "text": "Un testo ritoccato dopo", "metrics": None, "metricsUpdatedAt": None},
+            {"channelService": "tiktok", "sentAt": "2027-01-04T12:34:40Z", "allowedActions": ["viewPost", "duplicatePost"], "text": f"{copy['caption']}\n\n{' '.join(copy['hashtags'])}", "metrics": None, "metricsUpdatedAt": None},
+        ]))  # fmt: skip
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(exports.main([str(path), "--importa"]), 0)
+        self.assertEqual((self.queued(reminder)["status"], self.queued(early)["status"], self.queued(early)["published_at"]), ("scheduled", "published", "2027-01-04T13:34:40+01:00"))
+        self.assertIn(f"pubblicato {reminder}", out.getvalue())
+        self.assertIn(f"  usciti: {early}", out.getvalue().splitlines())
+
+    def test_zero_visualizzazioni_dopo_due_giorni(self):
+        """Prima delle 48 ore lo zero di Buffer è un numero non ancora arrivato; dopo, è un profilo da controllare."""
+        self.item("scheduled", "tiktok", hook="B", when="2027-01-02T12:45:00", via="Buffer")
+        zero = [{"type": "views", "value": 0}]
+        for read, warned in (("2027-01-03T20:00:00Z", False), ("2027-01-04T12:00:00Z", True)):
+            path = self.file("buffer.json", json.dumps([{"channelService": "tiktok", "sentAt": "2027-01-02T11:46:10Z", "metrics": zero, "metricsUpdatedAt": read}]))
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                exports.main([str(path), "--importa"])
+            self.assertEqual("ancora zero visualizzazioni dopo due giorni: 2027-01-02_tiktok_QR-001_B" in out.getvalue(), warned, read)
+        self.assertFalse(c.P.metrics_real.exists(), "uno zero non entra fra le metriche: falserebbe la mediana")
+
     def test_elenco_di_buffer(self):
         """TikTok esce da solo e porta i numeri. Di Instagram su un profilo personale Buffer sa solo che è partita la notifica."""
         for platform, hook, when in (("tiktok", "B", "2027-01-02T12:45:00"), ("instagram", "B", "2027-01-02T13:15:00"), ("tiktok", "C", "2027-01-03T12:45:00")):

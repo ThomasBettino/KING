@@ -1,4 +1,4 @@
-# Radar del 31/12/2026
+# Radar del 01/01/2027
 
 Lo riscrive lo Scout. Qui ci sono solo le nostre conclusioni: titoli, nomi e numeri degli altri restano fuori dal repository.
 
