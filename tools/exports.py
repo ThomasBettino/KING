@@ -203,9 +203,14 @@ def buffer_posts(path) -> list:
     return [r for r in rows if isinstance(r, dict) and r.get("channelService") in c.PLATFORMS and r.get("sentAt")]
 
 
+def done_by_hand(post: dict) -> bool:
+    """Promemoria che chi pubblica ha segnato come fatto nell'app. L'elenco non lo dice, la lettura di un post alla volta (get_post) sì."""
+    return post.get("notificationStatus") == "markedAsPublished"
+
+
 def only_reminded(post: dict) -> bool:
     """Buffer ha mandato soltanto il promemoria. L'elenco non lo scrive: si vede perché di quel post Buffer non ha il link da aprire."""
-    return post.get("schedulingType") == "notification" or "viewPost" not in post.get("allowedActions", ["viewPost"])
+    return not done_by_hand(post) and (post.get("schedulingType") == "notification" or "viewPost" not in post.get("allowedActions", ["viewPost"]))
 
 
 def buffer_item(post: dict, items: list, texts: dict) -> dict | None:
@@ -236,7 +241,7 @@ def still_zero(post: dict, item: dict) -> bool:
 
 def from_buffer(posts: list, write: bool, say=print) -> int:
     """Segna i post usciti e porta i numeri fra le metriche. Su un profilo personale di Instagram «inviato» vuol dire che è partita la
-    notifica: se poi il video è online lo sa solo chi l'ha pubblicato, quindi si segna a mano."""
+    notifica: se poi il video è online lo sa solo chi l'ha pubblicato, quindi si segna a mano, qui o nell'app di Buffer."""
     with post_queue.Lock():
         queue, scripts, rows, news, by_hand, zeros, strangers = post_queue.load(), c.load_scripts(), [], [], [], [], 0
         copies = {i["id"]: (scripts.get(i["content_id"]) or {}).get("platforms", {}).get(i["platform"], {}) for i in queue["items"].values()}
@@ -249,7 +254,7 @@ def from_buffer(posts: list, write: bool, say=print) -> int:
                 by_hand.append(item["id"])
             else:
                 if item["status"] != "published":
-                    scheduler.mark_published(item, when=c.parse_dt(post["sentAt"]))
+                    scheduler.mark_published(item, when=c.parse_dt(post["updatedAt" if done_by_hand(post) else "sentAt"]))
                     news.append(item["id"])
                 row = buffer_row(post, item)
                 rows += [import_metrics.normalise(row)] if row else []

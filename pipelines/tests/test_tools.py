@@ -86,6 +86,17 @@ class Exports(Sandbox):
         self.assertIn(f"pubblicato {reminder}", out.getvalue())
         self.assertIn(f"  usciti: {early}", out.getvalue().splitlines())
 
+    def test_promemoria_segnato_come_fatto_nell_app(self):
+        """Chi pubblica tocca «pubblicato» nell'app di Buffer: il post è uscito, all'ora del tocco. Il promemoria e basta no."""
+        self.item("scheduled", "instagram", hook="B", when="2027-01-02T13:15:00", via="Buffer")
+        post = {"channelService": "instagram", "schedulingType": "notification", "sentAt": "2027-01-02T12:15:20Z", "updatedAt": "2027-01-02T15:57:49Z", "allowedActions": ["duplicatePost"], "metrics": None, "metricsUpdatedAt": None}
+        for status, expected in (("notified", ("scheduled", None)), ("markedAsPublished", ("published", "2027-01-02T16:57:49+01:00"))):
+            path = self.file("buffer.json", json.dumps([{**post, "notificationStatus": status}]))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(exports.main([str(path), "--importa"]), 0)
+            item = self.queued("2027-01-02_instagram_QR-001_B")
+            self.assertEqual((item["status"], item["published_at"]), expected)
+
     def test_zero_visualizzazioni_dopo_due_giorni(self):
         """Prima delle 48 ore lo zero di Buffer è un numero non ancora arrivato; dopo, è un profilo da controllare."""
         self.item("scheduled", "tiktok", hook="B", when="2027-01-02T12:45:00", via="Buffer")

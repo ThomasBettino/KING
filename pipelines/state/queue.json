@@ -316,7 +316,7 @@
       "content_id": "SM-001",
       "hook": "B",
       "publish_at": "2027-01-01T13:15:00+01:00",
-      "status": "scheduled",
+      "status": "published",
       "reasons": [],
       "attempts": 0,
       "next_try": null,
@@ -324,7 +324,7 @@
       "in_flight": null,
       "remote_id": null,
       "url": null,
-      "published_at": null,
+      "published_at": "2027-01-01T16:57:49.056000+01:00",
       "history": [
         {
           "at": "2026-12-31T07:58:49+01:00",
@@ -336,6 +336,12 @@
           "from": "ready",
           "to": "scheduled",
           "note": "programmato su Buffer"
+        },
+        {
+          "at": "2027-01-01T20:50:58+01:00",
+          "from": "scheduled",
+          "to": "published",
+          "note": "a mano"
         }
       ],
       "via": "Buffer"
